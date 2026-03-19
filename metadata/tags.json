@@ -1,0 +1,19 @@
+[
+  { "id": "speckit", "label": "SpecKit" },
+  { "id": "cursor", "label": "Cursor" },
+  { "id": "claude-code", "label": "Claude Code" },
+  { "id": "github-copilot", "label": "GitHub Copilot" },
+  { "id": "constitution", "label": "Constitution" },
+  { "id": "sop", "label": "SOP" },
+  { "id": "prd", "label": "PRD" },
+  { "id": "agile", "label": "Agile" },
+  { "id": "qa", "label": "QA" },
+  { "id": "ba", "label": "BA" },
+  { "id": "release", "label": "Release" },
+  { "id": "devops", "label": "DevOps" },
+  { "id": "architecture", "label": "Architecture" },
+  { "id": "prompting", "label": "Prompting" },
+  { "id": "templates", "label": "Templates" },
+  { "id": "getting-started", "label": "Getting Started" },
+  { "id": "best-practices", "label": "Best Practices" }
+]

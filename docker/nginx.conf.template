@@ -1,0 +1,34 @@
+server {
+    listen ${PORT:-80};
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Enable gzip compression
+    gzip on;
+    gzip_types text/html application/json text/css application/javascript;
+    gzip_vary on;
+
+    # Cache-Control for static assets (images, fonts: 1 year)
+    location ~* \.(ico|jpg|jpeg|png|gif|svg|webp|woff|woff2|ttf|eot|otf)$ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # Cache-Control for HTML (no-cache)
+    location ~* \.html$ {
+        add_header Cache-Control "no-cache";
+    }
+
+    # Serve static JSON files under /_data/
+    location /_data/ {
+        default_type application/json;
+        try_files $uri =404;
+    }
+
+    # Main location
+    location / {
+        try_files $uri $uri.html $uri/index.html /index.html;
+    }
+}

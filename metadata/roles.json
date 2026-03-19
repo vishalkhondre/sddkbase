@@ -1,0 +1,11 @@
+[
+  { "id": "product-owner", "label": "Product Owner" },
+  { "id": "business-analyst", "label": "Business Analyst" },
+  { "id": "developer", "label": "Developer" },
+  { "id": "qa", "label": "QA" },
+  { "id": "support", "label": "Support" },
+  { "id": "release-manager", "label": "Release Manager" },
+  { "id": "scrum-master", "label": "Scrum Master" },
+  { "id": "engineering-manager", "label": "Engineering Manager" },
+  { "id": "architect", "label": "Architect" }
+]

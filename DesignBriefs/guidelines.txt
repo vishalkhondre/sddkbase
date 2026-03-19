@@ -1,0 +1,538 @@
+Core capabilities
+1. Home page
+
+A landing page that introduces:
+
+what SDD is
+
+why the organization is adopting it
+
+who this portal is for
+
+featured content categories
+
+latest or highlighted content
+
+2. Card-based content browsing
+
+Each content item should appear as a card with:
+
+title
+
+short summary
+
+tags
+
+content type
+
+role relevance
+
+last updated date
+
+thumbnail/preview image if available
+
+3. Content categories
+
+Support content grouped into sections such as:
+
+Training Material
+
+Knowledge Base
+
+SOPs
+
+Cheat Sheets
+
+Sample Constitution Files
+
+Templates
+
+Tool Guides
+
+Role-Based Playbooks
+
+Slides / Visual Assets
+
+PNG / Diagrams / Reference Images
+
+4. Tag-based search and filtering
+
+This is critical.
+
+Users should be able to:
+
+search by title and summary
+
+filter by tags
+
+filter by role
+
+filter by tool
+
+filter by content type
+
+Example tags:
+
+SpecKit
+
+Cursor
+
+Claude Code
+
+GitHub Copilot
+
+Constitution
+
+SOP
+
+PRD
+
+Agile
+
+QA
+
+BA
+
+Release
+
+DevOps
+
+Architecture
+
+Prompting
+
+Templates
+
+5. Content detail page
+
+Each item should open into a detail page containing:
+
+full content or rendered article
+
+images
+
+linked attachments/assets
+
+related content
+
+navigation breadcrumbs
+
+tags and metadata
+
+6. Static asset hosting
+
+Portal should support:
+
+PNG images
+
+diagrams
+
+slide previews or downloadable files
+
+markdown/blog style content
+
+embedded frontend slides or rendered HTML content where applicable
+
+7. Read-only admin model via repo
+
+No admin UI needed.
+
+Content management happens through:
+
+Git repository updates
+
+structured folders/files
+
+Docker rebuild and redeploy
+
+This matches your goal of keeping it simple.
+
+Best content organization model
+
+To make consumption easy, organize content in multiple dimensions, not just folders.
+
+Primary organization
+
+By content type:
+
+tutorials
+
+sops
+
+cheat-sheets
+
+templates
+
+constitutions
+
+examples
+
+slides
+
+assets
+
+Secondary organization
+
+By role:
+
+Product Owner
+
+Business Analyst
+
+Developer
+
+QA
+
+Support
+
+Release Manager
+
+Scrum Master
+
+Engineering Manager
+
+Architect
+
+Tertiary organization
+
+By tool/platform:
+
+GitHub SpecKit
+
+Cursor AI
+
+Claude Code
+
+GitHub Copilot
+
+Figma
+
+Confluence
+
+JIRA
+
+Quaternary organization
+
+By journey stage:
+
+getting started
+
+standards
+
+design
+
+specification
+
+planning
+
+development
+
+testing
+
+release
+
+support
+
+This multi-dimensional tagging is much more powerful than folder-only navigation.
+
+Suggested technical approach
+
+For a simple internal portal, I recommend a static-content-driven frontend with lightweight metadata indexing.
+
+Good architecture choice
+
+Frontend: React / Next.js
+
+Content source: Markdown or MDX + JSON/YAML metadata
+
+Asset storage: repo folders for PNGs, slides, downloadable files
+
+Search: client-side search for metadata/content index
+
+Deployment: Docker image on Ubuntu internal machine
+
+Backend: not necessary initially, unless you need server-side indexing later
+
+Why this is a good fit
+
+simple to maintain
+
+no database required for MVP
+
+easy Docker packaging
+
+fast internal hosting
+
+content versioning via Git
+
+easy rollbacks
+
+low operational cost
+
+Suggested repo structure
+knowledge-hub/
+  app/
+  components/
+  content/
+    training/
+    sops/
+    cheat-sheets/
+    constitutions/
+    templates/
+    blogs/
+    slides/
+  public/
+    images/
+    assets/
+    thumbnails/
+  metadata/
+    tags.json
+    roles.json
+    tools.json
+  docker/
+  docs/
+
+Each content item can have frontmatter like:
+
+title: "Sample Constitution for UI-Focused Product"
+summary: "A practical constitution template for SpecKit projects with strong UI governance."
+tags: ["SpecKit", "Constitution", "UI", "Governance"]
+roles: ["PO", "BA", "Dev"]
+tools: ["GitHub SpecKit", "Cursor AI"]
+contentType: "constitution"
+status: "published"
+lastUpdated: "2026-03-19"
+featured: true
+UX principles for success
+
+Since you said organization, arrangement, and consumption are the key success factors, these UX principles matter most:
+
+1. Simple navigation
+
+Do not overload with deep menus.
+Use:
+
+top nav
+
+search bar
+
+category cards
+
+tag filters
+
+2. Strong discoverability
+
+Users should be able to find content in 2–3 clicks.
+
+3. Consistent cards
+
+Every content type should look familiar and easy to scan.
+
+4. Clean visual hierarchy
+
+Prioritize:
+
+title
+
+summary
+
+tags
+
+type
+
+role
+
+updated date
+
+5. Role-based entry points
+
+Home page should have quick entry cards like:
+
+I am a Product Owner
+
+I am a BA
+
+I am a Developer
+
+I am a QA Engineer
+
+I am a Release/Support lead
+
+That will help adoption a lot.
+
+6. Featured journeys
+
+Create curated learning paths like:
+
+Getting Started with SDD
+
+Writing Better Constitutions
+
+Using SpecKit End-to-End
+
+Role-Based Adoption Guides
+
+Agentic IDE Best Practices
+
+That turns the portal from a storage place into a learning system.
+
+What not to include in MVP
+
+To keep it simple, avoid:
+
+authentication
+
+user management
+
+content authoring UI
+
+comments/discussion
+
+ratings/reactions
+
+workflow approvals
+
+notifications
+
+analytics dashboard
+
+database-heavy design
+
+edit-in-browser features
+
+Those can come later if needed.
+
+Recommended MVP content types
+
+Launch with a small but representative set:
+
+5–10 blog-style intro articles
+
+3–5 SOPs
+
+3–5 cheat sheets
+
+3–5 sample constitution files
+
+2–3 role-based guides
+
+2–3 tool setup guides
+
+1–2 slide decks
+
+10–20 PNG/diagram assets
+
+1 getting-started learning path
+
+This is enough to make the portal feel real without becoming a content migration project.
+
+Suggested success criteria
+
+You can define success like this:
+
+users can find relevant content within a few clicks
+
+content is organized consistently across roles, tools, and content types
+
+new material can be published through Git-based updates without admin UI
+
+portal runs as a simple Dockerized internal application
+
+portal becomes the central internal reference for SDD and AI-accelerated SDLC enablement
+
+SpecKit-friendly product summary
+
+Here is a concise product definition you can use:
+
+Build a lightweight internal read-only knowledge portal for Spec-Driven Development and AI-Accelerated SDLC adoption across the organization. The portal should provide a clean card-based browsing experience for training materials, SOPs, cheat sheets, sample constitution files, blogs, slides, and PNG assets. It should support tag-based search and filtering by role, tool, and content type. Content will be maintained through a Git repository and deployed as a Docker image on an internal Ubuntu server. Simplicity, discoverability, and structured content consumption are the primary goals.
+
+Draft prompt you can feed to /specify
+
+Use this as your first-pass SpecKit prompt:
+
+Build an internal read-only knowledge portal for our Spec-Driven Development and AI-Accelerated SDLC initiative.
+
+Purpose:
+Create a simple, curated, easy-to-consume portal where different roles across the organization can learn and adopt modern SDLC practices using Agentic IDEs and GitHub SpecKit.
+
+Context:
+I am leading a Spec-Driven Development initiative to modernize the software development lifecycle across scrum teams. We plan to use GitHub SpecKit, Cursor AI, Claude Code, and GitHub Copilot across roles such as Product Owner, Business Analyst, Developer, QA, Support, Release, Scrum Master, Engineering Manager, and Architect.
+
+This portal will act as a central read-only internal knowledgebase where users can browse and learn from:
+- training materials
+- knowledgebase articles
+- SOPs
+- cheat sheets
+- sample constitution files
+- templates
+- blogs
+- PNG images and diagrams
+- frontend slides / visual assets
+
+Key requirements:
+- No authentication or user management
+- Read-only portal
+- Simple and clean UI
+- Card-based blog-like browsing experience
+- Tag-based search and filtering
+- Filter by role, tool, content type, and topic
+- Content detail page for each item
+- Ability to host markdown/blog-style content, images, and downloadable assets
+- Content managed through the Git repository only
+- I will maintain the repo and publish updates as a Docker image
+- Application will be hosted on an internal Ubuntu machine using Docker
+- Focus on information organization, discoverability, and ease of consumption
+
+Primary goals:
+- Make content easy to find and consume
+- Provide a structured learning experience by role and topic
+- Keep the architecture simple and maintainable
+- Use a static-content-driven design where possible
+- Ensure the portal is visually clean and scalable for future content growth
+
+Expected content groupings:
+- Training Material
+- SOPs
+- Cheat Sheets
+- Sample Constitution Files
+- Templates
+- Tool Guides
+- Role-Based Playbooks
+- Blogs
+- Slides
+- PNG / Diagram assets
+
+Important UX expectations:
+- Users should be able to discover useful content quickly
+- Search and filtering should be first-class features
+- Cards should show title, summary, tags, content type, role relevance, and updated date
+- Home page should highlight featured content, categories, and role-based entry points
+
+Out of scope for MVP:
+- Authentication
+- Admin UI
+- Content editing in browser
+- Comments
+- Ratings
+- Notifications
+- Analytics dashboard
+
+Please generate a full functional specification for MVP including:
+- product overview
+- user personas
+- information architecture
+- functional requirements
+- non-functional requirements
+- content model
+- navigation model
+- search and filter behavior
+- deployment assumptions
+- repo-based content management model
+- acceptance criteria
+- future enhancements
+My recommendation
+
+For this first project, optimize for:
+clarity over richness, structure over complexity, discoverability over features.
+
+That will make it a strong internal showcase of what SpecKit can do.

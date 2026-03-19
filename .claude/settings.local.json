@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -ExecutionPolicy Bypass -File .specify/scripts/powershell/create-new-feature.ps1 -Json -ShortName \"knowledge-portal\" \"Build an internal read-only knowledge portal for Spec-Driven Development and AI-Accelerated SDLC initiative\")",
+      "Bash(powershell -ExecutionPolicy Bypass -Command \"& './.specify/scripts/powershell/create-new-feature.ps1' -Json -ShortName 'knowledge-portal' -FeatureDescription 'Build an internal read-only knowledge portal for Spec-Driven Development and AI-Accelerated SDLC initiative'\")",
+      "Bash(powershell -ExecutionPolicy Bypass -File .specify/scripts/powershell/check-prerequisites.ps1 -Json)",
+      "Bash(powershell -ExecutionPolicy Bypass -File .specify/scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks)",
+      "Bash(npm install:*)",
+      "Bash(npx next:*)",
+      "Bash(npx vitest:*)",
+      "Bash(npm test:*)",
+      "Bash(npm run:*)"
+    ]
+  }
+}
