@@ -93,7 +93,7 @@ These are **Pattern 2** full-page HTML assets with click-through to catalog slug
 
 | Step | Action |
 |------|--------|
-| 1 | Edit the **root fragments**: `sdlc_coverage_map_v3.html`, `setup_vs_operate_v3.html` (style + body only; no duplicate full-document boilerplate in repo root beyond these files). |
+| 1 | Edit fragments in **`scripts/diagram-sources/`**: `sdlc_coverage_map_v3.html`, `setup_vs_operate_v3.html` (style + body only). |
 | 2 | Run **`node scripts/build-diagram-pages.mjs`** — generates wrapped pages under `content/diagrams/sdlc-coverage-map.html` and `content/diagrams/setup-vs-operate.html` (`:root` CSS variables, `data-slug` wiring, nav script). |
 | 3 | Ensure **`content/metadata/B15-sdlc-coverage-map.json`** and **`B15-setup-vs-operate.json`** exist and `file` paths match the generated HTML. |
 | 4 | Commit **fragments + generated diagrams + metadata** so the portal and tracker stay aligned. |

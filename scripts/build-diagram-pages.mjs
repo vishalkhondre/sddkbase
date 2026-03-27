@@ -135,7 +135,8 @@ function addDataSlugs(html, resolveSlug) {
   return out;
 }
 
-const sdlcRaw = readFileSync(join(root, 'sdlc_coverage_map_v3.html'), 'utf8');
+const diagramSrc = join(root, 'scripts/diagram-sources');
+const sdlcRaw = readFileSync(join(diagramSrc, 'sdlc_coverage_map_v3.html'), 'utf8');
 const sdlcStyle = sdlcRaw.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? '';
 let sdlcBody = sdlcRaw.replace(/^\s*<style>[\s\S]*?<\/style>\s*/, '');
 
@@ -190,7 +191,7 @@ writeFileSync(
   'utf8',
 );
 
-const setupRaw = readFileSync(join(root, 'setup_vs_operate_v3.html'), 'utf8');
+const setupRaw = readFileSync(join(diagramSrc, 'setup_vs_operate_v3.html'), 'utf8');
 const setupStyle = setupRaw.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? '';
 let setupBody = setupRaw.replace(/^\s*<style>[\s\S]*?<\/style>\s*/, '');
 

@@ -40,8 +40,9 @@ no in-app transitions — changed via Git commit)
 
 ### LearningPath
 
-Defined in `metadata/learning-paths.json`. Not a content file itself
-but references ContentItems by slug.
+Defined in `config/learning-paths.json` (current portal). Not a content file itself
+but references ContentItems by slug. Legacy sample definitions are archived under
+`docs/archive/legacy-metadata/metadata/learning-paths.json`.
 
 | Field       | Type     | Required | Validation                                   |
 | ----------- | -------- | -------- | -------------------------------------------- |

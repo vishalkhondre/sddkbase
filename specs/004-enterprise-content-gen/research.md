@@ -82,7 +82,7 @@
 
 ## R6: DOCX Generation Toolchain
 
-**Decision**: Each content item gets its own Node.js generation script following the pattern `build_{slug}.js`. Scripts use the `docx` npm package and follow the design system rules from CLAUDE.md Section 9.
+**Decision**: Each content item gets its own Node.js generation script following the pattern `scripts/docx/build_{slug}.js` (run from repo root: `node scripts/docx/build_{slug}.js`). Scripts use the `docx` npm package and follow the design system rules from CLAUDE.md Section 9.
 
 **Critical rules** (from CLAUDE.md Section 17):
 1. Never use `#` prefix on hex colors

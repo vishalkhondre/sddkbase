@@ -83,6 +83,12 @@ SDDPORTAL/
 │   ├── ux/                          ← UX how-to guides (pre-SDD)
 │   └── patterns/                    ← Domain patterns and env configs
 │
+├── scripts/
+│   ├── docx/                        ← `build_*.js` DOCX generators (run from repo root)
+│   ├── diagram-sources/             ← Source HTML for diagram pipeline fragments
+│   ├── build-diagram-pages.mjs      ← Regenerates `content/diagrams/*.html`
+│   └── sync-public-content.mjs      ← Copies `content/` → `public/content/`
+│
 ├── src/                             ← Next.js app (portal builder only)
 └── config/
     ├── categories.json
@@ -556,7 +562,7 @@ ls content/sops/ | grep bootstrap
 ### Step 2 — Generate the DOCX
 Use `docx` npm package. Write a Node.js script, run it, validate output:
 ```bash
-node build_{slug}.js
+node scripts/docx/build_{slug}.js
 python scripts/office/validate.py content/sops/{slug}.docx
 ```
 
@@ -608,7 +614,7 @@ These are registered like other HTML diagrams (`format: "html"`, no `html_file`)
 | `B15-sdlc-coverage-map` | SDLC coverage map |
 | `B15-setup-vs-operate` | Setup vs operate map |
 
-**Authoring flow:** Edit the root fragments `sdlc_coverage_map_v3.html` and `setup_vs_operate_v3.html`, then run `node scripts/build-diagram-pages.mjs` to regenerate `content/diagrams/sdlc-coverage-map.html` and `setup-vs-operate.html` (see **PORTAL_SYSTEM_ARCHITECTURE.md**). Commit both the root fragments and the generated `content/diagrams/` files (and keep metadata paths in sync).
+**Authoring flow:** Edit the fragments in **`scripts/diagram-sources/`** (`sdlc_coverage_map_v3.html`, `setup_vs_operate_v3.html`), then run `node scripts/build-diagram-pages.mjs` from the repo root to regenerate `content/diagrams/sdlc-coverage-map.html` and `setup-vs-operate.html` (see **PORTAL_SYSTEM_ARCHITECTURE.md**). Commit the fragments, the generator output, and keep metadata paths in sync.
 
 ---
 
@@ -712,8 +718,8 @@ When the user says:
 You should:
 
 1. Check `content/metadata/` — confirm slug `B08-sop-project-bootstrap` doesn't exist
-2. Write `build_B08_sop_project_bootstrap.js` — Node.js docx script
-3. Run `node build_B08_sop_project_bootstrap.js`
+2. Write `scripts/docx/build_B08_sop_project_bootstrap.js` — Node.js docx script
+3. Run `node scripts/docx/build_B08_sop_project_bootstrap.js` (from repo root)
 4. Run `python scripts/office/validate.py content/sops/B08-sop-project-bootstrap.docx`
 5. Write `content/sops/B08-sop-project-bootstrap.html` — inline-styles companion
 6. Write `content/metadata/B08-sop-project-bootstrap.json` — metadata registration

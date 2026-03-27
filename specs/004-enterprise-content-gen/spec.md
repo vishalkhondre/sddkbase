@@ -183,8 +183,8 @@ A UX designer needs to produce DesignBriefs before the SDD cycle begins. They fo
 - **M06 (Phase Slides)**: Already complete (5 slides). Training materials and SOPs may reference these.
 - **M08 PR Review SOP**: Already complete. Other M08 SOPs follow the same format.
 - **CLAUDE.md**: The authoritative specification for content generation rules, design system, and metadata schema.
-- **`sdlc_coverage_map_v3.html`**: Defines the full scope of content items across all modules.
-- **`setup_vs_operate_v3.html`**: Defines the setup-vs-operate classification and frequency (once/org, once/project, per feature) for each content item.
+- **`scripts/diagram-sources/sdlc_coverage_map_v3.html`**: Defines the full scope of content items across all modules.
+- **`scripts/diagram-sources/setup_vs_operate_v3.html`**: Defines the setup-vs-operate classification and frequency (once/org, once/project, per feature) for each content item.
 
 ## Out of Scope
 
