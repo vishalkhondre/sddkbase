@@ -1,0 +1,19 @@
+{
+  "title": "Phase 5: Release & Support — Interactive Process Map",
+  "slug": "B06-phase5-release-slides",
+  "description": "Step-by-step visual process map of the Release phase: Go/No-Go decision, deployment, smoke testing, UAT, feature validation, post-release monitoring, hotfix workflow, retrospective, and feature completion.",
+  "category": "interactive-slides",
+  "roles": ["release-manager", "developer", "qa", "product-owner", "all-roles"],
+  "branch": 6,
+  "phase": 3,
+  "format": "html",
+  "file": "content/slides/phase5-release.html",
+  "thumbnail": "content/slides/phase5-release.png",
+  "status": "published",
+  "tags": ["sdlc", "phase-5", "release", "support", "process-map", "deployment", "hotfix", "monitoring", "interactive"],
+  "date_published": "2026-03-22",
+  "date_updated": "2026-03-22",
+  "author": "Platform Engineering",
+  "related": ["B06-phase4-test-slides", "B06-phase1-requirements-slides"],
+  "source": "ai-sdlc-project"
+}

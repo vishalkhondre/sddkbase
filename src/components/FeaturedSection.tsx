@@ -10,7 +10,7 @@ export function FeaturedSection({ items }: FeaturedSectionProps) {
 
   return (
     <section className="mb-section">
-      <h2 className="text-2xl font-bold text-slate-900 mb-6">Featured</h2>
+      <h2 className="text-2xl font-bold text-foreground mb-6">Featured</h2>
       <CardGrid items={items} />
     </section>
   );

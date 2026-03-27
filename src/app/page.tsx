@@ -1,78 +1,38 @@
-import { getAllContent, getContentMeta, getHomeIntro } from '@/lib/content';
-import { getVocabularies } from '@/lib/vocabularies';
-import { CategoryCard } from '@/components/CategoryCard';
-import { RoleCard } from '@/components/RoleCard';
-import { CardGrid } from '@/components/CardGrid';
-import { MarkdownRenderer } from '@/components/MarkdownRenderer';
-import { EmptyState } from '@/components/EmptyState';
+import { loadCatalogConfig } from '@/lib/catalog/load-config';
+import { loadAllContentItems } from '@/lib/catalog/load-metadata';
+import { computeCounts } from '@/lib/catalog/computed-counts';
+import { HeroSection } from '@/components/home/HeroSection';
+import { FeaturedContent } from '@/components/home/FeaturedContent';
+import { DomainExplorer } from '@/components/home/DomainExplorer';
+import { CategoryGrid } from '@/components/home/CategoryGrid';
+import { RoleCards } from '@/components/home/RoleCards';
 
 export default async function HomePage() {
-  const allContent = await getAllContent();
-  const meta = getContentMeta(allContent);
-  const introHtml = await getHomeIntro();
-  const vocabularies = getVocabularies();
+  const bundle = loadCatalogConfig();
+  const items = loadAllContentItems(bundle);
+  const counts = computeCounts(items, bundle);
 
-  const featuredItems = meta.filter((item) => item.featured);
-  const contentTypeCounts = new Map<string, number>();
-  for (const item of meta) {
-    const count = contentTypeCounts.get(item.contentType) || 0;
-    contentTypeCounts.set(item.contentType, count + 1);
-  }
+  const featuredItems = items
+    .filter((i) => i.status === 'published' && i.featured)
+    .sort((a, b) => (b.date_published ?? '').localeCompare(a.date_published ?? ''))
+    .slice(0, 3);
+
+  const rrds =
+    process.env.NEXT_PUBLIC_RRDS_URL?.trim() || 'http://10.254.14.53.ip.int:8080/';
 
   return (
     <div className="max-w-content mx-auto px-4 sm:px-6 lg:px-8 py-section">
-      {/* SDD Introduction */}
-      {introHtml && (
-        <section className="mb-section">
-          <MarkdownRenderer html={introHtml} />
-        </section>
-      )}
+      <HeroSection site={bundle.site} counts={counts} />
 
-      {/* Featured Content */}
-      {featuredItems.length > 0 && (
-        <section className="mb-section">
-          <h2 className="text-2xl font-bold text-slate-900 mb-6">Featured</h2>
-          <CardGrid items={featuredItems} />
-        </section>
-      )}
-
-      {meta.length === 0 && (
-        <EmptyState
-          title="No content published yet"
-          message="Content will appear here once items are added to the repository."
-        />
-      )}
-
-      {/* Content Categories */}
-      {contentTypeCounts.size > 0 && (
-        <section className="mb-section">
-          <h2 className="text-2xl font-bold text-slate-900 mb-6">
-            Browse by Category
-          </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-            {vocabularies.contentTypes.map((ct) => (
-              <CategoryCard
-                key={ct.id}
-                contentType={ct.id}
-                label={ct.label}
-                count={contentTypeCounts.get(ct.id) || 0}
-              />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Role-Based Entry Points */}
-      <section className="mb-section">
-        <h2 className="text-2xl font-bold text-slate-900 mb-6">
-          Find Content for Your Role
-        </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-          {vocabularies.roles.map((role) => (
-            <RoleCard key={role.id} roleId={role.id} label={role.label} />
-          ))}
-        </div>
-      </section>
+      <FeaturedContent items={featuredItems} />
+      <DomainExplorer domains={bundle.domains} counts={counts} />
+      <CategoryGrid
+        categories={bundle.categories}
+        counts={counts}
+        rrdsUrl={rrds}
+        showDesignSystemCard={bundle.site.show_design_system_card !== false}
+      />
+      <RoleCards roles={bundle.roles} counts={counts} />
     </div>
   );
 }

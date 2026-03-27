@@ -1,0 +1,80 @@
+[
+  {
+    "role": "sdd-quick-start",
+    "title": "SDD Quick Start",
+    "description": "The 30-minute introduction to Spec-Driven Development. Read this first if you're new to SDD — covers the why, the what, the how, and a hands-on interactive walkthrough.",
+    "audience": "all-roles",
+    "duration": "30 minutes",
+    "stages": [
+      {
+        "name": "Why SDD?",
+        "items": [
+          { "slug": "B15-sdd-blog-why", "note": "The case for structured AI integration (8 min read)" }
+        ]
+      },
+      {
+        "name": "Understand the framework",
+        "items": [
+          { "slug": "B15-sdd-overview", "note": "The complete SDD methodology — pillars, artifacts, roles (10 min read)" }
+        ]
+      },
+      {
+        "name": "See it in action",
+        "items": [
+          { "slug": "B15-spec-to-code-slides", "note": "Interactive walkthrough — click through all 8 stages (5 min)" },
+          { "slug": "B15-speckit-workflow-diagram", "note": "One-page visual of the entire command flow (2 min)" }
+        ]
+      },
+      {
+        "name": "Quick reference",
+        "items": [
+          { "slug": "B15-speckit-commands", "note": "Cheat sheet — all 8 commands at a glance (keep handy)" }
+        ]
+      }
+    ]
+  },
+  {
+    "role": "developer-onboarding",
+    "title": "Developer Onboarding Path",
+    "description": "From standards awareness to AI-assisted coding proficiency. Learn how to work with SpecKit artifacts, use /implement effectively, and follow the code review process.",
+    "audience": "developer",
+    "duration": "90 minutes",
+    "stages": [
+      {
+        "name": "Start here",
+        "items": [
+          { "slug": "B15-sdd-overview", "note": "Understand the methodology before diving into tools" },
+          { "slug": "B15-speckit-workflow", "note": "The end-to-end workflow — focus on Steps 5-8 (your daily workflow)" }
+        ]
+      },
+      {
+        "name": "See the full picture",
+        "items": [
+          { "slug": "B15-sdd-workflow-slides", "note": "Interactive flow diagram — see how artifacts connect" },
+          { "slug": "B15-spec-to-code-slides", "note": "Click through the journey from intent to code" }
+        ]
+      },
+      {
+        "name": "Understand what you receive",
+        "items": [
+          { "slug": "B15-spec-anatomy", "note": "What's in a good spec.md — the artifact you'll code from" },
+          { "slug": "B15-spec-quality-gates", "note": "How specs are validated before they reach you" }
+        ]
+      },
+      {
+        "name": "Your SDLC phases",
+        "items": [
+          { "slug": "B06-phase3-code-slides", "note": "Phase 3: Code — your primary phase, step by step" },
+          { "slug": "B06-phase2-design-slides", "note": "Phase 2: Design — understand where plan.md and tasks.md come from" }
+        ]
+      },
+      {
+        "name": "Keep handy",
+        "items": [
+          { "slug": "B15-speckit-commands", "note": "Quick reference — all 8 commands" },
+          { "slug": "B15-speckit-workflow-diagram", "note": "One-page visual reference" }
+        ]
+      }
+    ]
+  }
+]

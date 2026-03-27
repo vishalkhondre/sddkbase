@@ -3,18 +3,27 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "sync:content": "node scripts/sync-public-content.mjs",
+    "build:catalog": "node scripts/build-catalog-data.mjs",
+    "build:search-index": "node scripts/build-search-index.mjs",
+    "prebuild": "node scripts/sync-public-content.mjs && node scripts/build-catalog-data.mjs && node scripts/build-search-index.mjs",
+    "predev": "node scripts/sync-public-content.mjs && node scripts/build-catalog-data.mjs && node scripts/build-search-index.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "check:third-party": "node scripts/check-third-party-scripts.mjs",
     "analyze": "ANALYZE=true next build"
   },
   "dependencies": {
+    "@tailwindcss/typography": "^0.5.19",
     "flexsearch": "^0.7.43",
     "gray-matter": "^4.0.3",
+    "mermaid": "^11.13.0",
     "next": "^14",
+    "next-themes": "^0.4.6",
     "react": "^18",
     "react-dom": "^18",
     "rehype-raw": "^7.0.0",
@@ -27,6 +36,7 @@
     "zod": "^3.22.4"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
     "@next/bundle-analyzer": "^14",
     "@playwright/test": "^1.40.0",
     "@testing-library/jest-dom": "^6.1.4",

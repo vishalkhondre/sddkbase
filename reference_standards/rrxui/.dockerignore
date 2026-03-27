@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-ssr
+.git
+.github
+.cursor
+*.log
+npm-debug.log*
+.env
+.env.*
+.env.local
+coverage
+test-results
+playwright-report
+**/*.md
+!README.md
+!design_system.md

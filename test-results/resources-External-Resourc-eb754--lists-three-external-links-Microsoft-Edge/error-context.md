@@ -1,0 +1,207 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e4]:
+      - link "Engineering Excellence Portal" [ref=e5] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=e6]:
+        - link "Home" [ref=e7] [cursor=pointer]:
+          - /url: /
+        - link "Explore" [ref=e8] [cursor=pointer]:
+          - /url: /explore
+        - link "Learning Paths" [ref=e9] [cursor=pointer]:
+          - /url: /learning-paths
+        - link "Info Map" [ref=e10] [cursor=pointer]:
+          - /url: /info-map
+        - link "Roadmap" [ref=e11] [cursor=pointer]:
+          - /url: /roadmap
+        - link "Search" [ref=e12] [cursor=pointer]:
+          - /url: /explore
+  - main [ref=e13]:
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - heading "Engineering Excellence Portal" [level=1] [ref=e16]
+        - paragraph [ref=e17]: The foundation for AI-accelerated development.
+        - paragraph [ref=e18]: 14 published resources in the catalog.
+        - paragraph [ref=e19]: Standards, governance, testing, training, tooling — the engineering platform for AI-accelerated development.
+        - generic [ref=e20]:
+          - link "Explore content" [ref=e21] [cursor=pointer]:
+            - /url: /explore
+          - link "View roadmap" [ref=e22] [cursor=pointer]:
+            - /url: /roadmap
+      - generic [ref=e23]:
+        - heading "Featured" [level=2] [ref=e24]
+        - generic [ref=e25]:
+          - link "blog Why Spec-Driven Development Matters And why 'just use AI' isn't a strategy. A thought-leadership piece on the real problem SDD solves — context loss — and why structured AI integration is the foundation for reliable software delivery at scale." [ref=e26] [cursor=pointer]:
+            - /url: /content/B15-sdd-blog-why
+            - generic [ref=e27]:
+              - text: blog
+              - heading "Why Spec-Driven Development Matters" [level=3] [ref=e28]
+              - paragraph [ref=e29]: And why 'just use AI' isn't a strategy. A thought-leadership piece on the real problem SDD solves — context loss — and why structured AI integration is the foundation for reliable software delivery at scale.
+          - link "knowledge-base Spec-Driven Development — Overview Guide The definitive reference for what Spec-Driven Development (SDD) is, how the GitHub SpecKit framework works, and why structured AI integration is the foundation of the engineering platform strategy." [ref=e30] [cursor=pointer]:
+            - /url: /content/B15-sdd-overview
+            - generic [ref=e31]:
+              - text: knowledge-base
+              - heading "Spec-Driven Development — Overview Guide" [level=3] [ref=e32]
+              - paragraph [ref=e33]: The definitive reference for what Spec-Driven Development (SDD) is, how the GitHub SpecKit framework works, and why structured AI integration is the foundation of the engineering platform strategy.
+      - generic [ref=e34]:
+        - heading "Explore by domain" [level=2] [ref=e35]
+        - generic [ref=e36]:
+          - link "Standards & Foundation 8 cross-cutting organisation-level standards and quick reference cards Phase 1 · 0 items" [ref=e37] [cursor=pointer]:
+            - /url: /explore?domain=standards-and-foundation
+            - heading "Standards & Foundation" [level=3] [ref=e38]
+            - paragraph [ref=e39]: 8 cross-cutting organisation-level standards and quick reference cards
+            - paragraph [ref=e40]: Phase 1 · 0 items
+          - link "Governance & Enforcement Constitution, prompt rules, anti-patterns, CI gates, and enforcement Phase 1 · 0 items" [ref=e41] [cursor=pointer]:
+            - /url: /explore?domain=governance-and-enforcement
+            - heading "Governance & Enforcement" [level=3] [ref=e42]
+            - paragraph [ref=e43]: Constitution, prompt rules, anti-patterns, CI gates, and enforcement
+            - paragraph [ref=e44]: Phase 1 · 0 items
+          - link "SDD & Specifications SpecKit workflow, spec templates, SOPs, and test automation strategy Phase 2 · 9 items" [ref=e45] [cursor=pointer]:
+            - /url: /explore?domain=sdd-and-specifications
+            - heading "SDD & Specifications" [level=3] [ref=e46]
+            - paragraph [ref=e47]: SpecKit workflow, spec templates, SOPs, and test automation strategy
+            - paragraph [ref=e48]: Phase 2 · 9 items
+          - link "Process & Enablement Training modules, role evolution, sprint ceremonies, and tooling setup Phase 3 · 5 items" [ref=e49] [cursor=pointer]:
+            - /url: /explore?domain=process-and-enablement
+            - heading "Process & Enablement" [level=3] [ref=e50]
+            - paragraph [ref=e51]: Training modules, role evolution, sprint ceremonies, and tooling setup
+            - paragraph [ref=e52]: Phase 3 · 5 items
+          - link "Scale & Measure Pilot selection, adoption, risk, cost models, KPIs, and change management Phase 4 · 0 items" [ref=e53] [cursor=pointer]:
+            - /url: /explore?domain=scale-and-measure
+            - heading "Scale & Measure" [level=3] [ref=e54]
+            - paragraph [ref=e55]: Pilot selection, adoption, risk, cost models, KPIs, and change management
+            - paragraph [ref=e56]: Phase 4 · 0 items
+      - generic [ref=e57]:
+        - heading "Browse by category" [level=2] [ref=e58]
+        - generic [ref=e59]:
+          - link "Knowledge Base 3 items" [ref=e60] [cursor=pointer]:
+            - /url: /explore?category=knowledge-base
+            - generic [ref=e61]: Knowledge Base
+            - generic [ref=e62]: 3 items
+          - link "Cheat Sheet 1 items" [ref=e63] [cursor=pointer]:
+            - /url: /explore?category=cheat-sheet
+            - generic [ref=e64]: Cheat Sheet
+            - generic [ref=e65]: 1 items
+          - link "Constitution 0 items" [ref=e66] [cursor=pointer]:
+            - /url: /explore?category=constitution
+            - generic [ref=e67]: Constitution
+            - generic [ref=e68]: 0 items
+          - link "Governance 0 items" [ref=e69] [cursor=pointer]:
+            - /url: /explore?category=governance
+            - generic [ref=e70]: Governance
+            - generic [ref=e71]: 0 items
+          - link "SOP 1 items" [ref=e72] [cursor=pointer]:
+            - /url: /explore?category=sop
+            - generic [ref=e73]: SOP
+            - generic [ref=e74]: 1 items
+          - link "Template 0 items" [ref=e75] [cursor=pointer]:
+            - /url: /explore?category=template
+            - generic [ref=e76]: Template
+            - generic [ref=e77]: 0 items
+          - link "Playbook 0 items" [ref=e78] [cursor=pointer]:
+            - /url: /explore?category=playbook
+            - generic [ref=e79]: Playbook
+            - generic [ref=e80]: 0 items
+          - link "Slides 0 items" [ref=e81] [cursor=pointer]:
+            - /url: /explore?category=slides
+            - generic [ref=e82]: Slides
+            - generic [ref=e83]: 0 items
+          - link "Interactive Slides 7 items" [ref=e84] [cursor=pointer]:
+            - /url: /explore?category=interactive-slides
+            - generic [ref=e85]: Interactive Slides
+            - generic [ref=e86]: 7 items
+          - link "Training Material 0 items" [ref=e87] [cursor=pointer]:
+            - /url: /explore?category=training-material
+            - generic [ref=e88]: Training Material
+            - generic [ref=e89]: 0 items
+          - link "Tool Guide 0 items" [ref=e90] [cursor=pointer]:
+            - /url: /explore?category=tool-guide
+            - generic [ref=e91]: Tool Guide
+            - generic [ref=e92]: 0 items
+          - link "Blog 1 items" [ref=e93] [cursor=pointer]:
+            - /url: /explore?category=blog
+            - generic [ref=e94]: Blog
+            - generic [ref=e95]: 1 items
+          - link "Diagram / Asset 1 items" [ref=e96] [cursor=pointer]:
+            - /url: /explore?category=diagram
+            - generic [ref=e97]: Diagram / Asset
+            - generic [ref=e98]: 1 items
+          - link "Assessment 0 items" [ref=e99] [cursor=pointer]:
+            - /url: /explore?category=assessment
+            - generic [ref=e100]: Assessment
+            - generic [ref=e101]: 0 items
+          - link "Design System External ↗" [ref=e102] [cursor=pointer]:
+            - /url: http://10.254.14.53.ip.int:8080/
+            - generic [ref=e103]: Design System
+            - text: External ↗
+      - generic [ref=e104]:
+        - heading "Find content for your role" [level=2] [ref=e105]
+        - generic [ref=e106]:
+          - link "I am a Product Owner 9 items View curated content →" [ref=e107] [cursor=pointer]:
+            - /url: /explore?role=product-owner
+            - text: I am a
+            - heading "Product Owner" [level=3] [ref=e108]
+            - paragraph [ref=e109]: 9 items
+            - generic [ref=e110]: View curated content →
+          - link "I am a Business Analyst 14 items View curated content →" [ref=e111] [cursor=pointer]:
+            - /url: /explore?role=business-analyst
+            - text: I am a
+            - heading "Business Analyst" [level=3] [ref=e112]
+            - paragraph [ref=e113]: 14 items
+            - generic [ref=e114]: View curated content →
+          - link "I am a Developer 13 items View curated content →" [ref=e115] [cursor=pointer]:
+            - /url: /explore?role=developer
+            - text: I am a
+            - heading "Developer" [level=3] [ref=e116]
+            - paragraph [ref=e117]: 13 items
+            - generic [ref=e118]: View curated content →
+          - link "I am a QA 9 items View curated content →" [ref=e119] [cursor=pointer]:
+            - /url: /explore?role=qa
+            - text: I am a
+            - heading "QA" [level=3] [ref=e120]
+            - paragraph [ref=e121]: 9 items
+            - generic [ref=e122]: View curated content →
+          - link "I am an Architect 14 items View curated content →" [ref=e123] [cursor=pointer]:
+            - /url: /explore?role=architect
+            - text: I am an
+            - heading "Architect" [level=3] [ref=e124]
+            - paragraph [ref=e125]: 14 items
+            - generic [ref=e126]: View curated content →
+          - link "I am a Scrum Master 9 items View curated content →" [ref=e127] [cursor=pointer]:
+            - /url: /explore?role=scrum-master
+            - text: I am a
+            - heading "Scrum Master" [level=3] [ref=e128]
+            - paragraph [ref=e129]: 9 items
+            - generic [ref=e130]: View curated content →
+          - link "I am an Engineering Manager 9 items View curated content →" [ref=e131] [cursor=pointer]:
+            - /url: /explore?role=engineering-manager
+            - text: I am an
+            - heading "Engineering Manager" [level=3] [ref=e132]
+            - paragraph [ref=e133]: 9 items
+            - generic [ref=e134]: View curated content →
+          - link "I am a Release Manager 9 items View curated content →" [ref=e135] [cursor=pointer]:
+            - /url: /explore?role=release-manager
+            - text: I am a
+            - heading "Release Manager" [level=3] [ref=e136]
+            - paragraph [ref=e137]: 9 items
+            - generic [ref=e138]: View curated content →
+          - link "I am Support 9 items View curated content →" [ref=e139] [cursor=pointer]:
+            - /url: /explore?role=support
+            - text: I am
+            - heading "Support" [level=3] [ref=e140]
+            - paragraph [ref=e141]: 9 items
+            - generic [ref=e142]: View curated content →
+  - contentinfo [ref=e143]:
+    - generic [ref=e144]:
+      - paragraph [ref=e145]: Engineering Excellence Portal — AI-Accelerated Development
+      - generic [ref=e146]:
+        - link "Explore" [ref=e147] [cursor=pointer]:
+          - /url: /explore
+        - link "Design System ↗" [ref=e148] [cursor=pointer]:
+          - /url: http://10.254.14.53.ip.int:8080/
+      - paragraph [ref=e149]: Powered by Spec-Driven Development (SDD) & Cursor AI
+  - alert [ref=e150]
+```

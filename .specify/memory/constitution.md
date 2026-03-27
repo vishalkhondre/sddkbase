@@ -1,8 +1,9 @@
 <!--
   Sync Impact Report
   ==================
-  Version change: N/A (initial) → 1.0.0
-  Modified principles: N/A (initial creation)
+  Version change: 1.0.0 → 1.1.0
+  Modified principles: II (Testing Discipline — AC verification split),
+    VI (Content Discoverability — binary/metadata search scope)
   Added sections:
     - Principle I: Code Quality
     - Principle II: Testing Discipline
@@ -21,7 +22,7 @@
       (acceptance scenarios align with Testing Discipline principle)
     - .specify/templates/tasks-template.md — ✅ no update needed
       (task phases and test-first guidance align with principles)
-  Follow-up TODOs: None
+  Follow-up TODOs: Maintain `docs/sc-test-matrix.md` per Principle II for active features
 -->
 
 # KBase Constitution
@@ -61,8 +62,19 @@ are deterministic and driven by acceptance criteria.
 - Tests MUST be deterministic: no reliance on wall-clock time,
   network availability, or execution order. Flaky tests MUST be
   fixed or removed within one sprint.
-- Every acceptance criterion in the spec MUST map to at least one
-  automated test. Untested acceptance criteria block release.
+- Every acceptance criterion in the spec MUST map to **verifiable**
+  evidence before release:
+  - Criteria that **can** be checked by machine in CI MUST map to at
+    least one **automated** test. Untested **automatable** criteria
+    block release.
+  - Criteria that are **inherently non-automatable** (for example
+    moderated usability studies, human-signed release attestations, or
+    policy sign-off) MUST map to a **documented checklist or artifact**
+    under `docs/` (or a feature-local path linked from the plan/tasks)
+    that is completed and retained per release. The mapping from each
+    success criterion to either a test ID or a checklist item MUST be
+    recorded in `docs/sc-test-matrix.md` (or a feature-local matrix
+    linked from it).
 - Test names MUST describe the scenario under test in plain language.
 
 **Rationale**: Deterministic, acceptance-driven tests are the only
@@ -152,7 +164,11 @@ and be searchable and filterable.
   project-level taxonomy file. Free-form tags are prohibited.
 - The application MUST provide search and filter capabilities across
   all content collections. Search MUST cover titles, descriptions,
-  tags, and body text.
+  tags, and body text **where a body exists**. For catalog items that
+  are registered by metadata only (for example binary attachments
+  without indexed full text), search and filter MUST still cover
+  title, description, tags, and other structured metadata fields so
+  that content remains discoverable.
 - Content without the required metadata fields MUST fail validation
   and be blocked from publication.
 
@@ -225,4 +241,4 @@ prevails.
 All developers MUST read this constitution before their first
 contribution. Ignorance of a principle does not excuse a violation.
 
-**Version**: 1.0.0 | **Ratified**: 2026-03-19 | **Last Amended**: 2026-03-19
+**Version**: 1.1.0 | **Ratified**: 2026-03-19 | **Last Amended**: 2026-03-21

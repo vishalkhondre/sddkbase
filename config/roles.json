@@ -1,0 +1,12 @@
+[
+  { "slug": "product-owner", "name": "Product Owner", "label": "I am a", "order": 1, "hideOnHome": false },
+  { "slug": "business-analyst", "name": "Business Analyst", "label": "I am a", "order": 2, "hideOnHome": false },
+  { "slug": "developer", "name": "Developer", "label": "I am a", "order": 3, "hideOnHome": false },
+  { "slug": "qa", "name": "QA", "label": "I am a", "order": 4, "hideOnHome": false },
+  { "slug": "architect", "name": "Architect", "label": "I am an", "order": 5, "hideOnHome": false },
+  { "slug": "scrum-master", "name": "Scrum Master", "label": "I am a", "order": 6, "hideOnHome": true },
+  { "slug": "engineering-manager", "name": "Engineering Manager", "label": "I am an", "order": 7, "hideOnHome": true },
+  { "slug": "release-manager", "name": "Release Manager", "label": "I am a", "order": 8, "hideOnHome": true },
+  { "slug": "support", "name": "Support", "label": "I am", "order": 9, "hideOnHome": true },
+  { "slug": "all-roles", "name": "Everyone", "label": "", "order": 99, "hidden": true }
+]

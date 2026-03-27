@@ -1,0 +1,54 @@
+{
+  "site": {
+    "name": "Fixture",
+    "tagline": "t",
+    "description": "d",
+    "footer_text": "f",
+    "footer_subtext": "s"
+  },
+  "categories": [
+    { "slug": "training-material", "name": "Training", "order": 1 },
+    { "slug": "sop", "name": "SOP", "order": 2 },
+    { "slug": "diagram", "name": "Diagram", "order": 3 }
+  ],
+  "roles": [
+    { "slug": "developer", "name": "Developer", "label": "I am a", "order": 1 },
+    { "slug": "qa", "name": "QA", "label": "I am a", "order": 2 },
+    { "slug": "all-roles", "name": "Everyone", "label": "", "order": 99, "hidden": true }
+  ],
+  "domains": [
+    {
+      "slug": "dom-a",
+      "name": "Domain A",
+      "description": "d",
+      "branches": [1, 2],
+      "phase": 1,
+      "color": "#000000"
+    },
+    {
+      "slug": "dom-b",
+      "name": "Domain B",
+      "description": "d",
+      "branches": [15],
+      "phase": 2,
+      "color": "#111111"
+    }
+  ],
+  "phases": [
+    { "number": 0, "name": "P0", "timeline": "t", "status": "s" },
+    { "number": 1, "name": "P1", "timeline": "t", "status": "s" },
+    { "number": 2, "name": "P2", "timeline": "t", "status": "s" }
+  ],
+  "branches": [
+    { "number": 1, "name": "B1", "directory": "d", "phase": 2 },
+    { "number": 2, "name": "B2", "directory": "d", "phase": 1 },
+    { "number": 15, "name": "B15", "directory": "d", "phase": 2 }
+  ],
+  "featured": { "slugs": [] },
+  "learningPaths": [],
+  "tags": [
+    { "id": "api", "label": "API" },
+    { "id": "governance", "label": "Gov" },
+    { "id": "testing", "label": "Test" }
+  ]
+}

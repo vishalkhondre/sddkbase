@@ -1,0 +1,298 @@
+<article class="max-w-4xl mx-auto prose prose-slate">
+
+  <!-- Section 1 -->
+  <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">1. What Is Spec-Driven Development?</h2>
+  <p class="text-slate-700 leading-relaxed mb-4">Spec-Driven Development (SDD) is a methodology where every feature begins with a clear, structured specification before any code is written. Combined with AI-powered tools and manual review gates, SDD ensures that software delivery is fast, consistent, and traceable from business intent through to production code.</p>
+  <p class="text-slate-700 leading-relaxed mb-4">At its core, SDD answers a simple question: how do you use AI coding tools like Cursor AI at enterprise scale without losing control of quality, consistency, and architectural integrity? The answer is structured specifications that give AI the context it needs and humans the checkpoints they require.</p>
+
+  <div class="border-l-4 border-teal-600 bg-teal-50 rounded-r-lg px-5 py-4 my-6">
+    <p class="font-semibold text-teal-700 text-sm mb-1">Core Principle</p>
+    <p class="text-slate-700 text-sm leading-relaxed">AI augments human judgment — it does not replace it. Every AI-generated artifact goes through mandatory human review before moving to the next phase. Speed without structure accelerates chaos, not delivery.</p>
+  </div>
+
+  <!-- Section 2 -->
+  <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">2. The Problem SDD Solves</h2>
+  <p class="text-slate-700 leading-relaxed mb-4">Most teams today use AI tools in an unstructured way. Individual developers use GitHub Copilot or ChatGPT based on personal preference, with no standardised approach. This creates predictable problems:</p>
+
+  <div class="overflow-x-auto my-6 not-prose">
+    <table class="min-w-full text-sm border border-slate-200 rounded-lg overflow-hidden">
+      <thead>
+        <tr class="bg-slate-900 text-white">
+          <th class="text-left px-4 py-3 font-semibold !text-white">Problem</th>
+          <th class="text-left px-4 py-3 font-semibold !text-white">Impact on Delivery</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr class="bg-white"><td class="px-4 py-3 font-medium text-slate-900">Context loss at handoffs</td><td class="px-4 py-3 text-slate-600">Requirements get diluted as they move from PM to Architect to Developer. By the time code is written, key nuances are lost.</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-medium text-slate-900">Inconsistent AI usage</td><td class="px-4 py-3 text-slate-600">Each person uses AI differently, producing outputs of varying quality and format. No way to set or enforce standards.</td></tr>
+        <tr class="bg-white"><td class="px-4 py-3 font-medium text-slate-900">No quality gate for AI output</td><td class="px-4 py-3 text-slate-600">AI-generated code and specs are accepted without systematic review, introducing subtle errors that surface late in the cycle.</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-medium text-slate-900">Tribal knowledge</td><td class="px-4 py-3 text-slate-600">Effective AI prompts and workflows live in individual heads. When someone leaves, the knowledge goes with them.</td></tr>
+        <tr class="bg-white"><td class="px-4 py-3 font-medium text-slate-900">No traceability</td><td class="px-4 py-3 text-slate-600">There is no clear chain from a business requirement to the code that implements it, making impact analysis and audits difficult.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="text-slate-700 leading-relaxed mb-4">The net result is slower delivery, higher rework rates, and inconsistent quality — the opposite of what AI adoption should achieve. SDD addresses every one of these problems by providing structure around AI usage.</p>
+
+  <!-- Section 3 -->
+  <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">3. The Three Pillars of SDD</h2>
+  <p class="text-slate-700 leading-relaxed mb-6">Our Spec-Driven Development approach is built on three pillars that work together. Removing any one of them breaks the model.</p>
+
+  <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">3.1 Pillar 1: GitHub SpecKit Framework</h3>
+  <p class="text-slate-700 leading-relaxed mb-4">SpecKit is a markdown-based specification framework that lives in your GitHub repository alongside your code. It creates a chain of structured documents that flow from requirements through to implementation, ensuring every phase has the context it needs.</p>
+  <p class="text-slate-700 leading-relaxed mb-4">SpecKit is not a tool you install — it is a set of conventions, commands, and templates for how you structure, create, review, and maintain specification documents using AI assistance.</p>
+
+  <div class="overflow-x-auto my-6 not-prose">
+    <table class="min-w-full text-sm border border-slate-200 rounded-lg overflow-hidden">
+      <thead>
+        <tr class="bg-slate-900 text-white">
+          <th class="text-left px-4 py-3 font-semibold !text-white">Characteristic</th>
+          <th class="text-left px-4 py-3 font-semibold !text-white">Description</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr class="bg-white"><td class="px-4 py-3 font-medium text-slate-900">Markdown-based</td><td class="px-4 py-3 text-slate-600">Plain text .md files that are easy to read, write, diff, and provide as context to AI tools.</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-medium text-slate-900">GitHub-native</td><td class="px-4 py-3 text-slate-600">Lives in the same repository as your code. Version-controlled via Git with full change history.</td></tr>
+        <tr class="bg-white"><td class="px-4 py-3 font-medium text-slate-900">Connected chain</td><td class="px-4 py-3 text-slate-600">Each artifact references and builds on the previous one. The output of one phase becomes the input for the next.</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-medium text-slate-900">AI-optimised</td><td class="px-4 py-3 text-slate-600">Structured format gives Cursor AI the context needed to generate accurate specs, plans, and code.</td></tr>
+        <tr class="bg-white"><td class="px-4 py-3 font-medium text-slate-900">Review-integrated</td><td class="px-4 py-3 text-slate-600">Artifacts go through pull requests just like code. Manual review is built into the workflow.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">3.2 Pillar 2: AI Tools at Every Phase</h3>
+  <p class="text-slate-700 leading-relaxed mb-4">Rather than leaving tool choice to individuals, SDD standardises which AI tool is used for which task at each phase of the SDLC:</p>
+
+  <div class="overflow-x-auto my-6 not-prose">
+    <table class="min-w-full text-sm border border-slate-200 rounded-lg overflow-hidden">
+      <thead>
+        <tr class="bg-slate-900 text-white">
+          <th class="text-left px-4 py-3 font-semibold !text-white">Tool</th>
+          <th class="text-left px-4 py-3 font-semibold !text-white">Primary Use</th>
+          <th class="text-left px-4 py-3 font-semibold !text-white">Phases</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr class="bg-white"><td class="px-4 py-3 font-medium text-slate-900">Cursor AI</td><td class="px-4 py-3 text-slate-600">Spec authoring, architecture planning, code generation, test automation</td><td class="px-4 py-3 text-slate-600">All phases</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-medium text-slate-900">Figma Make</td><td class="px-4 py-3 text-slate-600">UX design intent, mockup creation, design refinement</td><td class="px-4 py-3 text-slate-600">Requirements</td></tr>
+        <tr class="bg-white"><td class="px-4 py-3 font-medium text-slate-900">GitHub Copilot</td><td class="px-4 py-3 text-slate-600">Design brief drafting, in-editor code suggestions</td><td class="px-4 py-3 text-slate-600">Requirements, Code</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-medium text-slate-900">ChatGPT</td><td class="px-4 py-3 text-slate-600">Test case generation, research, documentation assistance</td><td class="px-4 py-3 text-slate-600">Test, Support</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">3.3 Pillar 3: Manual Review Gates</h3>
+  <p class="text-slate-700 leading-relaxed mb-4">Every AI-generated artifact goes through mandatory human review before moving to the next phase. This is non-negotiable. Five exit gates span the SDLC, each with specific pass criteria:</p>
+
+  <ul class="list-disc list-outside ml-6 space-y-2 text-slate-700 text-sm mb-6">
+    <li><span class="font-medium text-slate-900">Gate 1 (Requirements):</span> spec.md committed, clarify passed, checklist passed, PM/PO sign-off obtained</li>
+    <li><span class="font-medium text-slate-900">Gate 2 (Design):</span> constitution.md approved, plan.md reviewed, tasks.md validated, design review meeting held</li>
+    <li><span class="font-medium text-slate-900">Gate 3 (Code):</span> all tasks complete, PRs reviewed and merged, unit tests passing, integration build green</li>
+    <li><span class="font-medium text-slate-900">Gate 4 (Test):</span> functional tests pass, regression suite clean, performance benchmarks met, QA sign-off obtained</li>
+    <li><span class="font-medium text-slate-900">Gate 5 (Release):</span> go/no-go decision, deployment checklist complete, monitoring confirmed, rollback plan ready</li>
+  </ul>
+
+  <!-- Section 4 -->
+  <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">4. The Four Core Artifacts</h2>
+  <p class="text-slate-700 leading-relaxed mb-6">SpecKit defines four core specification artifacts. Each is created in sequence, with the previous artifact providing context for AI-assisted creation of the next.</p>
+
+  <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">4.1 spec.md — The Requirements Contract</h3>
+  <ul class="list-none space-y-1 text-sm text-slate-700 mb-4">
+    <li><span class="font-semibold text-slate-900">Purpose:</span> Defines what needs to be built — the complete functional specification.</li>
+    <li><span class="font-semibold text-slate-900">Owner:</span> Business Analyst</li>
+    <li><span class="font-semibold text-slate-900">Phase:</span> Requirements phase</li>
+    <li><span class="font-semibold text-slate-900">Inputs:</span> Design Brief from PM, UX designs from Figma Make</li>
+    <li><span class="font-semibold text-slate-900">AI Tool:</span> Cursor AI with /speckit.specify command</li>
+  </ul>
+  <p class="text-slate-700 leading-relaxed mb-4 text-sm">Contents include: feature overview, user stories with acceptance criteria, personas, functional requirements, edge cases, data validation rules, UI/UX references, key entities, out-of-scope items, dependencies, and assumptions.</p>
+
+  <div class="border-l-4 border-teal-600 bg-teal-50 rounded-r-lg px-5 py-4 my-6">
+    <p class="font-semibold text-teal-700 text-sm mb-1">Why It Matters</p>
+    <p class="text-slate-700 text-sm leading-relaxed">spec.md is referenced by every downstream command and artifact. A flawed spec cascades through plan.md, tasks.md, and into code. This is the single most important artifact to get right.</p>
+  </div>
+
+  <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">4.2 constitution.md — The Architectural Guardrails</h3>
+  <ul class="list-none space-y-1 text-sm text-slate-700 mb-4">
+    <li><span class="font-semibold text-slate-900">Purpose:</span> Defines the architectural foundation and coding standards — the rules AI must follow.</li>
+    <li><span class="font-semibold text-slate-900">Owner:</span> Architect</li>
+    <li><span class="font-semibold text-slate-900">Phase:</span> Design phase</li>
+    <li><span class="font-semibold text-slate-900">Inputs:</span> spec.md + High-Level Design documentation</li>
+    <li><span class="font-semibold text-slate-900">AI Tool:</span> Cursor AI with /speckit.constitution command</li>
+  </ul>
+  <p class="text-slate-700 leading-relaxed mb-4 text-sm">Contents include: system architecture overview, technology stack decisions, design patterns, non-functional requirements, API contracts, data model, coding standards, and explicit do's and don'ts for AI-generated code.</p>
+
+  <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">4.3 plan.md — The Implementation Strategy</h3>
+  <ul class="list-none space-y-1 text-sm text-slate-700 mb-4">
+    <li><span class="font-semibold text-slate-900">Purpose:</span> Defines the implementation approach — how work will be organised and built.</li>
+    <li><span class="font-semibold text-slate-900">Owner:</span> Dev / Lead</li>
+    <li><span class="font-semibold text-slate-900">Phase:</span> Design phase</li>
+    <li><span class="font-semibold text-slate-900">Inputs:</span> constitution.md + spec.md</li>
+    <li><span class="font-semibold text-slate-900">AI Tool:</span> Cursor AI with /speckit.plan command</li>
+  </ul>
+  <p class="text-slate-700 leading-relaxed mb-4 text-sm">Contents include: research notes, data models, API contracts, integration points, test scenarios, quickstart guide, and the overall technical approach.</p>
+
+  <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">4.4 tasks.md — The Implementation Checklist</h3>
+  <ul class="list-none space-y-1 text-sm text-slate-700 mb-4">
+    <li><span class="font-semibold text-slate-900">Purpose:</span> Breaks the plan into bite-sized, actionable development tasks.</li>
+    <li><span class="font-semibold text-slate-900">Owner:</span> Dev / Lead</li>
+    <li><span class="font-semibold text-slate-900">Phase:</span> Design phase</li>
+    <li><span class="font-semibold text-slate-900">Inputs:</span> plan.md</li>
+    <li><span class="font-semibold text-slate-900">AI Tool:</span> Cursor AI with /speckit.tasks command</li>
+  </ul>
+  <p class="text-slate-700 leading-relaxed mb-4 text-sm">Each task includes: clear scope, acceptance criteria, effort estimate, dependencies, and a link back to the spec.md requirement it fulfils. Tasks are small enough for a single coding session with Cursor AI.</p>
+
+  <!-- Section 5 -->
+  <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">5. The Artifact Chain — Context Flows Forward</h2>
+  <p class="text-slate-700 leading-relaxed mb-4">The core principle of SDD is that context flows forward. Each artifact's output becomes the input context for the next artifact's creation. Nothing is lost between phases:</p>
+
+  <div class="overflow-x-auto my-6 not-prose">
+    <table class="min-w-full text-sm border border-slate-200 rounded-lg overflow-hidden">
+      <thead>
+        <tr class="bg-slate-900 text-white">
+          <th class="text-left px-4 py-3 font-semibold !text-white">Input Context</th>
+          <th class="text-left px-4 py-3 font-semibold !text-white">+ AI (Cursor)</th>
+          <th class="text-left px-4 py-3 font-semibold !text-white">= Output</th>
+          <th class="text-left px-4 py-3 font-semibold !text-white">Owner</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr class="bg-white"><td class="px-4 py-3 text-slate-700">Design Brief + UX Designs</td><td class="px-4 py-3 text-slate-600">BA runs /specify</td><td class="px-4 py-3 font-medium text-slate-900">spec.md</td><td class="px-4 py-3 text-slate-600">Business Analyst</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 text-slate-700">spec.md</td><td class="px-4 py-3 text-slate-600">BA runs /clarify + /checklist</td><td class="px-4 py-3 font-medium text-slate-900">Validated spec.md</td><td class="px-4 py-3 text-slate-600">Business Analyst</td></tr>
+        <tr class="bg-white"><td class="px-4 py-3 text-slate-700">spec.md + HLD</td><td class="px-4 py-3 text-slate-600">Architect runs /constitution</td><td class="px-4 py-3 font-medium text-slate-900">constitution.md</td><td class="px-4 py-3 text-slate-600">Architect</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 text-slate-700">constitution.md + spec.md</td><td class="px-4 py-3 text-slate-600">Dev/Lead runs /plan</td><td class="px-4 py-3 font-medium text-slate-900">plan.md</td><td class="px-4 py-3 text-slate-600">Dev / Lead</td></tr>
+        <tr class="bg-white"><td class="px-4 py-3 text-slate-700">plan.md</td><td class="px-4 py-3 text-slate-600">Dev/Lead runs /tasks</td><td class="px-4 py-3 font-medium text-slate-900">tasks.md</td><td class="px-4 py-3 text-slate-600">Dev / Lead</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 text-slate-700">All artifacts</td><td class="px-4 py-3 text-slate-600">Dev/Lead runs /analyze</td><td class="px-4 py-3 font-medium text-slate-900">Consistency report</td><td class="px-4 py-3 text-slate-600">Dev / Lead</td></tr>
+        <tr class="bg-white"><td class="px-4 py-3 text-slate-700">tasks.md + constitution.md</td><td class="px-4 py-3 text-slate-600">Developer runs /implement</td><td class="px-4 py-3 font-medium text-slate-900">Feature code + tests</td><td class="px-4 py-3 text-slate-600">Developer</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="text-slate-700 leading-relaxed mb-4">When a developer starts coding, Cursor AI has access to the full context chain — from business requirements through architectural decisions to task-level acceptance criteria. This is what eliminates context loss at handoffs.</p>
+
+  <!-- Section 6 -->
+  <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">6. The Eight SpecKit Commands</h2>
+  <p class="text-slate-700 leading-relaxed mb-4">SpecKit provides eight commands, each mapped to a specific SDLC phase and role. Commands are run in Cursor AI and produce or validate specification artifacts:</p>
+
+  <div class="overflow-x-auto my-6 not-prose">
+    <table class="min-w-full text-sm border border-slate-200 rounded-lg overflow-hidden">
+      <thead>
+        <tr class="bg-slate-900 text-white">
+          <th class="text-left px-4 py-3 font-semibold !text-white">Command</th>
+          <th class="text-left px-3 py-3 font-semibold !text-white">Step</th>
+          <th class="text-left px-4 py-3 font-semibold !text-white">Phase</th>
+          <th class="text-left px-4 py-3 font-semibold !text-white">Owner</th>
+          <th class="text-left px-4 py-3 font-semibold !text-white">Purpose</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr class="bg-white"><td class="px-4 py-3 font-mono font-medium text-teal-700">/constitution</td><td class="px-3 py-3 text-slate-600">1</td><td class="px-4 py-3 text-slate-600">Design</td><td class="px-4 py-3 text-slate-600">Architect</td><td class="px-4 py-3 text-slate-600">Define project rules, architecture constraints, coding standards</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-mono font-medium text-teal-700">/specify</td><td class="px-3 py-3 text-slate-600">2</td><td class="px-4 py-3 text-slate-600">Requirements</td><td class="px-4 py-3 text-slate-600">BA</td><td class="px-4 py-3 text-slate-600">Create the specification document (spec.md)</td></tr>
+        <tr class="bg-white"><td class="px-4 py-3 font-mono font-medium text-teal-700">/clarify</td><td class="px-3 py-3 text-slate-600">3</td><td class="px-4 py-3 text-slate-600">Requirements</td><td class="px-4 py-3 text-slate-600">BA</td><td class="px-4 py-3 text-slate-600">Detect ambiguities, missing requirements, conflicts in spec.md</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-mono font-medium text-teal-700">/checklist</td><td class="px-3 py-3 text-slate-600">4</td><td class="px-4 py-3 text-slate-600">Requirements</td><td class="px-4 py-3 text-slate-600">BA</td><td class="px-4 py-3 text-slate-600">Validate spec quality: clarity, completeness, consistency</td></tr>
+        <tr class="bg-white"><td class="px-4 py-3 font-mono font-medium text-teal-700">/plan</td><td class="px-3 py-3 text-slate-600">5</td><td class="px-4 py-3 text-slate-600">Design</td><td class="px-4 py-3 text-slate-600">Dev/Lead</td><td class="px-4 py-3 text-slate-600">Create the technical implementation plan (plan.md)</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-mono font-medium text-teal-700">/tasks</td><td class="px-3 py-3 text-slate-600">6</td><td class="px-4 py-3 text-slate-600">Design</td><td class="px-4 py-3 text-slate-600">Dev/Lead</td><td class="px-4 py-3 text-slate-600">Decompose plan into actionable tasks (tasks.md)</td></tr>
+        <tr class="bg-white"><td class="px-4 py-3 font-mono font-medium text-teal-700">/analyze</td><td class="px-3 py-3 text-slate-600">7</td><td class="px-4 py-3 text-slate-600">Design</td><td class="px-4 py-3 text-slate-600">Dev/Lead</td><td class="px-4 py-3 text-slate-600">Cross-artifact consistency check</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-mono font-medium text-teal-700">/implement</td><td class="px-3 py-3 text-slate-600">8</td><td class="px-4 py-3 text-slate-600">Code</td><td class="px-4 py-3 text-slate-600">Developer</td><td class="px-4 py-3 text-slate-600">Generate code one task at a time, human reviews each diff</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="border-l-4 border-teal-600 bg-teal-50 rounded-r-lg px-5 py-4 my-6">
+    <p class="font-semibold text-teal-700 text-sm mb-1">Human in the Loop</p>
+    <p class="text-slate-700 text-sm leading-relaxed">Every command produces output that a human reviews before proceeding. The /implement command is explicitly one-task-at-a-time with a mandatory code review between tasks. There is no "generate everything" mode.</p>
+  </div>
+
+  <!-- Section 7 -->
+  <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">7. What Changes for Each Role</h2>
+  <p class="text-slate-700 leading-relaxed mb-4">SDD changes how every role in the SDLC works. The table below summarises the key changes and the primary AI tools each role uses:</p>
+
+  <div class="overflow-x-auto my-6 not-prose">
+    <table class="min-w-full text-sm border border-slate-200 rounded-lg overflow-hidden">
+      <thead>
+        <tr class="bg-slate-900 text-white">
+          <th class="text-left px-4 py-3 font-semibold !text-white">Role</th>
+          <th class="text-left px-4 py-3 font-semibold !text-white">What Changes with SDD</th>
+          <th class="text-left px-4 py-3 font-semibold !text-white">Primary AI Tools</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr class="bg-white"><td class="px-4 py-3 font-medium text-slate-900">Product Manager</td><td class="px-4 py-3 text-slate-600">Authors structured design briefs; uses sign-off checklists for release readiness; validates specs against business intent</td><td class="px-4 py-3 text-slate-600">GitHub Copilot, Manual</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-medium text-slate-900">Business Analyst</td><td class="px-4 py-3 text-slate-600">Authors spec.md using /specify in Cursor AI; runs /clarify and /checklist; validates UAT against spec artifacts</td><td class="px-4 py-3 text-slate-600">Cursor AI, Figma Make</td></tr>
+        <tr class="bg-white"><td class="px-4 py-3 font-medium text-slate-900">UX Designer</td><td class="px-4 py-3 text-slate-600">Uses Figma Make for design intent; follows standardised handoff conventions into specifications</td><td class="px-4 py-3 text-slate-600">Figma Make</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-medium text-slate-900">Architect</td><td class="px-4 py-3 text-slate-600">Creates constitution.md with /constitution; reviews code against architectural constraints; owns the governance layer</td><td class="px-4 py-3 text-slate-600">Cursor AI, Manual</td></tr>
+        <tr class="bg-white"><td class="px-4 py-3 font-medium text-slate-900">Dev / Lead</td><td class="px-4 py-3 text-slate-600">Generates plan.md and tasks.md; codes with Cursor AI using full spec context; runs /analyze for consistency</td><td class="px-4 py-3 text-slate-600">Cursor AI</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-medium text-slate-900">QA</td><td class="px-4 py-3 text-slate-600">Uses AI for test case generation; automates test suites with Cursor AI; validates against spec.md acceptance criteria</td><td class="px-4 py-3 text-slate-600">Cursor AI, ChatGPT</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Section 8 -->
+  <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">8. Repository Structure</h2>
+  <p class="text-slate-700 leading-relaxed mb-4">All SpecKit artifacts live in a /specs directory within the project repository. This co-locates specifications with the code they describe:</p>
+
+  <div class="overflow-x-auto my-6 not-prose">
+    <table class="min-w-full text-sm border border-slate-200 rounded-lg overflow-hidden">
+      <thead>
+        <tr class="bg-slate-900 text-white">
+          <th class="text-left px-4 py-3 font-semibold !text-white">File</th>
+          <th class="text-left px-4 py-3 font-semibold !text-white">Purpose</th>
+          <th class="text-left px-4 py-3 font-semibold !text-white">Owner</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr class="bg-white"><td class="px-4 py-3 font-mono text-sm text-teal-700">specs/spec.md</td><td class="px-4 py-3 text-slate-600">Requirements, acceptance criteria, personas, edge cases</td><td class="px-4 py-3 text-slate-600">Business Analyst</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-mono text-sm text-teal-700">specs/constitution.md</td><td class="px-4 py-3 text-slate-600">Architecture decisions, coding standards, AI guardrails</td><td class="px-4 py-3 text-slate-600">Architect</td></tr>
+        <tr class="bg-white"><td class="px-4 py-3 font-mono text-sm text-teal-700">specs/plan.md</td><td class="px-4 py-3 text-slate-600">Technical implementation approach, data models, API contracts</td><td class="px-4 py-3 text-slate-600">Dev / Lead</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-mono text-sm text-teal-700">specs/tasks.md</td><td class="px-4 py-3 text-slate-600">Actionable development tasks with acceptance criteria</td><td class="px-4 py-3 text-slate-600">Dev / Lead</td></tr>
+        <tr class="bg-white"><td class="px-4 py-3 font-mono text-sm text-teal-700">specs/research.md</td><td class="px-4 py-3 text-slate-600">Best practices, architectural decisions (output of /plan)</td><td class="px-4 py-3 text-slate-600">Dev / Lead</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-mono text-sm text-teal-700">specs/data-model.md</td><td class="px-4 py-3 text-slate-600">Entity schemas and relationships (output of /plan)</td><td class="px-4 py-3 text-slate-600">Dev / Lead</td></tr>
+        <tr class="bg-white"><td class="px-4 py-3 font-mono text-sm text-teal-700">specs/contracts/</td><td class="px-4 py-3 text-slate-600">API and CLI interface contracts (output of /plan)</td><td class="px-4 py-3 text-slate-600">Dev / Lead</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-mono text-sm text-teal-700">specs/tests/</td><td class="px-4 py-3 text-slate-600">Test scenarios derived from requirements (output of /plan)</td><td class="px-4 py-3 text-slate-600">QA / Dev</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="text-slate-700 leading-relaxed mb-4">Because these artifacts are version-controlled in Git, every change is tracked, reviewable via pull request, and always available as context for AI tools. There is a single source of truth — no scattered documents, no stale wikis, no tribal knowledge.</p>
+
+  <!-- Section 9 -->
+  <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">9. How SDD Compares to Ad-Hoc AI Usage</h2>
+
+  <div class="overflow-x-auto my-6 not-prose">
+    <table class="min-w-full text-sm border border-slate-200 rounded-lg overflow-hidden">
+      <thead>
+        <tr class="bg-slate-900 text-white">
+          <th class="text-left px-4 py-3 font-semibold !text-white">Dimension</th>
+          <th class="text-left px-4 py-3 font-semibold !text-white">Ad-Hoc AI Usage</th>
+          <th class="text-left px-4 py-3 font-semibold !text-white">Spec-Driven Development</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <tr class="bg-white"><td class="px-4 py-3 font-medium text-slate-900">Tool adoption</td><td class="px-4 py-3 text-slate-600">Individual choice, inconsistent</td><td class="px-4 py-3 text-teal-700 font-medium">Standardised per role and phase</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-medium text-slate-900">Spec quality</td><td class="px-4 py-3 text-slate-600">Varies by person and mood</td><td class="px-4 py-3 text-teal-700 font-medium">Template-driven, consistently validated</td></tr>
+        <tr class="bg-white"><td class="px-4 py-3 font-medium text-slate-900">Context preservation</td><td class="px-4 py-3 text-slate-600">Lost at every handoff</td><td class="px-4 py-3 text-teal-700 font-medium">Preserved through the artifact chain</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-medium text-slate-900">Quality assurance</td><td class="px-4 py-3 text-slate-600">Optional, ad-hoc reviews</td><td class="px-4 py-3 text-teal-700 font-medium">Mandatory review gates at every phase</td></tr>
+        <tr class="bg-white"><td class="px-4 py-3 font-medium text-slate-900">Knowledge sharing</td><td class="px-4 py-3 text-slate-600">Tribal, person-dependent</td><td class="px-4 py-3 text-teal-700 font-medium">Encoded in specs, SOPs, and templates</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-medium text-slate-900">Scalability</td><td class="px-4 py-3 text-slate-600">Works for one person, not a team</td><td class="px-4 py-3 text-teal-700 font-medium">Repeatable across all teams</td></tr>
+        <tr class="bg-white"><td class="px-4 py-3 font-medium text-slate-900">Risk management</td><td class="px-4 py-3 text-slate-600">Unknown AI error rate</td><td class="px-4 py-3 text-teal-700 font-medium">Tracked, measured, mitigated through gates</td></tr>
+        <tr class="bg-slate-50"><td class="px-4 py-3 font-medium text-slate-900">Traceability</td><td class="px-4 py-3 text-slate-600">No audit trail</td><td class="px-4 py-3 text-teal-700 font-medium">Full chain from requirement to code</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Section 10 -->
+  <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">10. Getting Started</h2>
+  <p class="text-slate-700 leading-relaxed mb-4">The SDD methodology and SpecKit framework are being rolled out in phases as part of the Engineering Platform Strategy:</p>
+
+  <ul class="list-disc list-outside ml-6 space-y-2 text-slate-700 text-sm mb-6">
+    <li><span class="font-medium text-slate-900">Phase 1 (Weeks 1–4):</span> Foundation standards, governance, and CI enforcement are established — the prerequisites for SDD adoption.</li>
+    <li><span class="font-medium text-slate-900">Phase 2 (Weeks 5–8):</span> SpecKit is formally set up, spec templates are created, SOPs are published, and the test automation strategy is defined. This is when teams begin using the framework.</li>
+    <li><span class="font-medium text-slate-900">Phase 3 (Weeks 9–12):</span> Role-specific training is delivered, process changes take effect, and tooling is configured.</li>
+    <li><span class="font-medium text-slate-900">Phase 4 (Ongoing):</span> Adoption metrics are tracked, maturity is assessed, and the framework scales organisation-wide.</li>
+  </ul>
+
+  <div class="border-l-4 border-teal-600 bg-teal-50 rounded-r-lg px-5 py-4 my-6">
+    <p class="font-semibold text-teal-700 text-sm mb-1">Where to Go Next</p>
+    <p class="text-slate-700 text-sm leading-relaxed">SpecKit Workflow Guide (B15-speckit-workflow) — detailed walkthrough of each command. Spec Anatomy Guide (B15-spec-anatomy) — deep dive into what makes a good spec.md. SpecKit Command Reference (B15-speckit-commands) — quick reference card for all 8 commands.</p>
+  </div>
+
+</article>

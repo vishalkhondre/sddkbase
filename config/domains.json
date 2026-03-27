@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "standards-and-foundation",
+    "name": "Standards & Foundation",
+    "description": "8 cross-cutting organisation-level standards and quick reference cards",
+    "branches": [1],
+    "phase": 1,
+    "color": "#0D9488"
+  },
+  {
+    "slug": "governance-and-enforcement",
+    "name": "Governance & Enforcement",
+    "description": "Constitution, prompt rules, anti-patterns, CI gates, and enforcement",
+    "branches": [2, 5],
+    "phase": 1,
+    "color": "#0D9488"
+  },
+  {
+    "slug": "sdd-and-specifications",
+    "name": "SDD & Specifications",
+    "description": "SpecKit workflow, spec templates, SOPs, and test automation strategy",
+    "branches": [15, 3, 8, 4],
+    "phase": 2,
+    "color": "#185FA5"
+  },
+  {
+    "slug": "process-and-enablement",
+    "name": "Process & Enablement",
+    "description": "Training modules, role evolution, sprint ceremonies, and tooling setup",
+    "branches": [6, 7, 9],
+    "phase": 3,
+    "color": "#534AB7"
+  },
+  {
+    "slug": "scale-and-measure",
+    "name": "Scale & Measure",
+    "description": "Pilot selection, adoption, risk, cost models, KPIs, and change management",
+    "branches": [10, 11, 12, 13, 14],
+    "phase": 4,
+    "color": "#BA7517"
+  }
+]

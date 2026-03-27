@@ -1,0 +1,24 @@
+{
+  "title": "SpecKit Workflow Guide — The End-to-End Reference",
+  "slug": "B15-speckit-workflow",
+  "description": "How to take a feature from business intent through to production code using the 8-step SpecKit workflow. A practical, step-by-step guide for all roles involved in Spec-Driven Development.",
+  "category": "knowledge-base",
+  "roles": ["developer", "business-analyst", "architect"],
+  "branch": 15,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/sdd/B15-speckit-workflow.docx",
+  "html_file": "content/sdd/B15-speckit-workflow.html",
+  "status": "published",
+  "tags": ["speckit", "workflow", "guide", "step-by-step", "sdd", "how-to"],
+  "date_published": "2026-03-22",
+  "date_updated": "2026-03-22",
+  "related": [
+    "B15-sdd-overview",
+    "B15-speckit-commands",
+    "B15-speckit-workflow-diagram",
+    "B15-spec-anatomy"
+  ],
+  "source": "engineering-platform",
+  "author": "Platform Engineering"
+}

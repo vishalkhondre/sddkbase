@@ -1,0 +1,24 @@
+{
+  "title": "Why Spec-Driven Development Matters",
+  "slug": "B15-sdd-blog-why",
+  "description": "And why 'just use AI' isn't a strategy. A thought-leadership piece on the real problem SDD solves — context loss — and why structured AI integration is the foundation for reliable software delivery at scale.",
+  "category": "blog",
+  "roles": ["all-roles"],
+  "branch": 15,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/blog/B15-sdd-blog-why.docx",
+  "html_file": "content/blog/B15-sdd-blog-why.html",
+  "status": "published",
+  "tags": ["sdd", "blog", "why", "thought-leadership", "ai", "context", "strategy"],
+  "featured": true,
+  "date_published": "2026-03-22",
+  "date_updated": "2026-03-22",
+  "author": "Platform Engineering",
+  "related": [
+    "B15-sdd-overview",
+    "B15-speckit-workflow",
+    "B15-spec-anatomy"
+  ],
+  "source": "engineering-platform"
+}

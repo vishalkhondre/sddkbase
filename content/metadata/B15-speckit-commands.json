@@ -1,0 +1,19 @@
+{
+  "title": "SpecKit Command Reference",
+  "slug": "B15-speckit-commands",
+  "description": "Quick reference for all 8 SpecKit commands — purpose, owner, inputs, outputs, entry/exit criteria, review gates, and common AI pitfalls for each command.",
+  "category": "cheat-sheet",
+  "roles": ["developer", "business-analyst", "architect"],
+  "branch": 15,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/sdd/SpecKit_Command_Reference_Matrix.docx",
+  "html_file": "content/sdd/B15-speckit-commands.html",
+  "status": "published",
+  "tags": ["speckit", "commands", "reference", "quick-ref", "cheat-sheet"],
+  "date_published": "2026-03-22",
+  "date_updated": "2026-03-22",
+  "related": ["B15-sdd-overview", "B15-speckit-workflow-diagram", "B15-sdd-workflow-slides"],
+  "source": "ai-sdlc-project",
+  "author": "Platform Engineering"
+}

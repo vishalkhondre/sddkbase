@@ -1,0 +1,134 @@
+<article style="max-width: 820px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1f2937; line-height: 1.7; font-size: 15px;">
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">1. Overview</h2>
+  <p style="margin-bottom: 14px;">Every spec.md passes through three sequential quality gates before the design phase can begin. No gate can be skipped.</p>
+  <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin: 20px 0; border: 1px solid #e2e8f0; overflow: hidden;">
+    <thead><tr style="background: #0f172a;"><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Gate</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Command</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Purpose</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Pass condition</th></tr></thead>
+    <tbody>
+      <tr style="background: #fff; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Gate 1</td><td style="padding: 8px 14px; font-family: monospace; color: #0d9488;">/specify</td><td style="padding: 8px 14px; color: #475569;">Transform intent into requirements</td><td style="padding: 8px 14px; color: #475569;">Review checklist passes</td></tr>
+      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Gate 2</td><td style="padding: 8px 14px; font-family: monospace; color: #0d9488;">/clarify</td><td style="padding: 8px 14px; color: #475569;">Detect and resolve all gaps</td><td style="padding: 8px 14px; color: #475569;">Zero Critical/High findings</td></tr>
+      <tr style="background: #fff;"><td style="padding: 8px 14px; font-weight: 500;">Gate 3</td><td style="padding: 8px 14px; font-family: monospace; color: #0d9488;">/checklist</td><td style="padding: 8px 14px; color: #475569;">Validate clarity, completeness, consistency</td><td style="padding: 8px 14px; color: #475569;">All criteria score 4+</td></tr>
+    </tbody>
+  </table>
+  <div style="border-left: 4px solid #dc2626; background: #fef2f2; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 24px 0;">
+    <p style="font-weight: 600; color: #dc2626; font-size: 14px; margin: 0 0 4px 0;">Hard stop rule</p>
+    <p style="color: #334155; font-size: 14px; margin: 0;">A gate failure is a hard stop. Do not proceed to /constitution or /plan with unresolved failures. Cost multiplies ~10x per phase: minutes during spec, hours during coding, days in production.</p>
+  </div>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">2. Gate 1: Spec creation (/specify)</h2>
+  <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-top: 20px; margin-bottom: 10px;">Entry criteria</h3>
+  <ul style="margin: 0 0 16px 24px; padding: 0; font-size: 14px; color: #475569; list-style: none;">
+    <li style="margin-bottom: 4px;">&#9744; Stakeholder alignment achieved</li>
+    <li style="margin-bottom: 4px;">&#9744; Design Brief created by PM/PO</li>
+    <li style="margin-bottom: 4px;">&#9744; UX mockups available</li>
+    <li style="margin-bottom: 4px;">&#9744; Handoff Meeting completed</li>
+    <li style="margin-bottom: 4px;">&#9744; BA + UX iteration loop converged</li>
+  </ul>
+  <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-top: 20px; margin-bottom: 10px;">Review checklist</h3>
+  <p style="font-weight: 600; font-size: 13px; color: #0d9488; margin-bottom: 6px;">Completeness</p>
+  <ul style="margin: 0 0 12px 24px; padding: 0; font-size: 13px; color: #475569; list-style: none;">
+    <li style="margin-bottom: 3px;">&#9744; All personas from Design Brief represented</li>
+    <li style="margin-bottom: 3px;">&#9744; Every user flow has at least one user story</li>
+    <li style="margin-bottom: 3px;">&#9744; Each user story has Given/When/Then acceptance criteria</li>
+    <li style="margin-bottom: 3px;">&#9744; Edge cases: error, boundary, empty state, concurrent access</li>
+    <li style="margin-bottom: 3px;">&#9744; Key entities match domain model (no hallucinated entities)</li>
+    <li style="margin-bottom: 3px;">&#9744; Scope boundaries explicit (IN and OUT)</li>
+  </ul>
+  <p style="font-weight: 600; font-size: 13px; color: #0d9488; margin-bottom: 6px;">Clarity</p>
+  <ul style="margin: 0 0 12px 24px; padding: 0; font-size: 13px; color: #475569; list-style: none;">
+    <li style="margin-bottom: 3px;">&#9744; No "should", "might", "could" — replaced with "must", "will"</li>
+    <li style="margin-bottom: 3px;">&#9744; Acceptance criteria are testable (QA can write a test)</li>
+    <li style="margin-bottom: 3px;">&#9744; Domain terms consistent with glossary</li>
+  </ul>
+  <p style="font-weight: 600; font-size: 13px; color: #0d9488; margin-bottom: 6px;">Consistency</p>
+  <ul style="margin: 0 0 12px 24px; padding: 0; font-size: 13px; color: #475569; list-style: none;">
+    <li style="margin-bottom: 3px;">&#9744; No contradicting requirements between sections</li>
+    <li style="margin-bottom: 3px;">&#9744; Persona descriptions align with stories</li>
+    <li style="margin-bottom: 3px;">&#9744; Entity definitions match acceptance criteria fields</li>
+  </ul>
+  <p style="font-weight: 600; font-size: 13px; color: #0d9488; margin-bottom: 6px;">Traceability</p>
+  <ul style="margin: 0 0 16px 24px; padding: 0; font-size: 13px; color: #475569; list-style: none;">
+    <li style="margin-bottom: 3px;">&#9744; Every requirement traces to Design Brief</li>
+    <li style="margin-bottom: 3px;">&#9744; No hallucinated AI requirements</li>
+    <li style="margin-bottom: 3px;">&#9744; IDs unique and sequential (US-001, EC-001)</li>
+  </ul>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">3. Gate 2: Ambiguity scan (/clarify)</h2>
+  <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-top: 20px; margin-bottom: 10px;">Severity classification</h3>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; border: 1px solid #e2e8f0; overflow: hidden;">
+    <thead><tr style="background: #0f172a;"><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Severity</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Definition</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Action</th></tr></thead>
+    <tbody>
+      <tr style="background: #fef2f2; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 600; color: #dc2626;">Critical</td><td style="padding: 8px 14px; color: #475569;">Blocks design entirely</td><td style="padding: 8px 14px; color: #475569;">Must resolve</td></tr>
+      <tr style="background: #fff7ed; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 600; color: #92400e;">High</td><td style="padding: 8px 14px; color: #475569;">Significant rework if found later</td><td style="padding: 8px 14px; color: #475569;">Must resolve</td></tr>
+      <tr style="background: #fffbeb; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 600; color: #92400e;">Medium</td><td style="padding: 8px 14px; color: #475569;">Moderate rework or confusion</td><td style="padding: 8px 14px; color: #475569;">Resolve or TBD with owner</td></tr>
+      <tr style="background: #f0fdf4;"><td style="padding: 8px 14px; font-weight: 600; color: #166534;">Low</td><td style="padding: 8px 14px; color: #475569;">Cosmetic, minimal impact</td><td style="padding: 8px 14px; color: #475569;">Resolve or accept</td></tr>
+    </tbody>
+  </table>
+  <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-top: 20px; margin-bottom: 10px;">Post-clarify checklist</h3>
+  <ul style="margin: 0 0 16px 24px; padding: 0; font-size: 13px; color: #475569; list-style: none;">
+    <li style="margin-bottom: 3px;">&#9744; Zero Critical/High findings remaining</li>
+    <li style="margin-bottom: 3px;">&#9744; Every user story has happy path AND error paths</li>
+    <li style="margin-bottom: 3px;">&#9744; All numeric values specified (thresholds, limits, timeouts)</li>
+    <li style="margin-bottom: 3px;">&#9744; No vague terms: "quickly", "properly", "as needed", "appropriate"</li>
+    <li style="margin-bottom: 3px;">&#9744; Entity definitions complete (fields, types, constraints, relationships)</li>
+    <li style="margin-bottom: 3px;">&#9744; State transitions fully mapped (entry/exit conditions)</li>
+    <li style="margin-bottom: 3px;">&#9744; Integration points specify: protocol, format, error handling, timeout, retry</li>
+    <li style="margin-bottom: 3px;">&#9744; Clarification log committed alongside spec.md</li>
+    <li style="margin-bottom: 3px;">&#9744; PM/PO approved all business-rule resolutions</li>
+  </ul>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">4. Gate 3: Quality validation (/checklist)</h2>
+  <p style="margin-bottom: 14px;">Validates spec.md against three criteria. All three must score 4+ on the rubric for the gate to pass.</p>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; border: 1px solid #e2e8f0; overflow: hidden;">
+    <thead><tr style="background: #0f172a;"><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Criterion</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Question</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Failure indicator</th></tr></thead>
+    <tbody>
+      <tr style="background: #fff; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Clarity</td><td style="padding: 8px 14px; color: #475569;">Is every requirement unambiguous?</td><td style="padding: 8px 14px; color: #94a3b8;">Two people interpret the same req differently</td></tr>
+      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Completeness</td><td style="padding: 8px 14px; color: #475569;">Are all scenarios covered?</td><td style="padding: 8px 14px; color: #94a3b8;">Missing personas, flows, or edge cases</td></tr>
+      <tr style="background: #fff;"><td style="padding: 8px 14px; font-weight: 500;">Consistency</td><td style="padding: 8px 14px; color: #475569;">Do requirements contradict?</td><td style="padding: 8px 14px; color: #94a3b8;">One section says "guest only", another says "login"</td></tr>
+    </tbody>
+  </table>
+  <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-top: 20px; margin-bottom: 10px;">Exit criteria</h3>
+  <ul style="margin: 0 0 16px 24px; padding: 0; font-size: 13px; color: #475569; list-style: none;">
+    <li style="margin-bottom: 3px;">&#9744; All three criteria score 4+ on rubric</li>
+    <li style="margin-bottom: 3px;">&#9744; PM/PO sign-off obtained</li>
+    <li style="margin-bottom: 3px;">&#9744; spec.md PR merged — spec is now frozen for design</li>
+    <li style="margin-bottom: 3px;">&#9744; Architect notified to proceed to /constitution</li>
+  </ul>
+  <div style="border-left: 4px solid #92400e; background: #fffbeb; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 24px 0;">
+    <p style="font-weight: 600; color: #92400e; font-size: 14px; margin: 0 0 4px 0;">Frozen spec</p>
+    <p style="color: #334155; font-size: 14px; margin: 0;">After Gate 3, spec.md is frozen. Changes require the mid-sprint change process: re-run /specify, /clarify, /checklist, and cascade through all downstream artifacts. This makes the cost of late changes visible.</p>
+  </div>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">5. Quality rubric</h2>
+  <p style="margin-bottom: 14px;">All dimensions must score 4+ for Gate 3 to pass:</p>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; border: 1px solid #e2e8f0; overflow: hidden;">
+    <thead><tr style="background: #0f172a;"><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Dimension</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">1 — Poor</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">3 — Acceptable</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">5 — Excellent</th></tr></thead>
+    <tbody>
+      <tr style="background: #fff; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Clarity</td><td style="padding: 8px 14px; color: #94a3b8;">Vague, untestable</td><td style="padding: 8px 14px; color: #475569;">Mostly clear</td><td style="padding: 8px 14px; color: #166534;">QA writes tests from spec alone</td></tr>
+      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Completeness</td><td style="padding: 8px 14px; color: #94a3b8;">Missing personas/flows</td><td style="padding: 8px 14px; color: #475569;">Main flows + some edges</td><td style="padding: 8px 14px; color: #166534;">Exhaustive coverage</td></tr>
+      <tr style="background: #fff; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Consistency</td><td style="padding: 8px 14px; color: #94a3b8;">Contradictions</td><td style="padding: 8px 14px; color: #475569;">Minor inconsistencies</td><td style="padding: 8px 14px; color: #166534;">Fully aligned</td></tr>
+      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Traceability</td><td style="padding: 8px 14px; color: #94a3b8;">Hallucinated reqs</td><td style="padding: 8px 14px; color: #475569;">Most trace to brief</td><td style="padding: 8px 14px; color: #166534;">Zero hallucinations</td></tr>
+      <tr style="background: #fff;"><td style="padding: 8px 14px; font-weight: 500;">Actionability</td><td style="padding: 8px 14px; color: #94a3b8;">Can't derive design</td><td style="padding: 8px 14px; color: #475569;">Design with clarification</td><td style="padding: 8px 14px; color: #166534;">Spec drives design + tasks</td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">6. When a gate fails</h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; border: 1px solid #e2e8f0; overflow: hidden;">
+    <thead><tr style="background: #0f172a;"><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Gate</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Failure</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Resolution</th></tr></thead>
+    <tbody>
+      <tr style="background: #fff; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Gate 1</td><td style="padding: 8px 14px; color: #475569;">Checklist items not met</td><td style="padding: 8px 14px; color: #475569;">Revise spec.md. Re-run self-review. Do not proceed to /clarify.</td></tr>
+      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Gate 2</td><td style="padding: 8px 14px; color: #475569;">Critical/High findings remain</td><td style="padding: 8px 14px; color: #475569;">Resolve each finding in spec.md. Re-run /clarify until clean.</td></tr>
+      <tr style="background: #fff;"><td style="padding: 8px 14px; font-weight: 500;">Gate 3</td><td style="padding: 8px 14px; color: #475569;">Quality score below 4</td><td style="padding: 8px 14px; color: #475569;">Go back to /clarify for failing criterion. Re-run /checklist.</td></tr>
+    </tbody>
+  </table>
+
+  <div style="border-left: 4px solid #0d9488; background: #f0fdfa; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 24px 0;">
+    <p style="font-weight: 600; color: #0d9488; font-size: 14px; margin: 0 0 4px 0;">Related content</p>
+    <p style="color: #334155; font-size: 14px; margin: 0;">
+      <strong>Spec Anatomy Guide</strong> (B15-spec-anatomy) — what goes into each section of spec.md.<br>
+      <strong>SpecKit Workflow Guide</strong> (B15-speckit-workflow) — end-to-end workflow reference.<br>
+      <strong>SpecKit Command Reference</strong> (B15-speckit-commands) — quick ref for all 8 commands.
+    </p>
+  </div>
+
+</article>

@@ -33,7 +33,7 @@ export function SearchBar({
     <div className="relative">
       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
         <svg
-          className="h-5 w-5 text-muted"
+          className="h-5 w-5 text-muted-foreground"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -51,13 +51,13 @@ export function SearchBar({
         value={query}
         onChange={handleChange}
         placeholder={placeholder}
-        className="block w-full pl-10 pr-10 py-2.5 border border-slate-200 rounded-lg bg-white text-sm placeholder-muted focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+        className="block w-full pl-10 pr-10 py-2.5 border border-input rounded-lg bg-card text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
         aria-label="Search content"
       />
       {query && (
         <button
           onClick={handleClear}
-          className="absolute inset-y-0 right-0 pr-3 flex items-center text-muted hover:text-slate-600"
+          className="absolute inset-y-0 right-0 pr-3 flex items-center text-muted-foreground hover:text-foreground"
           aria-label="Clear search"
         >
           ×

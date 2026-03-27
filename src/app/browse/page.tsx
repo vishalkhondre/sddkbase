@@ -1,36 +1,16 @@
-import type { Metadata } from 'next';
-import { Suspense } from 'react';
-import { getAllContent, getContentMeta } from '@/lib/content';
-import { getVocabularies } from '@/lib/vocabularies';
-import { buildSearchData } from '@/lib/search';
-import { BrowseClient } from './browse-client';
+'use client';
 
-export const metadata: Metadata = {
-  title: 'Browse All | SDD Knowledge Portal',
-  description: 'Browse and search all content in the SDD Knowledge Portal.',
-};
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
-export default async function BrowsePage() {
-  const allContent = await getAllContent();
-  const meta = getContentMeta(allContent);
-  const vocabularies = getVocabularies();
-  const searchData = buildSearchData(
-    allContent.map((item) => ({
-      slug: item.slug,
-      title: item.title,
-      summary: item.summary,
-      body: item.body,
-      tags: item.tags,
-    }))
-  );
-
+export default function BrowseRedirectPage() {
+  const router = useRouter();
+  useEffect(() => {
+    router.replace('/explore');
+  }, [router]);
   return (
-    <Suspense fallback={<div className="max-w-content mx-auto px-4 py-section">Loading...</div>}>
-      <BrowseClient
-        allItems={meta}
-        vocabularies={vocabularies}
-        searchDocuments={searchData}
-      />
-    </Suspense>
+    <div className="max-w-content mx-auto px-4 py-section text-center text-muted-foreground">
+      Redirecting to Explore…
+    </div>
   );
 }

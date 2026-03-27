@@ -30,3 +30,7 @@ npm-debug.log*
 # Misc
 *.tmp
 *.tsbuildinfo
+
+# Generated static assets (prebuild)
+public/content/
+public/_data/

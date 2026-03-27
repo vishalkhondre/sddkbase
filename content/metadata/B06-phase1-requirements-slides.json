@@ -1,0 +1,19 @@
+{
+  "title": "Phase 1: Requirements — Interactive Process Map",
+  "slug": "B06-phase1-requirements-slides",
+  "description": "Step-by-step visual process map of the Requirements phase: Discovery, Design Brief, UX Design, Spec.md creation with /specify, /clarify, /checklist, manual review, and Exit Gate 1.",
+  "category": "interactive-slides",
+  "roles": ["business-analyst", "product-owner", "architect", "all-roles"],
+  "branch": 6,
+  "phase": 3,
+  "format": "html",
+  "file": "content/slides/phase1-requirements.html",
+  "thumbnail": "content/slides/phase1-requirements.png",
+  "status": "published",
+  "tags": ["sdlc", "phase-1", "requirements", "process-map", "specify", "clarify", "checklist", "interactive"],
+  "date_published": "2026-03-22",
+  "date_updated": "2026-03-22",
+  "author": "Platform Engineering",
+  "related": ["B06-phase2-design-slides", "B15-speckit-workflow", "B15-spec-anatomy", "B15-spec-quality-gates"],
+  "source": "ai-sdlc-project"
+}

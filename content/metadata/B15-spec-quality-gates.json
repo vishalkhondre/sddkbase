@@ -1,0 +1,24 @@
+{
+  "title": "Spec Quality Gates — The Formal Checklist for spec.md Validation",
+  "slug": "B15-spec-quality-gates",
+  "description": "Three mandatory quality gates every spec.md must pass before design begins: /specify review checklist, /clarify ambiguity scan, and /checklist quality validation with severity classification and scoring rubric.",
+  "category": "sop",
+  "roles": ["business-analyst", "architect"],
+  "branch": 15,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/sdd/B15-spec-quality-gates.docx",
+  "html_file": "content/sdd/B15-spec-quality-gates.html",
+  "status": "published",
+  "tags": ["speckit", "quality", "gates", "checklist", "sop", "spec", "validation"],
+  "date_published": "2026-03-22",
+  "date_updated": "2026-03-22",
+  "author": "Platform Engineering",
+  "related": [
+    "B15-spec-anatomy",
+    "B15-speckit-workflow",
+    "B15-speckit-commands",
+    "B15-sdd-overview"
+  ],
+  "source": "engineering-platform"
+}

@@ -1,0 +1,17 @@
+[
+  { "number": 1, "name": "Organization-Level Standards", "directory": "standards", "phase": 1 },
+  { "number": 2, "name": "Governance Layer", "directory": "governance", "phase": 1 },
+  { "number": 3, "name": "Project/Product-Specific Standards", "directory": "templates", "phase": 2 },
+  { "number": 4, "name": "Test Automation Layer", "directory": "testing", "phase": 2 },
+  { "number": 5, "name": "Automated Enforcement (CI)", "directory": "enforcement", "phase": 1 },
+  { "number": 6, "name": "Process & Methodology Impact", "directory": "process", "phase": 3 },
+  { "number": 7, "name": "Training & Enablement", "directory": "training", "phase": 3 },
+  { "number": 8, "name": "Templates & SOPs", "directory": "sops", "phase": 2 },
+  { "number": 9, "name": "Tooling & Infrastructure", "directory": "tooling", "phase": 3 },
+  { "number": 10, "name": "Scaling & Adoption", "directory": "adoption", "phase": 4 },
+  { "number": 11, "name": "Risk & Mitigation", "directory": "risk", "phase": 4 },
+  { "number": 12, "name": "Change Management", "directory": "change-mgmt", "phase": 4 },
+  { "number": 13, "name": "Cost Framework", "directory": "cost", "phase": 4 },
+  { "number": 14, "name": "KPIs & Measurement", "directory": "kpis", "phase": 4 },
+  { "number": 15, "name": "SpecKit & SDD Framework", "directory": "sdd", "phase": 2 }
+]

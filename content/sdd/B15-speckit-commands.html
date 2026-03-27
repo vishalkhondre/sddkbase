@@ -1,0 +1,162 @@
+<article style="max-width: 960px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1f2937; line-height: 1.6; font-size: 14px;">
+
+  <p style="color: #475569; margin-bottom: 24px;">Comprehensive quick reference for all 8 SpecKit commands — identity, ownership, inputs/outputs, quality gates, and guidance.</p>
+
+  <!-- Command cards -->
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 32px;">
+    <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 12px; text-align: center;">
+      <div style="font-family: monospace; font-weight: 700; color: #0d9488; font-size: 14px;">/constitution</div>
+      <div style="font-size: 11px; color: #475569; margin-top: 2px;">Step 1 · Design</div>
+      <div style="font-size: 11px; color: #64748b;">Architect</div>
+    </div>
+    <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 12px; text-align: center;">
+      <div style="font-family: monospace; font-weight: 700; color: #0d9488; font-size: 14px;">/specify</div>
+      <div style="font-size: 11px; color: #475569; margin-top: 2px;">Step 2 · Requirements</div>
+      <div style="font-size: 11px; color: #64748b;">BA</div>
+    </div>
+    <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 12px; text-align: center;">
+      <div style="font-family: monospace; font-weight: 700; color: #0d9488; font-size: 14px;">/clarify</div>
+      <div style="font-size: 11px; color: #475569; margin-top: 2px;">Step 3 · Requirements</div>
+      <div style="font-size: 11px; color: #64748b;">BA</div>
+    </div>
+    <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 12px; text-align: center;">
+      <div style="font-family: monospace; font-weight: 700; color: #0d9488; font-size: 14px;">/checklist</div>
+      <div style="font-size: 11px; color: #475569; margin-top: 2px;">Step 4 · Requirements</div>
+      <div style="font-size: 11px; color: #64748b;">BA</div>
+    </div>
+    <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 12px; text-align: center;">
+      <div style="font-family: monospace; font-weight: 700; color: #0d9488; font-size: 14px;">/plan</div>
+      <div style="font-size: 11px; color: #475569; margin-top: 2px;">Step 5 · Design</div>
+      <div style="font-size: 11px; color: #64748b;">Dev/Lead</div>
+    </div>
+    <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 12px; text-align: center;">
+      <div style="font-family: monospace; font-weight: 700; color: #0d9488; font-size: 14px;">/tasks</div>
+      <div style="font-size: 11px; color: #475569; margin-top: 2px;">Step 6 · Design</div>
+      <div style="font-size: 11px; color: #64748b;">Dev/Lead</div>
+    </div>
+    <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 12px; text-align: center;">
+      <div style="font-family: monospace; font-weight: 700; color: #0d9488; font-size: 14px;">/analyze</div>
+      <div style="font-size: 11px; color: #475569; margin-top: 2px;">Step 7 · Design</div>
+      <div style="font-size: 11px; color: #64748b;">Dev/Lead</div>
+    </div>
+    <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 12px; text-align: center;">
+      <div style="font-family: monospace; font-weight: 700; color: #0d9488; font-size: 14px;">/implement</div>
+      <div style="font-size: 11px; color: #475569; margin-top: 2px;">Step 8 · Code</div>
+      <div style="font-size: 11px; color: #64748b;">Developer</div>
+    </div>
+  </div>
+
+  <!-- Per-command detail sections -->
+  <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-top: 36px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 6px;">
+    <span style="font-family: monospace; color: #0d9488;">/constitution</span> — Step 1
+  </h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 8px; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; width: 140px; font-weight: 600; color: #0f172a; background: #f8fafc;">Purpose</td><td style="padding: 8px 12px; color: #475569;">Define project rules, architecture constraints, coding standards — the AI's guardrails throughout the project.</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Owner</td><td style="padding: 8px 12px; color: #475569;">Architect · Reviewers: Dev/Lead, BA</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Inputs</td><td style="padding: 8px 12px; color: #475569;">spec.md, Final UX designs, Existing architecture docs, Org standards</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Output</td><td style="padding: 8px 12px; color: #475569;">constitution.md — coding standards, architecture constraints, naming patterns, testing rules, Do's and Don'ts</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Entry criteria</td><td style="padding: 8px 12px; color: #475569;">Requirements phase complete; spec.md committed; final UX designs approved</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Exit criteria</td><td style="padding: 8px 12px; color: #475569;">constitution.md committed to GitHub; reviewed and approved by Dev Lead; architecture decisions documented</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Review gate</td><td style="padding: 8px 12px; color: #475569;">Manual Review + Design Review Meeting</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Frequency</td><td style="padding: 8px 12px; color: #475569;">Once per project (updated as architecture evolves)</td></tr>
+    <tr><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">AI pitfalls</td><td style="padding: 8px 12px; color: #475569;">Over-generic rules ("write clean code"); conflicting constraints; copying boilerplate without adaptation</td></tr>
+  </table>
+
+  <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-top: 36px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 6px;">
+    <span style="font-family: monospace; color: #0d9488;">/specify</span> — Step 2
+  </h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 8px; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; width: 140px; font-weight: 600; color: #0f172a; background: #f8fafc;">Purpose</td><td style="padding: 8px 12px; color: #475569;">Create the specification document: user stories, functional requirements, personas, edge cases, acceptance criteria.</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Owner</td><td style="padding: 8px 12px; color: #475569;">Business Analyst · Reviewers: PM/PO, UX Designer</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Inputs</td><td style="padding: 8px 12px; color: #475569;">Design Brief, UX Design Intent / mockups, Stakeholder input</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Output</td><td style="padding: 8px 12px; color: #475569;">spec.md — user stories, personas, functional requirements, edge cases, acceptance criteria, key entities</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Entry criteria</td><td style="padding: 8px 12px; color: #475569;">Stakeholder alignment; business case approved; Design Brief created; UX mockups available</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Exit criteria</td><td style="padding: 8px 12px; color: #475569;">spec.md committed; all acceptance criteria defined; user stories cover all personas; edge cases documented</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Review gate</td><td style="padding: 8px 12px; color: #475569;">Manual Review</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Frequency</td><td style="padding: 8px 12px; color: #475569;">Once per feature</td></tr>
+    <tr><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">AI pitfalls</td><td style="padding: 8px 12px; color: #475569;">Vague acceptance criteria ("system should be fast"); missing negative scenarios; hallucinated requirements not in the brief</td></tr>
+  </table>
+
+  <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-top: 36px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 6px;">
+    <span style="font-family: monospace; color: #0d9488;">/clarify</span> — Step 3
+  </h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 8px; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; width: 140px; font-weight: 600; color: #0f172a; background: #f8fafc;">Purpose</td><td style="padding: 8px 12px; color: #475569;">Detect ambiguities, missing requirements, undefined edge cases, and conflicting statements in spec.md.</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Owner</td><td style="padding: 8px 12px; color: #475569;">Business Analyst · Reviewers: PM/PO, Architect (technical ambiguities)</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Inputs</td><td style="padding: 8px 12px; color: #475569;">spec.md (from /specify)</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Output</td><td style="padding: 8px 12px; color: #475569;">Updated spec.md — ambiguities resolved, missing requirements added, conflicts removed</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Review gate</td><td style="padding: 8px 12px; color: #475569;">Manual Review</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Frequency</td><td style="padding: 8px 12px; color: #475569;">Once per feature (iterative — re-run until all ambiguities resolved)</td></tr>
+    <tr><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">AI pitfalls</td><td style="padding: 8px 12px; color: #475569;">False positives; missing domain-specific ambiguities; over-flagging stylistic issues vs. real gaps</td></tr>
+  </table>
+
+  <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-top: 36px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 6px;">
+    <span style="font-family: monospace; color: #0d9488;">/checklist</span> — Step 4
+  </h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 8px; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; width: 140px; font-weight: 600; color: #0f172a; background: #f8fafc;">Purpose</td><td style="padding: 8px 12px; color: #475569;">Validate spec.md quality — clarity (unambiguous?), completeness (all scenarios?), consistency (no conflicts?).</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Owner</td><td style="padding: 8px 12px; color: #475569;">Business Analyst · Reviewers: PM/PO</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Inputs</td><td style="padding: 8px 12px; color: #475569;">spec.md (post-clarify)</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Output</td><td style="padding: 8px 12px; color: #475569;">Checklist report — pass/fail per quality criterion; spec.md updated with any remaining fixes</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Review gate</td><td style="padding: 8px 12px; color: #475569;">Manual Review + Approval Meeting</td></tr>
+    <tr><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">AI pitfalls</td><td style="padding: 8px 12px; color: #475569;">Passing specs with subtle inconsistencies; being too lenient on completeness; not catching cross-requirement conflicts</td></tr>
+  </table>
+
+  <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-top: 36px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 6px;">
+    <span style="font-family: monospace; color: #0d9488;">/plan</span> — Step 5
+  </h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 8px; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; width: 140px; font-weight: 600; color: #0f172a; background: #f8fafc;">Purpose</td><td style="padding: 8px 12px; color: #475569;">Create the technical implementation plan: tech stack, file changes, data models, API contracts, integration and non-functional requirements.</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Owner</td><td style="padding: 8px 12px; color: #475569;">Dev/Lead + Architect · Reviewers: Architect, BA</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Inputs</td><td style="padding: 8px 12px; color: #475569;">spec.md, constitution.md, LLD document</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Output</td><td style="padding: 8px 12px; color: #475569;">plan.md + sub-artifacts: research.md, data-model.md, contracts/, tests/, quickstart.md</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Review gate</td><td style="padding: 8px 12px; color: #475569;">Manual Review</td></tr>
+    <tr><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">AI pitfalls</td><td style="padding: 8px 12px; color: #475569;">Over-engineered architecture; missing integration points; data models that don't match spec entities; ignoring NFRs</td></tr>
+  </table>
+
+  <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-top: 36px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 6px;">
+    <span style="font-family: monospace; color: #0d9488;">/tasks</span> — Step 6
+  </h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 8px; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; width: 140px; font-weight: 600; color: #0f172a; background: #f8fafc;">Purpose</td><td style="padding: 8px 12px; color: #475569;">Decompose plan.md into bite-sized implementation steps — each with acceptance criteria, sequenced with dependencies.</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Owner</td><td style="padding: 8px 12px; color: #475569;">Dev/Lead · Reviewers: Architect</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Inputs</td><td style="padding: 8px 12px; color: #475569;">plan.md, constitution.md, spec.md</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Output</td><td style="padding: 8px 12px; color: #475569;">tasks.md — ordered list of tasks with acceptance criteria, dependencies, and scope per task</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Review gate</td><td style="padding: 8px 12px; color: #475569;">Manual Review</td></tr>
+    <tr><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">AI pitfalls</td><td style="padding: 8px 12px; color: #475569;">Tasks too large ("implement user auth"); missing dependency ordering; vague acceptance criteria; forgetting test-writing tasks</td></tr>
+  </table>
+
+  <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-top: 36px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 6px;">
+    <span style="font-family: monospace; color: #0d9488;">/analyze</span> — Step 7
+  </h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 8px; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; width: 140px; font-weight: 600; color: #0f172a; background: #f8fafc;">Purpose</td><td style="padding: 8px 12px; color: #475569;">Cross-artifact consistency check: verify spec.md, constitution.md, plan.md, and tasks.md all align.</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Owner</td><td style="padding: 8px 12px; color: #475569;">Dev/Lead · Reviewers: Architect, BA</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Inputs</td><td style="padding: 8px 12px; color: #475569;">spec.md, constitution.md, plan.md, tasks.md (all 4 core artifacts)</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Output</td><td style="padding: 8px 12px; color: #475569;">Analysis report — missed requirements, conflicting decisions, orphaned tasks, gaps in test coverage</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Review gate</td><td style="padding: 8px 12px; color: #475569;">Manual Review + Approval Meeting</td></tr>
+    <tr><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">AI pitfalls</td><td style="padding: 8px 12px; color: #475569;">Missing subtle cross-artifact conflicts; not catching when a task contradicts a constitution rule; false positives</td></tr>
+  </table>
+
+  <h2 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-top: 36px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 6px;">
+    <span style="font-family: monospace; color: #0d9488;">/implement</span> — Step 8
+  </h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 8px; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; width: 140px; font-weight: 600; color: #0f172a; background: #f8fafc;">Purpose</td><td style="padding: 8px 12px; color: #475569;">Execute implementation: generate code for one task at a time, with human reviewing each diff before proceeding.</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Owner</td><td style="padding: 8px 12px; color: #475569;">Developer · Reviewers: Lead/Architect (via PR)</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Inputs</td><td style="padding: 8px 12px; color: #475569;">tasks.md (current task), constitution.md, plan.md, spec.md</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Output</td><td style="padding: 8px 12px; color: #475569;">Feature code, unit tests, PRs with review trail, updated tasks.md (tasks marked complete)</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Review gate</td><td style="padding: 8px 12px; color: #475569;">PR Code Review + Integration Validation</td></tr>
+    <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">Frequency</td><td style="padding: 8px 12px; color: #475569;">Per task (repeated for each task in tasks.md)</td></tr>
+    <tr><td style="padding: 8px 12px; font-weight: 600; color: #0f172a; background: #f8fafc;">AI pitfalls</td><td style="padding: 8px 12px; color: #475569;">Hallucinated imports; unused variables; incorrect error handling; hardcoded values; deviating from constitution patterns; generating too much code at once</td></tr>
+  </table>
+
+  <div style="border-left: 4px solid #0d9488; background: #f0fdfa; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 28px 0;">
+    <p style="font-weight: 600; color: #0d9488; font-size: 14px; margin: 0 0 4px 0;">Dependency chain</p>
+    <p style="color: #334155; font-size: 13px; margin: 0; line-height: 1.6; font-family: monospace;">
+      /constitution → /specify → /clarify → /checklist → /plan → /tasks → /analyze → /implement
+    </p>
+    <p style="color: #64748b; font-size: 12px; margin-top: 4px;">Each command's output feeds the next. spec.md is referenced by every downstream command.</p>
+  </div>
+
+</article>

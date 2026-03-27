@@ -110,7 +110,7 @@ export function BrowseClient({
   return (
     <div className="max-w-content mx-auto px-4 sm:px-6 lg:px-8 py-section">
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Browse All' }]} />
-      <h1 className="text-3xl font-bold text-slate-900 mb-6">Browse All Content</h1>
+      <h1 className="text-3xl font-bold text-foreground mb-6">Browse All Content</h1>
 
       <div className="mb-6">
         <SearchBar initialQuery={query} onSearch={handleSearch} />
@@ -129,7 +129,7 @@ export function BrowseClient({
 
         {/* Results */}
         <div className="flex-1 min-w-0">
-          <p className="text-sm text-muted mb-4">
+          <p className="text-sm text-muted-foreground mb-4">
             {filteredItems.length}{' '}
             {filteredItems.length === 1 ? 'result' : 'results'}
           </p>

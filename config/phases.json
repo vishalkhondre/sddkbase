@@ -1,0 +1,7 @@
+[
+  { "number": 0, "name": "Planning & Architecture", "timeline": "Complete", "status": "complete" },
+  { "number": 1, "name": "Foundation Standards", "timeline": "Weeks 1-4", "status": "active" },
+  { "number": 2, "name": "Execution Framework", "timeline": "Weeks 5-8", "status": "upcoming" },
+  { "number": 3, "name": "Enablement & Process", "timeline": "Weeks 9-12", "status": "upcoming" },
+  { "number": 4, "name": "Scale & Measure", "timeline": "Ongoing", "status": "upcoming" }
+]

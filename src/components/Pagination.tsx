@@ -23,24 +23,24 @@ export function Pagination({ currentPage, totalPages, buildUrl }: PaginationProp
       {currentPage > 1 && (
         <Link
           href={buildUrl(currentPage - 1)}
-          className="px-3 py-2 text-sm border border-slate-200 rounded hover:bg-slate-50"
+          className="px-3 py-2 text-sm border border-border rounded-md hover:bg-muted/80 text-foreground"
         >
           Previous
         </Link>
       )}
       {pages.map((p, i) =>
         p === '...' ? (
-          <span key={`ellipsis-${i}`} className="px-2 py-2 text-sm text-muted">
+          <span key={`ellipsis-${i}`} className="px-2 py-2 text-sm text-muted-foreground">
             ...
           </span>
         ) : (
           <Link
             key={p}
             href={buildUrl(p)}
-            className={`px-3 py-2 text-sm border rounded ${
+            className={`px-3 py-2 text-sm border rounded-md ${
               p === currentPage
-                ? 'bg-primary text-white border-primary'
-                : 'border-slate-200 hover:bg-slate-50'
+                ? 'bg-primary text-primary-foreground border-primary'
+                : 'border-border hover:bg-muted/80 text-foreground'
             }`}
           >
             {p}
@@ -50,7 +50,7 @@ export function Pagination({ currentPage, totalPages, buildUrl }: PaginationProp
       {currentPage < totalPages && (
         <Link
           href={buildUrl(currentPage + 1)}
-          className="px-3 py-2 text-sm border border-slate-200 rounded hover:bg-slate-50"
+          className="px-3 py-2 text-sm border border-border rounded-md hover:bg-muted/80 text-foreground"
         >
           Next
         </Link>

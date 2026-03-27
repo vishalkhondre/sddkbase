@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub SpecKit — Intent to Code</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#faf9f6;font-family:'Source Serif 4',Georgia,serif;min-height:100vh;display:flex;justify-content:center;padding:36px 16px}
+.canvas{width:1320px;max-width:100%}
+.title-area{text-align:center;margin-bottom:8px}
+.title-area h1{font-family:'Caveat',cursive;font-size:32px;font-weight:700;color:#1a1a1a;line-height:1.15}
+.title-area h1 .hl{color:#d94f1e}
+.title-area .sub{font-family:'Caveat',cursive;font-size:19px;color:#666;margin-top:2px}
+svg text{-webkit-user-select:none;user-select:none}
+.footer-row{display:flex;gap:20px;margin-top:14px;flex-wrap:wrap}
+.legend-box{flex:1;min-width:280px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;padding:12px 18px;background:#fff;border:1px solid #e0ddd8;border-radius:10px}
+.legend-box .li{display:flex;align-items:center;gap:7px;font-size:12px;color:#666;font-family:'Source Serif 4',serif}
+.legend-box .sw{width:28px;height:13px;border-radius:3px;border:1.5px solid}
+.legend-box .ln{width:28px;height:0;border-top:2px solid}
+.legend-box .ln-dash{border-top-style:dashed;border-color:#b08850}
+.warning-box{flex:1.2;min-width:300px;padding:13px 20px;background:linear-gradient(135deg,#fff6f0,#fef2e8);border:1px solid #ecc9a8;border-radius:10px}
+.warning-box .tag{font-family:'JetBrains Mono',monospace;font-size:10px;color:#c44b1c;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.warning-box p{font-family:'Caveat',cursive;font-size:16px;color:#7a4d32;line-height:1.35}
+</style>
+</head>
+<body>
+<div class="canvas">
+<div class="title-area">
+  <h1><span class="hl">INTENT &rarr; CODE</span> journey made smooth by GitHub Spec-Kit</h1>
+  <div class="sub">Spec-driven, test-driven development with systematic context management</div>
+</div>
+
+<svg viewBox="0 0 1300 740" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+<defs>
+  <marker id="ah" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#333"/></marker>
+  <marker id="ah2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#b08850"/></marker>
+  <marker id="ah3" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#999"/></marker>
+  <filter id="sh"><feDropShadow dx="1" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity=".07"/></filter>
+  <filter id="gl"><feDropShadow dx="0" dy="1" stdDeviation="5" flood-color="#d94f1e" flood-opacity=".13"/></filter>
+</defs>
+
+<!-- Living artifacts boundary -->
+<rect x="150" y="30" width="945" height="655" rx="18" fill="none" stroke="#d5d0c8" stroke-width="1.5" stroke-dasharray="10 5"/>
+<text x="622" y="58" text-anchor="middle" font-family="Caveat,cursive" font-size="16" fill="#b0a898" font-weight="600">Specs as Living Artifacts &mdash; version control for your thinking</text>
+
+<!-- INTENT -->
+<ellipse cx="72" cy="310" rx="52" ry="36" fill="#1a1a1a" filter="url(#sh)"/>
+<text x="72" y="314" text-anchor="middle" font-family="'Source Serif 4'" font-size="17" font-weight="700" fill="#fff">Intent</text>
+
+<!-- Arrow Intent to constitution -->
+<path d="M124,310 L160,310 L160,180 L205,180" fill="none" stroke="#333" stroke-width="2" marker-end="url(#ah)"/>
+<!-- Arrow Intent to spec -->
+<path d="M124,310 L205,310" fill="none" stroke="#333" stroke-width="2" marker-end="url(#ah)"/>
+
+<!-- 1 CONSTITUTION -->
+<g transform="translate(208,130)">
+  <rect width="200" height="100" rx="10" fill="#fff" stroke="#1a1a1a" stroke-width="2" filter="url(#sh)"/>
+  <circle cx="12" cy="18" r="11" fill="#1a1a1a"/><text x="12" y="22" text-anchor="middle" font-family="'JetBrains Mono'" font-size="10" font-weight="700" fill="#fff">1</text>
+  <text x="28" y="22" font-family="'JetBrains Mono'" font-size="11" font-weight="600" fill="#d94f1e">/speckit.constitution</text>
+  <text x="14" y="42" font-family="'Source Serif 4'" font-size="14" font-weight="700" fill="#1a1a1a">constitution.md</text>
+  <line x1="14" y1="49" x2="186" y2="49" stroke="#eee"/>
+  <text x="14" y="64" font-family="'Source Serif 4'" font-size="10.5" fill="#666">Project rules &amp; standards</text>
+  <text x="14" y="78" font-family="'Source Serif 4'" font-size="10.5" fill="#666">Architecture constraints, Do's &amp; Don'ts</text>
+  <text x="14" y="92" font-family="Caveat,cursive" font-size="13" fill="#999">How should we build things here?</text>
+</g>
+
+<!-- 2 SPECIFY -->
+<g transform="translate(208,258)">
+  <rect width="200" height="125" rx="10" fill="#fff" stroke="#d94f1e" stroke-width="2.5" filter="url(#gl)"/>
+  <circle cx="12" cy="18" r="11" fill="#d94f1e"/><text x="12" y="22" text-anchor="middle" font-family="'JetBrains Mono'" font-size="10" font-weight="700" fill="#fff">2</text>
+  <text x="28" y="22" font-family="'JetBrains Mono'" font-size="11" font-weight="600" fill="#d94f1e">/speckit.specify</text>
+  <text x="14" y="42" font-family="'Source Serif 4'" font-size="14" font-weight="700" fill="#1a1a1a">spec.md</text>
+  <line x1="14" y1="49" x2="186" y2="49" stroke="#fde8e0"/>
+  <text x="14" y="64" font-family="'Source Serif 4'" font-size="10.5" fill="#666">User Stories &amp; Personas</text>
+  <text x="14" y="78" font-family="'Source Serif 4'" font-size="10.5" fill="#666">Functional Requirements</text>
+  <text x="14" y="92" font-family="'Source Serif 4'" font-size="10.5" fill="#666">Edge Cases &amp; Key Entities</text>
+  <text x="14" y="106" font-family="'Source Serif 4'" font-size="10.5" fill="#666">Ambiguities clarified</text>
+  <text x="14" y="120" font-family="Caveat,cursive" font-size="13" fill="#999">The "What" and "Why"</text>
+</g>
+
+<!-- 3 CHECKLIST optional -->
+<g transform="translate(208,415)">
+  <rect width="200" height="78" rx="10" fill="#fef9f3" stroke="#c99b5c" stroke-width="1.5" stroke-dasharray="5 3" filter="url(#sh)"/>
+  <rect x="140" y="-9" width="58" height="16" rx="8" fill="#c99b5c"/><text x="169" y="3" text-anchor="middle" font-family="'JetBrains Mono'" font-size="9" fill="#fff" font-weight="500">optional</text>
+  <circle cx="12" cy="18" r="11" fill="#c99b5c"/><text x="12" y="22" text-anchor="middle" font-family="'JetBrains Mono'" font-size="10" font-weight="700" fill="#fff">3</text>
+  <text x="28" y="22" font-family="'JetBrains Mono'" font-size="11" font-weight="600" fill="#b08850">/speckit.checklist</text>
+  <text x="14" y="42" font-family="'Source Serif 4'" font-size="13" font-weight="700" fill="#1a1a1a">Quality Checklist</text>
+  <text x="14" y="57" font-family="'Source Serif 4'" font-size="10.5" fill="#666">Clarity &middot; Completeness &middot; Consistency</text>
+  <text x="14" y="72" font-family="Caveat,cursive" font-size="13" fill="#999">"Unit tests, but for English"</text>
+</g>
+<path d="M308,383 L308,415" fill="none" stroke="#c99b5c" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ah2)"/>
+
+<!-- 4 CLARIFY optional -->
+<g transform="translate(208,520)">
+  <rect width="200" height="78" rx="10" fill="#fef9f3" stroke="#c99b5c" stroke-width="1.5" stroke-dasharray="5 3" filter="url(#sh)"/>
+  <rect x="140" y="-9" width="58" height="16" rx="8" fill="#c99b5c"/><text x="169" y="3" text-anchor="middle" font-family="'JetBrains Mono'" font-size="9" fill="#fff" font-weight="500">optional</text>
+  <circle cx="12" cy="18" r="11" fill="#c99b5c"/><text x="12" y="22" text-anchor="middle" font-family="'JetBrains Mono'" font-size="10" font-weight="700" fill="#fff">4</text>
+  <text x="28" y="22" font-family="'JetBrains Mono'" font-size="11" font-weight="600" fill="#b08850">/speckit.clarify</text>
+  <text x="14" y="42" font-family="'Source Serif 4'" font-size="13" font-weight="700" fill="#1a1a1a">Clarify Requirements</text>
+  <text x="14" y="57" font-family="'Source Serif 4'" font-size="10.5" fill="#666">Finds missing or unclear specs</text>
+  <text x="14" y="72" font-family="Caveat,cursive" font-size="13" fill="#999">Is anything confusing or undefined?</text>
+</g>
+<path d="M308,493 L308,520" fill="none" stroke="#c99b5c" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ah2)"/>
+
+<!-- Arrow spec to plan -->
+<path d="M408,320 L490,320" fill="none" stroke="#333" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="430" y="309" width="48" height="17" rx="8" fill="#d94f1e" opacity=".1"/>
+<text x="454" y="322" text-anchor="middle" font-family="'JetBrains Mono'" font-size="9.5" font-weight="600" fill="#d94f1e">/plan</text>
+
+<!-- 5 PLAN -->
+<g transform="translate(495,258)">
+  <rect width="200" height="125" rx="10" fill="#fff" stroke="#d94f1e" stroke-width="2.5" filter="url(#gl)"/>
+  <circle cx="12" cy="18" r="11" fill="#d94f1e"/><text x="12" y="22" text-anchor="middle" font-family="'JetBrains Mono'" font-size="10" font-weight="700" fill="#fff">5</text>
+  <text x="28" y="22" font-family="'JetBrains Mono'" font-size="11" font-weight="600" fill="#d94f1e">/speckit.plan</text>
+  <text x="14" y="42" font-family="'Source Serif 4'" font-size="14" font-weight="700" fill="#1a1a1a">plan.md</text>
+  <line x1="14" y1="49" x2="186" y2="49" stroke="#fde8e0"/>
+  <text x="14" y="64" font-family="'Source Serif 4'" font-size="10.5" fill="#666">Tech stack &amp; Architecture</text>
+  <text x="14" y="78" font-family="'Source Serif 4'" font-size="10.5" fill="#666">File changes &amp; Logic flow</text>
+  <text x="14" y="92" font-family="'Source Serif 4'" font-size="10.5" fill="#666">Data models &amp; API contracts</text>
+  <text x="14" y="106" font-family="'Source Serif 4'" font-size="10.5" fill="#666">Integration &amp; Non-functional reqs</text>
+  <text x="14" y="120" font-family="Caveat,cursive" font-size="13" fill="#999">The "How"</text>
+</g>
+
+<!-- Sub-artifacts from plan -->
+<path d="M695,272 L705,272 L705,110 L742,110" fill="none" stroke="#999" stroke-width="1.4" marker-end="url(#ah3)"/>
+<path d="M695,282 L708,282 L708,160 L742,160" fill="none" stroke="#999" stroke-width="1.4" marker-end="url(#ah3)"/>
+<path d="M695,295 L711,295 L711,210 L742,210" fill="none" stroke="#999" stroke-width="1.4" marker-end="url(#ah3)"/>
+<path d="M695,310 L714,310 L714,265 L742,265" fill="none" stroke="#999" stroke-width="1.4" marker-end="url(#ah3)"/>
+<path d="M695,325 L717,325 L717,315 L742,315" fill="none" stroke="#999" stroke-width="1.4" marker-end="url(#ah3)"/>
+
+<g transform="translate(745,88)">
+  <rect width="165" height="44" rx="7" fill="#f4f0ea" stroke="#bbb" stroke-width="1.3" filter="url(#sh)"/>
+  <text x="10" y="18" font-family="'Source Serif 4'" font-size="12" font-weight="700" fill="#333">research.md</text>
+  <text x="10" y="34" font-family="Caveat,cursive" font-size="12" fill="#888">Best practices, arch choices &amp; decisions</text>
+</g>
+<g transform="translate(745,138)">
+  <rect width="165" height="44" rx="7" fill="#f4f0ea" stroke="#bbb" stroke-width="1.3" filter="url(#sh)"/>
+  <text x="10" y="18" font-family="'Source Serif 4'" font-size="12" font-weight="700" fill="#333">data-model.md</text>
+  <text x="10" y="34" font-family="Caveat,cursive" font-size="12" fill="#888">Entity schemas &amp; relationships</text>
+</g>
+<g transform="translate(745,188)">
+  <rect width="165" height="44" rx="7" fill="#f4f0ea" stroke="#bbb" stroke-width="1.3" filter="url(#sh)"/>
+  <text x="10" y="18" font-family="'Source Serif 4'" font-size="12" font-weight="700" fill="#333">contracts/</text>
+  <text x="10" y="34" font-family="Caveat,cursive" font-size="12" fill="#888">API &amp; CLI interface contracts</text>
+</g>
+<g transform="translate(745,243)">
+  <rect width="165" height="44" rx="7" fill="#f4f0ea" stroke="#bbb" stroke-width="1.3" filter="url(#sh)"/>
+  <text x="10" y="18" font-family="'Source Serif 4'" font-size="12" font-weight="700" fill="#333">tests/</text>
+  <text x="10" y="34" font-family="Caveat,cursive" font-size="12" fill="#888">Test scenarios from requirements</text>
+</g>
+<g transform="translate(745,293)">
+  <rect width="165" height="44" rx="7" fill="#f4f0ea" stroke="#bbb" stroke-width="1.3" filter="url(#sh)"/>
+  <text x="10" y="18" font-family="'Source Serif 4'" font-size="12" font-weight="700" fill="#333">quickstart.md</text>
+  <text x="10" y="34" font-family="Caveat,cursive" font-size="12" fill="#888" font-style="italic">User Manual</text>
+</g>
+
+<!-- Arrow plan to tasks -->
+<path d="M595,383 L595,470 L790,470" fill="none" stroke="#333" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="670" y="459" width="54" height="17" rx="8" fill="#d94f1e" opacity=".1"/>
+<text x="697" y="472" text-anchor="middle" font-family="'JetBrains Mono'" font-size="9.5" font-weight="600" fill="#d94f1e">/tasks</text>
+
+<!-- 6 TASKS -->
+<g transform="translate(793,415)">
+  <rect width="200" height="110" rx="10" fill="#fff" stroke="#d94f1e" stroke-width="2.5" filter="url(#gl)"/>
+  <circle cx="12" cy="18" r="11" fill="#d94f1e"/><text x="12" y="22" text-anchor="middle" font-family="'JetBrains Mono'" font-size="10" font-weight="700" fill="#fff">6</text>
+  <text x="28" y="22" font-family="'JetBrains Mono'" font-size="11" font-weight="600" fill="#d94f1e">/speckit.tasks</text>
+  <text x="14" y="42" font-family="'Source Serif 4'" font-size="14" font-weight="700" fill="#1a1a1a">tasks.md</text>
+  <line x1="14" y1="49" x2="186" y2="49" stroke="#fde8e0"/>
+  <text x="14" y="64" font-family="'Source Serif 4'" font-size="10.5" fill="#666">Bite-sized implementation steps</text>
+  <text x="14" y="78" font-family="'Source Serif 4'" font-size="10.5" fill="#666">Create file &middot; Update function &middot; Add test</text>
+  <text x="14" y="92" font-family="'Source Serif 4'" font-size="10.5" fill="#666">Acceptance criteria per task</text>
+  <text x="14" y="106" font-family="Caveat,cursive" font-size="13" fill="#999">Your AI's to-do list</text>
+</g>
+
+<!-- 7 ANALYZE optional -->
+<g transform="translate(793,555)">
+  <rect width="200" height="78" rx="10" fill="#fef9f3" stroke="#c99b5c" stroke-width="1.5" stroke-dasharray="5 3" filter="url(#sh)"/>
+  <rect x="140" y="-9" width="58" height="16" rx="8" fill="#c99b5c"/><text x="169" y="3" text-anchor="middle" font-family="'JetBrains Mono'" font-size="9" fill="#fff" font-weight="500">optional</text>
+  <circle cx="12" cy="18" r="11" fill="#c99b5c"/><text x="12" y="22" text-anchor="middle" font-family="'JetBrains Mono'" font-size="10" font-weight="700" fill="#fff">7</text>
+  <text x="28" y="22" font-family="'JetBrains Mono'" font-size="11" font-weight="600" fill="#b08850">/speckit.analyze</text>
+  <text x="14" y="42" font-family="'Source Serif 4'" font-size="13" font-weight="700" fill="#1a1a1a">Consistency Check</text>
+  <text x="14" y="57" font-family="'Source Serif 4'" font-size="10.5" fill="#666">Do specs, plans &amp; tasks match?</text>
+  <text x="14" y="72" font-family="Caveat,cursive" font-size="13" fill="#999">Prevents missed reqs &amp; conflicts</text>
+</g>
+<path d="M893,525 L893,555" fill="none" stroke="#c99b5c" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ah2)"/>
+
+<!-- Arrow tasks to implement -->
+<path d="M993,470 L1065,470" fill="none" stroke="#333" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1010" y="459" width="42" height="17" rx="8" fill="#d94f1e" opacity=".1"/>
+<text x="1031" y="472" text-anchor="middle" font-family="'JetBrains Mono'" font-size="9.5" font-weight="600" fill="#d94f1e">/impl</text>
+
+<!-- 8 IMPLEMENT -->
+<g transform="translate(1068,410)">
+  <rect width="155" height="120" rx="12" fill="#1a1a1a" filter="url(#sh)"/>
+  <circle cx="12" cy="18" r="11" fill="#d94f1e"/><text x="12" y="22" text-anchor="middle" font-family="'JetBrains Mono'" font-size="10" font-weight="700" fill="#fff">8</text>
+  <text x="34" y="22" font-family="'JetBrains Mono'" font-size="10" font-weight="600" fill="#ff8a55">/speckit.implement</text>
+  <text x="78" y="56" text-anchor="middle" font-family="'Source Serif 4'" font-size="22" font-weight="700" fill="#fff">Code</text>
+  <line x1="24" y1="66" x2="132" y2="66" stroke="#444"/>
+  <text x="78" y="83" text-anchor="middle" font-family="'Source Serif 4'" font-size="10.5" fill="#aaa">One task at a time</text>
+  <text x="78" y="97" text-anchor="middle" font-family="'Source Serif 4'" font-size="10.5" fill="#aaa">Human reviews each diff</text>
+  <text x="78" y="113" text-anchor="middle" font-family="Caveat,cursive" font-size="13" fill="#ff8a55">Iterate until done</text>
+</g>
+
+<!-- Human in the Loop badge -->
+<g transform="translate(1078,370)">
+  <rect width="115" height="26" rx="13" fill="#e8f5e9" stroke="#66bb6a" stroke-width="1.2"/>
+  <text x="58" y="17" text-anchor="middle" font-family="'Source Serif 4'" font-size="10.5" font-weight="600" fill="#2e7d32">Human in the Loop</text>
+</g>
+
+<!-- Phase Labels -->
+<line x1="460" y1="660" x2="460" y2="700" stroke="#ddd"/>
+<line x1="760" y1="660" x2="760" y2="700" stroke="#ddd"/>
+<line x1="1040" y1="660" x2="1040" y2="700" stroke="#ddd"/>
+
+<text x="300" y="678" text-anchor="middle" font-family="Caveat,cursive" font-size="15" fill="#999" font-weight="700">DEFINE</text>
+<text x="300" y="695" text-anchor="middle" font-family="'Source Serif 4'" font-size="10" fill="#bbb">What &amp; Why</text>
+<text x="610" y="678" text-anchor="middle" font-family="Caveat,cursive" font-size="15" fill="#999" font-weight="700">PLAN</text>
+<text x="610" y="695" text-anchor="middle" font-family="'Source Serif 4'" font-size="10" fill="#bbb">How</text>
+<text x="900" y="678" text-anchor="middle" font-family="Caveat,cursive" font-size="15" fill="#999" font-weight="700">DECOMPOSE</text>
+<text x="900" y="695" text-anchor="middle" font-family="'Source Serif 4'" font-size="10" fill="#bbb">What to do</text>
+<text x="1145" y="678" text-anchor="middle" font-family="Caveat,cursive" font-size="15" fill="#999" font-weight="700">EXECUTE</text>
+<text x="1145" y="695" text-anchor="middle" font-family="'Source Serif 4'" font-size="10" fill="#bbb">Build it</text>
+
+<!-- Flow summary -->
+<g transform="translate(185,720)">
+  <text font-family="'JetBrains Mono'" font-size="10" fill="#999" font-weight="500">
+    <tspan fill="#666">Flow:</tspan>
+    <tspan dx="4" fill="#333">1.</tspan><tspan dx="2" fill="#d94f1e">constitution</tspan>
+    <tspan dx="6" fill="#333">2.</tspan><tspan dx="2" fill="#d94f1e">specify</tspan>
+    <tspan dx="6" fill="#b08850">3. checklist*</tspan>
+    <tspan dx="6" fill="#b08850">4. clarify*</tspan>
+    <tspan dx="6" fill="#333">5.</tspan><tspan dx="2" fill="#d94f1e">plan</tspan>
+    <tspan dx="6" fill="#333">6.</tspan><tspan dx="2" fill="#d94f1e">tasks</tspan>
+    <tspan dx="6" fill="#b08850">7. analyze*</tspan>
+    <tspan dx="6" fill="#333">8.</tspan><tspan dx="2" fill="#d94f1e">implement</tspan>
+    <tspan dx="10" fill="#aaa">* = optional</tspan>
+  </text>
+</g>
+
+</svg>
+
+<div class="footer-row">
+  <div class="legend-box">
+    <div class="li"><div class="sw" style="background:#fff;border-color:#d94f1e"></div>Main command</div>
+    <div class="li"><div class="sw" style="background:#fef9f3;border-color:#c99b5c;border-style:dashed"></div>Optional gate</div>
+    <div class="li"><div class="sw" style="background:#f4f0ea;border-color:#bbb"></div>Sub-artifact</div>
+    <div class="li"><div class="ln" style="border-color:#333"></div>Main flow</div>
+    <div class="li"><div class="ln ln-dash"></div>Optional path</div>
+  </div>
+  <div class="warning-box">
+    <div class="tag">&#9888; Without Spec-Kit (Vibe Coding)</div>
+    <p>Spontaneous, ad-hoc interactions with the coding agent &mdash; intent not conveyed with clarity, leading to incorrect assumptions, context rot, messed up code, and a frustrating experience.</p>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

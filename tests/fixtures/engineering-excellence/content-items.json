@@ -1,0 +1,41 @@
+[
+  {
+    "title": "Dev training",
+    "slug": "B01-fixture-dev-training",
+    "description": "Training for developers.",
+    "category": "training-material",
+    "roles": ["developer"],
+    "branch": 1,
+    "phase": 2,
+    "format": "docx",
+    "file": "training/x.docx",
+    "status": "published",
+    "tags": ["api"]
+  },
+  {
+    "title": "SOP for everyone",
+    "slug": "B02-fixture-sop-all",
+    "description": "Applies to all roles.",
+    "category": "sop",
+    "roles": ["all-roles"],
+    "branch": 2,
+    "phase": 1,
+    "format": "html",
+    "file": "slides/y.html",
+    "status": "coming-soon",
+    "tags": ["governance"]
+  },
+  {
+    "title": "QA diagram",
+    "slug": "B03-fixture-qa-diagram",
+    "description": "Diagram for QA and dev.",
+    "category": "diagram",
+    "roles": ["qa", "developer"],
+    "branch": 15,
+    "phase": 2,
+    "format": "pptx",
+    "file": "diagram/z.pptx",
+    "status": "published",
+    "tags": ["api", "testing"]
+  }
+]

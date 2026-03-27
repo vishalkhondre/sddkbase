@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sample SDD Presentation</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; background: #1e293b; color: white; overflow: hidden; }
+    .slide { display: none; width: 100vw; height: 100vh; padding: 4rem; justify-content: center; align-items: center; flex-direction: column; gap: 1.5rem; }
+    .slide.active { display: flex; }
+    h1 { font-size: 3rem; font-weight: 700; }
+    h2 { font-size: 2rem; font-weight: 600; color: #93c5fd; }
+    p { font-size: 1.25rem; color: #cbd5e1; max-width: 40rem; text-align: center; line-height: 1.8; }
+    .nav { position: fixed; bottom: 2rem; right: 2rem; display: flex; gap: 1rem; }
+    .nav button { background: #334155; border: none; color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; cursor: pointer; font-size: 1rem; }
+    .nav button:hover { background: #475569; }
+    .counter { position: fixed; bottom: 2rem; left: 2rem; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="slide active">
+    <h1>Spec-Driven Development</h1>
+    <p>A structured approach to building software with AI-accelerated workflows</p>
+  </div>
+  <div class="slide">
+    <h2>The SDD Workflow</h2>
+    <p>Specify → Plan → Implement → Validate — every feature follows this flow to ensure quality and consistency.</p>
+  </div>
+  <div class="slide">
+    <h2>Key Benefits</h2>
+    <p>Reduced rework, consistent architecture, testable requirements, and AI-assisted implementation across the entire SDLC.</p>
+  </div>
+  <div class="counter"></div>
+  <div class="nav">
+    <button onclick="prev()">← Prev</button>
+    <button onclick="next()">Next →</button>
+  </div>
+  <script>
+    let current = 0;
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.querySelector('.counter');
+    function show(n) { slides.forEach((s,i) => s.classList.toggle('active', i===n)); counter.textContent = (n+1)+' / '+slides.length; }
+    function next() { current = Math.min(current+1, slides.length-1); show(current); }
+    function prev() { current = Math.max(current-1, 0); show(current); }
+    document.addEventListener('keydown', e => { if(e.key==='ArrowRight'||e.key===' ') next(); if(e.key==='ArrowLeft') prev(); });
+    show(0);
+  </script>
+</body>
+</html>

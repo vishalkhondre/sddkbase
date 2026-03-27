@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 1: Requirements — SDD Component Diagram</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f5f5f5;
+    font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  .diagram {
+    width: 1280px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 28px 32px 24px;
+  }
+  .header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 4px;
+  }
+  .phase-badge {
+    background: #19647E;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 6px;
+    letter-spacing: .5px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 18px;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 215px 1fr 215px;
+    gap: 18px;
+    min-height: 0;
+  }
+  .side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .side-panel-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #19647E;
+    margin-bottom: 2px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #19647E;
+  }
+  .input-card, .output-card {
+    background: #fff;
+    border: 1.5px solid #ccc;
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .input-card { border-left: 4px solid #19647E; }
+  .output-card { border-right: 4px solid #19647E; }
+  .card-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 2px;
+  }
+  .card-desc {
+    font-size: 10.5px;
+    color: #666;
+    line-height: 1.35;
+  }
+  .workflow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .step-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+  .step-num {
+    width: 36px;
+    min-width: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .step-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #19647E;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 10px;
+  }
+  .step-line {
+    flex: 1;
+    width: 2px;
+    background: #19647E;
+    margin: 0 auto;
+  }
+  .step-box {
+    flex: 1;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 6px;
+    background: #fff;
+  }
+  .step-box.role-meeting {
+    background: #19647E;
+    border-color: #19647E;
+    border-radius: 20px;
+    color: #fff;
+  }
+  .step-box.role-meeting .step-title { color: #fff; }
+  .step-box.role-meeting .step-detail { color: rgba(255,255,255,.8); }
+  .step-box.role-meeting .role-tag { background: rgba(255,255,255,.2); color: #fff; border-color: rgba(255,255,255,.3); }
+  .step-box.artifact-box {
+    background: #f0f7fa;
+    border: 1.5px dashed #19647E;
+  }
+  .step-box.gate-box {
+    background: #fef9f0;
+    border: 2px solid #e8a838;
+  }
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .step-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .role-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    border: 1px solid #19647E;
+    color: #19647E;
+    background: #e8f4f8;
+  }
+  .tool-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #f0f0f0;
+    color: #555;
+    border: 1px solid #ddd;
+  }
+  .cmd-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #fff3eb;
+    color: #d94f1e;
+    border: 1px solid #f0c8a8;
+    font-family: 'Courier New', monospace;
+  }
+  .gate-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #e8a838;
+    color: #fff;
+  }
+  .step-detail {
+    font-size: 11px;
+    color: #555;
+    line-height: 1.4;
+    margin-top: 2px;
+  }
+  .iteration-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #19647E;
+    background: #e0f0f5;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-top: 4px;
+  }
+  .gate-checks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 12px;
+    margin-top: 6px;
+  }
+  .gate-check {
+    font-size: 10.5px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .gate-check::before {
+    content: "\2611";
+    color: #19647E;
+    font-size: 12px;
+  }
+  .arrow-down {
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    margin: -2px 0 -2px 36px;
+    color: #19647E;
+    font-size: 16px;
+    line-height: 1;
+  }
+  .ref-panel {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #eee;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .ref-group-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #999;
+    margin-bottom: 6px;
+  }
+  .ref-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .ref-item {
+    font-size: 10.5px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+  .ref-item.role { background: #e8f4f8; color: #19647E; border: 1px solid #b8dce8; }
+  .ref-item.tool { background: #f0f0f0; color: #555; border: 1px solid #ddd; }
+  .ref-item.cmd { background: #fff3eb; color: #d94f1e; border: 1px solid #f0c8a8; font-family: 'Courier New', monospace; font-weight: 700; }
+  .ref-item.event { background: #fef9f0; color: #b8860b; border: 1px solid #e8d5a0; }
+  .criteria-bar {
+    display: flex;
+    gap: 16px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
+  }
+  .criteria-box {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #444;
+  }
+  .criteria-box.entry {
+    background: #f0f7fa;
+    border: 1px solid #b8dce8;
+  }
+  .criteria-box.exit {
+    background: #f0faf0;
+    border: 1px solid #a8d8a8;
+  }
+  .criteria-box strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    margin-bottom: 4px;
+  }
+  .criteria-box.entry strong { color: #19647E; }
+  .criteria-box.exit strong { color: #2e7d32; }
+</style>
+</head>
+<body>
+<div class="diagram">
+
+  <div class="header">
+    <span class="phase-badge">PHASE 1</span>
+    <h1>Requirements</h1>
+  </div>
+  <div class="header-sub">Discovery &rarr; Design Brief &rarr; UX Design &rarr; Spec.md &rarr; Clarify &rarr; Checklist &mdash; From stakeholder intent to a fully specified, quality-validated requirement artifact</div>
+
+  <div class="columns">
+
+    <!-- LEFT: INPUTS -->
+    <div class="side-panel">
+      <div class="side-panel-title">Inputs</div>
+      <div class="input-card">
+        <div class="card-label">Stakeholder Input</div>
+        <div class="card-desc">Problem statements, market signals, customer feedback, strategic priorities</div>
+      </div>
+      <div class="input-card">
+        <div class="card-label">Business Case</div>
+        <div class="card-desc">Approved business justification, ROI projections, success criteria</div>
+      </div>
+      <div class="input-card">
+        <div class="card-label">Team Capacity</div>
+        <div class="card-desc">Sprint availability, skill matrix, dependency calendar</div>
+      </div>
+      <div class="input-card">
+        <div class="card-label">rules.md</div>
+        <div class="card-desc">Project constitution &mdash; coding standards, architecture constraints, Do's &amp; Don'ts</div>
+      </div>
+      <div class="input-card">
+        <div class="card-label">Context Files</div>
+        <div class="card-desc">Existing specs, prior designs, domain glossary, competitive analysis</div>
+      </div>
+    </div>
+
+    <!-- CENTER: WORKFLOW -->
+    <div class="workflow">
+
+      <!-- Step 1: Discovery -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-header">
+            <span class="step-title">Discovery &amp; Problem Definition</span>
+            <span class="role-tag">PM / PO</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            PM conducts stakeholder interviews, analyses market data, and defines the problem statement. Captures "why we're building this" and the expected business outcomes. Produces a Discovery Document summarising findings and alignment.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 2: Design Brief -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-header">
+            <span class="step-title">Design Brief Creation</span>
+            <span class="role-tag">PM / PO</span>
+            <span class="tool-tag">Manual</span>
+            <span class="tool-tag">GitHub Copilot</span>
+          </div>
+          <div class="step-detail">
+            PM translates discovery findings into a structured Design Brief: target users, key jobs-to-be-done, scope boundaries, constraints, and success metrics. Copilot assists with structuring and drafting from notes.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 3: UX Design Intent -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-header">
+            <span class="step-title">UX Design Intent &amp; Mockups</span>
+            <span class="role-tag">PM / PO</span>
+            <span class="role-tag">UX Designer</span>
+            <span class="tool-tag">Figma Make</span>
+          </div>
+          <div class="step-detail">
+            PM creates initial UX Design Intent from Design Brief. UX Designer takes ownership and produces low/mid-fidelity mockups in Figma Make. Captures user flows, screen layouts, and interaction patterns.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 4: Handoff Meeting -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">4</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box role-meeting">
+          <div class="step-header">
+            <span class="step-title">Handoff Meeting</span>
+            <span class="role-tag">PM / PO</span>
+            <span class="role-tag">UX</span>
+            <span class="role-tag">BA</span>
+          </div>
+          <div class="step-detail">
+            Formal handoff: PM presents Design Brief + UX mockups to BA and UX. Team aligns on scope, acceptance criteria approach, and open questions. BA takes ownership of spec creation going forward.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 5: Iteration Loop BA+UX -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">5</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box" style="border-color:#19647E; border-width:2px;">
+          <div class="step-header">
+            <span class="step-title">Iteration Loop: Refine UX + Write Acceptance Criteria</span>
+            <span class="role-tag">BA</span>
+            <span class="role-tag">UX Designer</span>
+            <span class="tool-tag">Figma Make</span>
+            <span class="tool-tag">Cursor AI</span>
+          </div>
+          <div class="step-detail">
+            BA refines UX designs in collaboration with UX Designer (Figma Make). Simultaneously drafts acceptance criteria, edge cases, and user stories. UX finalises high-fidelity designs. Cycle repeats until both UX and spec content are aligned and complete.
+          </div>
+          <div class="iteration-badge">&#8635; 1&ndash;3 iteration cycles &mdash; BA + UX collaborate until convergence</div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 6: BA creates Spec.md -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">6</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box artifact-box">
+          <div class="step-header">
+            <span class="step-title">BA Creates spec.md</span>
+            <span class="role-tag">BA</span>
+            <span class="tool-tag">Cursor AI</span>
+            <span class="cmd-tag">/speckit.specify</span>
+          </div>
+          <div class="step-detail">
+            BA runs <code>/speckit.specify</code> in Cursor AI to generate the spec.md artifact. Includes: user stories, functional requirements, personas, edge cases, key entities, and acceptance criteria. BA reviews and refines AI output against the Design Brief and UX designs.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 7: Clarify -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">7</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box artifact-box">
+          <div class="step-header">
+            <span class="step-title">Clarify Requirements</span>
+            <span class="role-tag">BA</span>
+            <span class="tool-tag">Cursor AI</span>
+            <span class="cmd-tag">/speckit.clarify</span>
+          </div>
+          <div class="step-detail">
+            BA runs <code>/speckit.clarify</code> to detect missing or unclear requirements in spec.md. AI surfaces ambiguities, undefined edge cases, conflicting statements, and incomplete acceptance criteria. BA resolves each finding by updating spec.md before proceeding.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 8: Checklist -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">8</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box artifact-box">
+          <div class="step-header">
+            <span class="step-title">Spec Quality Checklist</span>
+            <span class="role-tag">BA</span>
+            <span class="tool-tag">Cursor AI</span>
+            <span class="cmd-tag">/speckit.checklist</span>
+          </div>
+          <div class="step-detail">
+            BA runs <code>/speckit.checklist</code> to validate spec.md against quality criteria: clarity (is every requirement unambiguous?), completeness (are all scenarios covered?), and consistency (do requirements align with each other?). Think of it as "unit tests, but for English." All issues must be resolved before approval.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 9: Manual Review & Approval -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">9</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box role-meeting">
+          <div class="step-header">
+            <span class="step-title">Manual Review &amp; Approval</span>
+            <span class="role-tag">PM / PO</span>
+            <span class="role-tag">BA</span>
+            <span class="role-tag">UX</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            Team reviews spec.md + final UX designs. PM validates alignment with business intent. BA confirms acceptance criteria completeness. UX confirms design fidelity. All feedback incorporated before sign-off.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Exit Gate -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle" style="background:#e8a838;">G</div>
+        </div>
+        <div class="step-box gate-box">
+          <div class="step-header">
+            <span class="step-title">Exit Gate 1: Requirements Complete</span>
+            <span class="gate-tag">QUALITY GATE</span>
+          </div>
+          <div class="step-detail">All checkpoints must pass before transitioning to Phase 2: Design</div>
+          <div class="gate-checks">
+            <div class="gate-check">spec.md committed to GitHub</div>
+            <div class="gate-check">All acceptance criteria defined</div>
+            <div class="gate-check">Final UX designs reviewed &amp; approved</div>
+            <div class="gate-check">User stories cover all personas</div>
+            <div class="gate-check">Edge cases documented</div>
+            <div class="gate-check">PM / PO sign-off obtained</div>
+            <div class="gate-check">/speckit.clarify passed &mdash; no ambiguities</div>
+            <div class="gate-check">/speckit.checklist passed &mdash; quality validated</div>
+            <div class="gate-check">All manual reviews completed</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: OUTPUTS -->
+    <div class="side-panel">
+      <div class="side-panel-title">Outputs</div>
+      <div class="output-card">
+        <div class="card-label">Discovery Document</div>
+        <div class="card-desc">Problem statement, stakeholder alignment, market context</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">Design Brief</div>
+        <div class="card-desc">Target users, scope, constraints, success metrics, jobs-to-be-done</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">Final UX Designs</div>
+        <div class="card-desc">High-fidelity Figma mockups, user flows, interaction specs</div>
+      </div>
+      <div class="output-card" style="border-color:#19647E; border-width:2px; border-style:dashed; background:#f0f7fa;">
+        <div class="card-label" style="color:#19647E;">spec.md</div>
+        <div class="card-desc">User stories, functional requirements, personas, edge cases, acceptance criteria, key entities &mdash; clarified &amp; quality-validated</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">PM / PO Sign-off</div>
+        <div class="card-desc">Formal approval that requirements are complete and aligned with business intent</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Entry / Exit Criteria -->
+  <div class="criteria-bar">
+    <div class="criteria-box entry">
+      <strong>&#9654; Entry Criteria</strong>
+      Stakeholder alignment on problem statement &bull; Business case approved &bull; Team capacity confirmed &bull; rules.md (constitution) available in repo
+    </div>
+    <div class="criteria-box exit">
+      <strong>&#9632; Exit Criteria &rarr; Phase 2: Design</strong>
+      spec.md committed to GitHub with all acceptance criteria &bull; /speckit.clarify passed &bull; /speckit.checklist passed &bull; Final UX designs approved &bull; PM/PO sign-off obtained
+    </div>
+  </div>
+
+  <!-- Reference Panel -->
+  <div class="ref-panel">
+    <div>
+      <div class="ref-group-title">Roles</div>
+      <div class="ref-items">
+        <span class="ref-item role">PM / PO</span>
+        <span class="ref-item role">Business Analyst</span>
+        <span class="ref-item role">UX Designer</span>
+      </div>
+    </div>
+    <div>
+      <div class="ref-group-title">Tools</div>
+      <div class="ref-items">
+        <span class="ref-item tool">Manual</span>
+        <span class="ref-item tool">GitHub Copilot</span>
+        <span class="ref-item tool">Figma Make</span>
+        <span class="ref-item tool">Cursor AI</span>
+      </div>
+    </div>
+    <div>
+      <div class="ref-group-title">SpecKit Commands</div>
+      <div class="ref-items">
+        <span class="ref-item cmd">/speckit.specify</span>
+        <span class="ref-item cmd">/speckit.clarify</span>
+        <span class="ref-item cmd">/speckit.checklist</span>
+      </div>
+    </div>
+    <div>
+      <div class="ref-group-title">Key Events</div>
+      <div class="ref-items">
+        <span class="ref-item event">Handoff Meeting</span>
+        <span class="ref-item event">Review &amp; Approval</span>
+        <span class="ref-item event">Exit Gate 1</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
