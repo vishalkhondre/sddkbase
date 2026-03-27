@@ -1,0 +1,18 @@
+{
+  "title": "Setup vs operate map",
+  "slug": "B15-setup-vs-operate",
+  "description": "Side-by-side view of one-time setup work (org, project, infrastructure) versus repeating feature-level SDD operations. Click a card to open its catalog entry when published.",
+  "category": "diagram",
+  "roles": ["all-roles"],
+  "branch": 15,
+  "phase": 2,
+  "format": "html",
+  "file": "content/diagrams/setup-vs-operate.html",
+  "status": "published",
+  "tags": ["sdlc", "diagram", "setup", "process", "workflow"],
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B15-sdlc-coverage-map", "B15-speckit-workflow-diagram", "B15-speckit-workflow"],
+  "source": "ai-sdlc-project",
+  "author": "Platform Engineering"
+}

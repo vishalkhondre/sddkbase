@@ -44,6 +44,18 @@ export function SiteHeader({ siteName }: Props) {
         Roadmap
       </Link>
       <Link
+        href="/content/B15-sdlc-coverage-map"
+        className="text-sm font-medium text-muted-foreground hover:text-primary min-h-[44px] inline-flex items-center"
+      >
+        SDLC map
+      </Link>
+      <Link
+        href="/content/B15-setup-vs-operate"
+        className="text-sm font-medium text-muted-foreground hover:text-primary min-h-[44px] inline-flex items-center"
+      >
+        Setup vs operate
+      </Link>
+      <Link
         href="/resources"
         className="text-sm font-medium text-muted-foreground hover:text-primary min-h-[44px] inline-flex items-center"
       >

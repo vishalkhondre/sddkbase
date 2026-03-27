@@ -11,7 +11,7 @@ export function BranchSection({ branch }: Props) {
     <div className="relative border-l-2 border-border pl-3 sm:pl-5">
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-base font-semibold text-foreground">
-          Branch {branch.number}: {branch.name}
+          Module {branch.number}: {branch.name}
         </h3>
         <span className="text-xs text-muted-foreground sm:text-sm">
           {branch.published} / {branch.total}

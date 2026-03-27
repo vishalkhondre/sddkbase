@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevOps &amp; CI/CD Standards — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.85rem; }
+  pre { background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; font-size: 0.85rem; line-height: 1.5; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  .principle { margin-bottom: 0.5rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B01-DEVOPS-STD &middot; Module 01: Organization-Level Standards
+    </div>
+    <h1>DevOps &amp; CI/CD Standards</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base &middot; Phase 1 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Developer, Architect, Release Manager
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Overview</h2>
+    <p>This document defines the organization-level standards for DevOps practices and CI/CD pipeline design. It establishes consistent patterns for source control branching, commit conventions, continuous integration stages, continuous deployment strategies, environment management, containerization, secret handling, and rollback procedures. All teams building and deploying software must follow these standards.</p>
+
+    <h2>2. Traditional SDLC vs. AI-Accelerated SDD</h2>
+    <table>
+      <tr><th>Aspect</th><th>Traditional Approach</th><th>SDD Approach</th></tr>
+      <tr><td>Pipeline Design</td><td>CI/CD pipelines built ad-hoc per team; inconsistent stages</td><td>Pipeline templates codified in constitution; AI validates pipeline config during /specify</td></tr>
+      <tr><td>Branching</td><td>Long-lived feature branches; merge conflicts and delays</td><td>Trunk-based development with short-lived branches; spec-driven scope prevents sprawl</td></tr>
+      <tr><td>Environment Config</td><td>Manual setup; config drift between environments</td><td>Environment parity enforced via IaC templates; AI generates environment specs</td></tr>
+      <tr><td>Deployment</td><td>Manual deployments or basic scripts; inconsistent rollback</td><td>Automated blue-green/canary deployments; rollback procedures generated from spec</td></tr>
+      <tr><td>Security Scanning</td><td>Scans run occasionally or only before release</td><td>SAST/DAST/SCA scans integrated into every pipeline run; shift-left by default</td></tr>
+      <tr><td>Monitoring</td><td>Added after deployment; reactive incident response</td><td>Observability defined in spec; deployment includes health checks and alerts</td></tr>
+    </table>
+
+    <h2>3. Principles</h2>
+    <p class="principle"><strong>P1 — Infrastructure as Code:</strong> All infrastructure, pipeline definitions, and environment configurations must be version-controlled and reproducible. No manual changes to production.</p>
+    <p class="principle"><strong>P2 — Immutable Deployments:</strong> Deployed artifacts are never modified in place. Every deployment creates a new instance from a versioned, tested artifact.</p>
+    <p class="principle"><strong>P3 — Automated Everything:</strong> Every step from commit to production must be automated. Manual gates only for compliance-required approvals.</p>
+    <p class="principle"><strong>P4 — Environment Parity:</strong> Dev, staging, and production must be structurally identical. Same container images, same IaC templates, same config mechanisms. Only secrets and scale differ.</p>
+    <p class="principle"><strong>P5 — Shift Left:</strong> Move quality checks, security scans, and compliance validation as early as possible. Linting, unit tests, and SAST run before code leaves the developer machine.</p>
+
+    <h2>4. Standards</h2>
+
+    <h3>4.1 Branching Strategy — Trunk-Based Development</h3>
+    <p>All repositories must use trunk-based development. The <code>main</code> branch is always deployable. Feature work happens on short-lived branches that merge within 1-2 days.</p>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Main branch</td><td><code>main</code> is the single source of truth; always deployable</td><td>Reduces integration risk; enables continuous delivery</td></tr>
+      <tr><td>Feature branches</td><td>Prefix with type: <code>feature/</code>, <code>bugfix/</code>, <code>hotfix/</code></td><td>Clear intent; enables automated pipeline routing</td></tr>
+      <tr><td>Branch lifetime</td><td>Maximum 2 business days; prefer same-day merge</td><td>Short-lived branches reduce merge conflicts</td></tr>
+      <tr><td>Release branches</td><td>Use <code>release/vX.Y</code> only when supporting multiple versions</td><td>Most teams deploy from main; release branches add complexity</td></tr>
+      <tr><td>Direct commits</td><td>Never commit directly to main; all changes via PR</td><td>Ensures review, CI validation, and audit trail</td></tr>
+      <tr><td>Branch protection</td><td>Require status checks, 1 approval, linear history</td><td>Prevents broken builds on main</td></tr>
+    </table>
+
+    <h3>4.2 Commit Message Conventions</h3>
+    <div class="callout">
+      <div class="callout-title">Conventional Commits Format</div>
+      <code>type(scope): description</code><br><br>
+      <strong>Types:</strong> feat, fix, docs, style, refactor, test, chore, ci, perf, build<br>
+      <strong>Scope:</strong> optional, component or module name<br>
+      <strong>Description:</strong> imperative mood, lowercase, no period<br><br>
+      <strong>Examples:</strong><br>
+      <code>feat(auth): add OAuth2 PKCE flow</code><br>
+      <code>fix(api): handle null response in user endpoint</code><br>
+      <code>ci(pipeline): add SAST scanning stage</code>
+    </div>
+
+    <h3>4.3 Pull Request Requirements</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>PR size</td><td>Max 400 lines changed (excluding generated files)</td><td>Smaller PRs get faster, higher-quality reviews</td></tr>
+      <tr><td>Title format</td><td>Conventional Commit format</td><td>Enables automated changelog generation</td></tr>
+      <tr><td>Description</td><td>What changed, why, how to test, spec reference</td><td>Reviewers need context; traceability</td></tr>
+      <tr><td>Linked issue</td><td>Every PR must reference a ticket or spec</td><td>No orphan work; traceability</td></tr>
+      <tr><td>CI status</td><td>All pipeline stages must pass before merge</td><td>No broken code reaches main</td></tr>
+      <tr><td>Review approval</td><td>Minimum 1 approval from a code owner</td><td>Four-eyes principle</td></tr>
+      <tr><td>Squash merge</td><td>Prefer squash merge for clean history</td><td>Linear history is easier to bisect and revert</td></tr>
+    </table>
+
+    <h3>4.4 CI Pipeline Stages</h3>
+    <p>Every CI pipeline must include these stages in order. Fail-fast: if any stage fails, subsequent stages do not run.</p>
+    <table>
+      <tr><th>Stage</th><th>Purpose</th><th>Tools</th><th>Max Duration</th></tr>
+      <tr><td>1. Lint</td><td>Code style, formatting, static analysis</td><td>ESLint, Prettier, language-specific linters</td><td>2 min</td></tr>
+      <tr><td>2. Test</td><td>Unit + integration tests; min 80% coverage</td><td>Jest, pytest, JUnit</td><td>10 min</td></tr>
+      <tr><td>3. Build</td><td>Compile, bundle, produce artifact</td><td>Docker build, webpack, tsc</td><td>5 min</td></tr>
+      <tr><td>4. Scan</td><td>SAST, dependency audit, license check</td><td>Semgrep, Snyk, Trivy</td><td>5 min</td></tr>
+      <tr><td>5. Deploy</td><td>Deploy to target environment</td><td>Helm, Terraform, ArgoCD</td><td>10 min</td></tr>
+      <tr><td>6. Verify</td><td>Smoke tests, health checks</td><td>Custom health endpoints</td><td>3 min</td></tr>
+    </table>
+
+    <h3>4.5 CD Pipeline Requirements</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Promotion model</td><td>dev &rarr; staging &rarr; production; promote artifacts, never rebuild</td><td>Exact tested artifact reaches production</td></tr>
+      <tr><td>Staging validation</td><td>Full test suite must pass in staging before production</td><td>Staging is the final quality gate</td></tr>
+      <tr><td>Production approval</td><td>Automated for non-breaking; manual for high-risk</td><td>Balances speed with safety</td></tr>
+      <tr><td>Deployment window</td><td>Prefer business hours; avoid Friday afternoons</td><td>Team availability for incidents</td></tr>
+      <tr><td>Feature flags</td><td>Use flags for progressive rollout</td><td>Decouple deployment from release</td></tr>
+      <tr><td>Rollback SLA</td><td>Previous version within 5 minutes</td><td>Minimizes blast radius</td></tr>
+    </table>
+
+    <h3>4.6 Environment Management</h3>
+    <table>
+      <tr><th>Environment</th><th>Purpose</th><th>Data</th><th>Access</th></tr>
+      <tr><td>Development</td><td>Active development and local integration</td><td>Synthetic/seed data only</td><td>All developers</td></tr>
+      <tr><td>Staging</td><td>Pre-production; mirrors production topology</td><td>Anonymized production-like data</td><td>Dev team + QA</td></tr>
+      <tr><td>Production</td><td>Live customer-facing</td><td>Real data; strict controls</td><td>Automated pipelines + SRE</td></tr>
+      <tr><td>Sandbox</td><td>Experimental/demo; not in promotion path</td><td>Synthetic data</td><td>Any team member</td></tr>
+    </table>
+
+    <h3>4.7 Docker Containerization Standards</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Base images</td><td>Official minimal images (alpine, distroless, slim)</td><td>Smaller attack surface, fewer CVEs</td></tr>
+      <tr><td>Multi-stage builds</td><td>Build stage separate from runtime stage</td><td>Build tools never reach production</td></tr>
+      <tr><td>Image tagging</td><td>Git SHA + semver; never <code>:latest</code> in production</td><td>Reproducible deployments</td></tr>
+      <tr><td>Image scanning</td><td>Scan with Trivy or Snyk before registry push</td><td>Catch CVEs before deployment</td></tr>
+      <tr><td>Non-root user</td><td>Set <code>USER</code> directive; run as non-root</td><td>Least privilege; reduces escape risk</td></tr>
+      <tr><td>Health checks</td><td><code>HEALTHCHECK</code> in Dockerfile or orchestrator</td><td>Automated restart and LB integration</td></tr>
+      <tr><td>Layer ordering</td><td>Least to most frequently changed instructions</td><td>Maximizes cache hits</td></tr>
+      <tr><td>.dockerignore</td><td>Exclude node_modules, .git, tests, docs</td><td>Faster builds; prevent secret leaks</td></tr>
+    </table>
+
+    <h3>4.8 Deployment Strategies</h3>
+    <table>
+      <tr><th>Strategy</th><th>How It Works</th><th>When to Use</th><th>Rollback</th></tr>
+      <tr><td>Blue-Green</td><td>Two identical envs; switch traffic after validation</td><td>Stateless services; instant rollback needed</td><td>Switch traffic back to blue</td></tr>
+      <tr><td>Canary</td><td>Small % of traffic to new version; gradually increase</td><td>High-traffic services; gradual confidence</td><td>Route 100% to old version</td></tr>
+      <tr><td>Rolling Update</td><td>Replace instances one at a time</td><td>Kubernetes workloads; standard deploys</td><td>Orchestrator auto-reverts</td></tr>
+      <tr><td>Feature Flags</td><td>Deploy code but control via flag service</td><td>Gradual rollout or A/B testing</td><td>Toggle flag off</td></tr>
+    </table>
+
+    <h3>4.9 Rollback Procedures</h3>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Owner</th><th>SLA</th></tr>
+      <tr><td>1</td><td>Detect: health check failure, error spike, or alert</td><td>Monitoring system</td><td>&lt; 1 min</td></tr>
+      <tr><td>2</td><td>Decide: auto-rollback for health failures; manual for degraded perf</td><td>On-call engineer</td><td>&lt; 2 min</td></tr>
+      <tr><td>3</td><td>Execute: redeploy previous artifact or switch traffic</td><td>Deployment pipeline</td><td>&lt; 5 min</td></tr>
+      <tr><td>4</td><td>Verify: confirm rollback restored service health</td><td>On-call engineer</td><td>&lt; 3 min</td></tr>
+      <tr><td>5</td><td>Post-mortem: document root cause; update pipeline</td><td>Engineering team</td><td>48 hours</td></tr>
+    </table>
+
+    <h3>4.10 Secret Management</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>No secrets in code</td><td>Never commit secrets to version control</td><td>#1 cause of breaches; persists in git history</td></tr>
+      <tr><td>Secret store</td><td>AWS Secrets Manager, Azure Key Vault, or HashiCorp Vault</td><td>Centralized rotation, audit, encryption</td></tr>
+      <tr><td>Injection</td><td>Environment variables or mounted files at runtime</td><td>Secrets change independently of code</td></tr>
+      <tr><td>Rotation</td><td>Automated 90-day rotation minimum</td><td>Limits blast radius of compromised creds</td></tr>
+      <tr><td>Pipeline secrets</td><td>Platform secret store; never in pipeline YAML</td><td>Pipeline configs are visible to the team</td></tr>
+      <tr><td>Pre-commit hooks</td><td>gitleaks or detect-secrets as pre-commit hook</td><td>Catches accidental commits before remote</td></tr>
+    </table>
+
+    <h3>4.11 SDD Integration with CI/CD</h3>
+    <table>
+      <tr><th>Integration Point</th><th>What Happens</th><th>Pipeline Stage</th></tr>
+      <tr><td>Spec validation</td><td>CI validates spec.md exists and passes schema checks</td><td>Lint</td></tr>
+      <tr><td>Constitution compliance</td><td>Code checked against constitution rules</td><td>Lint</td></tr>
+      <tr><td>Test coverage from spec</td><td>Test cases from spec acceptance criteria; coverage measured</td><td>Test</td></tr>
+      <tr><td>Artifact traceability</td><td>Artifact tagged with spec ID and git SHA</td><td>Build</td></tr>
+      <tr><td>Deployment spec check</td><td>Deployment config validated against spec requirements</td><td>Deploy</td></tr>
+      <tr><td>Post-deploy verification</td><td>Smoke tests from spec acceptance criteria</td><td>Verify</td></tr>
+    </table>
+
+    <h2>5. Good and Bad Examples</h2>
+    <table>
+      <tr><th>Pattern</th><th style="color:#065f46;background:#d1fae5">Good</th><th style="color:#991b1b;background:#fee2e2">Bad</th><th>Why</th></tr>
+      <tr><td>Branch naming</td><td><code>feature/auth-oauth2-pkce</code></td><td><code>johns-branch</code></td><td>Descriptive names enable automation</td></tr>
+      <tr><td>Commit messages</td><td><code>feat(auth): add OAuth2 PKCE flow</code></td><td><code>fixed stuff</code></td><td>Conventional commits enable changelogs</td></tr>
+      <tr><td>Image tagging</td><td><code>myapp:v1.3.2-abc1234</code></td><td><code>myapp:latest</code></td><td>:latest is ambiguous; SHA tags are reproducible</td></tr>
+      <tr><td>Secret handling</td><td>Injected via Vault at runtime</td><td>Hardcoded in docker-compose.yml</td><td>Secrets in code persist in git history</td></tr>
+      <tr><td>Pipeline stages</td><td>lint &rarr; test &rarr; build &rarr; scan &rarr; deploy &rarr; verify</td><td>build &rarr; deploy (no tests)</td><td>Skipping stages lets defects reach production</td></tr>
+      <tr><td>Environment config</td><td>Terraform modules with per-env .tfvars</td><td>Manual AWS console changes</td><td>Manual changes cause drift; not auditable</td></tr>
+    </table>
+
+    <h2>6. Quick Reference</h2>
+    <table>
+      <tr><th>Area</th><th>Standard</th><th>Key Rule</th></tr>
+      <tr><td>Branching</td><td>Trunk-based; short-lived feature branches</td><td>Max 2-day lifetime; never commit to main directly</td></tr>
+      <tr><td>Commits</td><td>Conventional Commits</td><td>Imperative mood, lowercase, no period</td></tr>
+      <tr><td>PRs</td><td>Max 400 lines; linked ticket; CI must pass</td><td>Squash merge; 1 approval minimum</td></tr>
+      <tr><td>CI stages</td><td>lint &rarr; test &rarr; build &rarr; scan &rarr; deploy &rarr; verify</td><td>Fail-fast; under 35 minutes total</td></tr>
+      <tr><td>CD promotion</td><td>dev &rarr; staging &rarr; production</td><td>Promote artifacts; never rebuild</td></tr>
+      <tr><td>Environments</td><td>Structurally identical dev/staging/prod</td><td>Only secrets and scale differ</td></tr>
+      <tr><td>Docker</td><td>Multi-stage; non-root; SHA + semver tags</td><td>Never :latest in production</td></tr>
+      <tr><td>Deployments</td><td>Blue-green or canary for production</td><td>5-minute rollback SLA</td></tr>
+      <tr><td>Secrets</td><td>Dedicated secret manager; runtime injection</td><td>Never in code, images, or YAML</td></tr>
+      <tr><td>SDD integration</td><td>Spec validation + traceability in pipeline</td><td>Every pipeline enforces spec-driven quality</td></tr>
+    </table>
+
+    <h2>7. Enforcement</h2>
+    <table>
+      <tr><th>Mechanism</th><th>What It Checks</th><th>When</th></tr>
+      <tr><td>Branch protection</td><td>Status checks, approval count, linear history</td><td>Every push/PR to main</td></tr>
+      <tr><td>Pipeline linting</td><td>Config validates against org template</td><td>Pre-commit + CI</td></tr>
+      <tr><td>Dockerfile scanning</td><td>Base image policy, non-root, health checks, secrets</td><td>CI build stage</td></tr>
+      <tr><td>Secret detection</td><td>gitleaks scans for credentials in code</td><td>Pre-commit + CI lint</td></tr>
+      <tr><td>Deployment policy</td><td>Strategy, rollback config, health endpoints</td><td>Deploy stage gate</td></tr>
+      <tr><td>PR size check</td><td>Blocks PRs exceeding 400 lines</td><td>PR creation/update</td></tr>
+      <tr><td>Spec compliance</td><td>spec.md exists; artifact tagged with spec ID</td><td>Lint + build stages</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Enforcement Note</div>
+      Non-compliance blocks merge via CI enforcement gates. Deviations require a formal deviation request (B02-deviation-workflow).
+    </div>
+
+  </div>
+  <footer>B01-DEVOPS-STD &middot; DevOps &amp; CI/CD Standards &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

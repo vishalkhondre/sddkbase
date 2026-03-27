@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI/UX Standards — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.85rem; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  .principle { margin-bottom: 0.5rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B01-UIUX-STD &middot; Module 01: Organization-Level Standards
+    </div>
+    <h1>UI/UX Standards</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base &middot; Phase 1 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Developer, UX Designer, Architect
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Overview</h2>
+    <p>This document defines the organization-level standards for user interface and user experience design. It establishes mandatory patterns for design tokens, typography, color palette governance, component architecture, accessibility compliance, responsive breakpoints, iconography, and motion design. All teams building user-facing applications must follow these standards.</p>
+
+    <h2>2. Traditional SDLC vs. AI-Accelerated SDD</h2>
+    <table>
+      <tr><th>Aspect</th><th>Traditional Approach</th><th>SDD Approach</th></tr>
+      <tr><td>Design Handoff</td><td>Static mockups thrown over the wall; developers reinterpret designs</td><td>UI spec templates capture tokens, states, variants; AI generates component scaffolds</td></tr>
+      <tr><td>Component Library</td><td>Built ad-hoc per project; duplicated across teams</td><td>Shared library defined in constitution; AI validates usage during /specify</td></tr>
+      <tr><td>Accessibility</td><td>Audited manually after launch; remediation is costly</td><td>WCAG 2.1 AA codified in linting; AI checks contrast, ARIA, keyboard nav</td></tr>
+      <tr><td>Responsive Design</td><td>Breakpoints chosen per project; inconsistent</td><td>Standard breakpoints enforced via design tokens; specs require responsive states</td></tr>
+      <tr><td>Design Consistency</td><td>Style guide PDF that teams forget to follow</td><td>Design tokens in code; CI gates reject non-token values</td></tr>
+      <tr><td>Usability Testing</td><td>Conducted late or skipped entirely</td><td>UX research in Phase 0; spec includes usability criteria for AI validation</td></tr>
+    </table>
+
+    <h2>3. Principles</h2>
+    <p class="principle"><strong>P1 — Design System First:</strong> All UI work must start from the shared design system. Custom one-off styles are prohibited unless approved through the deviation workflow.</p>
+    <p class="principle"><strong>P2 — Component-Based Architecture:</strong> Interfaces must be composed from reusable, self-contained components. Each component owns its markup, styles, and behavior.</p>
+    <p class="principle"><strong>P3 — Accessibility Non-Negotiable:</strong> Every interface must meet WCAG 2.1 Level AA compliance. It is a hard gate for production release.</p>
+    <p class="principle"><strong>P4 — Responsive by Default:</strong> Every screen must render correctly across all standard breakpoints. Mobile-first CSS is the required approach.</p>
+    <p class="principle"><strong>P5 — User-Centered Design:</strong> Design decisions must be grounded in user research. Every feature spec must reference the target persona and include a measurable usability criterion.</p>
+
+    <h2>4. Standards</h2>
+
+    <h3>4.1 Design Tokens</h3>
+    <p>Design tokens are the atomic values that define the visual language. All spacing, color, typography, border-radius, shadow, and z-index values must come from the token set.</p>
+    <table>
+      <tr><th>Token Category</th><th>Format</th><th>Example</th><th>Usage</th></tr>
+      <tr><td>Color</td><td><code>color-{semantic}-{shade}</code></td><td><code>color-primary-500</code></td><td>Backgrounds, text, borders</td></tr>
+      <tr><td>Spacing</td><td><code>space-{size}</code></td><td><code>space-4</code> (16px)</td><td>Margin, padding, gap</td></tr>
+      <tr><td>Font Size</td><td><code>text-{size}</code></td><td><code>text-base</code> (16px)</td><td>All typography sizing</td></tr>
+      <tr><td>Font Weight</td><td><code>font-{weight}</code></td><td><code>font-semibold</code> (600)</td><td>Heading and body weight</td></tr>
+      <tr><td>Border Radius</td><td><code>radius-{size}</code></td><td><code>radius-md</code> (8px)</td><td>Cards, buttons, inputs</td></tr>
+      <tr><td>Shadow</td><td><code>shadow-{level}</code></td><td><code>shadow-md</code></td><td>Elevation layers</td></tr>
+      <tr><td>Z-Index</td><td><code>z-{layer}</code></td><td><code>z-modal</code> (1000)</td><td>Stacking context</td></tr>
+      <tr><td>Breakpoint</td><td><code>screen-{size}</code></td><td><code>screen-md</code> (768px)</td><td>Responsive media queries</td></tr>
+    </table>
+
+    <h3>4.2 Typography Scale</h3>
+    <table>
+      <tr><th>Level</th><th>Token</th><th>Size</th><th>Weight</th><th>Line Height</th><th>Usage</th></tr>
+      <tr><td>Display</td><td><code>text-4xl</code></td><td>36px</td><td>800</td><td>1.2</td><td>Hero sections</td></tr>
+      <tr><td>H1</td><td><code>text-3xl</code></td><td>30px</td><td>700</td><td>1.25</td><td>Page titles</td></tr>
+      <tr><td>H2</td><td><code>text-2xl</code></td><td>24px</td><td>700</td><td>1.3</td><td>Section headings</td></tr>
+      <tr><td>H3</td><td><code>text-xl</code></td><td>20px</td><td>600</td><td>1.35</td><td>Subsection headings</td></tr>
+      <tr><td>H4</td><td><code>text-lg</code></td><td>18px</td><td>600</td><td>1.4</td><td>Card titles, labels</td></tr>
+      <tr><td>Body</td><td><code>text-base</code></td><td>16px</td><td>400</td><td>1.6</td><td>Primary body text</td></tr>
+      <tr><td>Small</td><td><code>text-sm</code></td><td>14px</td><td>400</td><td>1.5</td><td>Secondary text</td></tr>
+      <tr><td>Caption</td><td><code>text-xs</code></td><td>12px</td><td>400</td><td>1.4</td><td>Metadata, timestamps</td></tr>
+    </table>
+
+    <h3>4.3 Spacing System</h3>
+    <p>The spacing system uses a 4px base unit. All margin, padding, and gap values must use these tokens.</p>
+    <table>
+      <tr><th>Token</th><th>Value</th><th>Common Usage</th></tr>
+      <tr><td><code>space-0</code></td><td>0px</td><td>Reset spacing</td></tr>
+      <tr><td><code>space-1</code></td><td>4px</td><td>Tight inline spacing, icon gaps</td></tr>
+      <tr><td><code>space-2</code></td><td>8px</td><td>Compact element spacing</td></tr>
+      <tr><td><code>space-3</code></td><td>12px</td><td>Input padding, small gaps</td></tr>
+      <tr><td><code>space-4</code></td><td>16px</td><td>Standard element spacing</td></tr>
+      <tr><td><code>space-6</code></td><td>24px</td><td>Section padding, card padding</td></tr>
+      <tr><td><code>space-8</code></td><td>32px</td><td>Section gaps</td></tr>
+      <tr><td><code>space-12</code></td><td>48px</td><td>Page section separation</td></tr>
+      <tr><td><code>space-16</code></td><td>64px</td><td>Major layout divisions</td></tr>
+    </table>
+
+    <h3>4.4 Color Palette Governance</h3>
+    <p>The color palette is organized by semantic role. Teams must never introduce new colors without governance review.</p>
+    <table>
+      <tr><th>Semantic Role</th><th>Token Prefix</th><th>Usage</th><th>Governance Rule</th></tr>
+      <tr><td>Primary</td><td><code>color-primary-*</code></td><td>Brand actions, primary buttons, links</td><td>Locked: requires design system review</td></tr>
+      <tr><td>Secondary</td><td><code>color-secondary-*</code></td><td>Supporting actions, secondary buttons</td><td>Locked: requires design system review</td></tr>
+      <tr><td>Neutral</td><td><code>color-neutral-*</code></td><td>Text, backgrounds, borders</td><td>10-shade scale, no custom grays</td></tr>
+      <tr><td>Success</td><td><code>color-success-*</code></td><td>Success states, confirmation</td><td>Must pass 4.5:1 contrast</td></tr>
+      <tr><td>Warning</td><td><code>color-warning-*</code></td><td>Warnings, caution states</td><td>Must pass 4.5:1 contrast</td></tr>
+      <tr><td>Error</td><td><code>color-error-*</code></td><td>Error states, destructive actions</td><td>Must pass 4.5:1 contrast</td></tr>
+      <tr><td>Info</td><td><code>color-info-*</code></td><td>Informational states, tooltips</td><td>Must pass 4.5:1 contrast</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Color Governance Rule</div>
+      Never reference colors by hex value in application code. Always use semantic tokens. Hardcoded hex values are rejected by the design-token linter in CI.
+    </div>
+
+    <h3>4.5 Component Library Requirements</h3>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th><th>Enforcement</th></tr>
+      <tr><td>Props Documentation</td><td>TypeScript interface with JSDoc for every prop</td><td>CI: type-check and doc coverage</td></tr>
+      <tr><td>Visual States</td><td>Default, hover, focus, active, disabled, loading, error</td><td>Storybook story per state</td></tr>
+      <tr><td>Accessibility</td><td>ARIA attributes, keyboard nav, screen reader</td><td>axe-core in CI</td></tr>
+      <tr><td>Responsive</td><td>Correct at all breakpoints</td><td>Visual regression tests</td></tr>
+      <tr><td>Theme Support</td><td>Design tokens only; light and dark themes</td><td>Token linter</td></tr>
+      <tr><td>Test Coverage</td><td>Unit + interaction tests</td><td>80% coverage gate</td></tr>
+      <tr><td>Changelog</td><td>Semver with documented breaking changes</td><td>Changeset required in PR</td></tr>
+    </table>
+
+    <h3>4.6 Accessibility (WCAG 2.1 AA)</h3>
+    <p>Accessibility compliance is a hard gate for production deployment:</p>
+    <table>
+      <tr><th>Area</th><th>Requirement</th><th>Test Method</th></tr>
+      <tr><td>Color Contrast</td><td>4.5:1 (normal text) or 3:1 (large text)</td><td>Automated: axe-core</td></tr>
+      <tr><td>Keyboard Navigation</td><td>All interactive elements reachable via keyboard</td><td>Manual + automated</td></tr>
+      <tr><td>Focus Indicators</td><td>Visible focus ring; never remove outline without replacement</td><td>Visual regression</td></tr>
+      <tr><td>ARIA Labels</td><td>Non-text content has aria-label; inputs have labels</td><td>Automated: axe-core</td></tr>
+      <tr><td>Alt Text</td><td>Informational images: descriptive; decorative: <code>alt=""</code></td><td>Automated audit</td></tr>
+      <tr><td>Heading Hierarchy</td><td>Sequential order, no skipped levels</td><td>Automated: heading-order</td></tr>
+      <tr><td>Form Validation</td><td>Errors announced via screen reader; <code>aria-describedby</code></td><td>Manual + automated</td></tr>
+      <tr><td>Motion</td><td>Respect <code>prefers-reduced-motion</code>; no auto-play &gt; 5s</td><td>CSS audit + manual</td></tr>
+      <tr><td>Touch Targets</td><td>Minimum 44x44px for mobile interactive elements</td><td>Automated audit</td></tr>
+    </table>
+
+    <h3>4.7 Responsive Breakpoints</h3>
+    <table>
+      <tr><th>Breakpoint</th><th>Token</th><th>Min Width</th><th>Target</th><th>Layout</th></tr>
+      <tr><td>Mobile</td><td><code>screen-sm</code></td><td>0px</td><td>Phones</td><td>Single column, stacked nav</td></tr>
+      <tr><td>Tablet</td><td><code>screen-md</code></td><td>768px</td><td>Tablets</td><td>Two-column, collapsible sidebar</td></tr>
+      <tr><td>Desktop</td><td><code>screen-lg</code></td><td>1024px</td><td>Laptops</td><td>Full layout, persistent nav</td></tr>
+      <tr><td>Wide</td><td><code>screen-xl</code></td><td>1280px</td><td>Large monitors</td><td>Max content width, centered</td></tr>
+      <tr><td>Ultra-wide</td><td><code>screen-2xl</code></td><td>1536px</td><td>Ultra-wide</td><td>Content capped at 1400px</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Mobile-First Rule</div>
+      Use mobile-first CSS: start with smallest breakpoint as default, then add <code>min-width</code> media queries for larger screens. Never use <code>max-width</code> as the primary approach.
+    </div>
+
+    <h3>4.8 Icon System</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Icon Library</td><td>Approved set (Lucide or equivalent); no mixing families</td><td>Visual consistency</td></tr>
+      <tr><td>Size Scale</td><td>16px, 20px, 24px, 32px via tokens</td><td>Aligns with spacing and type</td></tr>
+      <tr><td>Color</td><td>Inherit via <code>currentColor</code>; no hardcoded fills</td><td>Supports theming</td></tr>
+      <tr><td>Accessibility</td><td>Decorative: <code>aria-hidden="true"</code>; meaningful: <code>aria-label</code></td><td>Screen reader compatibility</td></tr>
+      <tr><td>Format</td><td>SVG inline or React components; no icon fonts or raster</td><td>Scalability, tree-shaking</td></tr>
+      <tr><td>Custom Icons</td><td>Must follow icon grid template and pass design review</td><td>Visual harmony</td></tr>
+    </table>
+
+    <h3>4.9 Motion and Animation</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Example</th></tr>
+      <tr><td>Duration Tokens</td><td>fast (150ms), normal (250ms), slow (400ms)</td><td>Button hover: fast; modal open: normal</td></tr>
+      <tr><td>Easing</td><td>ease-in-out for transitions, ease-out for entries, ease-in for exits</td><td>Menu slide-in: ease-out</td></tr>
+      <tr><td>Reduced Motion</td><td>Wrap in <code>@media (prefers-reduced-motion: no-preference)</code></td><td>Instant state changes for sensitive users</td></tr>
+      <tr><td>Purpose</td><td>Must communicate state change, guide attention, or provide feedback</td><td>Loading spinner = OK; decorative parallax = not permitted</td></tr>
+      <tr><td>Performance</td><td>Animate only <code>transform</code> and <code>opacity</code></td><td>GPU-accelerated, no layout thrashing</td></tr>
+      <tr><td>Auto-play</td><td>No auto-play &gt; 5s without pause control</td><td>Carousels must have pause button</td></tr>
+    </table>
+
+    <h2>5. Good and Bad Examples</h2>
+    <table>
+      <tr><th>Pattern</th><th style="color:#065f46;background:#d1fae5">Good</th><th style="color:#991b1b;background:#fee2e2">Bad</th><th>Why</th></tr>
+      <tr><td>Color usage</td><td><code>color: var(--color-primary-600)</code></td><td><code>color: #0D9488</code></td><td>Tokens enable theming</td></tr>
+      <tr><td>Spacing</td><td><code>padding: var(--space-4)</code></td><td><code>padding: 15px</code></td><td>Aligns to 4px grid</td></tr>
+      <tr><td>Typography</td><td><code>font-size: var(--text-base)</code></td><td><code>font-size: 16px</code></td><td>Token ensures consistency</td></tr>
+      <tr><td>Accessibility</td><td><code>&lt;button aria-label="Close"&gt;X&lt;/button&gt;</code></td><td><code>&lt;div onclick="close()"&gt;X&lt;/div&gt;</code></td><td>Semantic HTML + ARIA</td></tr>
+      <tr><td>Responsive</td><td><code>@media (min-width: 768px)</code></td><td><code>@media (max-width: 767px)</code></td><td>Mobile-first = min-width</td></tr>
+      <tr><td>Component</td><td><code>&lt;Button variant="primary"&gt;</code></td><td><code>&lt;button class="blue-btn"&gt;</code></td><td>Component API with tokens</td></tr>
+      <tr><td>Icons</td><td><code>&lt;Icon name="search" aria-label="Search" /&gt;</code></td><td><code>&lt;img src="search.png" /&gt;</code></td><td>SVG scales; raster does not</td></tr>
+      <tr><td>Animation</td><td><code>transition: transform 250ms ease-out</code></td><td><code>transition: all 1s linear</code></td><td>Specific, purposeful, natural</td></tr>
+    </table>
+
+    <h2>6. Quick Reference</h2>
+    <table>
+      <tr><th>Area</th><th>Standard</th><th>Key Rule</th></tr>
+      <tr><td>Design Tokens</td><td>All visual values from token set</td><td>No hardcoded hex, px, or font values</td></tr>
+      <tr><td>Typography</td><td>8-level type scale</td><td>Always use <code>text-*</code> tokens</td></tr>
+      <tr><td>Spacing</td><td>4px base unit, tokens only</td><td><code>space-1</code> through <code>space-16</code></td></tr>
+      <tr><td>Color</td><td>Semantic roles</td><td>Never reference by hex in code</td></tr>
+      <tr><td>Components</td><td>Shared library, documented states</td><td>All states: default through error</td></tr>
+      <tr><td>Accessibility</td><td>WCAG 2.1 AA mandatory</td><td>4.5:1 contrast, keyboard nav, ARIA</td></tr>
+      <tr><td>Responsive</td><td>5 breakpoints, mobile-first</td><td><code>screen-sm</code> through <code>screen-2xl</code></td></tr>
+      <tr><td>Icons</td><td>SVG from approved set</td><td><code>currentColor</code>, aria-label</td></tr>
+      <tr><td>Motion</td><td>Token-based duration/easing</td><td>Respect <code>prefers-reduced-motion</code></td></tr>
+    </table>
+
+    <h2>7. Enforcement</h2>
+    <table>
+      <tr><th>Mechanism</th><th>What It Checks</th><th>When</th></tr>
+      <tr><td>Design Token Linter</td><td>Rejects hardcoded color, spacing, typography</td><td>Pre-commit + CI</td></tr>
+      <tr><td>axe-core Accessibility</td><td>WCAG 2.1 AA: contrast, ARIA, headings, alt text</td><td>CI on every PR</td></tr>
+      <tr><td>Visual Regression</td><td>Component screenshots vs baselines at all breakpoints</td><td>CI on component PRs</td></tr>
+      <tr><td>Storybook Coverage</td><td>Stories for every documented component state</td><td>CI: story coverage gate</td></tr>
+      <tr><td>PR Review SOP</td><td>Design system compliance, responsive, accessibility</td><td>Every UI PR</td></tr>
+      <tr><td>Spec Validation</td><td>UI spec against design system tokens and patterns</td><td>During /specify</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Enforcement Note</div>
+      Non-compliance blocks merge via CI enforcement gates. Deviations require a formal deviation request (B02-deviation-workflow).
+    </div>
+
+  </div>
+  <footer>B01-UIUX-STD &middot; UI/UX Standards &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "title": "IA & Wireframing How-To",
+  "slug": "B-UX-02-ia-wireframing-guide",
+  "description": "Step-by-step guide for creating information architecture maps, user flows, and lo-fi wireframes that translate research insights into structural design for the pre-SDD process.",
+  "category": "how-to",
+  "roles": ["ux-designer", "developer"],
+  "branch": 16,
+  "phase": 0,
+  "format": "docx",
+  "file": "content/ux/B-UX-02-ia-wireframing-guide.docx",
+  "html_file": "content/ux/B-UX-02-ia-wireframing-guide.html",
+  "status": "published",
+  "tags": ["ux", "wireframing", "information-architecture", "flows", "lo-fi", "design"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B-UX-01-ux-research-guide", "B-UX-03-ai-ui-design-guide", "B03-tpl-ui-spec"],
+  "source": "engineering-platform"
+}

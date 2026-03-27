@@ -1,5 +1,6 @@
 'use client';
 
+import { AutoHeightIframe } from '@/components/content/AutoHeightIframe';
 import { useCallback, useState } from 'react';
 
 interface Props {
@@ -19,11 +20,11 @@ export function HtmlEmbedWithFallback({ src, title, thumbnailSrc }: Props) {
   return (
     <div className="space-y-3 mb-8">
       {!useFallback ? (
-        <iframe
+        <AutoHeightIframe
           title={title}
           src={src}
           className="w-full min-h-[600px] border-0 bg-background"
-          sandbox="allow-scripts allow-same-origin"
+          sandbox="allow-scripts allow-same-origin allow-top-navigation-by-user-activation"
           onError={onError}
         />
       ) : (

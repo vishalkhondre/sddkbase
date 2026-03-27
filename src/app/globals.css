@@ -89,4 +89,35 @@
   .catalog-html-fragment--blog {
     font-family: Georgia, 'Times New Roman', Times, serif;
   }
+
+  /*
+   * Claude-generated doc HTML uses teal callouts; align with portal HSL tokens when inlined.
+   * Specificity beats fragment <style> `.callout { ... }` for these properties.
+   */
+  .catalog-html-fragment:not(.catalog-html-fragment--blog) .callout {
+    border-left-color: hsl(var(--primary));
+    background-color: hsl(var(--primary) / 0.09);
+  }
+
+  .catalog-html-fragment:not(.catalog-html-fragment--blog) .callout-title {
+    color: hsl(var(--primary));
+  }
+
+  .catalog-html-fragment:not(.catalog-html-fragment--blog) .callout-warn {
+    border-left-color: hsl(var(--warning));
+    background-color: hsl(var(--warning) / 0.14);
+  }
+
+  .catalog-html-fragment:not(.catalog-html-fragment--blog) .callout-warn .callout-title {
+    color: hsl(var(--warning));
+  }
+
+  .catalog-html-fragment:not(.catalog-html-fragment--blog) h3 {
+    color: hsl(var(--primary));
+  }
+
+  .catalog-html-fragment:not(.catalog-html-fragment--blog) table th {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
 }

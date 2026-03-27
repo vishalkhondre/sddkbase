@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UX Research &amp; Discovery How-To — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  .callout-warn { border-left: 4px solid #d97706; background: #fef3c7;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-warn .callout-title { color: #d97706; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.85rem; }
+  strong { color: #0f172a; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.35rem; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B-UX-01 &middot; Module UX: Pre-SDD Design
+    </div>
+    <h1>UX Research &amp; Discovery How-To</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">How-To &middot; Phase 0 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> UX Designer, Product Owner, Business Analyst
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. What You'll Produce</h2>
+    <p>By following this guide, you will produce a <strong>UX Research Pack</strong> containing:</p>
+    <ul>
+      <li><strong>User Personas</strong> &mdash; 3&ndash;5 evidence-based persona cards with goals, pain points, and behavioral patterns</li>
+      <li><strong>Journey Maps</strong> &mdash; Current-state and future-state journey maps for primary user flows</li>
+      <li><strong>Research Summary</strong> &mdash; A concise findings document with prioritized insights and recommendations</li>
+      <li><strong>Competitive Audit</strong> &mdash; A comparison matrix of 3&ndash;5 competitor or analogous products</li>
+    </ul>
+    <p>These artifacts feed directly into the IA &amp; Wireframing phase (B-UX-02) and become part of the project's <code>DesignBriefs/</code> folder.</p>
+
+    <h2>2. When to Do This</h2>
+    <div class="callout">
+      <div class="callout-title">Timing</div>
+      UX Research happens in <strong>Phase 0 &mdash; Planning &amp; Architecture</strong>, before any spec writing begins. It is triggered when a new product, feature area, or major redesign is initiated.
+    </div>
+    <table>
+      <tr><th>Trigger</th><th>Scope</th><th>Duration</th></tr>
+      <tr><td>New product initiative</td><td>Full research cycle</td><td>2&ndash;4 weeks</td></tr>
+      <tr><td>Major feature area</td><td>Focused research sprint</td><td>1&ndash;2 weeks</td></tr>
+      <tr><td>Redesign of existing flow</td><td>Targeted user interviews + journey map</td><td>3&ndash;5 days</td></tr>
+      <tr><td>Usability concern flagged</td><td>Quick usability audit</td><td>1&ndash;2 days</td></tr>
+    </table>
+
+    <h2>3. Who Does This</h2>
+    <table>
+      <tr><th>Role</th><th>Responsibility</th></tr>
+      <tr><td>UX Designer</td><td>Leads research activities, synthesizes findings, creates personas and journey maps</td></tr>
+      <tr><td>Product Owner</td><td>Defines business goals, identifies target user segments, prioritizes research questions</td></tr>
+      <tr><td>Business Analyst</td><td>Provides domain context, assists with stakeholder interviews, validates findings against requirements</td></tr>
+      <tr><td>Developer (optional)</td><td>Provides feasibility input, participates in observation sessions</td></tr>
+    </table>
+
+    <h2>4. Steps</h2>
+
+    <h3>Step 1 &mdash; Define Research Objectives</h3>
+    <p>Write 3&ndash;5 research questions that the study must answer. Frame them around user behavior, not feature validation.</p>
+    <div class="callout">
+      <div class="callout-title">AI Assist Tip</div>
+      Prompt your AI tool: <em>"Given this product brief [paste], generate 5 user-research questions focused on unmet needs and workflow friction."</em> Review and refine the output &mdash; AI tends to generate overly broad questions.
+    </div>
+
+    <h3>Step 2 &mdash; Identify User Segments</h3>
+    <p>List the distinct user types who interact with the system. For each segment, note their primary goal and access frequency.</p>
+
+    <h3>Step 3 &mdash; Choose Research Methods</h3>
+    <table>
+      <tr><th>Method</th><th>Best For</th><th>Sample Size</th><th>Time Required</th></tr>
+      <tr><td>User Interviews</td><td>Deep understanding of motivations</td><td>5&ndash;8 per segment</td><td>45&ndash;60 min each</td></tr>
+      <tr><td>Contextual Inquiry</td><td>Observing real workflows</td><td>3&ndash;5 sessions</td><td>60&ndash;90 min each</td></tr>
+      <tr><td>Surveys</td><td>Quantitative validation</td><td>50+ responses</td><td>5&ndash;10 min per respondent</td></tr>
+      <tr><td>Competitive Audit</td><td>Market positioning, pattern identification</td><td>3&ndash;5 products</td><td>1&ndash;2 days total</td></tr>
+      <tr><td>Analytics Review</td><td>Behavioral patterns in existing product</td><td>N/A</td><td>2&ndash;4 hours</td></tr>
+    </table>
+
+    <h3>Step 4 &mdash; Conduct Research</h3>
+    <p>Execute the selected methods. Record sessions (with consent), take structured notes, and tag observations by theme.</p>
+    <div class="callout">
+      <div class="callout-title">AI Assist Tip</div>
+      Use AI to transcribe interview recordings and extract key themes: <em>"Summarize this interview transcript into: key quotes, pain points, workarounds, and feature requests."</em>
+    </div>
+
+    <h3>Step 5 &mdash; Synthesize Findings</h3>
+    <p>Use affinity mapping to cluster observations into themes. Identify patterns across participants. Prioritize findings by frequency and severity.</p>
+
+    <h3>Step 6 &mdash; Create Personas</h3>
+    <p>Build 3&ndash;5 persona cards from your research data. Each persona must include:</p>
+    <ul>
+      <li>Name, role, and demographic summary</li>
+      <li>Primary goals (2&ndash;3)</li>
+      <li>Pain points (2&ndash;3)</li>
+      <li>Key behaviors and preferences</li>
+      <li>A direct quote from research</li>
+    </ul>
+    <div class="callout">
+      <div class="callout-title">AI Assist Tip</div>
+      Prompt: <em>"From these interview themes [paste], draft a persona card following this template: Name, Role, Goals, Pain Points, Behaviors, Quote."</em> Always validate the persona against raw data &mdash; AI may fabricate details.
+    </div>
+
+    <h3>Step 7 &mdash; Map User Journeys</h3>
+    <p>For each primary persona, map the end-to-end journey through the current workflow. Include stages, actions, thoughts, emotions, and pain points. Then create a future-state journey showing the improved experience.</p>
+
+    <h3>Step 8 &mdash; Document and Share</h3>
+    <p>Compile all artifacts into the Research Summary. Present findings to stakeholders. Store deliverables in the project's <code>DesignBriefs/research/</code> folder.</p>
+
+    <h2>5. AI Pitfalls</h2>
+    <div class="callout-warn">
+      <div class="callout-title">What AI Gets Wrong in UX Research</div>
+      <ul>
+        <li><strong>Fabricated empathy:</strong> AI-generated personas can feel realistic but lack grounding in actual user data. Always validate against interview transcripts.</li>
+        <li><strong>Confirmation bias:</strong> AI tends to reinforce the framing of your prompt. Ask it to challenge your assumptions explicitly.</li>
+        <li><strong>Overgeneralization:</strong> AI may merge distinct user segments into a single "average" persona. Keep segments separate.</li>
+        <li><strong>Missing edge cases:</strong> AI synthesis often drops outlier observations. Review raw data for insights AI missed.</li>
+        <li><strong>False consensus:</strong> AI may present 2&ndash;3 similar quotes as "strong evidence." Check actual participant count.</li>
+      </ul>
+    </div>
+
+    <h2>6. Handoff Checklist</h2>
+    <table>
+      <tr><th>#</th><th>Criterion</th><th>Done?</th></tr>
+      <tr><td>1</td><td>3&ndash;5 persona cards created, each backed by research data</td><td></td></tr>
+      <tr><td>2</td><td>Current-state journey map for at least the primary persona</td><td></td></tr>
+      <tr><td>3</td><td>Research summary with prioritized insights (high / medium / low)</td><td></td></tr>
+      <tr><td>4</td><td>Competitive audit matrix completed (3+ competitors)</td><td></td></tr>
+      <tr><td>5</td><td>All artifacts stored in <code>DesignBriefs/research/</code></td><td></td></tr>
+      <tr><td>6</td><td>Findings presented to Product Owner and development lead</td><td></td></tr>
+      <tr><td>7</td><td>Key decisions documented and agreed upon</td><td></td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Next Step</div>
+      Once this checklist is complete, proceed to <strong>B-UX-02: IA &amp; Wireframing How-To</strong> to translate research insights into information architecture and wireframes.
+    </div>
+
+  </div>
+  <footer>B-UX-01 &middot; UX Research &amp; Discovery How-To &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

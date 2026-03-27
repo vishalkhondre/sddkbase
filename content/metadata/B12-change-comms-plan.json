@@ -1,0 +1,19 @@
+{
+  "title": "Change Communications Plan",
+  "slug": "B12-change-comms-plan",
+  "description": "Communication strategy for SDD adoption covering stakeholder analysis, key messages by phase, communication channels, timeline, and resistance handling approaches.",
+  "category": "knowledge-base",
+  "roles": ["engineering-manager", "product-owner"],
+  "branch": 12,
+  "phase": 4,
+  "format": "docx",
+  "file": "content/change-mgmt/B12-change-comms-plan.docx",
+  "html_file": "content/change-mgmt/B12-change-comms-plan.html",
+  "status": "published",
+  "tags": ["change-management", "communications", "stakeholder", "messaging"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B12-change-stakeholder-deck", "B12-change-career-paths", "B10-adoption-pilot-playbook"],
+  "source": "engineering-platform"
+}

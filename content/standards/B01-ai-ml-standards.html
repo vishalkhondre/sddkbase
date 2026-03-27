@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI/ML Lifecycle Standards — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.85rem; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  .principle { margin-bottom: 0.5rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B01-AIML-STD &middot; Module 01: Organization-Level Standards
+    </div>
+    <h1>AI/ML Lifecycle Standards</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base &middot; Phase 1 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Developer, Architect, Product Owner
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Overview</h2>
+    <p>This document defines the organization-level standards for AI and machine learning systems across their full lifecycle. It covers model governance, data lineage, experiment tracking, deployment pipelines, monitoring, and responsible AI practices. These standards apply to all teams building, deploying, or consuming ML models, LLM integrations, and AI-assisted development tools.</p>
+
+    <h2>2. Traditional SDLC vs. AI-Accelerated SDD</h2>
+    <table>
+      <tr><th>Aspect</th><th>Traditional Approach</th><th>SDD Approach</th></tr>
+      <tr><td>Model Development</td><td>Ad-hoc Jupyter notebooks; no version control for experiments</td><td>Experiment tracking mandatory; every run logged with hyperparameters, metrics, and data version</td></tr>
+      <tr><td>Data Management</td><td>Copy-paste datasets; no lineage tracking</td><td>Data lineage documented in spec; feature store governs reusable features</td></tr>
+      <tr><td>Model Deployment</td><td>Manual export and handoff to ops team</td><td>ML pipeline stages codified in spec; CI/CD deploys through standardized gates</td></tr>
+      <tr><td>Monitoring</td><td>Periodic manual accuracy checks</td><td>Automated drift detection, performance dashboards, and alerting from day one</td></tr>
+      <tr><td>Documentation</td><td>README in repo root; quickly outdated</td><td>Model cards generated from spec; always current with deployed version</td></tr>
+      <tr><td>Governance</td><td>No formal review; models ship when ready</td><td>Model registry with approval workflow; bias and fairness checks required</td></tr>
+    </table>
+
+    <h2>3. Principles</h2>
+    <p class="principle"><strong>P1 — Model Governance:</strong> Every ML model must have a registered owner, a defined purpose, and an approval workflow before reaching production.</p>
+    <p class="principle"><strong>P2 — Data Lineage:</strong> All training, validation, and test datasets must have documented provenance, including sources, transformations, and versioning.</p>
+    <p class="principle"><strong>P3 — Experiment Tracking:</strong> Every training run must be logged with hyperparameters, metrics, data version, code commit, and environment configuration.</p>
+    <p class="principle"><strong>P4 — Responsible AI:</strong> All models must be evaluated for bias, fairness, and potential harm before deployment. Known limitations must be documented.</p>
+    <p class="principle"><strong>P5 — Human in the Loop:</strong> High-impact decisions must retain human oversight. Automation assists but does not replace human judgment for critical decisions.</p>
+
+    <h2>4. Standards</h2>
+
+    <h3>4.1 ML Pipeline Stages</h3>
+    <table>
+      <tr><th>Stage</th><th>Activities</th><th>Gate Criteria</th></tr>
+      <tr><td>Data Ingestion</td><td>Collect, validate, and version raw data</td><td>Data quality checks pass; schema validated; lineage documented</td></tr>
+      <tr><td>Feature Engineering</td><td>Transform raw data into model features</td><td>Features registered in feature store; unit tests pass; no data leakage</td></tr>
+      <tr><td>Training</td><td>Train model with tracked experiments</td><td>Experiment logged; baseline comparison recorded; reproducibility confirmed</td></tr>
+      <tr><td>Evaluation</td><td>Assess model on held-out test set</td><td>Metrics meet thresholds; bias evaluation complete; model card drafted</td></tr>
+      <tr><td>Deployment</td><td>Package and deploy to serving infrastructure</td><td>Model registered; approval complete; rollback plan documented</td></tr>
+      <tr><td>Monitoring</td><td>Track performance in production</td><td>Drift detection configured; alerting active; retraining trigger defined</td></tr>
+    </table>
+
+    <h3>4.2 Model Versioning and Registry</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Registry</td><td>All models registered in central registry before deployment</td><td>Single source of truth for production models</td></tr>
+      <tr><td>Versioning</td><td>Semantic versioning: major.minor.patch</td><td>Communicates scope of change to consumers</td></tr>
+      <tr><td>Artifacts</td><td>Store weights, config, preprocessing pipeline, and dependencies together</td><td>Ensures reproducibility; prevents version mismatch</td></tr>
+      <tr><td>Lineage</td><td>Each version links to data version, code commit, and experiment run</td><td>Full traceability from prediction to training data</td></tr>
+      <tr><td>Retention</td><td>Keep last 3 major versions deployable; archive older</td><td>Enables rapid rollback</td></tr>
+    </table>
+
+    <h3>4.3 Experiment Tracking Requirements</h3>
+    <table>
+      <tr><th>Field</th><th>Required</th><th>Description</th></tr>
+      <tr><td>Experiment name</td><td>Yes</td><td>Human-readable identifier for the experiment group</td></tr>
+      <tr><td>Run ID</td><td>Yes</td><td>Unique identifier for this training run</td></tr>
+      <tr><td>Hyperparameters</td><td>Yes</td><td>All tunable parameters: learning rate, batch size, epochs, etc.</td></tr>
+      <tr><td>Data version</td><td>Yes</td><td>Hash or version tag of the exact dataset used</td></tr>
+      <tr><td>Code commit</td><td>Yes</td><td>Git SHA of the training code at run time</td></tr>
+      <tr><td>Environment</td><td>Yes</td><td>Python version, framework version, GPU type, CUDA version</td></tr>
+      <tr><td>Metrics</td><td>Yes</td><td>All evaluation metrics: accuracy, F1, AUC, loss, latency</td></tr>
+      <tr><td>Artifacts</td><td>Yes</td><td>Model checkpoint, confusion matrix, feature importance plots</td></tr>
+      <tr><td>Notes</td><td>Recommended</td><td>Free-text rationale and observations</td></tr>
+    </table>
+
+    <h3>4.4 Data Lineage Documentation</h3>
+    <div class="callout">
+      <div class="callout-title">Data Lineage Chain</div>
+      Source System &rarr; Ingestion Pipeline &rarr; Raw Store &rarr; Feature Pipeline &rarr; Feature Store &rarr; Training Dataset &rarr; Model
+    </div>
+    <table>
+      <tr><th>Element</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Source catalog</td><td>Register every data source with owner, schema, and refresh cadence</td><td>Prevents shadow data sources; enables impact analysis</td></tr>
+      <tr><td>Transformation log</td><td>Document every transformation with input/output schemas</td><td>Reproducibility; debugging when behavior changes</td></tr>
+      <tr><td>Version control</td><td>Version datasets using content hashing or snapshot tags</td><td>Ensures training reproducibility months later</td></tr>
+      <tr><td>PII handling</td><td>Tag PII columns; apply masking before feature engineering</td><td>Regulatory compliance; reduces breach exposure</td></tr>
+    </table>
+
+    <h3>4.5 Feature Store Governance</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Registration</td><td>All reusable features registered with schema and description</td><td>Prevents duplication; enables discovery</td></tr>
+      <tr><td>Ownership</td><td>Every feature has an owning team</td><td>Clear accountability for data quality</td></tr>
+      <tr><td>SLA</td><td>Define freshness SLA (real-time, hourly, daily)</td><td>Consumers know expected staleness</td></tr>
+      <tr><td>Testing</td><td>Data quality tests: null rates, range checks, distribution drift</td><td>Catches issues before they affect models</td></tr>
+      <tr><td>Deprecation</td><td>30-day notice before removal; consumers notified</td><td>Prevents surprise breakage</td></tr>
+    </table>
+
+    <h3>4.6 Model Performance Monitoring and Drift Detection</h3>
+    <table>
+      <tr><th>Monitor Type</th><th>What to Track</th><th>Alert Threshold</th></tr>
+      <tr><td>Prediction drift</td><td>Distribution of model outputs over time</td><td>PSI &gt; 0.2 triggers investigation; PSI &gt; 0.5 triggers retraining</td></tr>
+      <tr><td>Feature drift</td><td>Distribution shift in input features vs. training data</td><td>KS statistic &gt; 0.1 on any critical feature</td></tr>
+      <tr><td>Performance metrics</td><td>Accuracy, precision, recall, F1 on labeled samples</td><td>Metric drops &gt; 5% from baseline</td></tr>
+      <tr><td>Latency</td><td>P50, P95, P99 inference latency</td><td>P99 exceeds SLA by &gt; 20%</td></tr>
+      <tr><td>Error rate</td><td>Prediction failures, timeouts, malformed inputs</td><td>Error rate &gt; 1% triggers alert</td></tr>
+      <tr><td>Data quality</td><td>Null rates, schema violations, outlier frequency</td><td>Any schema violation; null rate increase &gt; 10%</td></tr>
+    </table>
+
+    <h3>4.7 A/B Testing Framework</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Traffic split</td><td>Start with 5-10% to challenger; increase incrementally</td><td>Limits blast radius of regressions</td></tr>
+      <tr><td>Duration</td><td>Minimum 7 days or until statistical significance</td><td>Accounts for weekly patterns</td></tr>
+      <tr><td>Metrics</td><td>Define primary and guardrail metrics before experiment</td><td>Prevents post-hoc metric shopping</td></tr>
+      <tr><td>Segmentation</td><td>Analyze across key segments (geography, user type, device)</td><td>Catches regressions hidden by aggregate</td></tr>
+      <tr><td>Documentation</td><td>Log hypothesis, design, results, and decision</td><td>Builds institutional knowledge</td></tr>
+    </table>
+
+    <h3>4.8 Bias Detection and Fairness Metrics</h3>
+    <table>
+      <tr><th>Metric</th><th>Definition</th><th>Threshold</th></tr>
+      <tr><td>Demographic parity</td><td>Positive prediction rate similar across protected groups</td><td>Ratio &gt; 0.8 (four-fifths rule)</td></tr>
+      <tr><td>Equal opportunity</td><td>True positive rate similar across groups</td><td>Difference &lt; 5 percentage points</td></tr>
+      <tr><td>Predictive parity</td><td>Precision similar across groups</td><td>Difference &lt; 5 percentage points</td></tr>
+      <tr><td>Calibration</td><td>Predicted probabilities match observed outcomes</td><td>Deviation &lt; 0.1</td></tr>
+      <tr><td>Disparate impact</td><td>Selection rate ratio across protected classes</td><td>Ratio &gt; 0.8; document if below</td></tr>
+    </table>
+
+    <h3>4.9 Model Documentation (Model Cards)</h3>
+    <table>
+      <tr><th>Section</th><th>Contents</th><th>Required</th></tr>
+      <tr><td>Model overview</td><td>Name, version, owner, purpose, intended use cases</td><td>Yes</td></tr>
+      <tr><td>Training data</td><td>Dataset description, size, date range, known biases</td><td>Yes</td></tr>
+      <tr><td>Architecture</td><td>Model type, framework, key hyperparameters</td><td>Yes</td></tr>
+      <tr><td>Performance</td><td>Metrics on test set; breakdown by segment</td><td>Yes</td></tr>
+      <tr><td>Fairness evaluation</td><td>Bias metrics across protected groups</td><td>Yes</td></tr>
+      <tr><td>Limitations</td><td>Known failure modes, out-of-scope use cases</td><td>Yes</td></tr>
+      <tr><td>Ethical considerations</td><td>Potential harms, mitigation steps</td><td>Yes</td></tr>
+      <tr><td>Deployment info</td><td>Serving infrastructure, latency, scaling config</td><td>Yes</td></tr>
+      <tr><td>Monitoring plan</td><td>Drift thresholds, alerting, retraining schedule</td><td>Yes</td></tr>
+      <tr><td>Change log</td><td>Version history with rationale</td><td>Yes</td></tr>
+    </table>
+
+    <h3>4.10 AI-Generated Code Governance</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Attribution</td><td>Mark AI-generated code with tool comment</td><td>Auditability; calibrated review scrutiny</td></tr>
+      <tr><td>Review rigor</td><td>Same 4-Lens PR review as human code</td><td>AI code can contain subtle bugs and security issues</td></tr>
+      <tr><td>Testing</td><td>Equal or higher test coverage than manual code</td><td>AI produces plausible but untested edge cases</td></tr>
+      <tr><td>License compliance</td><td>Verify no copyrighted or GPL snippets</td><td>Legal risk mitigation</td></tr>
+      <tr><td>Security scan</td><td>SAST and dependency scanning before merge</td><td>AI may introduce vulnerable patterns</td></tr>
+    </table>
+
+    <h3>4.11 Prompt Engineering Standards for LLM Integration</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Version control</td><td>Store prompts in version-controlled files</td><td>Enables review, rollback, experiment tracking</td></tr>
+      <tr><td>Template structure</td><td>Use system/user/assistant roles clearly separated</td><td>Improves consistency and debuggability</td></tr>
+      <tr><td>Guard rails</td><td>Input validation and output filtering on all LLM endpoints</td><td>Prevents prompt injection and toxic output</td></tr>
+      <tr><td>Testing</td><td>Regression test suite of prompt/response pairs</td><td>Catches regressions on prompt or model changes</td></tr>
+      <tr><td>Cost tracking</td><td>Log token usage per request; budget alerts per project</td><td>Prevents unexpected cost spikes</td></tr>
+      <tr><td>Fallback</td><td>Define behavior when LLM is unavailable or low-confidence</td><td>Graceful degradation; maintained UX</td></tr>
+      <tr><td>Evaluation</td><td>Automated metrics + human evaluation</td><td>Neither alone is sufficient</td></tr>
+    </table>
+
+    <h3>4.12 Cost Management for AI Services</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Budget allocation</td><td>Defined monthly compute and API budget per project</td><td>Prevents uncontrolled spending</td></tr>
+      <tr><td>Token tracking</td><td>Log input/output tokens per call; aggregate by project</td><td>Cost attribution and optimization</td></tr>
+      <tr><td>Model selection</td><td>Use smallest model meeting quality requirements</td><td>Right-sizing reduces spend significantly</td></tr>
+      <tr><td>Caching</td><td>Cache deterministic responses; semantic caching for similar queries</td><td>Can cut costs by 30-60%</td></tr>
+      <tr><td>GPU utilization</td><td>&gt; 70% utilization; spot instances for non-critical runs</td><td>Idle GPU time is wasted budget</td></tr>
+      <tr><td>Alerting</td><td>Alerts at 50%, 80%, and 100% of monthly budget</td><td>Early warning prevents overruns</td></tr>
+    </table>
+
+    <h2>5. Good and Bad Examples</h2>
+    <table>
+      <tr><th>Pattern</th><th style="color:#065f46;background:#d1fae5">Good</th><th style="color:#991b1b;background:#fee2e2">Bad</th><th>Why</th></tr>
+      <tr><td>Experiment tracking</td><td>Every run logged to MLflow with params, metrics, data hash</td><td>Training in Jupyter; results pasted into Slack</td><td>Reproducibility requires structured tracking</td></tr>
+      <tr><td>Data versioning</td><td>Dataset tagged v2.3 in DVC; linked to experiment</td><td>Overwrite training.csv each time</td><td>Cannot reproduce past results without versioning</td></tr>
+      <tr><td>Model deployment</td><td>Containerized endpoint with health checks</td><td>Pickle file SCP'd to production</td><td>No dependency isolation, monitoring, or rollback</td></tr>
+      <tr><td>Prompt engineering</td><td>Prompts in prompts/summarize_v3.yaml with test suite</td><td>Hardcoded Python string; changed in prod</td><td>No review, rollback, or testing</td></tr>
+      <tr><td>Bias evaluation</td><td>Fairness metrics across 5 groups; documented in model card</td><td>No testing; "treats everyone equally"</td><td>Untested claims are assumptions</td></tr>
+      <tr><td>Cost management</td><td>GPT-4 for complex, GPT-3.5 for simple; cached repeats</td><td>GPT-4 for everything including boilerplate</td><td>Right-sizing reduces cost 5-10x</td></tr>
+    </table>
+
+    <h2>6. Quick Reference</h2>
+    <table>
+      <tr><th>Area</th><th>Standard</th><th>Key Rule</th></tr>
+      <tr><td>Pipeline</td><td>6 stages: ingest, feature, train, evaluate, deploy, monitor</td><td>Every stage has gate criteria</td></tr>
+      <tr><td>Model registry</td><td>Semantic versioning; central registry mandatory</td><td>Link to data, code, experiment</td></tr>
+      <tr><td>Experiments</td><td>Log every run with params, metrics, data version, SHA</td><td>No untracked experiments to production</td></tr>
+      <tr><td>Data lineage</td><td>Source-to-model chain documented; PII tagged</td><td>Version datasets; no shadow sources</td></tr>
+      <tr><td>Feature store</td><td>Register, own, test, SLA every feature</td><td>30-day deprecation notice</td></tr>
+      <tr><td>Monitoring</td><td>Drift, performance, latency, error rate</td><td>PSI &gt; 0.2 triggers investigation</td></tr>
+      <tr><td>A/B testing</td><td>5-10% start; 7-day min; pre-defined metrics</td><td>Analyze across segments</td></tr>
+      <tr><td>Fairness</td><td>Demographic parity, equal opportunity, calibration</td><td>Four-fifths rule minimum</td></tr>
+      <tr><td>Model cards</td><td>10 required sections incl. limitations, ethics</td><td>Every production model needs one</td></tr>
+      <tr><td>AI code</td><td>Attribute, review, test, scan</td><td>Same standards as human code</td></tr>
+      <tr><td>LLM prompts</td><td>Versioned, guarded, tested, cost-tracked</td><td>Define fallback behavior</td></tr>
+      <tr><td>Cost</td><td>Budget per project; token tracking; right-size</td><td>Alert at 50%, 80%, 100%</td></tr>
+    </table>
+
+    <h2>7. Enforcement</h2>
+    <table>
+      <tr><th>Mechanism</th><th>What It Checks</th><th>When</th></tr>
+      <tr><td>Model Registry Gate</td><td>Registration, versioning, model card completeness</td><td>Before deployment</td></tr>
+      <tr><td>Experiment Audit</td><td>Tracking completeness; data version linkage</td><td>CI on model training PRs</td></tr>
+      <tr><td>Fairness Gate</td><td>Bias metrics documented; thresholds met</td><td>Before production approval</td></tr>
+      <tr><td>PR Review SOP</td><td>AI code attribution, prompt versioning, test coverage</td><td>Every ML/prompt PR</td></tr>
+      <tr><td>Cost Review</td><td>Monthly spend within budget; token trends</td><td>Monthly; alerts at thresholds</td></tr>
+      <tr><td>Data Lineage Audit</td><td>Source-to-model chain; PII handling verified</td><td>Quarterly; on new data sources</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Enforcement Note</div>
+      Non-compliance blocks model deployment via the model registry gate. Deviations require a formal deviation request (B02-deviation-workflow).
+    </div>
+
+  </div>
+  <footer>B01-AIML-STD &middot; AI/ML Lifecycle Standards &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

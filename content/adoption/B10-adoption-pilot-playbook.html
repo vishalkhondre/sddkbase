@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pilot Selection &amp; Rollout Playbook — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.85rem; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.35rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B10-ADO-PIL &middot; Module 10: Scaling &amp; Adoption
+    </div>
+    <h1>Pilot Selection &amp; Rollout Playbook</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Playbook &middot; Phase 4 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Engineering Manager, Product Owner
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Purpose</h2>
+    <p>This playbook provides a structured approach to selecting pilot teams, planning rollout waves, and scaling SDD adoption across the organization. It transforms ad-hoc adoption into a repeatable, measurable process that builds momentum through early wins.</p>
+
+    <h2>2. Pilot Selection Criteria</h2>
+    <table>
+      <tr><th>Criterion</th><th>Weight</th><th>What to Look For</th></tr>
+      <tr><td>Team Readiness</td><td>30%</td><td>Willingness to change, engineering maturity, leadership buy-in</td></tr>
+      <tr><td>Project Suitability</td><td>25%</td><td>Greenfield or well-scoped feature; not a crisis project</td></tr>
+      <tr><td>Visibility</td><td>20%</td><td>Results will be seen by other teams; creates pull effect</td></tr>
+      <tr><td>Risk Profile</td><td>15%</td><td>Low blast radius if adoption stumbles; recoverable timeline</td></tr>
+      <tr><td>Measurement Opportunity</td><td>10%</td><td>Clear before/after metrics available (velocity, defect rate)</td></tr>
+    </table>
+
+    <h2>3. Rollout Phases</h2>
+    <h3>Phase A — Seed (Weeks 1–4)</h3>
+    <p>Select 1–2 pilot teams. Provide hands-on coaching, embedded support, and daily check-ins. Goal: validate the process works and collect baseline metrics.</p>
+
+    <h3>Phase B — Expand (Weeks 5–12)</h3>
+    <p>Expand to 3–5 teams. Pilot teams become mentors. Establish a Community of Practice. Refine templates and SOPs based on pilot feedback.</p>
+
+    <h3>Phase C — Scale (Weeks 13–24)</h3>
+    <p>Roll out to all remaining teams. Transition from coaching to self-service. Embed SDD into onboarding, hiring, and performance frameworks.</p>
+
+    <h3>Phase D — Sustain (Ongoing)</h3>
+    <p>Continuous improvement via KPI dashboards, retrospectives, and constitution updates. CoP drives innovation and pattern sharing.</p>
+
+    <h2>4. Rollout Readiness Checklist</h2>
+    <table>
+      <tr><th>Item</th><th>Owner</th><th>Status</th></tr>
+      <tr><td>Constitution documents finalized (L1, L2, L3)</td><td>Architect</td><td>[ ]</td></tr>
+      <tr><td>Spec templates available in repo</td><td>Tech Lead</td><td>[ ]</td></tr>
+      <tr><td>CI enforcement gates configured</td><td>DevOps</td><td>[ ]</td></tr>
+      <tr><td>Training materials ready</td><td>Engineering Manager</td><td>[ ]</td></tr>
+      <tr><td>Pilot team identified and briefed</td><td>Product Owner</td><td>[ ]</td></tr>
+      <tr><td>Success metrics defined</td><td>Engineering Manager</td><td>[ ]</td></tr>
+      <tr><td>Escalation path documented</td><td>Scrum Master</td><td>[ ]</td></tr>
+    </table>
+
+    <h2>5. Success Metrics by Phase</h2>
+    <table>
+      <tr><th>Phase</th><th>Metric</th><th>Target</th></tr>
+      <tr><td>Seed</td><td>Spec completion rate</td><td>&gt;80% of stories have specs</td></tr>
+      <tr><td>Seed</td><td>Team satisfaction</td><td>&gt;3.5/5 on process survey</td></tr>
+      <tr><td>Expand</td><td>Defect escape rate</td><td>&gt;20% reduction vs. baseline</td></tr>
+      <tr><td>Expand</td><td>PR review cycle time</td><td>&lt;24 hours average</td></tr>
+      <tr><td>Scale</td><td>Organization coverage</td><td>&gt;80% of teams on SDD</td></tr>
+      <tr><td>Sustain</td><td>Maturity score</td><td>Level 3+ on maturity model</td></tr>
+    </table>
+
+    <h2>6. Risk Mitigation</h2>
+    <div class="callout">
+      <div class="callout-title">Key Risk</div>
+      The biggest risk is not technical — it is cultural resistance. Mitigate by leading with outcomes (fewer defects, faster reviews), not process mandates.
+    </div>
+    <table>
+      <tr><th>Risk</th><th>Mitigation</th></tr>
+      <tr><td>Pilot team lacks time</td><td>Reduce sprint commitment by 20% during seed phase</td></tr>
+      <tr><td>Leadership loses patience</td><td>Share weekly wins; set realistic 90-day expectations</td></tr>
+      <tr><td>Templates feel bureaucratic</td><td>Start with lightweight templates; iterate based on feedback</td></tr>
+      <tr><td>Metrics not improving</td><td>Check adoption fidelity before blaming the process</td></tr>
+    </table>
+
+    <h2>7. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Purpose</th></tr>
+      <tr><td>B10-adoption-cop-charter</td><td>Community of Practice structure and operating model</td></tr>
+      <tr><td>B10-adoption-maturity-model</td><td>Maturity assessment levels and scoring</td></tr>
+      <tr><td>B11-risk-register</td><td>Comprehensive risk register and mitigation strategies</td></tr>
+    </table>
+
+  </div>
+  <footer>B10-ADO-PIL &middot; Pilot Selection &amp; Rollout Playbook &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

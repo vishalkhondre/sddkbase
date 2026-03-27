@@ -1,0 +1,23 @@
+{
+  "title": "Test Strategy Playbook",
+  "slug": "B04-test-strategy-playbook",
+  "description": "Strategic playbook for test automation covering the test pyramid, test types (unit, integration, E2E, contract), AI-generated code testing considerations, coverage targets, tool selection, and CI integration.",
+  "category": "playbook",
+  "roles": ["qa", "developer", "architect"],
+  "branch": 4,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/testing/B04-test-strategy-playbook.docx",
+  "html_file": "content/testing/B04-test-strategy-playbook.html",
+  "status": "published",
+  "tags": ["testing", "strategy", "test-pyramid", "coverage", "automation", "playbook"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": [
+    "B04-functional-testing",
+    "B04-security-testing",
+    "B04-performance-testing"
+  ],
+  "source": "engineering-platform"
+}

@@ -1,0 +1,19 @@
+{
+  "title": "CI/CD Enforcement Gates Guide",
+  "slug": "B05-ci-enforcement-gates",
+  "description": "Comprehensive guide to CI/CD enforcement gates that automate quality, security, and compliance validation across all pipeline stages. Covers gate categories from linting to constitution compliance, pipeline stage configuration, deviation workflows, and SDD integration.",
+  "category": "knowledge-base",
+  "roles": ["developer", "architect", "release-manager"],
+  "branch": 5,
+  "phase": 1,
+  "format": "docx",
+  "file": "content/standards/B05-ci-enforcement-gates.docx",
+  "html_file": "content/standards/B05-ci-enforcement-gates.html",
+  "status": "published",
+  "tags": ["ci-cd", "enforcement", "gates", "pipeline", "automation", "compliance", "quality"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B01-devops-standards", "B02-deviation-workflow", "B01-security-standards"],
+  "source": "engineering-platform"
+}

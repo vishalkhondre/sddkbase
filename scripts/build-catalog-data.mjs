@@ -1,6 +1,6 @@
 /**
  * Emit public/_data/catalog.json for client-side Explore (search + hydration).
- * Only includes metadata files matching catalog item pattern B##-*.json
+ * Includes metadata files matching B##-*.json and B-UX-##-*.json
  */
 import fs from 'fs';
 import path from 'path';
@@ -12,7 +12,7 @@ const metaDir = path.join(root, 'content', 'metadata');
 const outDir = path.join(root, 'public', '_data');
 const outFile = path.join(outDir, 'catalog.json');
 
-const ITEM_PATTERN = /^B\d{2}-.+\.json$/i;
+const ITEM_PATTERN = /^B(?:\d{2}-.+|-UX-\d{2}-.+)\.json$/i;
 
 function main() {
   if (!fs.existsSync(metaDir)) {

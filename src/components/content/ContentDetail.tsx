@@ -19,6 +19,17 @@ function roleLabel(bundle: CatalogBundle, slug: string): string {
   return bundle.roles.find((r) => r.slug === slug)?.name ?? slug;
 }
 
+/** ISO-style YYYY-MM-DD (matches typical metadata + Claude HTML). */
+function formatCatalogDate(isoDate: string): string {
+  const d = new Date(isoDate);
+  if (Number.isNaN(d.getTime())) return isoDate;
+  return d.toLocaleDateString('en-CA', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  });
+}
+
 interface Props {
   item: ContentItemRecord;
   bundle: CatalogBundle;
@@ -75,10 +86,10 @@ export function ContentDetail({ item, bundle, related, learningPathNav }: Props)
           <div className="flex flex-wrap gap-2 text-sm text-muted-foreground mb-4">
             <span className="px-2 py-0.5 rounded bg-muted">{categoryLabel(bundle, item.category)}</span>
             <span>Phase {item.phase}</span>
-            <span>Branch {item.branch}</span>
+            <span>Module {item.branch}</span>
             <span className="uppercase">{item.format}</span>
             {item.date_published && (
-              <span>{new Date(item.date_published).toLocaleDateString()}</span>
+              <span>{formatCatalogDate(item.date_published)}</span>
             )}
             <span
               className={
@@ -90,6 +101,24 @@ export function ContentDetail({ item, bundle, related, learningPathNav }: Props)
               {item.status === 'published' ? 'Published' : 'Coming soon'}
             </span>
           </div>
+          {showInlinePlusArtifactDownload && (
+            <div className="flex flex-wrap items-center gap-3 mb-4">
+              {fileOk ? (
+                <DownloadButton
+                  href={publicPath}
+                  fileName={fileName}
+                  label={secondaryArtifactLabel}
+                  variant="primary"
+                />
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  {item.format === 'docx'
+                    ? 'DOCX file is not yet available for download.'
+                    : 'Artifact file is not yet available for download.'}
+                </p>
+              )}
+            </div>
+          )}
           <p className="text-foreground mb-6">{item.description}</p>
           <div className="flex flex-wrap gap-2 mb-6">
             {item.roles.map((r) => (
@@ -129,25 +158,6 @@ export function ContentDetail({ item, bundle, related, learningPathNav }: Props)
             }
             dangerouslySetInnerHTML={{ __html: htmlFragment! }}
           />
-        )}
-
-        {showInlinePlusArtifactDownload && (
-          <div className="flex flex-wrap gap-3 items-center mb-8 pt-6 border-t border-border">
-            {fileOk ? (
-              <DownloadButton
-                href={publicPath}
-                fileName={fileName}
-                label={secondaryArtifactLabel}
-                variant="secondary"
-              />
-            ) : (
-              <p className="text-sm text-muted-foreground">
-                {item.format === 'docx'
-                  ? 'DOCX file is not yet available.'
-                  : 'Artifact file is not yet available.'}
-              </p>
-            )}
-          </div>
         )}
 
         {/* 2) Standalone full HTML page — iframe + View Full Screen */}

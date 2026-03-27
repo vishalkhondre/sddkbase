@@ -1,3 +1,7 @@
+'use client';
+
+import { AutoHeightIframe } from '@/components/content/AutoHeightIframe';
+
 interface Props {
   src: string;
   title: string;
@@ -7,11 +11,11 @@ interface Props {
 export function HtmlEmbed({ src, title }: Props) {
   return (
     <div className="space-y-3 mb-8">
-      <iframe
+      <AutoHeightIframe
         title={title}
         src={src}
         className="w-full min-h-[600px] border-0 bg-background"
-        sandbox="allow-scripts allow-same-origin"
+        sandbox="allow-scripts allow-same-origin allow-top-navigation-by-user-activation"
       />
       <a
         href={src}

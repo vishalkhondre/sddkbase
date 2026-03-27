@@ -1,81 +1,1098 @@
 [
-  { "id": "api", "label": "API" },
-  { "id": "rest", "label": "REST" },
-  { "id": "standards", "label": "Standards" },
-  { "id": "cursor", "label": "Cursor" },
-  { "id": "copilot", "label": "Copilot" },
-  { "id": "ai-tools", "label": "AI tools" },
-  { "id": "training", "label": "Training" },
-  { "id": "demo", "label": "Demo" },
-  { "id": "sdd", "label": "SDD" },
-  { "id": "speckit", "label": "SpecKit" },
-  { "id": "overview", "label": "Overview" },
-  { "id": "getting-started", "label": "Getting started" },
-  { "id": "methodology", "label": "Methodology" },
-  { "id": "workflow", "label": "Workflow" },
-  { "id": "interactive", "label": "Interactive" },
-  { "id": "intent-to-code", "label": "Intent to code" },
-  { "id": "commands", "label": "Commands" },
-  { "id": "reference", "label": "Reference" },
-  { "id": "quick-ref", "label": "Quick reference" },
-  { "id": "cheat-sheet", "label": "Cheat sheet" },
-  { "id": "diagram", "label": "Diagram" },
-  { "id": "visual", "label": "Visual" },
-  { "id": "guide", "label": "Guide" },
-  { "id": "step-by-step", "label": "Step by step" },
-  { "id": "how-to", "label": "How to" },
-  { "id": "claude-code", "label": "Claude Code" },
-  { "id": "github-copilot", "label": "GitHub Copilot" },
-  { "id": "constitution", "label": "Constitution" },
-  { "id": "sop", "label": "SOP" },
-  { "id": "prd", "label": "PRD" },
-  { "id": "agile", "label": "Agile" },
-  { "id": "qa", "label": "QA" },
-  { "id": "ba", "label": "BA" },
-  { "id": "release", "label": "Release" },
-  { "id": "devops", "label": "DevOps" },
-  { "id": "architecture", "label": "Architecture" },
-  { "id": "prompting", "label": "Prompting" },
-  { "id": "templates", "label": "Templates" },
-  { "id": "best-practices", "label": "Best practices" },
-  { "id": "spec", "label": "Spec" },
-  { "id": "anatomy", "label": "Anatomy" },
-  { "id": "requirements", "label": "Requirements" },
-  { "id": "quality", "label": "Quality" },
-  { "id": "gates", "label": "Gates" },
-  { "id": "checklist", "label": "Checklist" },
-  { "id": "validation", "label": "Validation" },
-  { "id": "blog", "label": "Blog" },
-  { "id": "why", "label": "Why" },
-  { "id": "thought-leadership", "label": "Thought leadership" },
-  { "id": "ai", "label": "AI" },
-  { "id": "context", "label": "Context" },
-  { "id": "strategy", "label": "Strategy" },
-  { "id": "journey", "label": "Journey" },
-  { "id": "slides", "label": "Slides" },
-  { "id": "sdlc", "label": "SDLC" },
-  { "id": "phase-1", "label": "Phase 1" },
-  { "id": "phase-2", "label": "Phase 2" },
-  { "id": "phase-3", "label": "Phase 3" },
-  { "id": "phase-4", "label": "Phase 4" },
-  { "id": "phase-5", "label": "Phase 5" },
-  { "id": "process-map", "label": "Process map" },
-  { "id": "specify", "label": "Specify" },
-  { "id": "clarify", "label": "Clarify" },
-  { "id": "design", "label": "Design" },
-  { "id": "plan", "label": "Plan" },
-  { "id": "tasks", "label": "Tasks" },
-  { "id": "analyze", "label": "Analyze" },
-  { "id": "code", "label": "Code" },
-  { "id": "implement", "label": "Implement" },
-  { "id": "code-review", "label": "Code review" },
-  { "id": "pr", "label": "PR" },
-  { "id": "test", "label": "Test" },
-  { "id": "functional", "label": "Functional" },
-  { "id": "regression", "label": "Regression" },
-  { "id": "performance", "label": "Performance" },
-  { "id": "support", "label": "Support" },
-  { "id": "deployment", "label": "Deployment" },
-  { "id": "hotfix", "label": "Hotfix" },
-  { "id": "monitoring", "label": "Monitoring" }
+  {
+    "id": "accessibility",
+    "label": "Accessibility"
+  },
+  {
+    "id": "adoption",
+    "label": "Adoption"
+  },
+  {
+    "id": "agile",
+    "label": "Agile"
+  },
+  {
+    "id": "ai",
+    "label": "AI"
+  },
+  {
+    "id": "ai-assistant",
+    "label": "Ai Assistant"
+  },
+  {
+    "id": "ai-assisted",
+    "label": "AI-assisted"
+  },
+  {
+    "id": "ai-code",
+    "label": "Ai Code"
+  },
+  {
+    "id": "ai-risks",
+    "label": "Ai Risks"
+  },
+  {
+    "id": "ai-tools",
+    "label": "AI tools"
+  },
+  {
+    "id": "alerting",
+    "label": "Alerting"
+  },
+  {
+    "id": "analyze",
+    "label": "Analyze"
+  },
+  {
+    "id": "anatomy",
+    "label": "Anatomy"
+  },
+  {
+    "id": "anti-patterns",
+    "label": "Anti Patterns"
+  },
+  {
+    "id": "api",
+    "label": "API"
+  },
+  {
+    "id": "architect",
+    "label": "Architect"
+  },
+  {
+    "id": "architecture",
+    "label": "Architecture"
+  },
+  {
+    "id": "artifacts",
+    "label": "Artifacts"
+  },
+  {
+    "id": "assessment",
+    "label": "Assessment"
+  },
+  {
+    "id": "auth",
+    "label": "Auth"
+  },
+  {
+    "id": "authentication",
+    "label": "Authentication"
+  },
+  {
+    "id": "authorization",
+    "label": "Authorization"
+  },
+  {
+    "id": "automation",
+    "label": "Automation"
+  },
+  {
+    "id": "ba",
+    "label": "BA"
+  },
+  {
+    "id": "bdd",
+    "label": "Bdd"
+  },
+  {
+    "id": "benchmarking",
+    "label": "Benchmarking"
+  },
+  {
+    "id": "best-practices",
+    "label": "Best practices"
+  },
+  {
+    "id": "blog",
+    "label": "Blog"
+  },
+  {
+    "id": "bootstrap",
+    "label": "Bootstrap"
+  },
+  {
+    "id": "branching",
+    "label": "Branching"
+  },
+  {
+    "id": "buddy",
+    "label": "Buddy"
+  },
+  {
+    "id": "budget",
+    "label": "Budget"
+  },
+  {
+    "id": "bugfix",
+    "label": "Bugfix"
+  },
+  {
+    "id": "business-analyst",
+    "label": "Business Analyst"
+  },
+  {
+    "id": "caching",
+    "label": "Caching"
+  },
+  {
+    "id": "career",
+    "label": "Career"
+  },
+  {
+    "id": "ceremonies",
+    "label": "Ceremonies"
+  },
+  {
+    "id": "change-management",
+    "label": "Change Management"
+  },
+  {
+    "id": "cheat-sheet",
+    "label": "Cheat sheet"
+  },
+  {
+    "id": "checklist",
+    "label": "Checklist"
+  },
+  {
+    "id": "ci-cd",
+    "label": "Ci Cd"
+  },
+  {
+    "id": "ci-pipeline",
+    "label": "Ci Pipeline"
+  },
+  {
+    "id": "circuit-breaker",
+    "label": "Circuit Breaker"
+  },
+  {
+    "id": "clarify",
+    "label": "Clarify"
+  },
+  {
+    "id": "claude-code",
+    "label": "Claude Code"
+  },
+  {
+    "id": "cli",
+    "label": "Cli"
+  },
+  {
+    "id": "code",
+    "label": "Code"
+  },
+  {
+    "id": "code-review",
+    "label": "Code review"
+  },
+  {
+    "id": "coding",
+    "label": "Coding"
+  },
+  {
+    "id": "commands",
+    "label": "Commands"
+  },
+  {
+    "id": "communications",
+    "label": "Communications"
+  },
+  {
+    "id": "community-of-practice",
+    "label": "Community Of Practice"
+  },
+  {
+    "id": "compliance",
+    "label": "Compliance"
+  },
+  {
+    "id": "components",
+    "label": "Components"
+  },
+  {
+    "id": "config",
+    "label": "Config"
+  },
+  {
+    "id": "constitution",
+    "label": "Constitution"
+  },
+  {
+    "id": "context",
+    "label": "Context"
+  },
+  {
+    "id": "continuous-improvement",
+    "label": "Continuous Improvement"
+  },
+  {
+    "id": "contract",
+    "label": "Contract"
+  },
+  {
+    "id": "cop",
+    "label": "Cop"
+  },
+  {
+    "id": "copilot",
+    "label": "Copilot"
+  },
+  {
+    "id": "cost",
+    "label": "Cost"
+  },
+  {
+    "id": "coverage",
+    "label": "Coverage"
+  },
+  {
+    "id": "culture",
+    "label": "Culture"
+  },
+  {
+    "id": "cursor",
+    "label": "Cursor"
+  },
+  {
+    "id": "dashboard",
+    "label": "Dashboard"
+  },
+  {
+    "id": "dast",
+    "label": "Dast"
+  },
+  {
+    "id": "data",
+    "label": "Data"
+  },
+  {
+    "id": "database",
+    "label": "Database"
+  },
+  {
+    "id": "definition-of-ready",
+    "label": "Definition Of Ready"
+  },
+  {
+    "id": "demo",
+    "label": "Demo"
+  },
+  {
+    "id": "deployment",
+    "label": "Deployment"
+  },
+  {
+    "id": "design",
+    "label": "Design"
+  },
+  {
+    "id": "design-briefs",
+    "label": "Design briefs"
+  },
+  {
+    "id": "design-system",
+    "label": "Design system"
+  },
+  {
+    "id": "developer",
+    "label": "Developer"
+  },
+  {
+    "id": "deviation",
+    "label": "Deviation"
+  },
+  {
+    "id": "devops",
+    "label": "DevOps"
+  },
+  {
+    "id": "diagram",
+    "label": "Diagram"
+  },
+  {
+    "id": "discovery",
+    "label": "Discovery"
+  },
+  {
+    "id": "docker",
+    "label": "Docker"
+  },
+  {
+    "id": "dod",
+    "label": "Dod"
+  },
+  {
+    "id": "domain",
+    "label": "Domain"
+  },
+  {
+    "id": "dor",
+    "label": "Dor"
+  },
+  {
+    "id": "encryption",
+    "label": "Encryption"
+  },
+  {
+    "id": "endpoint",
+    "label": "Endpoint"
+  },
+  {
+    "id": "enforcement",
+    "label": "Enforcement"
+  },
+  {
+    "id": "enterprise",
+    "label": "Enterprise"
+  },
+  {
+    "id": "environment",
+    "label": "Environment"
+  },
+  {
+    "id": "error-boundary",
+    "label": "Error Boundary"
+  },
+  {
+    "id": "error-codes",
+    "label": "Error Codes"
+  },
+  {
+    "id": "error-handling",
+    "label": "Error Handling"
+  },
+  {
+    "id": "escalation",
+    "label": "Escalation"
+  },
+  {
+    "id": "estimation",
+    "label": "Estimation"
+  },
+  {
+    "id": "facilitation",
+    "label": "Facilitation"
+  },
+  {
+    "id": "fallback",
+    "label": "Fallback"
+  },
+  {
+    "id": "fault-tolerance",
+    "label": "Fault Tolerance"
+  },
+  {
+    "id": "feature",
+    "label": "Feature"
+  },
+  {
+    "id": "feature-flags",
+    "label": "Feature Flags"
+  },
+  {
+    "id": "flows",
+    "label": "Flows"
+  },
+  {
+    "id": "folder-structure",
+    "label": "Folder structure"
+  },
+  {
+    "id": "framework",
+    "label": "Framework"
+  },
+  {
+    "id": "functional",
+    "label": "Functional"
+  },
+  {
+    "id": "gallery",
+    "label": "Gallery"
+  },
+  {
+    "id": "gates",
+    "label": "Gates"
+  },
+  {
+    "id": "getting-started",
+    "label": "Getting started"
+  },
+  {
+    "id": "github-copilot",
+    "label": "GitHub Copilot"
+  },
+  {
+    "id": "governance",
+    "label": "Governance"
+  },
+  {
+    "id": "guide",
+    "label": "Guide"
+  },
+  {
+    "id": "handoff",
+    "label": "Handoff"
+  },
+  {
+    "id": "hi-fi",
+    "label": "High fidelity"
+  },
+  {
+    "id": "hotfix",
+    "label": "Hotfix"
+  },
+  {
+    "id": "how-to",
+    "label": "How to"
+  },
+  {
+    "id": "ide",
+    "label": "Ide"
+  },
+  {
+    "id": "implement",
+    "label": "Implement"
+  },
+  {
+    "id": "incident",
+    "label": "Incident"
+  },
+  {
+    "id": "information-architecture",
+    "label": "Information architecture"
+  },
+  {
+    "id": "infrastructure",
+    "label": "Infrastructure"
+  },
+  {
+    "id": "integration-test",
+    "label": "Integration Test"
+  },
+  {
+    "id": "intent-to-code",
+    "label": "Intent to code"
+  },
+  {
+    "id": "interactive",
+    "label": "Interactive"
+  },
+  {
+    "id": "investment",
+    "label": "Investment"
+  },
+  {
+    "id": "journey",
+    "label": "Journey"
+  },
+  {
+    "id": "journey-maps",
+    "label": "Journey maps"
+  },
+  {
+    "id": "knowledge-sharing",
+    "label": "Knowledge Sharing"
+  },
+  {
+    "id": "kpi",
+    "label": "Kpi"
+  },
+  {
+    "id": "l1",
+    "label": "L1"
+  },
+  {
+    "id": "l2",
+    "label": "L2"
+  },
+  {
+    "id": "l3",
+    "label": "L3"
+  },
+  {
+    "id": "levels",
+    "label": "Levels"
+  },
+  {
+    "id": "llm",
+    "label": "Llm"
+  },
+  {
+    "id": "lo-fi",
+    "label": "Low fidelity"
+  },
+  {
+    "id": "load-testing",
+    "label": "Load Testing"
+  },
+  {
+    "id": "logging",
+    "label": "Logging"
+  },
+  {
+    "id": "machine-learning",
+    "label": "Machine Learning"
+  },
+  {
+    "id": "maturity",
+    "label": "Maturity"
+  },
+  {
+    "id": "measurement",
+    "label": "Measurement"
+  },
+  {
+    "id": "messaging",
+    "label": "Messaging"
+  },
+  {
+    "id": "methodology",
+    "label": "Methodology"
+  },
+  {
+    "id": "metrics",
+    "label": "Metrics"
+  },
+  {
+    "id": "migration",
+    "label": "Migration"
+  },
+  {
+    "id": "milestones",
+    "label": "Milestones"
+  },
+  {
+    "id": "mitigation",
+    "label": "Mitigation"
+  },
+  {
+    "id": "ml",
+    "label": "Ml"
+  },
+  {
+    "id": "mlops",
+    "label": "Mlops"
+  },
+  {
+    "id": "mockups",
+    "label": "Mockups"
+  },
+  {
+    "id": "model",
+    "label": "Model"
+  },
+  {
+    "id": "model-governance",
+    "label": "Model Governance"
+  },
+  {
+    "id": "monitoring",
+    "label": "Monitoring"
+  },
+  {
+    "id": "naming",
+    "label": "Naming"
+  },
+  {
+    "id": "new-hire",
+    "label": "New Hire"
+  },
+  {
+    "id": "observability",
+    "label": "Observability"
+  },
+  {
+    "id": "onboarding",
+    "label": "Onboarding"
+  },
+  {
+    "id": "organization",
+    "label": "Organization"
+  },
+  {
+    "id": "override",
+    "label": "Override"
+  },
+  {
+    "id": "overview",
+    "label": "Overview"
+  },
+  {
+    "id": "owasp",
+    "label": "Owasp"
+  },
+  {
+    "id": "pagination",
+    "label": "Pagination"
+  },
+  {
+    "id": "patterns",
+    "label": "Patterns"
+  },
+  {
+    "id": "penetration",
+    "label": "Penetration"
+  },
+  {
+    "id": "performance",
+    "label": "Performance"
+  },
+  {
+    "id": "personas",
+    "label": "Personas"
+  },
+  {
+    "id": "phase-1",
+    "label": "Phase 1"
+  },
+  {
+    "id": "phase-2",
+    "label": "Phase 2"
+  },
+  {
+    "id": "phase-3",
+    "label": "Phase 3"
+  },
+  {
+    "id": "phase-4",
+    "label": "Phase 4"
+  },
+  {
+    "id": "phase-5",
+    "label": "Phase 5"
+  },
+  {
+    "id": "pilot",
+    "label": "Pilot"
+  },
+  {
+    "id": "pipeline",
+    "label": "Pipeline"
+  },
+  {
+    "id": "plan",
+    "label": "Plan"
+  },
+  {
+    "id": "platform",
+    "label": "Platform"
+  },
+  {
+    "id": "playbook",
+    "label": "Playbook"
+  },
+  {
+    "id": "postmortem",
+    "label": "Postmortem"
+  },
+  {
+    "id": "pr",
+    "label": "PR"
+  },
+  {
+    "id": "prd",
+    "label": "PRD"
+  },
+  {
+    "id": "presentation",
+    "label": "Presentation"
+  },
+  {
+    "id": "principles",
+    "label": "Principles"
+  },
+  {
+    "id": "prioritization",
+    "label": "Prioritization"
+  },
+  {
+    "id": "privacy",
+    "label": "Privacy"
+  },
+  {
+    "id": "process",
+    "label": "Process"
+  },
+  {
+    "id": "process-map",
+    "label": "Process map"
+  },
+  {
+    "id": "product-owner",
+    "label": "Product Owner"
+  },
+  {
+    "id": "profiling",
+    "label": "Profiling"
+  },
+  {
+    "id": "project",
+    "label": "Project"
+  },
+  {
+    "id": "project-setup",
+    "label": "Project Setup"
+  },
+  {
+    "id": "prompting",
+    "label": "Prompting"
+  },
+  {
+    "id": "qa",
+    "label": "QA"
+  },
+  {
+    "id": "quality",
+    "label": "Quality"
+  },
+  {
+    "id": "quality-gates",
+    "label": "Quality Gates"
+  },
+  {
+    "id": "quick-ref",
+    "label": "Quick reference"
+  },
+  {
+    "id": "ramp-up",
+    "label": "Ramp Up"
+  },
+  {
+    "id": "refactor",
+    "label": "Refactor"
+  },
+  {
+    "id": "reference",
+    "label": "Reference"
+  },
+  {
+    "id": "register",
+    "label": "Register"
+  },
+  {
+    "id": "regression",
+    "label": "Regression"
+  },
+  {
+    "id": "release",
+    "label": "Release"
+  },
+  {
+    "id": "reporting",
+    "label": "Reporting"
+  },
+  {
+    "id": "repository",
+    "label": "Repository"
+  },
+  {
+    "id": "requirements",
+    "label": "Requirements"
+  },
+  {
+    "id": "research",
+    "label": "Research"
+  },
+  {
+    "id": "resilience",
+    "label": "Resilience"
+  },
+  {
+    "id": "response",
+    "label": "Response"
+  },
+  {
+    "id": "responsible-ai",
+    "label": "Responsible Ai"
+  },
+  {
+    "id": "responsive",
+    "label": "Responsive"
+  },
+  {
+    "id": "rest",
+    "label": "REST"
+  },
+  {
+    "id": "retro",
+    "label": "Retro"
+  },
+  {
+    "id": "retrospective",
+    "label": "Retrospective"
+  },
+  {
+    "id": "retry",
+    "label": "Retry"
+  },
+  {
+    "id": "reusable",
+    "label": "Reusable"
+  },
+  {
+    "id": "risk",
+    "label": "Risk"
+  },
+  {
+    "id": "roadmap",
+    "label": "Roadmap"
+  },
+  {
+    "id": "roi",
+    "label": "Roi"
+  },
+  {
+    "id": "roles",
+    "label": "Roles"
+  },
+  {
+    "id": "rollback",
+    "label": "Rollback"
+  },
+  {
+    "id": "rollout",
+    "label": "Rollout"
+  },
+  {
+    "id": "root-cause",
+    "label": "Root Cause"
+  },
+  {
+    "id": "sast",
+    "label": "Sast"
+  },
+  {
+    "id": "scaffolding",
+    "label": "Scaffolding"
+  },
+  {
+    "id": "scaling",
+    "label": "Scaling"
+  },
+  {
+    "id": "schema",
+    "label": "Schema"
+  },
+  {
+    "id": "scoring",
+    "label": "Scoring"
+  },
+  {
+    "id": "screen",
+    "label": "Screen"
+  },
+  {
+    "id": "scrum-master",
+    "label": "Scrum Master"
+  },
+  {
+    "id": "sdd",
+    "label": "SDD"
+  },
+  {
+    "id": "sdlc",
+    "label": "SDLC"
+  },
+  {
+    "id": "secrets",
+    "label": "Secrets"
+  },
+  {
+    "id": "security",
+    "label": "Security"
+  },
+  {
+    "id": "setup",
+    "label": "Setup"
+  },
+  {
+    "id": "severity",
+    "label": "Severity"
+  },
+  {
+    "id": "skills",
+    "label": "Skills"
+  },
+  {
+    "id": "slides",
+    "label": "Slides"
+  },
+  {
+    "id": "slo",
+    "label": "Slo"
+  },
+  {
+    "id": "sop",
+    "label": "SOP"
+  },
+  {
+    "id": "spec",
+    "label": "Spec"
+  },
+  {
+    "id": "specification",
+    "label": "Specification"
+  },
+  {
+    "id": "specify",
+    "label": "Specify"
+  },
+  {
+    "id": "speckit",
+    "label": "SpecKit"
+  },
+  {
+    "id": "specs",
+    "label": "Specs"
+  },
+  {
+    "id": "sprint",
+    "label": "Sprint"
+  },
+  {
+    "id": "stakeholder",
+    "label": "Stakeholder"
+  },
+  {
+    "id": "standards",
+    "label": "Standards"
+  },
+  {
+    "id": "standup",
+    "label": "Standup"
+  },
+  {
+    "id": "step-by-step",
+    "label": "Step by step"
+  },
+  {
+    "id": "strategy",
+    "label": "Strategy"
+  },
+  {
+    "id": "support",
+    "label": "Support"
+  },
+  {
+    "id": "tasks",
+    "label": "Tasks"
+  },
+  {
+    "id": "tco",
+    "label": "Tco"
+  },
+  {
+    "id": "tdd",
+    "label": "Tdd"
+  },
+  {
+    "id": "team",
+    "label": "Team"
+  },
+  {
+    "id": "template",
+    "label": "Template"
+  },
+  {
+    "id": "templates",
+    "label": "Templates"
+  },
+  {
+    "id": "test",
+    "label": "Test"
+  },
+  {
+    "id": "test-pyramid",
+    "label": "Test Pyramid"
+  },
+  {
+    "id": "testing",
+    "label": "Testing"
+  },
+  {
+    "id": "thought-leadership",
+    "label": "Thought leadership"
+  },
+  {
+    "id": "tooling",
+    "label": "Tooling"
+  },
+  {
+    "id": "tracing",
+    "label": "Tracing"
+  },
+  {
+    "id": "training",
+    "label": "Training"
+  },
+  {
+    "id": "ui",
+    "label": "Ui"
+  },
+  {
+    "id": "ui-design",
+    "label": "UI design"
+  },
+  {
+    "id": "unit-test",
+    "label": "Unit Test"
+  },
+  {
+    "id": "upskilling",
+    "label": "Upskilling"
+  },
+  {
+    "id": "user-stories",
+    "label": "User Stories"
+  },
+  {
+    "id": "ux",
+    "label": "UX"
+  },
+  {
+    "id": "validation",
+    "label": "Validation"
+  },
+  {
+    "id": "velocity",
+    "label": "Velocity"
+  },
+  {
+    "id": "versioning",
+    "label": "Versioning"
+  },
+  {
+    "id": "visual",
+    "label": "Visual"
+  },
+  {
+    "id": "visualization",
+    "label": "Visualization"
+  },
+  {
+    "id": "vulnerability",
+    "label": "Vulnerability"
+  },
+  {
+    "id": "wcag",
+    "label": "Wcag"
+  },
+  {
+    "id": "web-vitals",
+    "label": "Web Vitals"
+  },
+  {
+    "id": "why",
+    "label": "Why"
+  },
+  {
+    "id": "wireframing",
+    "label": "Wireframing"
+  },
+  {
+    "id": "workflow",
+    "label": "Workflow"
+  }
 ]

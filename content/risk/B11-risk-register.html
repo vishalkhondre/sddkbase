@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Risk Register &amp; Mitigation Playbook — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  .callout-warn { border-left: 4px solid #d97706; background: #fef3c7;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-warn .callout-title { color: #d97706; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.35rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B11-RISK-REG &middot; Module 11: Risk &amp; Mitigation
+    </div>
+    <h1>Risk Register &amp; Mitigation Playbook</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Playbook &middot; Phase 4 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Engineering Manager, Architect, Product Owner
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Purpose</h2>
+    <p>This playbook documents the key risks associated with SDD and AI-accelerated development adoption, providing structured mitigation strategies for each. It serves as a living register that teams review monthly and update as new risks emerge.</p>
+
+    <h2>2. Risk Scoring Framework</h2>
+    <table>
+      <tr><th>Dimension</th><th>1 (Low)</th><th>2 (Medium)</th><th>3 (High)</th><th>4 (Critical)</th></tr>
+      <tr><td>Likelihood</td><td>Unlikely (&lt;10%)</td><td>Possible (10–40%)</td><td>Likely (40–70%)</td><td>Almost certain (&gt;70%)</td></tr>
+      <tr><td>Impact</td><td>Minor inconvenience</td><td>Schedule slip 1–2 weeks</td><td>Significant rework or quality issue</td><td>Project failure or security breach</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Risk Score</div>
+      Risk Score = Likelihood x Impact. Scores of 9+ require immediate mitigation action and executive visibility.
+    </div>
+
+    <h2>3. Risk Register</h2>
+
+    <h3>3.1 AI-Specific Risks</h3>
+    <table>
+      <tr><th>ID</th><th>Risk</th><th>L</th><th>I</th><th>Score</th><th>Mitigation</th></tr>
+      <tr><td>R01</td><td>AI-generated code contains subtle bugs not caught in review</td><td>3</td><td>3</td><td>9</td><td>Mandatory spec-vs-code verification; enhanced test coverage gates</td></tr>
+      <tr><td>R02</td><td>Over-reliance on AI reduces developer critical thinking</td><td>3</td><td>3</td><td>9</td><td>Spec-first workflow requires human design decisions before AI generates code</td></tr>
+      <tr><td>R03</td><td>AI hallucinations in specs create invalid requirements</td><td>2</td><td>3</td><td>6</td><td>Human review gate on all specs; domain expert sign-off required</td></tr>
+      <tr><td>R04</td><td>Sensitive data exposed through AI prompts or logs</td><td>2</td><td>4</td><td>8</td><td>Data classification policy; no PII in prompts; enterprise AI tier with DPA</td></tr>
+      <tr><td>R05</td><td>AI-generated code introduces license violations</td><td>2</td><td>3</td><td>6</td><td>License scanning in CI; approved dependency list; legal review for new libs</td></tr>
+    </table>
+
+    <h3>3.2 Adoption Risks</h3>
+    <table>
+      <tr><th>ID</th><th>Risk</th><th>L</th><th>I</th><th>Score</th><th>Mitigation</th></tr>
+      <tr><td>R06</td><td>Teams resist process change (specs feel like extra work)</td><td>3</td><td>3</td><td>9</td><td>Start with lightweight templates; show velocity gains from pilot data</td></tr>
+      <tr><td>R07</td><td>Leadership withdraws support before ROI materializes</td><td>2</td><td>4</td><td>8</td><td>Set 90-day expectations upfront; weekly win reports; executive sponsor</td></tr>
+      <tr><td>R08</td><td>Inconsistent adoption creates two-speed organization</td><td>3</td><td>2</td><td>6</td><td>Phased rollout with clear timeline; CoP bridges knowledge gaps</td></tr>
+      <tr><td>R09</td><td>Training is insufficient for complex workflows</td><td>2</td><td>2</td><td>4</td><td>Role-specific training paths; hands-on workshops; CoP mentoring</td></tr>
+    </table>
+
+    <h3>3.3 Technical Risks</h3>
+    <table>
+      <tr><th>ID</th><th>Risk</th><th>L</th><th>I</th><th>Score</th><th>Mitigation</th></tr>
+      <tr><td>R10</td><td>CI gates create bottlenecks and slow delivery</td><td>2</td><td>2</td><td>4</td><td>Optimize gate performance; parallel execution; fast-fail design</td></tr>
+      <tr><td>R11</td><td>Spec templates become outdated and diverge from practice</td><td>2</td><td>2</td><td>4</td><td>CoP reviews templates quarterly; version control with changelogs</td></tr>
+      <tr><td>R12</td><td>Tool vendor lock-in limits future flexibility</td><td>2</td><td>3</td><td>6</td><td>Abstraction layers; standard interfaces; evaluate alternatives annually</td></tr>
+    </table>
+
+    <div class="callout-warn">
+      <div class="callout-title">Critical Risks</div>
+      Risks R01, R02, R06, and R07 have scores of 8+. These require active monitoring, named owners, and monthly review at the leadership level.
+    </div>
+
+    <h2>4. Risk Review Process</h2>
+    <table>
+      <tr><th>Step</th><th>Activity</th><th>Frequency</th><th>Owner</th></tr>
+      <tr><td>1</td><td>Review register and update scores</td><td>Monthly</td><td>Engineering Manager</td></tr>
+      <tr><td>2</td><td>Assess mitigation effectiveness</td><td>Monthly</td><td>Risk owner per item</td></tr>
+      <tr><td>3</td><td>Add new risks from retros and incidents</td><td>Per occurrence</td><td>Scrum Master</td></tr>
+      <tr><td>4</td><td>Report critical risks to leadership</td><td>Monthly</td><td>Engineering Manager</td></tr>
+      <tr><td>5</td><td>Archive resolved risks</td><td>Quarterly</td><td>Engineering Manager</td></tr>
+    </table>
+
+    <h2>5. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Purpose</th></tr>
+      <tr><td>B10-adoption-pilot-playbook</td><td>Rollout strategy that incorporates risk mitigation</td></tr>
+      <tr><td>B12-change-comms-plan</td><td>Communication strategies for managing change resistance</td></tr>
+      <tr><td>B01-security-standards</td><td>Security standards referenced in AI data risk mitigation</td></tr>
+    </table>
+
+  </div>
+  <footer>B11-RISK-REG &middot; Risk Register &amp; Mitigation Playbook &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

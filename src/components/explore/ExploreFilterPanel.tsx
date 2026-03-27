@@ -145,7 +145,7 @@ export function ExploreFilterPanel({
       </div>
 
       <div>
-        <p className="text-sm font-medium mb-2">Branch</p>
+        <p className="text-sm font-medium mb-2">Module</p>
         <select
           value={state.branch === null ? '' : String(state.branch)}
           onChange={(e) => {
@@ -157,10 +157,10 @@ export function ExploreFilterPanel({
           }}
           className="w-full min-h-[44px] rounded-md border border-input bg-background px-3 text-sm"
         >
-          <option value="">All branches</option>
-          {Array.from({ length: 15 }, (_, i) => i + 1).map((n) => (
+          <option value="">All modules</option>
+          {Array.from({ length: 16 }, (_, i) => i + 1).map((n) => (
             <option key={n} value={n}>
-              Branch {n}
+              Module {n}
             </option>
           ))}
         </select>

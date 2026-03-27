@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sprint Retrospective Template — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  .placeholder { color: #64748b; font-style: italic; margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout strong { color: #0d9488; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B08-TPL-RETRO · Module 08: Templates &amp; SOPs
+    </div>
+    <h1>Sprint Retrospective Template</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Template · Phase 2 · v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Scrum Master, Engineering Manager
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <div class="callout">
+      <strong>Usage Instructions:</strong> This is a reusable template. Fill in the [PLACEHOLDER] fields for each retrospective. Grey italic text provides instructions and should be removed from the final document.
+    </div>
+
+    <h2>1. Sprint Information</h2>
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>Sprint Name</td><td>[SPRINT_NAME — e.g., Sprint 14]</td></tr>
+      <tr><td>Sprint Dates</td><td>[START_DATE] to [END_DATE]</td></tr>
+      <tr><td>Team</td><td>[TEAM_NAME]</td></tr>
+      <tr><td>Scrum Master</td><td>[SCRUM_MASTER_NAME]</td></tr>
+      <tr><td>Sprint Goal</td><td>[SPRINT_GOAL — the primary objective for this sprint]</td></tr>
+      <tr><td>Sprint Outcome</td><td>[ACHIEVED / PARTIALLY_ACHIEVED / NOT_ACHIEVED]</td></tr>
+      <tr><td>Participants</td><td>[LIST_OF_ATTENDEES]</td></tr>
+      <tr><td>Date of Retro</td><td>[RETRO_DATE]</td></tr>
+    </table>
+
+    <h2>2. What Went Well</h2>
+    <p class="placeholder">[Instructions: List things that worked well during the sprint. Focus on process, collaboration, tooling, and outcomes. Each item should include who raised it.]</p>
+    <table>
+      <tr><th>#</th><th>What Went Well</th><th>Raised By</th><th>Category</th></tr>
+      <tr><td>1</td><td>[ITEM — e.g., Spec quality was high; zero rework on feature X]</td><td>[NAME]</td><td>[process / tooling / collaboration / delivery]</td></tr>
+      <tr><td>2</td><td>[ITEM]</td><td>[NAME]</td><td>[category]</td></tr>
+      <tr><td>3</td><td>[ITEM]</td><td>[NAME]</td><td>[category]</td></tr>
+      <tr><td>4</td><td>[ITEM]</td><td>[NAME]</td><td>[category]</td></tr>
+      <tr><td>5</td><td>[ITEM]</td><td>[NAME]</td><td>[category]</td></tr>
+    </table>
+
+    <h2>3. What Didn't Go Well</h2>
+    <p class="placeholder">[Instructions: List things that caused friction, delays, or quality issues. Be specific about the impact. This is a blameless exercise — focus on systems and processes, not individuals.]</p>
+    <table>
+      <tr><th>#</th><th>What Didn't Go Well</th><th>Raised By</th><th>Impact</th></tr>
+      <tr><td>1</td><td>[ITEM — e.g., CI pipeline was flaky; 3 hours lost to false failures]</td><td>[NAME]</td><td>[high / medium / low]</td></tr>
+      <tr><td>2</td><td>[ITEM]</td><td>[NAME]</td><td>[impact]</td></tr>
+      <tr><td>3</td><td>[ITEM]</td><td>[NAME]</td><td>[impact]</td></tr>
+      <tr><td>4</td><td>[ITEM]</td><td>[NAME]</td><td>[impact]</td></tr>
+      <tr><td>5</td><td>[ITEM]</td><td>[NAME]</td><td>[impact]</td></tr>
+    </table>
+
+    <h2>4. Action Items</h2>
+    <p class="placeholder">[Instructions: Convert the top 3-5 issues from Section 3 into concrete, assignable action items with deadlines. Each action must have a single owner.]</p>
+    <table>
+      <tr><th>#</th><th>Action Item</th><th>Owner</th><th>Deadline</th><th>Status</th></tr>
+      <tr><td>1</td><td>[ACTION — e.g., Add retry logic to flaky CI test stage]</td><td>[OWNER_NAME]</td><td>[DATE]</td><td>[ ] Not Started</td></tr>
+      <tr><td>2</td><td>[ACTION]</td><td>[OWNER]</td><td>[DATE]</td><td>[ ] Not Started</td></tr>
+      <tr><td>3</td><td>[ACTION]</td><td>[OWNER]</td><td>[DATE]</td><td>[ ] Not Started</td></tr>
+      <tr><td>4</td><td>[ACTION]</td><td>[OWNER]</td><td>[DATE]</td><td>[ ] Not Started</td></tr>
+      <tr><td>5</td><td>[ACTION]</td><td>[OWNER]</td><td>[DATE]</td><td>[ ] Not Started</td></tr>
+    </table>
+
+    <h2>5. AI-Era Retrospective Prompts</h2>
+    <p>These prompts address SDD-specific and AI-tooling topics that traditional retrospectives miss. Discuss at least 3 of these prompts each sprint.</p>
+
+    <h3>5.1 Spec Quality</h3>
+    <table>
+      <tr><th>Prompt</th><th>Team Response</th></tr>
+      <tr><td>Did any specs require significant rework after the /specify command?</td><td>[RESPONSE]</td></tr>
+      <tr><td>Were there specs that passed quality gates but still caused implementation confusion?</td><td>[RESPONSE]</td></tr>
+      <tr><td>What spec sections were most useful during implementation? Which were ignored?</td><td>[RESPONSE]</td></tr>
+      <tr><td>Did we discover missing edge cases during coding that should have been in the spec?</td><td>[RESPONSE]</td></tr>
+    </table>
+
+    <h3>5.2 AI Tool Effectiveness</h3>
+    <table>
+      <tr><th>Prompt</th><th>Team Response</th></tr>
+      <tr><td>Which AI tools saved the most time this sprint? How much time (estimate)?</td><td>[RESPONSE]</td></tr>
+      <tr><td>Were there tasks where AI tools slowed us down or produced unusable output?</td><td>[RESPONSE]</td></tr>
+      <tr><td>Did we use AI tools for tasks they are not suited for? Which ones?</td><td>[RESPONSE]</td></tr>
+      <tr><td>What new AI tool capabilities should we explore next sprint?</td><td>[RESPONSE]</td></tr>
+    </table>
+
+    <h3>5.3 Hallucination Incidents</h3>
+    <table>
+      <tr><th>Prompt</th><th>Team Response</th></tr>
+      <tr><td>Did AI-generated code reference APIs, libraries, or methods that do not exist?</td><td>[RESPONSE]</td></tr>
+      <tr><td>Were hallucinations caught during PR review or did any reach production?</td><td>[RESPONSE]</td></tr>
+      <tr><td>What patterns of hallucination did we observe (e.g., outdated API versions, invented functions)?</td><td>[RESPONSE]</td></tr>
+      <tr><td>Do we need to update our PR review checklist to catch these patterns?</td><td>[RESPONSE]</td></tr>
+    </table>
+
+    <h2>6. Sprint Metrics Snapshot</h2>
+    <p class="placeholder">[Instructions: Fill in the metrics below from your sprint tracking tool and CI dashboard. These provide objective data to complement the qualitative feedback above.]</p>
+    <table>
+      <tr><th>Metric</th><th>This Sprint</th><th>Previous Sprint</th><th>Trend</th></tr>
+      <tr><td>Story points committed</td><td>[VALUE]</td><td>[VALUE]</td><td>[UP / DOWN / STABLE]</td></tr>
+      <tr><td>Story points delivered</td><td>[VALUE]</td><td>[VALUE]</td><td>[trend]</td></tr>
+      <tr><td>Velocity (% committed vs delivered)</td><td>[VALUE]%</td><td>[VALUE]%</td><td>[trend]</td></tr>
+      <tr><td>Specs created</td><td>[VALUE]</td><td>[VALUE]</td><td>[trend]</td></tr>
+      <tr><td>Spec quality gate pass rate</td><td>[VALUE]%</td><td>[VALUE]%</td><td>[trend]</td></tr>
+      <tr><td>PRs merged</td><td>[VALUE]</td><td>[VALUE]</td><td>[trend]</td></tr>
+      <tr><td>PR review turnaround (avg hours)</td><td>[VALUE]</td><td>[VALUE]</td><td>[trend]</td></tr>
+      <tr><td>CI pipeline pass rate</td><td>[VALUE]%</td><td>[VALUE]%</td><td>[trend]</td></tr>
+      <tr><td>Bugs found in production</td><td>[VALUE]</td><td>[VALUE]</td><td>[trend]</td></tr>
+      <tr><td>AI-generated code ratio (%)</td><td>[VALUE]%</td><td>[VALUE]%</td><td>[trend]</td></tr>
+      <tr><td>Incidents (P1-P4)</td><td>[VALUE]</td><td>[VALUE]</td><td>[trend]</td></tr>
+    </table>
+
+    <h2>7. Previous Sprint Action Items Review</h2>
+    <p class="placeholder">[Instructions: Review action items from the previous retrospective. Mark each as completed, in progress, or not started. Carry forward incomplete items.]</p>
+    <table>
+      <tr><th>#</th><th>Action Item (from previous retro)</th><th>Owner</th><th>Status</th></tr>
+      <tr><td>1</td><td>[PREVIOUS_ACTION]</td><td>[OWNER]</td><td>[COMPLETED / IN_PROGRESS / NOT_STARTED]</td></tr>
+      <tr><td>2</td><td>[PREVIOUS_ACTION]</td><td>[OWNER]</td><td>[status]</td></tr>
+      <tr><td>3</td><td>[PREVIOUS_ACTION]</td><td>[OWNER]</td><td>[status]</td></tr>
+    </table>
+
+    <div class="callout">
+      <strong>Filing Instructions:</strong> Save this completed retrospective in the project repository under docs/retros/[SPRINT_NAME]-retro.md. Action items must also be created as tickets in the project tracking tool.
+    </div>
+
+  </div>
+  <footer>B08-TPL-RETRO · Sprint Retrospective Template · Engineering Excellence Portal · v1.0 · 2026-03-27</footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "title": "Performance Testing Standards",
+  "slug": "B04-performance-testing",
+  "description": "Performance testing standards covering load testing, stress testing, benchmarking, performance budgets, Core Web Vitals, profiling, and regression detection for all product teams.",
+  "category": "knowledge-base",
+  "roles": ["developer", "qa", "architect"],
+  "branch": 4,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/testing/B04-performance-testing.docx",
+  "html_file": "content/testing/B04-performance-testing.html",
+  "status": "published",
+  "tags": ["testing", "performance", "load-testing", "benchmarking", "web-vitals", "profiling"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": [
+    "B04-test-strategy-playbook",
+    "B01-observability-standards",
+    "B04-functional-testing"
+  ],
+  "source": "engineering-platform"
+}

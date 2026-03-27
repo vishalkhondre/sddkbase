@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CI/CD Enforcement Gates Guide — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin: 0.5rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; }
+  .callout-warning { border-left: 4px solid #d97706; background: #fef3c7;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-warning .callout-title { color: #d97706; }
+  .callout-danger { border-left: 4px solid #dc2626; background: #fee2e2;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-danger .callout-title { color: #dc2626; }
+  strong.label { color: #1e293b; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B05-CI-GATES · Module 05: Automated Enforcement (CI)
+    </div>
+    <h1>CI/CD Enforcement Gates Guide</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base · Phase 1 · v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Developer, Architect, Release Manager
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Overview</h2>
+    <p>This document defines the CI/CD enforcement gates that protect code quality, security, and compliance across all pipeline stages. Every code change must pass through these automated gates before reaching production. Gates are non-negotiable checkpoints that replace manual review bottlenecks with deterministic, repeatable validation.</p>
+    <p>CI enforcement gates are the automated backbone of the SDD framework. They verify that every commit, pull request, and deployment adheres to organizational standards defined in L1-L3 constitutions. When a gate fails, the pipeline stops. There is no manual override without a formal deviation request.</p>
+
+    <h2>2. Traditional SDLC vs. AI-Accelerated SDD</h2>
+    <table>
+      <tr><th>Aspect</th><th>Traditional Approach</th><th>SDD Approach</th></tr>
+      <tr><td>Gate definition</td><td>Ad-hoc per project; CI config varies across repos</td><td>Standardized gate catalog enforced via shared pipeline templates</td></tr>
+      <tr><td>Quality checks</td><td>Manual code review catches issues after development</td><td>Automated gates catch issues at commit time; AI-assisted review adds depth</td></tr>
+      <tr><td>Security scanning</td><td>Periodic security audits; SAST run quarterly</td><td>SAST/DAST/SCA run on every PR; blocking gates prevent insecure merges</td></tr>
+      <tr><td>Spec validation</td><td>No formal spec; requirements live in tickets</td><td>spec.md completeness validated by CI; incomplete specs block implementation</td></tr>
+      <tr><td>Constitution compliance</td><td>Standards documented in wikis; compliance is honor-system</td><td>L1-L3 constitution rules encoded as CI checks; violations block merge</td></tr>
+      <tr><td>Bypass process</td><td>Developers disable checks locally; no audit trail</td><td>Formal deviation workflow with approval chain and time-boxed exceptions</td></tr>
+    </table>
+
+    <h2>3. Principles</h2>
+    <p><strong class="label">P1 — Automate All Gates:</strong> Every quality, security, and compliance check must be automated and run without human intervention. Manual gates create bottlenecks and are prone to human error. If a check cannot be automated today, create a ticket to automate it and use a temporary manual gate with an expiration date.</p>
+    <p><strong class="label">P2 — Fail Fast:</strong> Run the cheapest and fastest checks first. Lint and format checks run in seconds; place them in pre-commit hooks. Unit tests run in minutes; place them in the PR pipeline. A developer should know within 60 seconds if their commit has obvious issues.</p>
+    <p><strong class="label">P3 — Constitution Compliance:</strong> Every gate traces back to a rule in the L1 (organization), L2 (platform), or L3 (project) constitution. Gates without constitutional authority must not exist. This prevents gate sprawl and ensures every check has a documented rationale and an accountable owner.</p>
+    <p><strong class="label">P4 — Spec Validation:</strong> In the SDD workflow, code is generated from specifications. The CI pipeline must validate that spec.md files are complete, well-formed, and approved before implementation begins. Code PRs must reference an approved spec.</p>
+    <p><strong class="label">P5 — Zero Manual Bypasses:</strong> No developer, tech lead, or manager can bypass a gate without a formal deviation request. Deviation requests are logged, time-boxed, and reviewed. Bypassed gates without deviation requests trigger an audit alert.</p>
+
+    <h2>4. Standards</h2>
+
+    <h3>4.1 Lint and Format Gates</h3>
+    <p>Lint and format gates verify that code follows syntactic and stylistic standards before any functional validation occurs.</p>
+    <table>
+      <tr><th>Check</th><th>Tool Examples</th><th>Threshold</th><th>Stage</th></tr>
+      <tr><td>Code linting</td><td>ESLint, Pylint, RuboCop, golangci-lint</td><td>Zero errors; warnings allowed with justification</td><td>Pre-commit</td></tr>
+      <tr><td>Code formatting</td><td>Prettier, Black, gofmt, rustfmt</td><td>All files must match formatter output</td><td>Pre-commit</td></tr>
+      <tr><td>Import ordering</td><td>isort, eslint-plugin-import</td><td>Imports sorted per project config</td><td>Pre-commit</td></tr>
+      <tr><td>Type checking</td><td>TypeScript tsc, mypy, Pyright</td><td>Zero type errors</td><td>PR pipeline</td></tr>
+      <tr><td>Commit message format</td><td>commitlint, Conventional Commits</td><td>Must match conventional commit pattern</td><td>Pre-commit hook</td></tr>
+    </table>
+
+    <h3>4.2 Unit Test Gates</h3>
+    <p>Unit tests validate individual functions and components in isolation. They must run fast and provide immediate feedback.</p>
+    <table>
+      <tr><th>Check</th><th>Threshold</th><th>Stage</th><th>Blocking</th></tr>
+      <tr><td>Unit test pass rate</td><td>100% of existing tests must pass</td><td>PR pipeline</td><td>Yes — merge blocked</td></tr>
+      <tr><td>New code test coverage</td><td>New files must have minimum 80% line coverage</td><td>PR pipeline</td><td>Yes — merge blocked</td></tr>
+      <tr><td>Test execution time</td><td>Unit test suite must complete in under 5 minutes</td><td>PR pipeline</td><td>Warning only</td></tr>
+      <tr><td>Snapshot tests</td><td>Updated snapshots must be committed with the PR</td><td>PR pipeline</td><td>Yes — merge blocked</td></tr>
+    </table>
+
+    <h3>4.3 Integration Test Gates</h3>
+    <table>
+      <tr><th>Check</th><th>Threshold</th><th>Stage</th><th>Blocking</th></tr>
+      <tr><td>API contract tests</td><td>All contract tests must pass</td><td>PR pipeline</td><td>Yes — merge blocked</td></tr>
+      <tr><td>Database migration tests</td><td>Migrations must apply and rollback cleanly</td><td>PR pipeline</td><td>Yes — merge blocked</td></tr>
+      <tr><td>Service integration tests</td><td>All inter-service tests must pass</td><td>Merge pipeline</td><td>Yes — deploy blocked</td></tr>
+      <tr><td>E2E smoke tests</td><td>Critical path tests must pass</td><td>Deploy pipeline</td><td>Yes — deploy blocked</td></tr>
+    </table>
+
+    <h3>4.4 Code Coverage Thresholds</h3>
+    <table>
+      <tr><th>Metric</th><th>Minimum Threshold</th><th>Measurement</th><th>Blocking</th></tr>
+      <tr><td>Overall line coverage</td><td>70% (target 80%)</td><td>Entire codebase</td><td>Yes if below 70%</td></tr>
+      <tr><td>Overall branch coverage</td><td>60% (target 70%)</td><td>Entire codebase</td><td>Yes if below 60%</td></tr>
+      <tr><td>Diff line coverage</td><td>80%</td><td>Changed lines only</td><td>Yes — merge blocked</td></tr>
+      <tr><td>Diff branch coverage</td><td>70%</td><td>Changed branches only</td><td>Yes — merge blocked</td></tr>
+      <tr><td>Coverage trend</td><td>Must not decrease by more than 1%</td><td>Compared to main branch</td><td>Warning at 0.5%, block at 1%</td></tr>
+    </table>
+
+    <h3>4.5 Security Scanning</h3>
+    <p><strong class="label">SAST (Static Application Security Testing):</strong> Analyzes source code for security vulnerabilities without executing the application. Tools: Semgrep, SonarQube, CodeQL, Snyk Code. Runs on every PR. Blocks merge on High or Critical findings.</p>
+    <p><strong class="label">DAST (Dynamic Application Security Testing):</strong> Tests running applications for vulnerabilities by simulating attacks. Tools: OWASP ZAP, Burp Suite. Runs on staging deployments. Blocks production deploy on High or Critical findings.</p>
+    <p><strong class="label">SCA (Software Composition Analysis):</strong> Scans dependencies for known vulnerabilities. Tools: Snyk, Dependabot, Trivy. Runs on every PR. Blocks merge if any dependency has a Critical CVE with no available patch.</p>
+    <table>
+      <tr><th>Scan Type</th><th>Tool Examples</th><th>When</th><th>Block Threshold</th></tr>
+      <tr><td>SAST</td><td>Semgrep, SonarQube, CodeQL</td><td>Every PR</td><td>High or Critical findings</td></tr>
+      <tr><td>DAST</td><td>OWASP ZAP, Burp Suite</td><td>Staging deploy</td><td>High or Critical findings</td></tr>
+      <tr><td>SCA</td><td>Snyk, Dependabot, Trivy</td><td>Every PR</td><td>Critical CVE with no patch</td></tr>
+      <tr><td>Secret detection</td><td>GitLeaks, TruffleHog</td><td>Pre-commit + PR</td><td>Any detected secret</td></tr>
+      <tr><td>License compliance</td><td>FOSSA, license-checker</td><td>Every PR</td><td>Copyleft license detected</td></tr>
+    </table>
+
+    <h3>4.6 Spec Validation</h3>
+    <p>Spec validation gates ensure that SDD specifications are complete and well-formed before implementation begins.</p>
+    <table>
+      <tr><th>Check</th><th>What It Validates</th><th>When</th><th>Blocking</th></tr>
+      <tr><td>Spec completeness</td><td>All required sections present in spec.md</td><td>PR for spec files</td><td>Yes — spec PR blocked</td></tr>
+      <tr><td>Spec approval</td><td>spec.md reviewed and approved by PO and architect</td><td>PR for implementation</td><td>Yes — code PR blocked</td></tr>
+      <tr><td>Spec-code linkage</td><td>Implementation PR references an approved spec</td><td>PR for implementation</td><td>Yes — code PR blocked</td></tr>
+      <tr><td>Acceptance criteria format</td><td>Each criterion follows Given/When/Then format</td><td>PR for spec files</td><td>Warning only</td></tr>
+      <tr><td>Spec freshness</td><td>spec.md updated within last 30 days if implementation ongoing</td><td>Weekly scheduled</td><td>Warning only</td></tr>
+    </table>
+
+    <h3>4.7 Constitution Compliance</h3>
+    <table>
+      <tr><th>Level</th><th>What It Checks</th><th>Examples</th><th>Blocking</th></tr>
+      <tr><td>L1 — Organization</td><td>Cross-cutting standards for all teams</td><td>API naming, error envelope, auth patterns</td><td>Yes — merge blocked</td></tr>
+      <tr><td>L2 — Platform</td><td>Platform-specific standards</td><td>Database naming, shared library usage, event schemas</td><td>Yes — merge blocked</td></tr>
+      <tr><td>L3 — Project</td><td>Project-specific conventions</td><td>File structure, component naming, state management</td><td>Yes — merge blocked</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Implementation Note</div>
+      Constitution compliance checks are implemented as custom linting rules or CI scripts that parse code against the constitution YAML/JSON definitions. Each rule must reference its constitution clause ID for traceability.
+    </div>
+
+    <h3>4.8 Breaking Change Detection</h3>
+    <table>
+      <tr><th>Check</th><th>What It Detects</th><th>Tool Examples</th><th>Blocking</th></tr>
+      <tr><td>API breaking changes</td><td>Removed endpoints, changed response types, removed fields</td><td>openapi-diff, Optic</td><td>Yes — merge blocked</td></tr>
+      <tr><td>Database schema breaking</td><td>Dropped columns, changed types without migration</td><td>Atlas, Flyway validate</td><td>Yes — merge blocked</td></tr>
+      <tr><td>Event schema breaking</td><td>Changed event payload structure, removed fields</td><td>Schema registry validation</td><td>Yes — merge blocked</td></tr>
+      <tr><td>Shared library API</td><td>Removed or changed public method signatures</td><td>API extractor, Semver checks</td><td>Yes — merge blocked</td></tr>
+    </table>
+
+    <h3>4.9 Performance Budget</h3>
+    <table>
+      <tr><th>Metric</th><th>Budget</th><th>Tool</th><th>Blocking</th></tr>
+      <tr><td>Bundle size</td><td>Must not increase by more than 5%</td><td>Webpack Bundle Analyzer, size-limit</td><td>Yes — merge blocked</td></tr>
+      <tr><td>Lighthouse score</td><td>Performance score above 85</td><td>Lighthouse CI</td><td>Warning at 85, block at 75</td></tr>
+      <tr><td>API response time</td><td>P95 latency must not increase by more than 10%</td><td>k6, Artillery</td><td>Yes — deploy blocked</td></tr>
+      <tr><td>Core Web Vitals</td><td>LCP &lt; 2.5s, FID &lt; 100ms, CLS &lt; 0.1</td><td>web-vitals, Lighthouse</td><td>Warning only (trending)</td></tr>
+      <tr><td>Memory usage</td><td>Must not increase by more than 15%</td><td>Clinic.js, heapdump analysis</td><td>Warning only</td></tr>
+    </table>
+
+    <h3>4.10 Documentation Checks</h3>
+    <table>
+      <tr><th>Check</th><th>What It Validates</th><th>When</th><th>Blocking</th></tr>
+      <tr><td>README update</td><td>README updated when public API changes</td><td>PR pipeline</td><td>Warning only</td></tr>
+      <tr><td>CHANGELOG entry</td><td>CHANGELOG updated for user-facing changes</td><td>PR pipeline</td><td>Yes — merge blocked</td></tr>
+      <tr><td>API docs generation</td><td>OpenAPI spec regenerated and committed</td><td>PR pipeline</td><td>Yes if API changed</td></tr>
+      <tr><td>JSDoc / docstring coverage</td><td>Public functions must have documentation</td><td>PR pipeline</td><td>Warning only</td></tr>
+      <tr><td>Migration guide</td><td>Breaking changes must include migration instructions</td><td>PR pipeline</td><td>Yes if breaking change</td></tr>
+    </table>
+
+    <h2>5. Gate Configuration per Pipeline Stage</h2>
+    <p>Gates are distributed across four pipeline stages. Each stage runs sequentially; a failure at any stage stops the pipeline.</p>
+
+    <h3>5.1 Pre-Commit (Local Developer Machine)</h3>
+    <table>
+      <tr><th>Gate</th><th>Tool</th><th>Max Duration</th></tr>
+      <tr><td>Code formatting</td><td>Prettier / Black / gofmt</td><td>&lt; 5 seconds</td></tr>
+      <tr><td>Code linting (staged files only)</td><td>lint-staged + ESLint / Pylint</td><td>&lt; 15 seconds</td></tr>
+      <tr><td>Commit message format</td><td>commitlint</td><td>&lt; 1 second</td></tr>
+      <tr><td>Secret detection</td><td>GitLeaks pre-commit hook</td><td>&lt; 5 seconds</td></tr>
+      <tr><td>Import ordering</td><td>isort / eslint-plugin-import</td><td>&lt; 3 seconds</td></tr>
+    </table>
+
+    <h3>5.2 PR Pipeline (Triggered on Pull Request)</h3>
+    <table>
+      <tr><th>Gate</th><th>Tool</th><th>Max Duration</th><th>Blocking</th></tr>
+      <tr><td>Lint (full codebase)</td><td>ESLint / Pylint</td><td>&lt; 2 minutes</td><td>Yes</td></tr>
+      <tr><td>Type checking</td><td>tsc / mypy</td><td>&lt; 3 minutes</td><td>Yes</td></tr>
+      <tr><td>Unit tests + coverage</td><td>Jest / pytest + Istanbul</td><td>&lt; 5 minutes</td><td>Yes</td></tr>
+      <tr><td>Integration tests</td><td>Jest / pytest with test containers</td><td>&lt; 10 minutes</td><td>Yes</td></tr>
+      <tr><td>SAST security scan</td><td>Semgrep / SonarQube</td><td>&lt; 5 minutes</td><td>Yes (High/Critical)</td></tr>
+      <tr><td>SCA dependency scan</td><td>Snyk / Dependabot</td><td>&lt; 3 minutes</td><td>Yes (Critical CVE)</td></tr>
+      <tr><td>Spec validation</td><td>Custom CI script</td><td>&lt; 1 minute</td><td>Yes</td></tr>
+      <tr><td>Constitution compliance</td><td>Custom linting rules</td><td>&lt; 2 minutes</td><td>Yes</td></tr>
+      <tr><td>Breaking change detection</td><td>openapi-diff / API extractor</td><td>&lt; 2 minutes</td><td>Yes</td></tr>
+      <tr><td>Bundle size check</td><td>size-limit / bundlewatch</td><td>&lt; 2 minutes</td><td>Yes</td></tr>
+      <tr><td>Documentation check</td><td>Custom CI script</td><td>&lt; 1 minute</td><td>Warning</td></tr>
+    </table>
+
+    <h3>5.3 Merge Pipeline (Triggered on Merge to Main)</h3>
+    <table>
+      <tr><th>Gate</th><th>Tool</th><th>Max Duration</th><th>Blocking</th></tr>
+      <tr><td>Full test suite</td><td>Jest / pytest (all tests)</td><td>&lt; 15 minutes</td><td>Yes — deploy blocked</td></tr>
+      <tr><td>Service integration tests</td><td>Docker Compose test environment</td><td>&lt; 10 minutes</td><td>Yes — deploy blocked</td></tr>
+      <tr><td>DAST security scan</td><td>OWASP ZAP against staging</td><td>&lt; 15 minutes</td><td>Yes (High/Critical)</td></tr>
+      <tr><td>Performance regression</td><td>k6 / Artillery benchmark</td><td>&lt; 10 minutes</td><td>Yes (&gt; 10% regression)</td></tr>
+      <tr><td>Lighthouse CI</td><td>Lighthouse CI (if frontend)</td><td>&lt; 5 minutes</td><td>Warning at 85</td></tr>
+    </table>
+
+    <h3>5.4 Deploy Pipeline (Triggered on Release)</h3>
+    <table>
+      <tr><th>Gate</th><th>Tool</th><th>Max Duration</th><th>Blocking</th></tr>
+      <tr><td>E2E smoke tests</td><td>Playwright / Cypress</td><td>&lt; 10 minutes</td><td>Yes — deploy blocked</td></tr>
+      <tr><td>Infrastructure validation</td><td>Terraform plan / CloudFormation validate</td><td>&lt; 5 minutes</td><td>Yes — deploy blocked</td></tr>
+      <tr><td>Container image scan</td><td>Trivy / Snyk Container</td><td>&lt; 3 minutes</td><td>Yes (Critical CVE)</td></tr>
+      <tr><td>Deployment approval</td><td>GitHub Environment protection rule</td><td>Manual</td><td>Yes — requires approval</td></tr>
+      <tr><td>Canary health check</td><td>Custom health endpoint monitor</td><td>&lt; 15 minutes</td><td>Yes — rollback triggered</td></tr>
+    </table>
+
+    <h2>6. Bypass and Override Process</h2>
+    <div class="callout-danger">
+      <div class="callout-title">Zero Tolerance Policy</div>
+      Disabling CI gates, force-merging past failing checks, or pushing directly to protected branches without a deviation request is a compliance violation. All bypass events are logged and reviewed.
+    </div>
+
+    <h3>6.1 Deviation Workflow Integration</h3>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Who</th><th>Output</th></tr>
+      <tr><td>1</td><td>Developer identifies a gate failure that cannot be resolved immediately</td><td>Developer</td><td>Deviation request submitted</td></tr>
+      <tr><td>2</td><td>Deviation request includes: gate name, reason, risk assessment, remediation plan, requested duration</td><td>Developer</td><td>Deviation form (B08-tpl-deviation)</td></tr>
+      <tr><td>3</td><td>Tech lead reviews risk assessment and remediation plan</td><td>Tech Lead</td><td>Approval or rejection</td></tr>
+      <tr><td>4</td><td>If approved, CI pipeline is configured with a time-boxed exception</td><td>DevOps / Release Manager</td><td>Pipeline updated with expiry date</td></tr>
+      <tr><td>5</td><td>Exception is logged in the deviation registry with auto-expiry</td><td>Automated</td><td>Audit trail entry</td></tr>
+      <tr><td>6</td><td>Remediation plan is tracked as a ticket with a due date</td><td>Developer</td><td>Ticket created</td></tr>
+      <tr><td>7</td><td>Exception auto-expires; gate is re-enabled</td><td>Automated</td><td>Gate re-enabled</td></tr>
+    </table>
+    <div class="callout-warning">
+      <div class="callout-title">Time-Boxing Rule</div>
+      Deviation requests are time-boxed to a maximum of 14 days. Extensions require re-approval. No deviation can be permanent. If a gate consistently causes deviations, the gate itself must be reviewed for feasibility.
+    </div>
+
+    <h2>7. SDD Workflow Integration</h2>
+    <p>CI enforcement gates integrate deeply with the SDD workflow. The /specify and /implement commands interact with the pipeline at multiple points.</p>
+
+    <h3>7.1 /specify Phase</h3>
+    <table>
+      <tr><th>Gate</th><th>What It Checks</th><th>Result</th></tr>
+      <tr><td>Spec template validation</td><td>spec.md follows the correct template for the spec type</td><td>Blocks spec PR if template is wrong</td></tr>
+      <tr><td>Required sections check</td><td>All mandatory sections present and non-empty</td><td>Blocks spec PR if sections missing</td></tr>
+      <tr><td>Constitution reference check</td><td>spec.md references applicable L1/L2/L3 constitution rules</td><td>Warning if no constitution references</td></tr>
+      <tr><td>Acceptance criteria format</td><td>Each criterion follows Given/When/Then pattern</td><td>Warning if format is incorrect</td></tr>
+      <tr><td>Reviewer assignment</td><td>spec.md PR auto-assigned to correct reviewers</td><td>Auto-assigns reviewers</td></tr>
+    </table>
+
+    <h3>7.2 /implement Phase</h3>
+    <table>
+      <tr><th>Gate</th><th>What It Checks</th><th>Result</th></tr>
+      <tr><td>Spec approval verification</td><td>Referenced spec.md PR has been approved and merged</td><td>Blocks code PR if spec not approved</td></tr>
+      <tr><td>Spec-to-code traceability</td><td>Code PR references the spec slug</td><td>Blocks code PR if no reference</td></tr>
+      <tr><td>Implementation completeness</td><td>All requirements have corresponding code and tests</td><td>Warning if coverage incomplete</td></tr>
+      <tr><td>Generated test validation</td><td>Tests generated from acceptance criteria all pass</td><td>Blocks code PR if tests fail</td></tr>
+      <tr><td>Constitution compliance scan</td><td>Generated code follows all constitution rules from spec</td><td>Blocks code PR on violations</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Traceability Chain</div>
+      The SDD workflow creates a traceable chain: Spec -> Code -> Tests -> Deploy. CI gates validate every link in this chain. A code PR without a spec reference is treated as unauthorized implementation and is blocked by default.
+    </div>
+
+    <h2>8. Good and Bad Examples</h2>
+
+    <h3>8.1 Pipeline Configuration</h3>
+    <table>
+      <tr><th>Scenario</th><th>Good Practice</th><th>Bad Practice</th><th>Why</th></tr>
+      <tr><td>Gate ordering</td><td>Lint -> Unit Tests -> Integration -> Security -> Deploy</td><td>All checks in parallel with no ordering</td><td>Fast checks should fail first to save compute and developer time</td></tr>
+      <tr><td>Coverage thresholds</td><td>Set diff coverage at 80% and overall at 70%</td><td>Set overall coverage at 95% or 0%</td><td>95% causes gate fatigue; 0% means no protection</td></tr>
+      <tr><td>Security scan results</td><td>Block on High/Critical; track Medium as tech debt</td><td>Block on all severities or ignore all findings</td><td>Blocking on Low creates noise; ignoring all creates risk</td></tr>
+      <tr><td>Gate timeout</td><td>Set explicit timeouts (5 min for unit tests)</td><td>No timeout — let gates run indefinitely</td><td>Hung pipelines block the team and waste CI resources</td></tr>
+      <tr><td>Branch protection</td><td>Require status checks + 1 approval + no force push</td><td>Allow force push and self-approval</td><td>Undermines the entire gate system</td></tr>
+    </table>
+
+    <h3>8.2 Deviation Handling</h3>
+    <table>
+      <tr><th>Scenario</th><th>Good Practice</th><th>Bad Practice</th><th>Why</th></tr>
+      <tr><td>Flaky test</td><td>Submit deviation with quarantine plan; fix within 7 days</td><td>Add retry: 3 to the test and forget about it</td><td>Retries mask real failures; flaky tests erode trust</td></tr>
+      <tr><td>Security finding</td><td>Assess risk, file deviation if false positive</td><td>Add a blanket ignore rule for the scanner</td><td>Blanket ignores suppress real vulnerabilities</td></tr>
+      <tr><td>Coverage drop</td><td>Write missing tests or file deviation with plan</td><td>Reduce the coverage threshold in CI config</td><td>Threshold reduction is permanent gate weakening</td></tr>
+      <tr><td>Urgent hotfix</td><td>Use emergency deviation with 24-hour expiry</td><td>Push to main directly, bypassing all checks</td><td>Direct pushes leave no audit trail and skip security scans</td></tr>
+    </table>
+
+    <h2>9. Quick Reference</h2>
+    <table>
+      <tr><th>Stage</th><th>Gates</th><th>Max Total Duration</th><th>Key Rule</th></tr>
+      <tr><td>Pre-commit</td><td>Format, Lint (staged), Commit msg, Secrets</td><td>&lt; 30 seconds</td><td>Must be instant; developers skip slow hooks</td></tr>
+      <tr><td>PR Pipeline</td><td>Lint, Types, Unit Tests, Coverage, SAST, SCA, Spec, Constitution, Breaking Changes, Bundle Size</td><td>&lt; 20 minutes</td><td>All must pass to merge; no exceptions without deviation</td></tr>
+      <tr><td>Merge Pipeline</td><td>Full tests, Integration, DAST, Performance, Lighthouse</td><td>&lt; 30 minutes</td><td>Validates integrated state; blocks deploy on failure</td></tr>
+      <tr><td>Deploy Pipeline</td><td>E2E Smoke, Container Scan, Infra Validate, Approval, Canary</td><td>&lt; 30 minutes</td><td>Last defense; includes manual approval gate</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Pipeline SLA</div>
+      Total pipeline duration from PR creation to production deploy should not exceed 60 minutes for standard changes. Optimize the slowest gates first.
+    </div>
+
+    <h2>10. Enforcement</h2>
+    <p>CI enforcement gates are themselves enforced through multiple mechanisms to prevent erosion:</p>
+    <table>
+      <tr><th>Mechanism</th><th>What It Enforces</th><th>When</th></tr>
+      <tr><td>Branch protection rules</td><td>All required status checks must pass; no force push to main</td><td>Always active</td></tr>
+      <tr><td>Pipeline-as-code</td><td>CI config is version-controlled; changes require review</td><td>Every PR touching CI config</td></tr>
+      <tr><td>Gate drift detection</td><td>Compares active gates against canonical gate catalog</td><td>Daily scheduled run</td></tr>
+      <tr><td>Deviation registry audit</td><td>Reviews active deviations; flags expired exceptions</td><td>Weekly automated audit</td></tr>
+      <tr><td>Gate effectiveness metrics</td><td>Tracks pass/fail rates, false positive rates, time-to-fix</td><td>Monthly platform review</td></tr>
+      <tr><td>Bypass alert</td><td>Detects force-merges, direct pushes, disabled protection</td><td>Real-time alert</td></tr>
+    </table>
+    <div class="callout-danger">
+      <div class="callout-title">Compliance Warning</div>
+      Modifying the CI pipeline configuration to weaken or remove gates without going through the governance change process (B02-deviation-workflow) is treated as a compliance violation and is subject to audit review.
+    </div>
+
+  </div>
+  <footer>B05-CI-GATES · CI/CD Enforcement Gates Guide · Engineering Excellence Portal · v1.0 · 2026-03-27</footer>
+</body>
+</html>

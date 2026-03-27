@@ -1,0 +1,19 @@
+{
+  "title": "Risk Register & Mitigation Playbook",
+  "slug": "B11-risk-register",
+  "description": "Comprehensive risk register covering AI-specific, adoption, and technical risks with likelihood/impact scoring, structured mitigation strategies, and monthly review process.",
+  "category": "playbook",
+  "roles": ["engineering-manager", "architect", "product-owner"],
+  "branch": 11,
+  "phase": 4,
+  "format": "docx",
+  "file": "content/risk/B11-risk-register.docx",
+  "html_file": "content/risk/B11-risk-register.html",
+  "status": "published",
+  "tags": ["risk", "register", "mitigation", "ai-risks", "playbook"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B10-adoption-pilot-playbook", "B12-change-comms-plan", "B01-security-standards"],
+  "source": "engineering-platform"
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDD Training Module — Developer — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.65; color: #1e293b; background: #f8fafc; }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b; padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa; padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout strong { color: #0d9488; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8; font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  p { margin-bottom: 0.75rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">B07-TRAIN-DEV · Module 07: Training & Enablement</div>
+    <h1>SDD Training Module — Developer</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Training Material · Phase 3 · v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b"><strong style="color:#0d9488">Roles:</strong> Developer</span>
+    <span style="font-size:.8rem;color:#64748b"><strong style="color:#0d9488">Published:</strong> 2026-03-27</span>
+  </div>
+  <div class="content">
+    <h2>1. Training Overview</h2>
+    <p>This training module prepares developers to work within SDD. You will learn to write specifications, use AI-assisted coding tools responsibly, conduct 4-Lens PR reviews, and navigate quality gates. Estimated time: 4 hours self-paced or 1-day instructor-led.</p>
+
+    <h2>2. Learning Objectives</h2>
+    <table>
+      <tr><th>#</th><th>Objective</th><th>Assessment</th></tr>
+      <tr><td>L1</td><td>Write a complete spec.md file from a user story</td><td>Hands-on exercise</td></tr>
+      <tr><td>L2</td><td>Use AI tools to generate code from a spec</td><td>Guided lab</td></tr>
+      <tr><td>L3</td><td>Conduct a 4-Lens PR review on AI-generated code</td><td>Peer review exercise</td></tr>
+      <tr><td>L4</td><td>Understand constitution hierarchy and compliance</td><td>Quiz</td></tr>
+      <tr><td>L5</td><td>Navigate CI quality gates and fix failures</td><td>Lab exercise</td></tr>
+      <tr><td>L6</td><td>Estimate work using spec points</td><td>Team exercise</td></tr>
+    </table>
+
+    <h2>3. Module 1: The SDD Mindset</h2>
+    <h3>3.1 What Changes for Developers</h3>
+    <p>In traditional development, you receive a user story and start coding. In SDD, you write a specification first. The spec is the contract between you and the AI.</p>
+    <table>
+      <tr><th>Traditional Workflow</th><th>SDD Workflow</th></tr>
+      <tr><td>Read user story</td><td>Read user story</td></tr>
+      <tr><td>Ask PO clarifying questions</td><td>Draft spec.md with problem statement and acceptance criteria</td></tr>
+      <tr><td>Start coding immediately</td><td>Submit spec for Spec Review ceremony</td></tr>
+      <tr><td>Discover edge cases during coding</td><td>Edge cases captured in spec before coding</td></tr>
+      <tr><td>Write tests after code</td><td>AI generates tests from spec; you review</td></tr>
+      <tr><td>Submit PR for review</td><td>Submit PR for 4-Lens review</td></tr>
+    </table>
+    <div class="callout"><strong>Mindset Shift:</strong> You are no longer a coder who writes code. You are a specifier who validates AI-generated code. Your primary artifact is the spec, not the code.</div>
+
+    <h2>4. Module 2: Writing Specifications</h2>
+    <h3>4.1 Spec Structure</h3>
+    <table>
+      <tr><th>Section</th><th>Purpose</th><th>Example</th></tr>
+      <tr><td>Problem Statement</td><td>What problem does this solve?</td><td>"Users cannot reset their password without contacting support"</td></tr>
+      <tr><td>Acceptance Criteria</td><td>Testable conditions</td><td>"User receives reset email within 30 seconds"</td></tr>
+      <tr><td>Technical Approach</td><td>How will this be implemented?</td><td>"Add /api/v1/auth/reset-password endpoint"</td></tr>
+      <tr><td>Components Affected</td><td>Code areas that change</td><td>"auth-service, email-service"</td></tr>
+      <tr><td>Constitution References</td><td>Which rules apply?</td><td>"L1: Security Standards"</td></tr>
+      <tr><td>Out of Scope</td><td>What this does NOT cover</td><td>"Password strength policy changes"</td></tr>
+    </table>
+
+    <h2>5. Module 3: AI-Assisted Coding</h2>
+    <h3>5.1 AI Pitfalls for Developers</h3>
+    <table>
+      <tr><th>Pitfall</th><th>What Happens</th><th>How to Catch It</th></tr>
+      <tr><td>Hallucinated APIs</td><td>AI invents methods that do not exist</td><td>Verify every import against actual docs</td></tr>
+      <tr><td>Pattern drift</td><td>AI uses wrong patterns</td><td>Compare against L3 constitution patterns</td></tr>
+      <tr><td>Test theater</td><td>Tests that always pass</td><td>Review each assertion for real behavior</td></tr>
+      <tr><td>Security blind spots</td><td>Missing auth checks</td><td>Apply security lens from 4-Lens review</td></tr>
+      <tr><td>Over-engineering</td><td>Unnecessary abstractions</td><td>If spec does not require it, remove it</td></tr>
+    </table>
+
+    <h2>6. Module 4: 4-Lens PR Review</h2>
+    <table>
+      <tr><th>Lens</th><th>Focus</th><th>Time</th><th>Key Questions</th></tr>
+      <tr><td>Spec Compliance</td><td>Code matches spec?</td><td>10-15 min</td><td>Every criterion implemented? No extra scope?</td></tr>
+      <tr><td>Security</td><td>Code is secure?</td><td>10-15 min</td><td>Auth checks? Input validated? Secrets safe?</td></tr>
+      <tr><td>Quality</td><td>Code is maintainable?</td><td>10-15 min</td><td>Constitution patterns? Meaningful tests?</td></tr>
+      <tr><td>AI Audit</td><td>AI output trustworthy?</td><td>10-15 min</td><td>No hallucinations? No placeholders?</td></tr>
+    </table>
+
+    <h2>7. Hands-On Exercises</h2>
+    <table>
+      <tr><th>Exercise</th><th>Duration</th><th>What You Do</th><th>Success Criteria</th></tr>
+      <tr><td>Write a spec</td><td>45 min</td><td>Write spec.md from user story</td><td>Passes DoR checklist (10/10)</td></tr>
+      <tr><td>Generate code</td><td>60 min</td><td>Use AI to generate implementation</td><td>Code compiles, tests pass</td></tr>
+      <tr><td>4-Lens review</td><td>30 min</td><td>Review a pre-prepared PR</td><td>Identify all 5 planted issues</td></tr>
+      <tr><td>Fix gate failure</td><td>30 min</td><td>Diagnose and fix CI failure</td><td>Pipeline turns green</td></tr>
+      <tr><td>Estimate specs</td><td>30 min</td><td>Assign spec points to samples</td><td>Within 1 point of reference</td></tr>
+    </table>
+
+    <h2>8. Quick Reference</h2>
+    <div class="callout"><strong>Developer Mantra:</strong> Spec > AI > Review > Test > Done. You are a specifier first, a coder second. Better specs = less rework. Never skip the AI Audit lens.</div>
+
+    <h2>9. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Slug</th><th>Relevance</th></tr>
+      <tr><td>QA Training Module</td><td>B07-training-qa</td><td>How QA validates AI-generated code</td></tr>
+      <tr><td>Cursor Setup Guide</td><td>B09-tooling-cursor-setup</td><td>Setting up your AI-assisted IDE</td></tr>
+      <tr><td>SDD Overview</td><td>B15-sdd-overview</td><td>Complete SDD framework reference</td></tr>
+      <tr><td>PR Review SOP</td><td>B08-sop-pr-review-ai</td><td>Detailed 4-Lens review process</td></tr>
+    </table>
+  </div>
+  <footer>B07-TRAIN-DEV · SDD Training Module — Developer · Engineering Excellence Portal · v1.0 · 2026-03-27</footer>
+</body>
+</html>

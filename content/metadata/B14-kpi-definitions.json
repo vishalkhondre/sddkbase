@@ -1,0 +1,19 @@
+{
+  "title": "KPI Definitions & Measurement Guide",
+  "slug": "B14-kpi-definitions",
+  "description": "Defines 14 KPIs across adoption, quality, velocity, and process health categories. Each KPI includes definition, formula, target, data source, and reporting cadence.",
+  "category": "knowledge-base",
+  "roles": ["engineering-manager", "scrum-master"],
+  "branch": 14,
+  "phase": 4,
+  "format": "docx",
+  "file": "content/kpis/B14-kpi-definitions.docx",
+  "html_file": "content/kpis/B14-kpi-definitions.html",
+  "status": "published",
+  "tags": ["kpi", "metrics", "measurement", "velocity", "quality", "dashboard"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B14-kpi-dashboard-spec", "B10-adoption-maturity-model", "B13-cost-framework"],
+  "source": "engineering-platform"
+}

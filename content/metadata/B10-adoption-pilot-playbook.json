@@ -1,0 +1,19 @@
+{
+  "title": "Pilot Selection & Rollout Playbook",
+  "slug": "B10-adoption-pilot-playbook",
+  "description": "Structured approach to selecting pilot teams, planning rollout waves, and scaling SDD adoption across the organization. Covers selection criteria, phased rollout, readiness checklists, and success metrics.",
+  "category": "playbook",
+  "roles": ["engineering-manager", "product-owner"],
+  "branch": 10,
+  "phase": 4,
+  "format": "docx",
+  "file": "content/adoption/B10-adoption-pilot-playbook.docx",
+  "html_file": "content/adoption/B10-adoption-pilot-playbook.html",
+  "status": "published",
+  "tags": ["adoption", "pilot", "rollout", "playbook", "scaling", "enterprise"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B10-adoption-cop-charter", "B10-adoption-maturity-model", "B11-risk-register"],
+  "source": "engineering-platform"
+}

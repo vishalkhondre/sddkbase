@@ -12,5 +12,6 @@
   { "slug": "tool-guide", "name": "Tool Guide", "order": 11, "hideOnHome": true },
   { "slug": "blog", "name": "Blog", "order": 12, "hideOnHome": true },
   { "slug": "diagram", "name": "Diagram / Asset", "order": 13, "hideOnHome": false },
-  { "slug": "assessment", "name": "Assessment", "order": 14, "hideOnHome": true }
+  { "slug": "assessment", "name": "Assessment", "order": 14, "hideOnHome": true },
+  { "slug": "how-to", "name": "How-To", "order": 15, "hideOnHome": false }
 ]

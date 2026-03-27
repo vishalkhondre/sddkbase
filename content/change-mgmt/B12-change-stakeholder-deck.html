@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stakeholder Presentation Deck — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.35rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B12-CHG-STK &middot; Module 12: Change Management
+    </div>
+    <h1>Stakeholder Presentation Deck</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base &middot; Phase 4 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Engineering Manager, Product Owner
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Purpose</h2>
+    <p>This document accompanies the stakeholder presentation deck (DOCX), providing the narrative structure and talking points for presenting SDD adoption to executive stakeholders, board members, and cross-functional leadership. Use it as a presenter guide alongside the downloadable deck.</p>
+
+    <h2>2. Deck Structure</h2>
+    <table>
+      <tr><th>Slide</th><th>Title</th><th>Key Message</th><th>Duration</th></tr>
+      <tr><td>1</td><td>Title Slide</td><td>SDD: Engineering Excellence Through Specification</td><td>30 sec</td></tr>
+      <tr><td>2</td><td>The Challenge</td><td>AI is changing how we code — but without guardrails, quality drops</td><td>2 min</td></tr>
+      <tr><td>3</td><td>What is SDD?</td><td>Spec-first workflow: design before code, verify before merge</td><td>3 min</td></tr>
+      <tr><td>4</td><td>Before vs. After</td><td>Side-by-side comparison of traditional vs. SDD workflow</td><td>3 min</td></tr>
+      <tr><td>5</td><td>Pilot Results</td><td>Concrete metrics from pilot teams — defect reduction, velocity</td><td>3 min</td></tr>
+      <tr><td>6</td><td>ROI Projection</td><td>Cost savings from fewer defects, faster onboarding, reduced rework</td><td>3 min</td></tr>
+      <tr><td>7</td><td>Rollout Plan</td><td>Phased adoption: Seed, Expand, Scale, Sustain</td><td>2 min</td></tr>
+      <tr><td>8</td><td>Risk Management</td><td>Top risks identified, mitigations in place</td><td>2 min</td></tr>
+      <tr><td>9</td><td>Investment Ask</td><td>What we need: tooling budget, training time, executive sponsorship</td><td>2 min</td></tr>
+      <tr><td>10</td><td>Q&amp;A</td><td>Open discussion</td><td>10 min</td></tr>
+    </table>
+
+    <h2>3. Talking Points by Slide</h2>
+
+    <h3>Slide 2 — The Challenge</h3>
+    <ul>
+      <li>AI tools generate code 3–5x faster, but defect rates increase when there is no specification guiding generation</li>
+      <li>Teams are adopting AI ad-hoc — inconsistent quality, no governance, technical debt accumulation</li>
+      <li>Without structure, AI amplifies both speed and mistakes</li>
+    </ul>
+
+    <h3>Slide 3 — What is SDD?</h3>
+    <ul>
+      <li>Spec-Driven Development: write a specification before writing code</li>
+      <li>AI generates code from specs, not from vague prompts</li>
+      <li>CI gates verify code matches spec; reviewers verify spec matches intent</li>
+    </ul>
+
+    <h3>Slide 5 — Pilot Results</h3>
+    <div class="callout">
+      <div class="callout-title">Data Point Template</div>
+      Replace these with your actual pilot data before presenting:
+      <ul style="margin-top:0.5rem">
+        <li>Defect escape rate: [X]% reduction vs. baseline</li>
+        <li>PR review cycle time: [X] hours average (down from [Y])</li>
+        <li>Spec coverage: [X]% of stories had approved specs</li>
+        <li>Developer satisfaction: [X]/5 on process survey</li>
+      </ul>
+    </div>
+
+    <h3>Slide 6 — ROI Projection</h3>
+    <table>
+      <tr><th>Cost Category</th><th>Without SDD</th><th>With SDD</th><th>Savings</th></tr>
+      <tr><td>Defect rework (per quarter)</td><td>[Current cost]</td><td>[Projected cost]</td><td>[Delta]</td></tr>
+      <tr><td>Onboarding time (per hire)</td><td>[Current weeks]</td><td>[Projected weeks]</td><td>[Delta]</td></tr>
+      <tr><td>Code review cycles</td><td>[Current hours]</td><td>[Projected hours]</td><td>[Delta]</td></tr>
+      <tr><td>Production incidents</td><td>[Current count]</td><td>[Projected count]</td><td>[Delta]</td></tr>
+    </table>
+
+    <h3>Slide 9 — Investment Ask</h3>
+    <table>
+      <tr><th>Item</th><th>Cost</th><th>Justification</th></tr>
+      <tr><td>AI tooling licenses</td><td>[Amount]</td><td>Enterprise tier with data protection agreement</td></tr>
+      <tr><td>Training time (per team)</td><td>[Hours]</td><td>One-time investment; reduced ramp time after</td></tr>
+      <tr><td>CoP Lead allocation</td><td>[% FTE]</td><td>Drives adoption, reduces support burden</td></tr>
+      <tr><td>Portal maintenance</td><td>[Hours/month]</td><td>Living documentation, template updates</td></tr>
+    </table>
+
+    <h2>4. Audience-Specific Adjustments</h2>
+    <table>
+      <tr><th>Audience</th><th>Emphasize</th><th>De-Emphasize</th></tr>
+      <tr><td>CEO / CTO</td><td>ROI, competitive advantage, risk reduction</td><td>Technical details, tooling specifics</td></tr>
+      <tr><td>VP Engineering</td><td>Velocity metrics, team productivity, quality data</td><td>High-level vision (they know it)</td></tr>
+      <tr><td>Engineering Managers</td><td>Practical rollout, team support, timeline</td><td>Financial projections</td></tr>
+      <tr><td>Board / Investors</td><td>Industry trends, cost efficiency, governance</td><td>Implementation details</td></tr>
+    </table>
+
+    <h2>5. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Purpose</th></tr>
+      <tr><td>B12-change-comms-plan</td><td>Full communication strategy and timeline</td></tr>
+      <tr><td>B13-cost-framework</td><td>Detailed cost and investment analysis</td></tr>
+      <tr><td>B12-change-career-paths</td><td>Career evolution guide for addressing role concerns</td></tr>
+    </table>
+
+  </div>
+  <footer>B12-CHG-STK &middot; Stakeholder Presentation Deck &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

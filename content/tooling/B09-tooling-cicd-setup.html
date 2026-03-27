@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CI/CD Pipeline Setup Guide — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.65; color: #1e293b; background: #f8fafc; }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b; padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa; padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout strong { color: #0d9488; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8; font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  p { margin-bottom: 0.75rem; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">B09-TOOL-CICD · Module 09: Tooling & Infrastructure</div>
+    <h1>CI/CD Pipeline Setup Guide</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Tool Guide · Phase 3 · v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b"><strong style="color:#0d9488">Roles:</strong> Developer, Architect, Release Manager</span>
+    <span style="font-size:.8rem;color:#64748b"><strong style="color:#0d9488">Published:</strong> 2026-03-27</span>
+  </div>
+  <div class="content">
+    <h2>1. Overview</h2>
+    <p>This guide covers CI/CD pipeline setup for SDD teams. SDD pipelines include spec validation, constitution compliance, AI code auditing, and 4-Lens review enforcement beyond traditional CI gates.</p>
+
+    <h2>2. SDD Pipeline Architecture</h2>
+    <table>
+      <tr><th>Stage</th><th>Purpose</th><th>Gates</th><th>Blocks?</th></tr>
+      <tr><td>1. Lint & Format</td><td>Code style</td><td>ESLint, Prettier, SpecKit lint</td><td>Yes</td></tr>
+      <tr><td>2. Spec Validation</td><td>DoR compliance</td><td>speckit validate</td><td>Yes</td></tr>
+      <tr><td>3. Build & Test</td><td>Compile and test</td><td>Build, unit, integration, contract</td><td>Yes</td></tr>
+      <tr><td>4. Security Scan</td><td>Vulnerabilities</td><td>SAST, audit, secrets</td><td>Yes</td></tr>
+      <tr><td>5. Quality Gates</td><td>Standards</td><td>Coverage, TODO, traceability</td><td>Yes</td></tr>
+    </table>
+    <div class="callout"><strong>Pipeline Philosophy:</strong> Every gate is a hard gate. PRs that fail any gate cannot merge. Deviations require a formal request.</div>
+
+    <h2>3. Spec Validation (SDD-Unique Stage)</h2>
+    <table>
+      <tr><th>Check</th><th>Command</th><th>Validates</th></tr>
+      <tr><td>Completeness</td><td><code>speckit validate --changed</code></td><td>Required sections present</td></tr>
+      <tr><td>Constitution ref</td><td><code>speckit validate --check constitution</code></td><td>Valid L1/L2/L3 refs</td></tr>
+      <tr><td>Criteria format</td><td><code>speckit validate --check criteria</code></td><td>Structured and testable</td></tr>
+      <tr><td>Estimation</td><td><code>speckit validate --check estimation</code></td><td>Spec points assigned</td></tr>
+    </table>
+
+    <h2>4. Build & Test</h2>
+    <table>
+      <tr><th>Step</th><th>Command</th><th>Gate</th></tr>
+      <tr><td>Build</td><td><code>npm run build</code></td><td>Zero errors</td></tr>
+      <tr><td>Unit tests</td><td><code>npm run test:unit</code></td><td>All pass</td></tr>
+      <tr><td>Integration</td><td><code>npm run test:integration</code></td><td>All pass</td></tr>
+      <tr><td>Contract</td><td><code>npm run test:contract</code></td><td>Match OpenAPI</td></tr>
+      <tr><td>Coverage</td><td><code>npm run test:coverage</code></td><td>>= 80%</td></tr>
+    </table>
+
+    <h2>5. Security Scan</h2>
+    <table>
+      <tr><th>Scanner</th><th>Detects</th><th>Gate</th></tr>
+      <tr><td>npm audit</td><td>Dependency vulnerabilities</td><td>Zero critical/high</td></tr>
+      <tr><td>SAST</td><td>Code security issues</td><td>Zero high-severity</td></tr>
+      <tr><td>Secret scanning</td><td>Hardcoded secrets</td><td>Zero secrets</td></tr>
+      <tr><td>License check</td><td>Incompatible licenses</td><td>No copyleft in prod</td></tr>
+    </table>
+
+    <h2>6. Quality Gates</h2>
+    <table>
+      <tr><th>Gate</th><th>Threshold</th><th>Rationale</th></tr>
+      <tr><td>Test coverage</td><td>>= 80%</td><td>Protection for AI code</td></tr>
+      <tr><td>No TODO/FIXME</td><td>Zero in diff</td><td>AI leaves markers</td></tr>
+      <tr><td>No console.log</td><td>Zero in diff</td><td>Debug must not ship</td></tr>
+      <tr><td>Max file size</td><td>&lt;= 500 lines</td><td>Prevent monolithic files</td></tr>
+      <tr><td>Spec traceability</td><td>PR references spec</td><td>Audit trail</td></tr>
+      <tr><td>Review approval</td><td>>= 1 (4-Lens)</td><td>Human validation</td></tr>
+    </table>
+
+    <h2>7. Environment Configuration</h2>
+    <table>
+      <tr><th>Environment</th><th>Branch</th><th>Deploy</th></tr>
+      <tr><td>Development</td><td>feature/*</td><td>PR validation only</td></tr>
+      <tr><td>Staging</td><td>develop</td><td>Auto-deploy on merge</td></tr>
+      <tr><td>Production</td><td>main</td><td>Manual after approval</td></tr>
+    </table>
+
+    <h2>8. Troubleshooting</h2>
+    <table>
+      <tr><th>Failure</th><th>Cause</th><th>Fix</th></tr>
+      <tr><td>Spec validation</td><td>Missing sections</td><td>Run speckit validate locally</td></tr>
+      <tr><td>Build fails</td><td>AI hallucinated imports</td><td>Remove non-existent packages</td></tr>
+      <tr><td>Tests fail</td><td>Trivial assertions</td><td>Replace with meaningful tests</td></tr>
+      <tr><td>Secrets detected</td><td>AI placeholders</td><td>Use env variables</td></tr>
+      <tr><td>Coverage low</td><td>Missing error path tests</td><td>Add error handling tests</td></tr>
+      <tr><td>TODO markers</td><td>AI comments</td><td>Search and resolve all</td></tr>
+    </table>
+
+    <h2>9. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Slug</th><th>Relevance</th></tr>
+      <tr><td>CI Enforcement Gates</td><td>B05-ci-enforcement-gates</td><td>Gate specifications</td></tr>
+      <tr><td>DevOps Standards</td><td>B01-devops-standards</td><td>Org CI/CD standards</td></tr>
+      <tr><td>SpecKit Setup</td><td>B09-tooling-speckit-setup</td><td>SpecKit for CI validation</td></tr>
+    </table>
+    <div class="callout"><strong>Pipeline Principle:</strong> The CI/CD pipeline is the automated enforcer. Every gate exists because human review alone cannot catch AI-generated defects at scale. Fix failures; do not bypass gates.</div>
+  </div>
+  <footer>B09-TOOL-CICD · CI/CD Pipeline Setup Guide · Engineering Excellence Portal · v1.0 · 2026-03-27</footer>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Standards — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.85rem; }
+  pre { background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; font-size: 0.85rem; line-height: 1.5; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  .principle { margin-bottom: 0.5rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B01-API-STD &middot; Module 01: Organization-Level Standards
+    </div>
+    <h1>API Standards</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base &middot; Phase 1 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Developer, Architect
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Overview</h2>
+    <p>This document defines the organization-level standards for API design and development. It establishes consistent patterns for REST API endpoints, request/response formats, versioning, pagination, error handling, authentication, and documentation. All teams building or consuming APIs must follow these standards.</p>
+
+    <h2>2. Traditional SDLC vs. AI-Accelerated SDD</h2>
+    <table>
+      <tr><th>Aspect</th><th>Traditional Approach</th><th>SDD Approach</th></tr>
+      <tr><td>API Design</td><td>Designed ad-hoc per team; inconsistency across services</td><td>Standards codified in constitution; AI validates compliance during /specify</td></tr>
+      <tr><td>Documentation</td><td>Written manually after implementation; often outdated</td><td>OpenAPI spec generated from spec.md; always in sync</td></tr>
+      <tr><td>Versioning</td><td>Inconsistent strategies; breaking changes common</td><td>Versioning rules enforced via CI gates; spec templates include version strategy</td></tr>
+      <tr><td>Error Handling</td><td>Custom error formats per service</td><td>Standardized error envelope enforced by linting and code review SOP</td></tr>
+      <tr><td>Code Review</td><td>Manual check against wiki-based guidelines</td><td>AI-assisted PR review checks API compliance automatically</td></tr>
+      <tr><td>Testing</td><td>Integration tests written after API is built</td><td>Contract tests generated from spec; run before implementation</td></tr>
+    </table>
+
+    <h2>3. Principles</h2>
+    <p class="principle"><strong>P1 — Consistency First:</strong> All APIs must follow the same conventions for URL structure, HTTP methods, status codes, and response formats.</p>
+    <p class="principle"><strong>P2 — Contract-Driven:</strong> APIs must be designed contract-first using OpenAPI 3.x specifications.</p>
+    <p class="principle"><strong>P3 — Backward Compatible by Default:</strong> API changes must not break existing clients. Use additive changes; breaking changes require a new version.</p>
+    <p class="principle"><strong>P4 — Self-Documenting:</strong> APIs must be discoverable and understandable without external documentation.</p>
+    <p class="principle"><strong>P5 — Secure by Design:</strong> Every endpoint must enforce authentication and authorization. Default to deny.</p>
+
+    <h2>4. Standards</h2>
+
+    <h3>4.1 URL Structure</h3>
+    <div class="callout">
+      <div class="callout-title">URL Pattern</div>
+      <code>/{api-prefix}/{version}/{resource}/{id?}/{sub-resource?}</code><br>
+      Example: <code>/api/v1/users/123/orders</code>
+    </div>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Base path</td><td>Use <code>/api/</code> prefix</td><td>Separates API from UI routes</td></tr>
+      <tr><td>Versioning</td><td>URL path: <code>/v1/</code>, <code>/v2/</code></td><td>Most discoverable and cacheable</td></tr>
+      <tr><td>Resource names</td><td>Plural nouns, kebab-case</td><td>Consistent and predictable</td></tr>
+      <tr><td>Nesting</td><td>Max 2 levels deep</td><td>Deeper nesting creates brittle URLs</td></tr>
+      <tr><td>Query params</td><td>camelCase</td><td>Aligns with JSON conventions</td></tr>
+      <tr><td>No verbs</td><td>Never use verbs in URLs</td><td>HTTP methods convey the action</td></tr>
+    </table>
+
+    <h3>4.2 HTTP Methods</h3>
+    <table>
+      <tr><th>Method</th><th>Usage</th><th>Idempotent</th><th>Body</th></tr>
+      <tr><td>GET</td><td>Retrieve resource(s)</td><td>Yes</td><td>Never</td></tr>
+      <tr><td>POST</td><td>Create new resource</td><td>No</td><td>Required</td></tr>
+      <tr><td>PUT</td><td>Replace entire resource</td><td>Yes</td><td>Required</td></tr>
+      <tr><td>PATCH</td><td>Partial update</td><td>No</td><td>Required</td></tr>
+      <tr><td>DELETE</td><td>Remove resource</td><td>Yes</td><td>Never</td></tr>
+    </table>
+
+    <h3>4.3 Status Codes</h3>
+    <table>
+      <tr><th>Code</th><th>When to Use</th><th>Body</th></tr>
+      <tr><td>200 OK</td><td>Successful GET, PUT, PATCH, DELETE</td><td>Resource or confirmation</td></tr>
+      <tr><td>201 Created</td><td>Successful POST</td><td>Created resource + Location header</td></tr>
+      <tr><td>204 No Content</td><td>Successful DELETE with no body</td><td>Empty</td></tr>
+      <tr><td>400 Bad Request</td><td>Validation error</td><td>Error envelope</td></tr>
+      <tr><td>401 Unauthorized</td><td>Missing/invalid auth</td><td>Error envelope</td></tr>
+      <tr><td>403 Forbidden</td><td>Insufficient permissions</td><td>Error envelope</td></tr>
+      <tr><td>404 Not Found</td><td>Resource doesn't exist</td><td>Error envelope</td></tr>
+      <tr><td>409 Conflict</td><td>State conflict</td><td>Error envelope</td></tr>
+      <tr><td>422 Unprocessable</td><td>Semantic validation failure</td><td>Error envelope</td></tr>
+      <tr><td>429 Too Many Requests</td><td>Rate limit exceeded</td><td>Error + Retry-After</td></tr>
+      <tr><td>500 Server Error</td><td>Unexpected failure</td><td>Error envelope (no internals)</td></tr>
+    </table>
+
+    <h3>4.4 Error Response Format</h3>
+    <div class="callout">
+      <div class="callout-title">Standard Error Envelope</div>
+    </div>
+    <pre>{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "One or more fields failed validation",
+    "details": [
+      {
+        "field": "email",
+        "message": "Must be a valid email address",
+        "code": "INVALID_FORMAT"
+      }
+    ],
+    "requestId": "req-abc123",
+    "timestamp": "2026-03-27T10:30:00Z"
+  }
+}</pre>
+
+    <h3>4.5 Pagination</h3>
+    <table>
+      <tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr>
+      <tr><td><code>page</code></td><td>integer</td><td>1</td><td>Page number</td></tr>
+      <tr><td><code>pageSize</code></td><td>integer</td><td>20</td><td>Items per page (max 100)</td></tr>
+      <tr><td><code>cursor</code></td><td>string</td><td>null</td><td>Cursor token</td></tr>
+      <tr><td><code>sortBy</code></td><td>string</td><td>createdAt</td><td>Sort field</td></tr>
+      <tr><td><code>sortOrder</code></td><td>string</td><td>desc</td><td>asc or desc</td></tr>
+    </table>
+
+    <h3>4.6 Versioning Strategy</h3>
+    <p><strong>URL Path Versioning:</strong> Use <code>/v1/</code>, <code>/v2/</code> in the URL path. This is the required strategy.</p>
+    <p><strong>Deprecation Policy:</strong> Previous version supported for at least 6 months. Use <code>Deprecation</code> and <code>Sunset</code> HTTP headers.</p>
+    <p><strong>Version Bump:</strong> New major version only for breaking changes (removing fields, changing types, removing endpoints).</p>
+
+    <h3>4.7 Authentication &amp; Authorization</h3>
+    <p><strong>Standard:</strong> Bearer token authentication (JWT or opaque tokens via OAuth 2.0). API keys only for server-to-server.</p>
+    <p><strong>Headers:</strong> Tokens in <code>Authorization</code> header, never in query params.</p>
+    <p><strong>Scopes:</strong> Granular permission scopes (e.g., <code>users:read</code>, <code>users:write</code>).</p>
+
+    <h3>4.8 Rate Limiting</h3>
+    <table>
+      <tr><th>Header</th><th>Description</th><th>Example</th></tr>
+      <tr><td><code>X-RateLimit-Limit</code></td><td>Max requests per window</td><td>1000</td></tr>
+      <tr><td><code>X-RateLimit-Remaining</code></td><td>Remaining in window</td><td>847</td></tr>
+      <tr><td><code>X-RateLimit-Reset</code></td><td>Unix timestamp of reset</td><td>1711533600</td></tr>
+      <tr><td><code>Retry-After</code></td><td>Seconds until next (on 429)</td><td>30</td></tr>
+    </table>
+
+    <h2>5. Good and Bad Examples</h2>
+    <table>
+      <tr><th>Pattern</th><th style="color:#065f46;background:#d1fae5">Good</th><th style="color:#991b1b;background:#fee2e2">Bad</th><th>Why</th></tr>
+      <tr><td>Resource naming</td><td><code>GET /api/v1/user-profiles</code></td><td><code>GET /api/v1/getUserProfiles</code></td><td>No verbs; use plural nouns</td></tr>
+      <tr><td>Nesting</td><td><code>/users/123/orders</code></td><td><code>/orgs/1/teams/2/users/3/orders</code></td><td>Max 2 levels deep</td></tr>
+      <tr><td>Filters</td><td><code>/users?role=admin</code></td><td><code>/users/role/admin</code></td><td>Filters in query params</td></tr>
+      <tr><td>IDs</td><td><code>/users/usr_abc123</code></td><td><code>/users/1</code></td><td>Prefixed IDs are debuggable</td></tr>
+    </table>
+
+    <h2>6. Quick Reference</h2>
+    <table>
+      <tr><th>Area</th><th>Standard</th><th>Key Rule</th></tr>
+      <tr><td>URLs</td><td>Plural nouns, kebab-case, max 2 levels</td><td><code>/api/v1/resource/id</code></td></tr>
+      <tr><td>Methods</td><td>Match HTTP semantics exactly</td><td>GET=read, POST=create, etc.</td></tr>
+      <tr><td>Status codes</td><td>2xx/4xx/5xx</td><td>Never 200 for errors</td></tr>
+      <tr><td>Errors</td><td>Standard envelope</td><td>code + message + details</td></tr>
+      <tr><td>Pagination</td><td>Offset or cursor</td><td>Max 100 items/page</td></tr>
+      <tr><td>Versioning</td><td>URL path</td><td>6-month deprecation min</td></tr>
+      <tr><td>Auth</td><td>Bearer tokens</td><td>Never in query params</td></tr>
+      <tr><td>Rate limiting</td><td>X-RateLimit-* headers</td><td>429 + Retry-After</td></tr>
+    </table>
+
+    <h2>7. Enforcement</h2>
+    <table>
+      <tr><th>Mechanism</th><th>What It Checks</th><th>When</th></tr>
+      <tr><td>OpenAPI Linting</td><td>URL patterns, status codes, naming</td><td>Pre-commit + CI</td></tr>
+      <tr><td>Contract Tests</td><td>Request/response matches spec</td><td>CI on every PR</td></tr>
+      <tr><td>PR Review SOP</td><td>Design decisions, compatibility</td><td>Every API PR</td></tr>
+      <tr><td>CI Gates</td><td>Breaking change detection</td><td>Merge gate</td></tr>
+      <tr><td>Spec Validation</td><td>API spec against standards</td><td>During /specify</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Enforcement Note</div>
+      Non-compliance blocks merge via CI enforcement gates. Deviations require a formal deviation request (B02-deviation-workflow).
+    </div>
+
+  </div>
+  <footer>B01-API-STD &middot; API Standards &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

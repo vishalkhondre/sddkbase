@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Onboarding SOP — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout strong { color: #0d9488; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B08-SOP-ONBOARDING · Module 08: Templates &amp; SOPs
+    </div>
+    <h1>Team Onboarding SOP</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">SOP · Phase 2 · v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Engineering Manager, Scrum Master
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Purpose</h2>
+    <p>This SOP defines the standard process for onboarding new team members into a project that follows the Spec-Driven Development (SDD) framework. It covers environment setup, tool access provisioning, standards review, training path assignment, first spec exercise, and buddy pairing. Following this SOP reduces ramp-up time from weeks to days and ensures every team member understands the standards and tooling from day one.</p>
+
+    <h2>2. Scope</h2>
+    <p><strong>In scope:</strong> All new hires, internal transfers, and contractors joining an SDD-based project team. Applies to all roles: developers, QA engineers, business analysts, architects, and scrum masters.</p>
+    <p><strong>Out of scope:</strong> Organizational-level HR onboarding (payroll, benefits, badge access). This SOP covers technical and process onboarding only.</p>
+
+    <h2>3. Roles</h2>
+    <table>
+      <tr><th>Role</th><th>Actor</th><th>Responsibility</th></tr>
+      <tr><td>Onboarding Lead</td><td>Engineering Manager</td><td>Initiates the onboarding process; assigns buddy; tracks milestone completion</td></tr>
+      <tr><td>Buddy</td><td>Senior Team Member</td><td>Provides day-to-day guidance; answers questions; pair-programs on first spec</td></tr>
+      <tr><td>Delivery Coordinator</td><td>Scrum Master</td><td>Schedules onboarding ceremonies; ensures new member joins sprint events</td></tr>
+      <tr><td>New Team Member</td><td>New Hire / Transfer</td><td>Completes all onboarding steps; asks questions proactively; delivers first spec</td></tr>
+      <tr><td>Tooling Support</td><td>DevOps / Platform Team</td><td>Provisions accounts, repo access, CI/CD permissions, and environment access</td></tr>
+    </table>
+
+    <h2>4. Process Steps</h2>
+
+    <h3>Step 1: Environment Setup (Day 1)</h3>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Who</th><th>Output</th></tr>
+      <tr><td>1.1</td><td>Provision development machine with standard toolchain</td><td>DevOps</td><td>Machine ready with IDE, Node.js, Git, Docker</td></tr>
+      <tr><td>1.2</td><td>Grant repository access (read/write to project repos)</td><td>Eng Manager</td><td>GitHub/GitLab access confirmed</td></tr>
+      <tr><td>1.3</td><td>Set up local development environment following B09-tooling-cursor-setup</td><td>New Member</td><td>IDE configured with project extensions and settings</td></tr>
+      <tr><td>1.4</td><td>Verify the project builds and tests pass locally</td><td>New Member</td><td>Successful local build and test run</td></tr>
+    </table>
+
+    <h3>Step 2: Tool Access Provisioning (Day 1-2)</h3>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Who</th><th>Output</th></tr>
+      <tr><td>2.1</td><td>Grant access to project management tools (Jira/Azure DevOps)</td><td>Scrum Master</td><td>Board access confirmed</td></tr>
+      <tr><td>2.2</td><td>Provision CI/CD pipeline access (view + trigger permissions)</td><td>DevOps</td><td>Pipeline dashboard accessible</td></tr>
+      <tr><td>2.3</td><td>Set up SpecKit CLI and validate /specify command works</td><td>New Member</td><td>SpecKit configured and tested</td></tr>
+      <tr><td>2.4</td><td>Grant access to monitoring and observability dashboards</td><td>DevOps</td><td>Grafana/DataDog access confirmed</td></tr>
+    </table>
+
+    <h3>Step 3: Standards Review (Day 2-3)</h3>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Who</th><th>Output</th></tr>
+      <tr><td>3.1</td><td>Read the project L3 constitution and understand governance rules</td><td>New Member</td><td>Constitution review completed</td></tr>
+      <tr><td>3.2</td><td>Review relevant B01 org-level standards for your role</td><td>New Member</td><td>Standards review completed</td></tr>
+      <tr><td>3.3</td><td>Walk through the CI enforcement gates and understand what they check</td><td>Buddy</td><td>CI gates walkthrough completed</td></tr>
+      <tr><td>3.4</td><td>Review the PR review SOP (B08-sop-pr-review-ai)</td><td>New Member</td><td>PR review process understood</td></tr>
+    </table>
+
+    <h3>Step 4: Training Path Assignment (Day 3-4)</h3>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Who</th><th>Output</th></tr>
+      <tr><td>4.1</td><td>Assign role-specific training path from the Engineering Excellence Portal</td><td>Eng Manager</td><td>Training path assigned in portal</td></tr>
+      <tr><td>4.2</td><td>Complete the SDD Overview module (B15-sdd-overview)</td><td>New Member</td><td>SDD fundamentals understood</td></tr>
+      <tr><td>4.3</td><td>Complete the Spec Anatomy guide (B15-spec-anatomy)</td><td>New Member</td><td>Spec structure understood</td></tr>
+      <tr><td>4.4</td><td>Review the SpecKit Workflow guide (B15-speckit-workflow)</td><td>New Member</td><td>SpecKit workflow understood</td></tr>
+    </table>
+
+    <h3>Step 5: First Spec Exercise (Day 4-5)</h3>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Who</th><th>Output</th></tr>
+      <tr><td>5.1</td><td>Buddy selects a small, well-scoped task from the backlog</td><td>Buddy</td><td>Task selected for first spec</td></tr>
+      <tr><td>5.2</td><td>New member runs /specify with buddy guidance</td><td>New Member + Buddy</td><td>First spec.md created</td></tr>
+      <tr><td>5.3</td><td>Review spec against quality gates (B15-spec-quality-gates)</td><td>Buddy</td><td>Spec passes quality checks</td></tr>
+      <tr><td>5.4</td><td>Implement the spec and submit first PR</td><td>New Member</td><td>First PR submitted for review</td></tr>
+    </table>
+
+    <h3>Step 6: Buddy Pairing (Ongoing)</h3>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Who</th><th>Output</th></tr>
+      <tr><td>6.1</td><td>Schedule daily 15-minute check-ins for the first two weeks</td><td>Buddy</td><td>Daily sync calendar events created</td></tr>
+      <tr><td>6.2</td><td>Pair-program on at least 2 spec-to-code cycles</td><td>Buddy + New Member</td><td>Two specs completed collaboratively</td></tr>
+      <tr><td>6.3</td><td>Buddy reviews all PRs from new member for first 30 days</td><td>Buddy</td><td>PR feedback provided consistently</td></tr>
+      <tr><td>6.4</td><td>Transition to standard review process after buddy sign-off</td><td>Eng Manager</td><td>Buddy period formally concluded</td></tr>
+    </table>
+
+    <h2>5. Milestone Targets: 30 / 60 / 90 Days</h2>
+
+    <h3>30-Day Milestones</h3>
+    <table>
+      <tr><th>Milestone</th><th>Success Criteria</th><th>Measured By</th></tr>
+      <tr><td>Environment mastery</td><td>Can build, test, and deploy independently</td><td>Buddy verification</td></tr>
+      <tr><td>Standards awareness</td><td>Understands all relevant org-level standards</td><td>Standards quiz score >= 80%</td></tr>
+      <tr><td>First specs delivered</td><td>Completed at least 3 spec-to-code cycles</td><td>PR merge count</td></tr>
+      <tr><td>CI compliance</td><td>Zero CI gate failures on last 5 PRs</td><td>CI dashboard</td></tr>
+      <tr><td>Ceremony participation</td><td>Attended all sprint ceremonies</td><td>Scrum Master confirmation</td></tr>
+    </table>
+
+    <h3>60-Day Milestones</h3>
+    <table>
+      <tr><th>Milestone</th><th>Success Criteria</th><th>Measured By</th></tr>
+      <tr><td>Independent specs</td><td>Creates specs without buddy assistance</td><td>Buddy sign-off</td></tr>
+      <tr><td>PR reviewer</td><td>Added as a secondary reviewer on team PRs</td><td>CODEOWNERS update</td></tr>
+      <tr><td>Standards contributor</td><td>Identified at least 1 improvement to project standards</td><td>Deviation request or suggestion</td></tr>
+      <tr><td>Velocity alignment</td><td>Sprint velocity within 80% of team average</td><td>Sprint metrics</td></tr>
+    </table>
+
+    <h3>90-Day Milestones</h3>
+    <table>
+      <tr><th>Milestone</th><th>Success Criteria</th><th>Measured By</th></tr>
+      <tr><td>Full autonomy</td><td>Operates independently across all SDD processes</td><td>Eng Manager assessment</td></tr>
+      <tr><td>Buddy eligible</td><td>Capable of being a buddy for the next new member</td><td>Team consensus</td></tr>
+      <tr><td>Knowledge sharing</td><td>Delivered at least 1 knowledge-sharing session</td><td>Session completed</td></tr>
+      <tr><td>Spec quality</td><td>Spec quality gate pass rate >= 95%</td><td>Quality gate metrics</td></tr>
+    </table>
+
+    <h2>6. Completion Checklist</h2>
+    <table>
+      <tr><th>Check</th><th>Criteria</th><th>Verified By</th></tr>
+      <tr><td>[ ]</td><td>Development environment set up and project builds locally</td><td>New Member</td></tr>
+      <tr><td>[ ]</td><td>All tool access provisioned (repo, CI, board, monitoring)</td><td>DevOps</td></tr>
+      <tr><td>[ ]</td><td>Project constitution and relevant standards reviewed</td><td>Buddy</td></tr>
+      <tr><td>[ ]</td><td>Role-specific training path assigned and started</td><td>Eng Manager</td></tr>
+      <tr><td>[ ]</td><td>First spec exercise completed with buddy</td><td>Buddy</td></tr>
+      <tr><td>[ ]</td><td>First PR submitted and merged</td><td>Buddy</td></tr>
+      <tr><td>[ ]</td><td>Daily check-in schedule established with buddy</td><td>Scrum Master</td></tr>
+      <tr><td>[ ]</td><td>30-day milestone review scheduled</td><td>Eng Manager</td></tr>
+    </table>
+
+    <div class="callout">
+      <strong>Completion Gate:</strong> Onboarding is not complete until the 30-day milestone review confirms the new member meets all criteria. The Engineering Manager must formally close the onboarding ticket.
+    </div>
+
+    <h2>7. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Slug</th><th>Relevance</th></tr>
+      <tr><td>Project Bootstrap SOP</td><td>B08-sop-project-bootstrap</td><td>Precedes onboarding; sets up the project the new member joins</td></tr>
+      <tr><td>Developer Training Module</td><td>B07-training-developer</td><td>Role-specific training for developer onboarding</td></tr>
+      <tr><td>Cursor IDE Setup Guide</td><td>B09-tooling-cursor-setup</td><td>Step-by-step IDE configuration for new members</td></tr>
+      <tr><td>SDD Overview Guide</td><td>B15-sdd-overview</td><td>Required reading during training path assignment</td></tr>
+      <tr><td>PR Review SOP</td><td>B08-sop-pr-review-ai</td><td>PR review process new members must understand</td></tr>
+    </table>
+
+  </div>
+  <footer>B08-SOP-ONBOARDING · Team Onboarding SOP · Engineering Excellence Portal · v1.0 · 2026-03-27</footer>
+</body>
+</html>

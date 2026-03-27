@@ -1,0 +1,19 @@
+{
+  "title": "CI/CD Pipeline Setup Guide",
+  "slug": "B09-tooling-cicd-setup",
+  "description": "Guide for configuring CI/CD pipelines with SDD quality gates, including spec validation, security scanning, coverage enforcement, and automated constitution compliance checks.",
+  "category": "tool-guide",
+  "roles": ["developer", "architect", "release-manager"],
+  "branch": 9,
+  "phase": 3,
+  "format": "docx",
+  "file": "content/tooling/B09-tooling-cicd-setup.docx",
+  "html_file": "content/tooling/B09-tooling-cicd-setup.html",
+  "status": "published",
+  "tags": ["tooling", "ci-cd", "pipeline", "setup", "deployment"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B05-ci-enforcement-gates", "B01-devops-standards", "B09-tooling-speckit-setup"],
+  "source": "engineering-platform"
+}

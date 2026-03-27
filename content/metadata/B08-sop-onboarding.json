@@ -1,0 +1,19 @@
+{
+  "title": "Team Onboarding SOP",
+  "slug": "B08-sop-onboarding",
+  "description": "Standard operating procedure for onboarding new team members into SDD-based projects. Covers environment setup, tool access, standards review, training path assignment, first spec exercise, and buddy pairing with 30/60/90 day milestones.",
+  "category": "sop",
+  "roles": ["engineering-manager", "scrum-master"],
+  "branch": 8,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/sops/B08-sop-onboarding.docx",
+  "html_file": "content/sops/B08-sop-onboarding.html",
+  "status": "published",
+  "tags": ["sop", "onboarding", "team", "training", "ramp-up", "buddy", "milestones", "new-hire"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B08-sop-project-bootstrap", "B07-training-developer", "B09-tooling-cursor-setup"],
+  "source": "engineering-platform"
+}

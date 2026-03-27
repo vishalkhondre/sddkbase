@@ -1,0 +1,23 @@
+{
+  "title": "Data Standards",
+  "slug": "B01-data-standards",
+  "description": "Organization-level standards for database naming conventions, schema governance, data quality, privacy and PII handling, retention policies, backup and recovery, and AI/ML data lineage. Includes traditional vs. AI-accelerated comparison and quick reference.",
+  "category": "knowledge-base",
+  "roles": ["developer", "architect", "business-analyst"],
+  "branch": 1,
+  "phase": 1,
+  "format": "docx",
+  "file": "content/standards/B01-data-standards.docx",
+  "html_file": "content/standards/B01-data-standards.html",
+  "status": "published",
+  "tags": ["data", "database", "schema", "governance", "naming", "privacy", "migration"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": [
+    "B01-api-standards",
+    "B01-security-standards",
+    "B03-tpl-migration-spec"
+  ],
+  "source": "engineering-platform"
+}

@@ -3,7 +3,8 @@ import path from 'path';
 import { contentItemSchema, type ContentItemRecord } from '@/lib/schemas/content-item';
 import type { CatalogBundle } from '@/lib/catalog/load-config';
 
-const ITEM_FILENAME = /^B\d{2}-.+\.json$/i;
+/** B-track (B01-*.json) and UX track (B-UX-01-*.json) — keep in sync with build-catalog-data.mjs / build-search-index.mjs */
+const ITEM_FILENAME = /^B(?:\d{2}-.+|-UX-\d{2}-.+)\.json$/i;
 
 export interface LoadMetadataOptions {
   metadataDir?: string;
@@ -31,7 +32,7 @@ function validateAgainstConfig(item: ContentItemRecord, bundle: CatalogBundle): 
 }
 
 /**
- * Load catalog items from content/metadata/B##-*.json (spec §4 — registration beside content).
+ * Load catalog items from content/metadata/B##-*.json and B-UX-##-*.json (spec §4).
  */
 export function loadAllContentItems(
   bundle: CatalogBundle,

@@ -1,0 +1,19 @@
+{
+  "title": "SpecKit CLI Setup Guide",
+  "slug": "B09-tooling-speckit-setup",
+  "description": "Installation and configuration guide for SpecKit CLI, the specification management tool for SDD. Covers project initialization, core commands, validation rules, and CI pipeline integration.",
+  "category": "tool-guide",
+  "roles": ["developer", "architect", "scrum-master"],
+  "branch": 9,
+  "phase": 3,
+  "format": "docx",
+  "file": "content/tooling/B09-tooling-speckit-setup.docx",
+  "html_file": "content/tooling/B09-tooling-speckit-setup.html",
+  "status": "published",
+  "tags": ["tooling", "speckit", "cli", "setup", "commands"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B09-tooling-cursor-setup", "B15-speckit-commands", "B02-constitution-template-l3"],
+  "source": "engineering-platform"
+}

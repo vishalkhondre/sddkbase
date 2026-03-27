@@ -1,0 +1,19 @@
+{
+  "title": "Sprint Model for SDD",
+  "slug": "B06-sprint-model-sdd",
+  "description": "How to structure sprints under Specification-Driven Development, including 2-week and 1-week models, spec-point estimation, velocity tracking, capacity planning, and anti-patterns.",
+  "category": "knowledge-base",
+  "roles": ["scrum-master", "product-owner", "engineering-manager"],
+  "branch": 6,
+  "phase": 3,
+  "format": "docx",
+  "file": "content/sops/B06-sprint-model-sdd.docx",
+  "html_file": "content/sops/B06-sprint-model-sdd.html",
+  "status": "published",
+  "tags": ["sprint", "model", "sdd", "velocity", "estimation", "agile"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B06-process-ceremony-changes", "B06-dor-dod-sdd", "B08-tpl-retro"],
+  "source": "engineering-platform"
+}

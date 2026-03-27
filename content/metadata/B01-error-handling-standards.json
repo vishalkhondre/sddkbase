@@ -1,0 +1,23 @@
+{
+  "title": "Error Handling Standards",
+  "slug": "B01-error-handling-standards",
+  "description": "Organization-level standards for error categorization, retry patterns, circuit breakers, fallback strategies, error boundaries, and AI-generated code error review. Covers resilience patterns for developers and QA engineers.",
+  "category": "knowledge-base",
+  "roles": ["developer", "qa"],
+  "branch": 1,
+  "phase": 1,
+  "format": "docx",
+  "file": "content/standards/B01-error-handling-standards.docx",
+  "html_file": "content/standards/B01-error-handling-standards.html",
+  "status": "published",
+  "tags": ["error-handling", "resilience", "retry", "circuit-breaker", "fallback", "error-codes", "error-boundary", "fault-tolerance", "observability"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": [
+    "B01-api-standards",
+    "B01-observability-standards",
+    "B04-functional-testing"
+  ],
+  "source": "engineering-platform"
+}

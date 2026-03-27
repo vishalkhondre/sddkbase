@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security Engineering Standards — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  .callout-warning { border-left: 4px solid #d97706; background: #fef3c7;
+                     padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-warning .callout-title { color: #d97706; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.85rem; }
+  pre { background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; font-size: 0.85rem; line-height: 1.5; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  .principle { margin-bottom: 0.5rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B01-SEC-STD &middot; Module 01: Organization-Level Standards
+    </div>
+    <h1>Security Engineering Standards</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base &middot; Phase 1 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Developer, Architect, QA
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Overview</h2>
+    <p>This document defines the organization-level security engineering standards that apply to all software systems, services, and applications. It establishes mandatory security controls for authentication, authorization, input validation, encryption, secrets management, dependency scanning, and secure coding practices.</p>
+    <p>Security is not a feature you add later. It is a cross-cutting concern that must be designed into every layer of the system. These standards align with OWASP Top 10, NIST 800-53, and CIS Benchmarks.</p>
+
+    <h2>2. Traditional SDLC vs. AI-Accelerated SDD</h2>
+    <table>
+      <tr><th>Aspect</th><th>Traditional Approach</th><th>SDD Approach</th></tr>
+      <tr><td>Threat Modeling</td><td>Done once during design phase; rarely updated</td><td>Threat model embedded in spec.md; AI validates completeness during /specify</td></tr>
+      <tr><td>Code Review</td><td>Manual security review by senior developer; bottleneck</td><td>AI-assisted 4-Lens review includes security lens; automated SAST in CI</td></tr>
+      <tr><td>Dependency Scanning</td><td>Periodic manual audits; vulnerabilities discovered late</td><td>Automated scanning on every PR; AI suggests remediation in spec context</td></tr>
+      <tr><td>Secrets Management</td><td>Ad-hoc; secrets occasionally committed to repos</td><td>Pre-commit hooks block secrets; CI gates enforce vault-only patterns</td></tr>
+      <tr><td>Input Validation</td><td>Implemented inconsistently across teams</td><td>Validation rules defined in spec templates; generated code includes validation</td></tr>
+      <tr><td>Security Testing</td><td>Penetration testing before release; expensive and late</td><td>Security test cases generated from spec; DAST runs in CI pipeline</td></tr>
+    </table>
+
+    <h2>3. Principles</h2>
+    <p class="principle"><strong>P1 — Defense in Depth:</strong> Layer multiple controls at every boundary. If one layer fails, the next must contain the breach. Every service must validate its own inputs regardless of upstream validation.</p>
+    <p class="principle"><strong>P2 — Least Privilege:</strong> Grant only the minimum permissions required. Default to deny; explicitly grant access. Regularly audit and revoke unused permissions.</p>
+    <p class="principle"><strong>P3 — Secure Defaults:</strong> Systems must be secure out of the box. Developers must opt in to less-secure configurations, not opt out of secure ones.</p>
+    <p class="principle"><strong>P4 — Shift Left Security:</strong> Integrate security into the earliest phases of development. Catching vulnerabilities early costs 10x less than fixing them in production.</p>
+    <p class="principle"><strong>P5 — Zero Trust:</strong> Never trust, always verify. Every request must be authenticated and authorized regardless of network location. No implicit trust based on network boundaries.</p>
+
+    <h2>4. Standards</h2>
+
+    <h3>4.1 Authentication</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Protocol</td><td>OAuth 2.0 + PKCE for user-facing; client credentials for service-to-service</td><td>Industry standard; supports token rotation</td></tr>
+      <tr><td>Token format</td><td>JWT for stateless validation; opaque tokens for introspection</td><td>JWTs reduce auth server load</td></tr>
+      <tr><td>Token storage</td><td>Never localStorage; use httpOnly secure cookies or in-memory</td><td>localStorage is accessible to XSS</td></tr>
+      <tr><td>Token lifetime</td><td>Access: 15 min max; Refresh: 24 hours max with rotation</td><td>Short-lived tokens limit blast radius</td></tr>
+      <tr><td>MFA</td><td>Required for admin endpoints, production access, sensitive ops</td><td>Passwords alone are insufficient</td></tr>
+      <tr><td>Session invalidation</td><td>Support immediate revocation via blocklist or short TTL</td><td>Users must revoke compromised sessions</td></tr>
+    </table>
+
+    <h3>4.2 Authorization</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Model</td><td>RBAC with optional ABAC for fine-grained rules</td><td>RBAC is simple and auditable</td></tr>
+      <tr><td>Enforcement</td><td>Check in middleware/decorator, not business logic</td><td>Centralized enforcement prevents missed checks</td></tr>
+      <tr><td>Resource-level</td><td>Verify user owns/has access to the specific resource</td><td>Endpoint-level auth alone is insufficient</td></tr>
+      <tr><td>Scopes</td><td>Granular scopes: <code>resource:action</code></td><td>Enables least-privilege token issuance</td></tr>
+      <tr><td>Audit trail</td><td>Log all authorization decisions with user + resource ID</td><td>Required for incident investigation</td></tr>
+    </table>
+
+    <h3>4.3 Input Validation</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Approach</td><td>Schema-based validation (JSON Schema, Zod, Joi) at API boundary</td><td>Declarative, testable, catches malformed input</td></tr>
+      <tr><td>Allowlist</td><td>Validate against known-good patterns; reject everything else</td><td>Denylists are always incomplete</td></tr>
+      <tr><td>Type coercion</td><td>Never silently coerce; reject with 400</td><td>Silent coercion hides bugs</td></tr>
+      <tr><td>String limits</td><td>Max length on all strings; default 10,000 chars</td><td>Prevents DoS via memory exhaustion</td></tr>
+      <tr><td>File uploads</td><td>Validate by magic bytes, not extension; enforce size + malware scan</td><td>Extensions are trivially spoofed</td></tr>
+      <tr><td>SQL injection</td><td>Parameterized queries exclusively</td><td>Separates code from data</td></tr>
+    </table>
+
+    <h3>4.4 Output Encoding</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>HTML context</td><td>HTML-entity-encode all user data before rendering</td><td>Prevents XSS in HTML output</td></tr>
+      <tr><td>JavaScript</td><td>Use <code>JSON.stringify</code> for data in script blocks</td><td>Raw interpolation enables XSS</td></tr>
+      <tr><td>URL context</td><td>URL-encode all user values in URLs and redirects</td><td>Prevents open redirect attacks</td></tr>
+      <tr><td>API responses</td><td>Set <code>Content-Type: application/json</code>; never <code>text/html</code></td><td>Incorrect types enable sniffing attacks</td></tr>
+    </table>
+
+    <h3>4.5 Secrets Management</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Storage</td><td>Use a secrets vault (HashiCorp Vault, AWS Secrets Manager)</td><td>Centralized rotation, auditing, access control</td></tr>
+      <tr><td>Injection</td><td>Environment variables or vault sidecar at runtime</td><td>Build artifacts must be secret-free</td></tr>
+      <tr><td>Rotation</td><td>Rotate all secrets every 90 days minimum</td><td>Limits blast radius of compromised credentials</td></tr>
+      <tr><td>Pre-commit</td><td>Run gitleaks/truffleHog as pre-commit hook + CI gate</td><td>Catches secrets before they reach the repo</td></tr>
+      <tr><td>Logging</td><td>Never log secrets; mask sensitive fields</td><td>Logs are widely accessible</td></tr>
+      <tr><td>Access control</td><td>Restrict vault access by service identity</td><td>No shared credentials across services</td></tr>
+    </table>
+
+    <h3>4.6 Dependency Scanning</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Scanning</td><td>Snyk/Dependabot/npm audit on every PR + daily</td><td>Dependencies are the #1 attack vector</td></tr>
+      <tr><td>Severity</td><td>Block on critical/high; warn on medium; track low</td><td>Critical vulns need immediate action</td></tr>
+      <tr><td>Licenses</td><td>Block copyleft (GPL) in proprietary code</td><td>Prevents legal risk</td></tr>
+      <tr><td>Lock files</td><td>Always commit lock files; verify integrity in CI</td><td>Prevents supply chain substitution</td></tr>
+      <tr><td>SLA</td><td>Critical: 24h; High: 7d; Medium: 30d; Low: next release</td><td>Ensures timely remediation</td></tr>
+    </table>
+
+    <h3>4.7 CORS Policy</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Origins</td><td>Explicit allowlist; never <code>*</code> in production</td><td>Wildcard allows any site to call your API</td></tr>
+      <tr><td>Credentials</td><td><code>Allow-Credentials: true</code> only for cookie-requiring origins</td><td>Signals misconfiguration with wildcard</td></tr>
+      <tr><td>Methods</td><td>Restrict to actually used methods per endpoint</td><td>Reduces attack surface</td></tr>
+      <tr><td>Preflight</td><td><code>Max-Age: 3600</code> to reduce preflight requests</td><td>Reduces latency while maintaining security</td></tr>
+    </table>
+
+    <h3>4.8 Content Security Policy (CSP)</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>default-src</td><td><code>'self'</code> as baseline</td><td>Restricts resource loading to same origin</td></tr>
+      <tr><td>script-src</td><td>Nonce-based; never <code>'unsafe-inline'</code> or <code>'unsafe-eval'</code></td><td>Inline scripts are the primary XSS vector</td></tr>
+      <tr><td>frame-ancestors</td><td><code>'self'</code> to prevent clickjacking</td><td>Prevents embedding in malicious iframes</td></tr>
+      <tr><td>Reporting</td><td>Enable <code>report-uri</code> or <code>report-to</code></td><td>Violations indicate attacks or misconfigs</td></tr>
+    </table>
+
+    <h3>4.9 API Security</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Rate limiting</td><td>Per user/IP on all endpoints; stricter on auth</td><td>Prevents brute force and DoS</td></tr>
+      <tr><td>Request size</td><td>1MB default; 10MB for file uploads</td><td>Prevents DoS via memory exhaustion</td></tr>
+      <tr><td>GraphQL depth</td><td>Max 5 levels; enforce complexity scoring</td><td>Deep queries exhaust server resources</td></tr>
+      <tr><td>Sensitive data</td><td>Never in URLs or query params</td><td>URLs are logged by proxies and CDNs</td></tr>
+      <tr><td>Security headers</td><td><code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>HSTS</code></td><td>Prevent browser-based attacks</td></tr>
+    </table>
+
+    <h3>4.10 Data Encryption</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>In transit</td><td>TLS 1.2 minimum; TLS 1.3 preferred; HSTS enabled</td><td>Prevents eavesdropping and MITM</td></tr>
+      <tr><td>At rest</td><td>AES-256 for databases, file storage, backups</td><td>Protects data on compromised media</td></tr>
+      <tr><td>Key management</td><td>KMS (AWS KMS, Azure Key Vault); never hardcode keys</td><td>Centralized rotation and auditing</td></tr>
+      <tr><td>Certificates</td><td>Automate renewal; monitor expiry with alerting</td><td>Expired certs cause outages</td></tr>
+      <tr><td>DB connections</td><td>Require TLS; disable unencrypted connections</td><td>Unencrypted traffic exposes data</td></tr>
+      <tr><td>Hashing</td><td>bcrypt/Argon2id for passwords; SHA-256 minimum for integrity</td><td>MD5/SHA-1 are broken</td></tr>
+    </table>
+
+    <h3>4.11 Session Management</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Session IDs</td><td>CSPRNG with 128+ bits of entropy</td><td>Prevents session hijacking via brute force</td></tr>
+      <tr><td>Cookie flags</td><td><code>Secure</code>, <code>HttpOnly</code>, <code>SameSite=Strict</code></td><td>Prevents theft via XSS, CSRF, insecure transport</td></tr>
+      <tr><td>Idle timeout</td><td>30 min idle; 8 hours max lifetime</td><td>Limits exposure from unattended sessions</td></tr>
+      <tr><td>Concurrent</td><td>Limit per user; notify on unknown device login</td><td>Detects credential compromise</td></tr>
+      <tr><td>Logout</td><td>Server-side invalidation; clear all client tokens</td><td>Client-only logout leaves session valid</td></tr>
+    </table>
+
+    <h3>4.12 Security Event Logging</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Events</td><td>Auth success/failure, authz denial, validation failure, admin actions</td><td>Primary signals for detecting attacks</td></tr>
+      <tr><td>Format</td><td>Structured JSON with timestamp, event type, user ID, IP, resource</td><td>Enables automated analysis and alerting</td></tr>
+      <tr><td>Sensitive data</td><td>Never log passwords, tokens, credit cards, full SSNs</td><td>Violates compliance requirements</td></tr>
+      <tr><td>Retention</td><td>1 year minimum; 3 years for critical systems</td><td>Regulatory requirements (SOC2, GDPR)</td></tr>
+      <tr><td>Tamper resistance</td><td>Ship to centralized SIEM; restrict write access</td><td>Attackers modify local logs</td></tr>
+      <tr><td>Alerting</td><td>Real-time alerts for brute force, privilege escalation, anomalies</td><td>Detection speed correlates with containment</td></tr>
+    </table>
+
+    <h3>4.13 AI-Generated Code Security Review</h3>
+    <div class="callout-warning">
+      <div class="callout-title">Warning: AI Code Security</div>
+      AI-generated code must never be merged without human security review. AI models can hallucinate secure-looking patterns that contain critical vulnerabilities.
+    </div>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Mandatory review</td><td>4-Lens PR review with explicit security lens</td><td>AI generates injection vulns and weak crypto</td></tr>
+      <tr><td>Secrets in prompts</td><td>Never include real secrets in AI prompts</td><td>AI providers may log prompts</td></tr>
+      <tr><td>Dependencies</td><td>Verify AI-suggested packages exist; check for typosquatting</td><td>AI can hallucinate package names</td></tr>
+      <tr><td>Crypto</td><td>Reject AI-generated custom crypto; use standard libraries</td><td>AI confidently generates broken crypto</td></tr>
+      <tr><td>SAST</td><td>Static analysis on all AI code before review; findings are blocking</td><td>Catches common patterns AI introduces</td></tr>
+    </table>
+
+    <h2>5. Good and Bad Examples</h2>
+    <h3>Authentication and Secrets</h3>
+    <table>
+      <tr><th>Area</th><th style="color:#065f46;background:#d1fae5">Good</th><th style="color:#991b1b;background:#fee2e2">Bad</th><th>Why</th></tr>
+      <tr><td>Token storage</td><td>httpOnly secure cookie</td><td>localStorage</td><td>localStorage accessible to XSS</td></tr>
+      <tr><td>Secrets</td><td>Load from vault at runtime</td><td><code>const DB_PASS = "p@ss"</code></td><td>Hardcoded secrets in version control</td></tr>
+      <tr><td>API keys</td><td>Scoped service account with <code>orders:read</code></td><td>Shared admin API key for all</td><td>Violates least privilege</td></tr>
+      <tr><td>Passwords</td><td><code>bcrypt.hash(pw, 12)</code></td><td><code>md5(pw)</code></td><td>MD5 is broken; bcrypt resists brute force</td></tr>
+    </table>
+
+    <h3>Input Validation and Output Encoding</h3>
+    <table>
+      <tr><th>Area</th><th style="color:#065f46;background:#d1fae5">Good</th><th style="color:#991b1b;background:#fee2e2">Bad</th><th>Why</th></tr>
+      <tr><td>SQL</td><td><code>db.query("...WHERE id=$1", [id])</code></td><td><code>db.query("...WHERE id="+id)</code></td><td>Concatenation enables SQL injection</td></tr>
+      <tr><td>HTML</td><td><code>element.textContent = input</code></td><td><code>element.innerHTML = input</code></td><td>innerHTML executes scripts</td></tr>
+      <tr><td>Redirect</td><td>Validate against domain allowlist</td><td><code>res.redirect(req.query.url)</code></td><td>Open redirect enables phishing</td></tr>
+      <tr><td>Files</td><td>Magic bytes + size limit + scan</td><td>Check extension only</td><td>Extensions are trivially spoofed</td></tr>
+    </table>
+
+    <h2>6. Quick Reference</h2>
+    <table>
+      <tr><th>Area</th><th>Standard</th><th>Key Rule</th></tr>
+      <tr><td>Authentication</td><td>OAuth 2.0 + PKCE; JWT 15-min TTL</td><td>Never store tokens in localStorage</td></tr>
+      <tr><td>Authorization</td><td>RBAC + resource-level checks</td><td>Verify ownership, not just endpoint</td></tr>
+      <tr><td>Input validation</td><td>Schema-based allowlist at boundary</td><td>Parameterized queries always</td></tr>
+      <tr><td>Output encoding</td><td>Context-appropriate encoding</td><td>textContent over innerHTML</td></tr>
+      <tr><td>Secrets</td><td>Vault storage; runtime injection; 90-day rotation</td><td>Pre-commit scanning blocks secrets</td></tr>
+      <tr><td>Dependencies</td><td>Scan every PR; block critical/high</td><td>Lock files committed and verified</td></tr>
+      <tr><td>CORS</td><td>Explicit origin allowlist</td><td>No wildcards in production</td></tr>
+      <tr><td>CSP</td><td>default-src 'self'; nonce-based scripts</td><td>Never unsafe-inline or unsafe-eval</td></tr>
+      <tr><td>Encryption</td><td>TLS 1.2+; AES-256 at rest; KMS</td><td>bcrypt/Argon2id for passwords</td></tr>
+      <tr><td>Sessions</td><td>CSPRNG IDs; httpOnly+Secure+SameSite</td><td>Server-side invalidation on logout</td></tr>
+      <tr><td>Logging</td><td>Structured JSON; centralized SIEM</td><td>Never log secrets; alert on anomalies</td></tr>
+      <tr><td>AI code</td><td>4-Lens review with security lens</td><td>Verify deps; reject custom crypto</td></tr>
+    </table>
+
+    <h2>7. Enforcement</h2>
+    <table>
+      <tr><th>Mechanism</th><th>What It Checks</th><th>When</th></tr>
+      <tr><td>Pre-commit hooks</td><td>Secret detection, file size, blocked patterns</td><td>Every commit (local)</td></tr>
+      <tr><td>SAST</td><td>SQL injection, XSS, hardcoded secrets, insecure crypto</td><td>CI on every PR</td></tr>
+      <tr><td>Dependency scanning</td><td>Known CVEs, license compliance</td><td>CI on every PR + daily</td></tr>
+      <tr><td>DAST</td><td>OWASP Top 10 against running app</td><td>CI on staging deployments</td></tr>
+      <tr><td>PR Review SOP</td><td>Security lens: auth, input, secrets, data exposure</td><td>Every security-sensitive PR</td></tr>
+      <tr><td>CI Gates</td><td>CSP, TLS, security headers, blocked patterns</td><td>Merge gate</td></tr>
+      <tr><td>Pen Testing</td><td>Logic flaws, auth bypass, privilege escalation</td><td>Quarterly/annually</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Enforcement Note</div>
+      Non-compliance blocks merge via CI enforcement gates. Security deviations require a formal deviation request (B02-deviation-workflow) with explicit risk acceptance sign-off from the security team.
+    </div>
+
+  </div>
+  <footer>B01-SEC-STD &middot; Security Engineering Standards &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

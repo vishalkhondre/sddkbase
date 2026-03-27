@@ -1,0 +1,19 @@
+{
+  "title": "L3 Project Constitution Template",
+  "slug": "B02-constitution-template-l3",
+  "description": "Reusable template for project-specific decisions including branching strategy, testing requirements, deployment configuration, team roster, and ceremonies. Extends L1 and L2 constitutions.",
+  "category": "template",
+  "roles": ["engineering-manager", "architect", "scrum-master", "developer"],
+  "branch": 2,
+  "phase": 1,
+  "format": "docx",
+  "file": "content/governance/B02-constitution-template-l3.docx",
+  "html_file": "content/governance/B02-constitution-template-l3.html",
+  "status": "published",
+  "tags": ["constitution", "governance", "template", "l3", "project"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B02-constitution-template-l2", "B02-constitution-template-l1", "B02-governance-anti-patterns"],
+  "source": "engineering-platform"
+}

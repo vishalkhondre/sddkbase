@@ -1,0 +1,19 @@
+{
+  "title": "Deviation Request Workflow",
+  "slug": "B02-deviation-workflow",
+  "description": "Standard operating procedure for requesting, reviewing, and managing exceptions to governance standards. Includes the deviation request form template, completion checklist, and escalation path.",
+  "category": "sop",
+  "roles": ["all-roles"],
+  "branch": 2,
+  "phase": 1,
+  "format": "docx",
+  "file": "content/governance/B02-deviation-workflow.docx",
+  "html_file": "content/governance/B02-deviation-workflow.html",
+  "status": "published",
+  "tags": ["deviation", "governance", "workflow", "sop", "compliance", "override"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B02-governance-anti-patterns", "B02-constitution-template-l1", "B05-ci-enforcement-gates"],
+  "source": "engineering-platform"
+}

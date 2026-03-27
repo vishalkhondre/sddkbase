@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Strategy Playbook — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin: 0.5rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-amber { border-left: 4px solid #d97706; background: #fffbeb;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout strong { color: #0d9488; }
+  .callout-amber strong { color: #d97706; }
+  strong.label { color: #1e293b; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B04-TEST-STRATEGY · Module 04: Test Automation Layer
+    </div>
+    <h1>Test Strategy Playbook</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Playbook · Phase 2 · v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> QA, Developer, Architect
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Executive Summary</h2>
+    <p>This playbook defines the test automation strategy for all product teams. It establishes the test pyramid as the foundational model, defines coverage targets per layer, specifies tooling choices, and outlines how testing integrates into the CI/CD pipeline. Special attention is given to testing AI-generated code, which introduces new risks around hallucinated logic and subtly incorrect implementations.</p>
+    <p>Testing is not optional. Every feature, bugfix, and refactor spec must include a test plan. The test pyramid ensures that teams invest testing effort where it delivers the most value: fast, isolated unit tests at the base, targeted integration tests in the middle, and selective end-to-end tests at the top.</p>
+
+    <h2>2. Before AI vs. With SDD Testing</h2>
+    <table>
+      <tr><th>Aspect</th><th>Before AI (Traditional)</th><th>With SDD (AI-Accelerated)</th></tr>
+      <tr><td>Test planning</td><td>Tests written after code, often as afterthought</td><td>Test plan defined in spec.md before any code is generated</td></tr>
+      <tr><td>Unit tests</td><td>Developer writes tests manually; coverage varies</td><td>AI generates tests from spec; developer validates correctness</td></tr>
+      <tr><td>Integration tests</td><td>Written ad-hoc when bugs surface</td><td>Contract tests generated from API specs; run on every PR</td></tr>
+      <tr><td>E2E tests</td><td>Large, fragile suites maintained by QA</td><td>Targeted E2E for critical paths; AI helps generate page objects</td></tr>
+      <tr><td>Coverage enforcement</td><td>Optional, often ignored</td><td>CI gates block merge below threshold; tracked per module</td></tr>
+      <tr><td>Test data</td><td>Shared databases, flaky state</td><td>Isolated fixtures generated per test; deterministic setup</td></tr>
+      <tr><td>AI code validation</td><td>Not applicable</td><td>Mutation testing and property-based tests catch AI hallucinations</td></tr>
+    </table>
+
+    <h2>3. The Test Pyramid</h2>
+    <p>The test pyramid is the organizing principle for all test automation. It prioritizes fast, cheap, reliable tests at the bottom and reserves slow, expensive tests for scenarios that cannot be covered at lower levels.</p>
+    <table>
+      <tr><th>Layer</th><th>Scope</th><th>Speed</th><th>Cost</th><th>Target Coverage</th></tr>
+      <tr><td>Unit Tests (Base)</td><td>Single function or class in isolation</td><td>Milliseconds</td><td>Very Low</td><td>80%+ line coverage</td></tr>
+      <tr><td>Integration Tests (Middle)</td><td>Component interactions, API contracts, DB queries</td><td>Seconds</td><td>Low</td><td>All API endpoints, all DB operations</td></tr>
+      <tr><td>E2E Tests (Top)</td><td>Full user workflows through the UI or API</td><td>Minutes</td><td>High</td><td>Top 10 critical user journeys</td></tr>
+      <tr><td>Contract Tests</td><td>API provider-consumer compatibility</td><td>Seconds</td><td>Low</td><td>All inter-service boundaries</td></tr>
+      <tr><td>Performance Tests</td><td>Load, stress, and benchmark validation</td><td>Minutes</td><td>Medium</td><td>All user-facing endpoints</td></tr>
+    </table>
+    <div class="callout"><strong>Pyramid Ratio:</strong> The ratio should be approximately 70% unit, 20% integration, 10% E2E. Teams that invert this pyramid will experience slow pipelines, flaky tests, and poor developer experience.</div>
+
+    <h2>4. Test Types</h2>
+
+    <h3>4.1 Unit Tests</h3>
+    <p>Unit tests validate individual functions, methods, or classes in complete isolation. All external dependencies must be mocked or stubbed.</p>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th></tr>
+      <tr><td>Naming convention</td><td>describe("ComponentName") &gt; it("should [expected behavior] when [condition]")</td></tr>
+      <tr><td>Pattern</td><td>Arrange-Act-Assert (AAA) — three distinct sections per test</td></tr>
+      <tr><td>Isolation</td><td>No shared state between tests; each test sets up and tears down independently</td></tr>
+      <tr><td>Speed target</td><td>Full unit suite completes in under 60 seconds</td></tr>
+      <tr><td>Coverage gate</td><td>80% line coverage minimum; 90% for critical business logic modules</td></tr>
+    </table>
+
+    <h3>4.2 Integration Tests</h3>
+    <p>Integration tests validate that components work correctly together. They test real database queries, API endpoint handlers, message queue consumers, and third-party service interactions.</p>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th></tr>
+      <tr><td>Database tests</td><td>Use test containers or in-memory databases; never share with other tests</td></tr>
+      <tr><td>API tests</td><td>Test the full request-response cycle through the HTTP layer</td></tr>
+      <tr><td>External services</td><td>Use recorded fixtures (VCR pattern) or contract stubs</td></tr>
+      <tr><td>Speed target</td><td>Full integration suite completes in under 5 minutes</td></tr>
+      <tr><td>Parallelism</td><td>Tests must be parallelizable; no ordering dependencies</td></tr>
+    </table>
+
+    <h3>4.3 End-to-End Tests</h3>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th></tr>
+      <tr><td>Scope</td><td>Top 10 critical user journeys only; do not attempt full UI coverage</td></tr>
+      <tr><td>Tooling</td><td>Playwright or Cypress for web; Appium for mobile</td></tr>
+      <tr><td>Data setup</td><td>API-based setup (not UI clicks); deterministic test data</td></tr>
+      <tr><td>Retry policy</td><td>Automatic retry on infrastructure flakes; max 2 retries</td></tr>
+      <tr><td>Speed target</td><td>Full E2E suite completes in under 15 minutes</td></tr>
+    </table>
+
+    <h3>4.4 Contract Tests</h3>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th></tr>
+      <tr><td>Framework</td><td>Pact or similar consumer-driven contract testing tool</td></tr>
+      <tr><td>Scope</td><td>Every inter-service API boundary must have contract tests</td></tr>
+      <tr><td>Provider verification</td><td>Run on every PR to the provider service</td></tr>
+      <tr><td>Consumer generation</td><td>Consumer generates contracts; provider verifies them</td></tr>
+      <tr><td>Breaking changes</td><td>Contract test failure blocks merge; no exceptions</td></tr>
+    </table>
+
+    <h2>5. Testing AI-Generated Code</h2>
+    <p>AI-generated code introduces specific risks that traditional testing does not address. AI models can produce code that looks correct, passes basic tests, but contains subtle logic errors, security vulnerabilities, or performance issues.</p>
+    <div class="callout-amber"><strong>Warning — AI Code Risk:</strong> AI-generated code requires additional test scrutiny. Do not trust AI-generated tests to validate AI-generated code without human review of both the test logic and the implementation.</div>
+    <table>
+      <tr><th>Risk</th><th>Mitigation Strategy</th><th>Test Type</th></tr>
+      <tr><td>Hallucinated logic</td><td>Property-based testing to validate invariants</td><td>Unit + Property</td></tr>
+      <tr><td>Incorrect edge cases</td><td>Boundary value analysis with explicit edge case tests</td><td>Unit</td></tr>
+      <tr><td>Security gaps</td><td>SAST scanning + OWASP test suite on all AI-generated endpoints</td><td>Security</td></tr>
+      <tr><td>Performance regression</td><td>Benchmark tests comparing AI output to baseline</td><td>Performance</td></tr>
+      <tr><td>Subtle type errors</td><td>Strict TypeScript checks + runtime validation</td><td>Static Analysis</td></tr>
+      <tr><td>Over-engineered solutions</td><td>Mutation testing to verify tests catch meaningful changes</td><td>Mutation</td></tr>
+    </table>
+
+    <h2>6. Coverage Targets</h2>
+    <p>Coverage targets are enforced via CI gates. Teams must meet minimum thresholds to merge code.</p>
+    <table>
+      <tr><th>Module Type</th><th>Line Coverage</th><th>Branch Coverage</th><th>Critical Path Coverage</th></tr>
+      <tr><td>Business logic</td><td>80%</td><td>75%</td><td>100%</td></tr>
+      <tr><td>API controllers</td><td>75%</td><td>70%</td><td>100%</td></tr>
+      <tr><td>UI components</td><td>70%</td><td>65%</td><td>90%</td></tr>
+      <tr><td>Utility libraries</td><td>90%</td><td>85%</td><td>100%</td></tr>
+      <tr><td>Infrastructure/config</td><td>60%</td><td>50%</td><td>N/A</td></tr>
+      <tr><td>AI-generated modules</td><td>85%</td><td>80%</td><td>100%</td></tr>
+    </table>
+    <div class="callout"><strong>Why Higher Coverage for AI Code:</strong> AI-generated modules require higher coverage thresholds (85%+ line, 80%+ branch) because the code was not written with human intent. Higher coverage compensates for the lack of deep understanding during authoring.</div>
+
+    <h2>7. Tool Selection</h2>
+    <table>
+      <tr><th>Category</th><th>Recommended Tool</th><th>Alternative</th><th>Notes</th></tr>
+      <tr><td>Unit testing</td><td>Jest / Vitest</td><td>Mocha + Chai</td><td>Vitest preferred for Vite-based projects</td></tr>
+      <tr><td>Integration testing</td><td>Jest + Supertest</td><td>Mocha + Supertest</td><td>Supertest for HTTP endpoint testing</td></tr>
+      <tr><td>E2E testing</td><td>Playwright</td><td>Cypress</td><td>Playwright for cross-browser; Cypress for component testing</td></tr>
+      <tr><td>Contract testing</td><td>Pact</td><td>Spring Cloud Contract</td><td>Pact for polyglot; Spring CC for Java-only</td></tr>
+      <tr><td>Performance testing</td><td>k6</td><td>Artillery / JMeter</td><td>k6 for developer-friendly scripting</td></tr>
+      <tr><td>Security testing</td><td>Snyk + OWASP ZAP</td><td>SonarQube</td><td>See B04-security-testing for full details</td></tr>
+      <tr><td>Mutation testing</td><td>Stryker</td><td>PIT (Java)</td><td>Validates test effectiveness</td></tr>
+      <tr><td>Coverage reporting</td><td>Istanbul / c8</td><td>JaCoCo (Java)</td><td>Integrated with CI dashboard</td></tr>
+    </table>
+
+    <h2>8. CI Integration</h2>
+    <p>All test types must run as part of the CI/CD pipeline. The pipeline enforces quality gates that block merges when tests fail or coverage drops below thresholds.</p>
+    <table>
+      <tr><th>Pipeline Stage</th><th>Tests Run</th><th>Timeout</th><th>Failure Action</th></tr>
+      <tr><td>Pre-commit</td><td>Lint + affected unit tests</td><td>30 seconds</td><td>Block commit</td></tr>
+      <tr><td>PR Build</td><td>Full unit + integration + contract tests</td><td>10 minutes</td><td>Block merge</td></tr>
+      <tr><td>Nightly Build</td><td>Full E2E + performance + security scans</td><td>30 minutes</td><td>Alert team; create issue</td></tr>
+      <tr><td>Release Gate</td><td>Smoke tests + regression suite</td><td>15 minutes</td><td>Block release</td></tr>
+      <tr><td>Post-Deploy</td><td>Health checks + synthetic monitoring</td><td>5 minutes</td><td>Auto-rollback on failure</td></tr>
+    </table>
+    <div class="callout"><strong>Flaky Test Policy:</strong> Tests that flake more than 3 times in a 30-day window must be quarantined, fixed, or removed. Flaky tests erode trust in the test suite and train developers to ignore failures.</div>
+
+    <h2>9. Quick Reference</h2>
+    <table>
+      <tr><th>Area</th><th>Standard</th><th>Key Rule</th></tr>
+      <tr><td>Pyramid ratio</td><td>70% unit / 20% integration / 10% E2E</td><td>Never invert the pyramid</td></tr>
+      <tr><td>Unit coverage</td><td>80% minimum (85% for AI-generated)</td><td>CI gate blocks below threshold</td></tr>
+      <tr><td>Integration scope</td><td>All API endpoints, all DB operations</td><td>Use test containers for isolation</td></tr>
+      <tr><td>E2E scope</td><td>Top 10 critical journeys</td><td>API-based setup, not UI clicks</td></tr>
+      <tr><td>AI code testing</td><td>Property-based + mutation testing</td><td>Never trust AI tests alone</td></tr>
+      <tr><td>CI integration</td><td>Unit+integration on PR, E2E nightly</td><td>Flaky tests quarantined after 3 failures</td></tr>
+      <tr><td>Tool chain</td><td>Jest/Vitest + Playwright + Pact + k6</td><td>Standardized across all teams</td></tr>
+    </table>
+
+    <h2>10. Enforcement</h2>
+    <p>Test strategy compliance is enforced through multiple mechanisms:</p>
+    <table>
+      <tr><th>Mechanism</th><th>What It Checks</th><th>When</th></tr>
+      <tr><td>CI Coverage Gate</td><td>Line and branch coverage meet thresholds</td><td>Every PR</td></tr>
+      <tr><td>PR Review SOP</td><td>Test plan exists, test quality reviewed</td><td>Every PR</td></tr>
+      <tr><td>Quarterly Audit</td><td>Test pyramid health, flaky test ratio, coverage trends</td><td>Quarterly</td></tr>
+      <tr><td>Spec Validation</td><td>Test plan section present in spec.md</td><td>During /specify</td></tr>
+      <tr><td>Mutation Score</td><td>Test effectiveness above 60% mutation kill rate</td><td>Weekly CI job</td></tr>
+    </table>
+    <div class="callout"><strong>Enforcement Note:</strong> Non-compliance with test strategy blocks merge via CI enforcement gates. Deviations require a formal deviation request through the governance workflow (B02-deviation-workflow).</div>
+
+  </div>
+  <footer>B04-TEST-STRATEGY · Test Strategy Playbook · Engineering Excellence Portal · v1.0 · 2026-03-27</footer>
+</body>
+</html>

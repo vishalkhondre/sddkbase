@@ -1,0 +1,18 @@
+{
+  "title": "Spec Template Gallery",
+  "slug": "B03-spec-template-gallery",
+  "description": "Interactive slide deck showcasing all six spec templates with when-to-use guidance, key sections, and AI-assist tips for each template type.",
+  "category": "interactive-slides",
+  "roles": ["all-roles"],
+  "branch": 3,
+  "phase": 2,
+  "format": "html",
+  "file": "content/slides/B03-spec-template-gallery.html",
+  "status": "published",
+  "tags": ["gallery", "templates", "spec", "interactive", "overview"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B03-tpl-feature-spec", "B15-speckit-commands", "B15-spec-anatomy"],
+  "source": "engineering-platform"
+}

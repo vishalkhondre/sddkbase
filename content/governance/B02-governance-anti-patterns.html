@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Governance Anti-Patterns Guide — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  .callout-warn { border-left: 4px solid #d97706; background: #fefce8;
+                  padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-warn .callout-title { color: #d97706; }
+  .callout-danger { border-left: 4px solid #dc2626; background: #fef2f2;
+                    padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-danger .callout-title { color: #dc2626; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B02-GOV-AP &middot; Module 02: Governance Layer
+    </div>
+    <h1>Governance Anti-Patterns Guide</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Governance &middot; Phase 1 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Engineering Manager, Scrum Master, Architect
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Overview</h2>
+    <p>Engineering governance exists to ensure consistency, quality, and safety across teams. But governance itself can become a problem when applied incorrectly. This guide identifies five anti-patterns that undermine governance effectiveness, explains how to detect them, and provides concrete remediation steps using the SDD framework and constitution-as-code approach.</p>
+
+    <h2>2. Anti-Pattern Summary</h2>
+    <table>
+      <tr><th>Anti-Pattern</th><th>One-Line Description</th><th>Severity</th><th>Frequency</th></tr>
+      <tr><td>Over-Governance</td><td>Too many gates slow delivery to a crawl</td><td>High</td><td>Common in large enterprises</td></tr>
+      <tr><td>Under-Governance</td><td>No standards leads to chaos and tech debt</td><td>Critical</td><td>Common in startups scaling up</td></tr>
+      <tr><td>Cargo-Cult Compliance</td><td>Following rules without understanding why</td><td>Medium</td><td>Common after top-down mandates</td></tr>
+      <tr><td>Shadow Processes</td><td>Unofficial workarounds bypass governance</td><td>High</td><td>Common when governance is too rigid</td></tr>
+      <tr><td>Governance Theater</td><td>Compliance on paper only; no real enforcement</td><td>Critical</td><td>Common in audit-driven cultures</td></tr>
+    </table>
+
+    <h2>3. Anti-Pattern 1: Over-Governance</h2>
+    <div class="callout-danger">
+      <div class="callout-title">Over-Governance</div>
+      Symptom: Every change requires multiple approval committees, extensive documentation, and weeks of lead time. Teams spend more time on process than on building software.
+    </div>
+    <h3>Description</h3>
+    <p>Over-governance occurs when an organization adds compliance gates, review boards, and approval chains faster than it removes outdated ones. Each gate was added for a legitimate reason, but their cumulative effect paralyzes delivery.</p>
+    <h3>Before AI Scenario</h3>
+    <p>In traditional SDLC environments, governance accumulates organically. Each production incident triggers a new review step. Each audit finding adds a new checklist. Within 2-3 years, a simple feature change requires: architecture review board approval, security review, accessibility review, performance review, change advisory board approval, and release management sign-off. Average lead time from code-complete to production: 4-6 weeks.</p>
+    <h3>With SDD Improvement</h3>
+    <p>Constitution-as-code replaces manual review boards with automated CI enforcement gates. The constitution defines what must be checked; CI pipelines enforce it automatically on every PR. Human review is reserved for judgment calls rather than checklist verification. Average lead time drops to hours or days.</p>
+    <h3>Detection Signals</h3>
+    <table>
+      <tr><th>Signal</th><th>Measurement</th><th>Threshold</th></tr>
+      <tr><td>Lead time (code-complete to production)</td><td>Track in delivery metrics</td><td>Over 2 weeks for standard changes</td></tr>
+      <tr><td>Number of manual approval steps</td><td>Count per change type</td><td>More than 2 for standard changes</td></tr>
+      <tr><td>Developer satisfaction surveys</td><td>Quarterly pulse survey</td><td>"Process" cited as top impediment</td></tr>
+      <tr><td>Ratio of governance docs to code</td><td>Repository analysis</td><td>More than 1 doc per 1000 LOC</td></tr>
+    </table>
+    <h3>Remediation</h3>
+    <p><strong>Step 1:</strong> Audit all existing gates. List every approval step, review board, and checklist.</p>
+    <p><strong>Step 2:</strong> Classify each gate as automatable (CI can do this) or judgment-required (needs human thinking).</p>
+    <p><strong>Step 3:</strong> Convert automatable gates to CI enforcement rules in the constitution.</p>
+    <p><strong>Step 4:</strong> Eliminate redundant gates (two boards checking the same thing).</p>
+    <p><strong>Step 5:</strong> Set a gate budget: maximum 2 manual approvals for any standard change.</p>
+
+    <h2>4. Anti-Pattern 2: Under-Governance</h2>
+    <div class="callout-danger">
+      <div class="callout-title">Under-Governance</div>
+      Symptom: Every team makes its own decisions about architecture, tooling, and coding standards. No consistency across projects. New engineers face a completely different codebase every time they switch teams.
+    </div>
+    <h3>Description</h3>
+    <p>Under-governance is the opposite extreme: no shared standards, no constitution, no enforcement. Each team is a fully autonomous island. This maximizes short-term team velocity but creates long-term organizational dysfunction.</p>
+    <h3>Before AI Scenario</h3>
+    <p>Without governance, teams optimize locally. Team A uses REST with camelCase, Team B uses GraphQL, Team C uses gRPC. When the organization needs to build a shared API gateway or unified monitoring, the integration cost is enormous.</p>
+    <h3>With SDD Improvement</h3>
+    <p>The three-level constitution hierarchy (L1 org, L2 platform, L3 project) provides just enough governance without over-constraining teams. L1 sets non-negotiables. L2 adds platform-specific decisions. L3 gives projects freedom for project-specific choices.</p>
+    <h3>Detection Signals</h3>
+    <table>
+      <tr><th>Signal</th><th>Measurement</th><th>Threshold</th></tr>
+      <tr><td>Tech stack diversity</td><td>Count unique frameworks</td><td>More than 3 frontend frameworks</td></tr>
+      <tr><td>Onboarding time</td><td>Days until first PR merged</td><td>Over 2 weeks for experienced engineers</td></tr>
+      <tr><td>Integration failures</td><td>Cross-team API issues</td><td>More than 2 per quarter</td></tr>
+      <tr><td>Shared service adoption</td><td>Standard auth/logging/monitoring usage</td><td>Less than 50% adoption</td></tr>
+    </table>
+    <h3>Remediation</h3>
+    <p><strong>Step 1:</strong> Start with L1 constitution covering only the highest-value standards (API, security, error handling).</p>
+    <p><strong>Step 2:</strong> Do not try to standardize everything at once. Pick 3-5 areas with the most painful inconsistency.</p>
+    <p><strong>Step 3:</strong> Implement CI enforcement for L1 rules so compliance is automatic.</p>
+    <p><strong>Step 4:</strong> Let platform teams define L2 constitutions at their own pace.</p>
+    <p><strong>Step 5:</strong> Measure adoption metrics monthly and celebrate teams that achieve compliance.</p>
+
+    <h2>5. Anti-Pattern 3: Cargo-Cult Compliance</h2>
+    <div class="callout-warn">
+      <div class="callout-title">Cargo-Cult Compliance</div>
+      Symptom: Teams follow governance rules mechanically without understanding the purpose. Checklists are filled out by rote. Architecture decision records are copy-pasted from templates with no real analysis.
+    </div>
+    <h3>Description</h3>
+    <p>Cargo-cult compliance happens when governance is imposed top-down without explanation. Teams know they must fill out a security checklist before deployment, but they do not understand what the checklist protects against. The governance creates paperwork without protection.</p>
+    <h3>Before AI Scenario</h3>
+    <p>Management mandates that every PR must include a "risk assessment." Teams create a template with fields for "likelihood" and "impact." Developers copy-paste "Low" into every field to satisfy the gate. The risk assessment catches nothing.</p>
+    <h3>With SDD Improvement</h3>
+    <p>SDD constitutions embed the "why" directly into each rule. AI-assisted spec creation generates contextual compliance checks based on what the change actually does. Instead of generic checklists, the AI asks targeted questions specific to the change.</p>
+    <h3>Detection Signals</h3>
+    <table>
+      <tr><th>Signal</th><th>Measurement</th><th>Threshold</th></tr>
+      <tr><td>Identical checklist responses</td><td>Analyze completed checklists</td><td>Over 80% identical answers</td></tr>
+      <tr><td>Time spent on compliance</td><td>Track time per checklist</td><td>Under 5 minutes for 30+ min items</td></tr>
+      <tr><td>Issues found via governance</td><td>Count issues caught by reviews</td><td>Zero issues in last quarter</td></tr>
+      <tr><td>Team understanding</td><td>Ask teams why each rule exists</td><td>Less than 50% can explain</td></tr>
+    </table>
+    <h3>Remediation</h3>
+    <p><strong>Step 1:</strong> Add rationale to every governance rule. If you cannot explain why, remove it.</p>
+    <p><strong>Step 2:</strong> Replace generic checklists with contextual AI-generated questions.</p>
+    <p><strong>Step 3:</strong> Include "why this matters" training in onboarding.</p>
+    <p><strong>Step 4:</strong> Track whether governance processes actually catch issues. Remove zero-catch processes.</p>
+    <p><strong>Step 5:</strong> Rotate governance reviewers so understanding spreads.</p>
+
+    <h2>6. Anti-Pattern 4: Shadow Processes</h2>
+    <div class="callout-warn">
+      <div class="callout-title">Shadow Processes</div>
+      Symptom: Teams have unofficial workarounds for governance. Emergency deployments bypass change management. "Temporary" exceptions become permanent. Developers know the shortcuts and use them routinely.
+    </div>
+    <h3>Description</h3>
+    <p>Shadow processes emerge when official governance is too slow or too rigid for legitimate business needs. A critical customer bug needs a fix deployed in hours, but the change advisory board meets weekly. So the team deploys directly "just this once" - which becomes every time.</p>
+    <h3>Before AI Scenario</h3>
+    <p>The official process requires a 3-day lead time. The hotfix process requires VP approval (24 hours). Teams learn they can SSH into production and apply patches directly, then backfill paperwork. Over time, 30% of changes happen outside the official process.</p>
+    <h3>With SDD Improvement</h3>
+    <p>Constitution-as-code creates fast-path governance for different change categories. Standard changes go through full CI gates. Hotfixes use a streamlined pipeline with reduced gates but mandatory post-deployment review. Shadow processes become unnecessary because the official process is fast enough.</p>
+    <h3>Detection Signals</h3>
+    <table>
+      <tr><th>Signal</th><th>Measurement</th><th>Threshold</th></tr>
+      <tr><td>Production changes without PR</td><td>Git log analysis</td><td>Any direct commits to production</td></tr>
+      <tr><td>Emergency process usage</td><td>Emergency deploy frequency</td><td>More than 10% of deployments</td></tr>
+      <tr><td>Backfilled documentation</td><td>Deploy vs. doc timestamps</td><td>Documentation after deployment</td></tr>
+      <tr><td>Team workaround knowledge</td><td>Ask teams about shortcuts</td><td>Teams describe "ways around"</td></tr>
+    </table>
+    <h3>Remediation</h3>
+    <p><strong>Step 1:</strong> Acknowledge that shadow processes exist because official governance is failing. Do not blame teams.</p>
+    <p><strong>Step 2:</strong> Create legitimate fast paths for different change categories.</p>
+    <p><strong>Step 3:</strong> Automate gate enforcement so teams cannot bypass it.</p>
+    <p><strong>Step 4:</strong> Reduce standard-path lead time until shadow processes are no longer attractive.</p>
+    <p><strong>Step 5:</strong> Implement post-deployment audits that catch remaining bypasses.</p>
+
+    <h2>7. Anti-Pattern 5: Governance Theater</h2>
+    <div class="callout-danger">
+      <div class="callout-title">Governance Theater</div>
+      Symptom: Governance processes exist on paper and satisfy auditors, but have no real enforcement. Standards documents are published but never referenced. Review boards approve everything rubber-stamp style.
+    </div>
+    <h3>Description</h3>
+    <p>Governance theater is the most dangerous anti-pattern because it creates a false sense of security. The organization believes it has governance because documents exist, boards meet, and checklists are completed. But none of these mechanisms actually enforce anything.</p>
+    <h3>Before AI Scenario</h3>
+    <p>The organization publishes a 200-page engineering standards document. Teams are told to "follow the standards." There is no CI enforcement, no automated checking, and no consequences for non-compliance. After a production outage caused by a known anti-pattern, the post-mortem reveals that the standards document explicitly forbids the pattern - but nobody read it.</p>
+    <h3>With SDD Improvement</h3>
+    <p>Constitution-as-code eliminates governance theater by making standards executable. Every rule maps to a CI check, a linting rule, or a PR review criterion. If a standard exists, it is enforced. The gap between "what we say we do" and "what we actually do" shrinks to zero.</p>
+    <h3>Detection Signals</h3>
+    <table>
+      <tr><th>Signal</th><th>Measurement</th><th>Threshold</th></tr>
+      <tr><td>Standards compliance rate</td><td>Automated code scanning</td><td>Less than 60% compliance</td></tr>
+      <tr><td>Review board rejection rate</td><td>Approvals vs. rejections</td><td>Less than 5% rejection (rubber-stamp)</td></tr>
+      <tr><td>Post-incident standard violations</td><td>Incidents vs. standard violations</td><td>Incidents caused by known violations</td></tr>
+      <tr><td>Standards awareness</td><td>Quiz teams on key standards</td><td>Less than 30% awareness</td></tr>
+    </table>
+    <h3>Remediation</h3>
+    <p><strong>Step 1:</strong> Audit every published standard. For each, answer: "Is this actually enforced?"</p>
+    <p><strong>Step 2:</strong> For unenforced standards, either implement CI enforcement or demote to advisory.</p>
+    <p><strong>Step 3:</strong> Build a compliance dashboard showing real-time adherence.</p>
+    <p><strong>Step 4:</strong> Reduce the standards document to only enforceable rules. Quality over quantity.</p>
+    <p><strong>Step 5:</strong> Replace rubber-stamp review boards with automated enforcement + targeted human review.</p>
+
+    <h2>8. Quick Reference: Anti-Pattern Detection Checklist</h2>
+    <table>
+      <tr><th>Question</th><th>Yes Indicates</th><th>Action</th></tr>
+      <tr><td>Does a standard change take more than 2 weeks to reach production?</td><td>Over-Governance</td><td>Audit and reduce manual gates</td></tr>
+      <tr><td>Do different teams use fundamentally different tech stacks?</td><td>Under-Governance</td><td>Implement L1 constitution</td></tr>
+      <tr><td>Can teams explain WHY each governance rule exists?</td><td>Cargo-Cult (if No)</td><td>Add rationale to all rules</td></tr>
+      <tr><td>Do teams have "shortcuts" around official process?</td><td>Shadow Processes</td><td>Create legitimate fast paths</td></tr>
+      <tr><td>Are published standards actually enforced in CI?</td><td>Theater (if No)</td><td>Implement automated enforcement</td></tr>
+    </table>
+
+    <h2>9. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>ID</th><th>Relationship</th></tr>
+      <tr><td>L1 Organization Constitution</td><td>B02-constitution-template-l1</td><td>Template for implementing proper governance</td></tr>
+      <tr><td>Deviation Workflow</td><td>B02-deviation-workflow</td><td>Formal process for governance exceptions</td></tr>
+      <tr><td>CI Enforcement Gates</td><td>B05-ci-enforcement-gates</td><td>Technical implementation of automated enforcement</td></tr>
+    </table>
+
+  </div>
+  <footer>B02-GOV-AP &middot; Governance Anti-Patterns Guide &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "title": "UI Screen Spec Template",
+  "slug": "B03-tpl-ui-spec",
+  "description": "Template for specifying UI screens with component inventory, screen states, interactions, responsive breakpoints, accessibility requirements, and API dependencies.",
+  "category": "template",
+  "roles": ["developer", "ux-designer"],
+  "branch": 3,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/templates/B03-tpl-ui-spec.docx",
+  "html_file": "content/templates/B03-tpl-ui-spec.html",
+  "status": "published",
+  "tags": ["template", "spec", "ui", "screen", "accessibility", "responsive"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B01-ui-ux-standards", "B03-tpl-feature-spec", "B-UX-03-ai-ui-design-guide"],
+  "source": "engineering-platform"
+}

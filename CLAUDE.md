@@ -44,8 +44,8 @@ Writes:                    Reads:
   PLATFORM_MASTER_TRACKER  config/*.json
 
 Does NOT touch:            Does NOT touch:
-  app/, components/        content files
-  lib/, config/ (mostly)   tracker
+  src/app/, src/components/  content files
+  src/lib/, config/ (mostly) tracker
 ```
 
 The handoff contract: Claude Code drops files into `content/`. Cursor reads them.
@@ -80,8 +80,10 @@ SDDPORTAL/
 │   ├── blog/                        ← Blog posts (DOCX + HTML)
 │   ├── diagrams/                    ← Diagram HTML files
 │   ├── slides/                      ← Interactive HTML slides
+│   ├── ux/                          ← UX how-to guides (pre-SDD)
 │   └── patterns/                    ← Domain patterns and env configs
 │
+├── src/                             ← Next.js app (portal builder only)
 └── config/
     ├── categories.json
     ├── roles.json
@@ -263,18 +265,17 @@ M-UX    | UX & Pre-SDD Design Process   | 0     | content/ux/
 - `B04-functional-testing` — Functional testing standards
 - `B04-security-testing` — Security testing standards
 - `B04-performance-testing` — Performance testing standards
-- `B04-test-automation-guide` — Automation implementation guide
 
-**M08 — Templates & SOPs** (in progress)
-- `B08-sop-pr-review-ai` — PR review SOP ✅ COMPLETE
+**M08 — Templates & SOPs** (see tracker for current slugs)
+- `B08-sop-pr-review-ai` — PR review SOP
 - `B08-sop-project-bootstrap` — Project bootstrap SOP
 - `B08-sop-onboarding` — Team onboarding SOP
 - `B08-sop-incident-response` — Incident response SOP
-- `B08-tpl-deviation` — Deviation request template
-- `B08-tpl-retro` — Retrospective template
+- `B08-tpl-retro` — Retrospective template  
+*(Deviation process: `B02-deviation-workflow` in governance.)*
 
-**M15 — SpecKit & SDD Framework** (COMPLETE — 10 items)
-All 10 items published. Do not recreate unless explicitly asked to update.
+**M15 — SpecKit & SDD Framework** (12 core slugs + diagrams — see tracker)
+Includes workflow guides, slides, **SpecKit workflow diagram**, **SDLC coverage map**, and **Setup vs operate map**. Do not recreate unless explicitly asked to update.
 
 **M-UX — UX & Pre-SDD Design Process** (new scope)
 - `B-UX-01-ux-research-guide` — UX research How-To
@@ -588,39 +589,32 @@ Output a completion summary:
 
 ## 13. PUBLISHED CONTENT (do not recreate)
 
-### Module 15 — SpecKit & SDD Framework (10/10 complete)
-| Slug | Title | Status |
-|------|-------|--------|
-| B15-sdd-overview | SDD Overview Guide | ✅ |
-| B15-sdd-blog-why | Why SDD Matters (blog) | ✅ |
-| B15-speckit-workflow | SpecKit Workflow Guide | ✅ |
-| B15-speckit-workflow-diagram | SpecKit Workflow Diagram | ✅ |
-| B15-speckit-commands | SpecKit Command Reference | ✅ |
-| B15-repo-structure | Repo Structure Template | ✅ |
-| B15-spec-anatomy | Spec Anatomy Guide | ✅ |
-| B15-spec-quality-gates | Spec Quality Gates | ✅ |
-| B15-sdd-workflow-slides | SDD Workflow Slides | ✅ |
-| B15-spec-to-code-slides | Spec-to-Code Journey | ✅ |
+**Do not duplicate the full slug list here.** It drifts from the repo.
 
-### Module 06 — Process & Methodology (5 bonus items complete)
-| Slug | Title | Status |
-|------|-------|--------|
-| B06-phase1-requirements-slides | Phase 1: Requirements | ✅ |
-| B06-phase2-design-slides | Phase 2: Design | ✅ |
-| B06-phase3-code-slides | Phase 3: Code | ✅ |
-| B06-phase4-test-slides | Phase 4: Test | ✅ |
-| B06-phase5-release-slides | Phase 5: Release | ✅ |
+**Source of truth (in order):**
 
-### Module 08 — Templates & SOPs (1/6 complete)
-| Slug | Title | Status |
-|------|-------|--------|
-| B08-sop-pr-review-ai | PR Review for AI-Generated Code | ✅ |
+1. **`content/metadata/*.json`** — what the portal loads (each `slug` must be unique; `status: "published"` means live).
+2. **`PLATFORM_MASTER_TRACKER.md`** — human-facing module checklist and completion counts. Update the tracker whenever you add or retire an item.
+3. **`PORTAL_SYSTEM_ARCHITECTURE.md`** — how the portal renders items (patterns, config); not a full inventory.
 
-**Total published: 16 items. Portal has 16 published content items.**
+Before creating a new item: confirm the slug is not already registered in `content/metadata/` and not listed as complete in `PLATFORM_MASTER_TRACKER.md`.
+
+### Interactive diagram maps (M15)
+
+These are registered like other HTML diagrams (`format: "html"`, no `html_file`):
+
+| Slug | Purpose |
+|------|---------|
+| `B15-sdlc-coverage-map` | SDLC coverage map |
+| `B15-setup-vs-operate` | Setup vs operate map |
+
+**Authoring flow:** Edit the root fragments `sdlc_coverage_map_v3.html` and `setup_vs_operate_v3.html`, then run `node scripts/build-diagram-pages.mjs` to regenerate `content/diagrams/sdlc-coverage-map.html` and `setup-vs-operate.html` (see **PORTAL_SYSTEM_ARCHITECTURE.md**). Commit both the root fragments and the generated `content/diagrams/` files (and keep metadata paths in sync).
 
 ---
 
 ## 14. CONTENT PRODUCTION PRIORITY ORDER
+
+The catalog is largely complete for M01–M15 and UX (see **PLATFORM_MASTER_TRACKER.md**). Use this list for **net-new** work, refactors, or replenishment—not as a “to build from scratch” backlog.
 
 Build in this sequence (highest value first):
 
@@ -701,7 +695,7 @@ python -m markitdown {file}.docx
 3. **Duplicate slugs** — always scan `content/metadata/` first
 4. **Hardcoded colors as hex with #** — docx-js corrupts files with `#` prefix
 5. **External CSS in HTML companions** — must be inline styles only
-6. **Touching portal code** — `app/`, `components/`, `lib/` are off-limits
+6. **Touching portal code** — `src/app/`, `src/components/`, `src/lib/` are off-limits
 7. **Wrong phase number** — use the phase map, not the module number
 8. **Forgetting tracker update** — always mark the row complete in PLATFORM_MASTER_TRACKER.md
 9. **PERCENTAGE table widths** — always DXA, never PERCENTAGE

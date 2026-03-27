@@ -1,0 +1,23 @@
+{
+  "title": "AI/ML Lifecycle Standards",
+  "slug": "B01-ai-ml-standards",
+  "description": "Organization-level standards for AI/ML lifecycle management including model governance, data lineage, experiment tracking, responsible AI, MLOps pipelines, LLM integration, and cost management for AI services.",
+  "category": "knowledge-base",
+  "roles": ["developer", "architect", "product-owner"],
+  "branch": 1,
+  "phase": 1,
+  "format": "docx",
+  "file": "content/standards/B01-ai-ml-standards.docx",
+  "html_file": "content/standards/B01-ai-ml-standards.html",
+  "status": "published",
+  "tags": ["ai", "ml", "machine-learning", "model-governance", "responsible-ai", "mlops", "llm"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": [
+    "B01-data-standards",
+    "B01-security-standards",
+    "B15-sdd-overview"
+  ],
+  "source": "engineering-platform"
+}

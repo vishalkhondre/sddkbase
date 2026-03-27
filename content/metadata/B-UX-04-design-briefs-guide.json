@@ -1,0 +1,19 @@
+{
+  "title": "DesignBriefs Folder Structure How-To",
+  "slug": "B-UX-04-design-briefs-guide",
+  "description": "Step-by-step guide for organizing all UX artifacts into a standardized DesignBriefs folder structure that serves as the developer handoff package and feeds into SDD spec creation.",
+  "category": "how-to",
+  "roles": ["ux-designer", "business-analyst", "product-owner"],
+  "branch": 16,
+  "phase": 0,
+  "format": "docx",
+  "file": "content/ux/B-UX-04-design-briefs-guide.docx",
+  "html_file": "content/ux/B-UX-04-design-briefs-guide.html",
+  "status": "published",
+  "tags": ["ux", "design-briefs", "handoff", "folder-structure", "specify", "artifacts"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B-UX-03-ai-ui-design-guide", "B-UX-01-ux-research-guide", "B15-speckit-workflow"],
+  "source": "engineering-platform"
+}

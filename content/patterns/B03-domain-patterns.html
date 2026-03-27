@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domain Pattern Catalog &mdash; Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.85rem; }
+  pre { background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; font-size: 0.85rem; line-height: 1.5; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  ul, ol { margin: 0.5rem 0 0.75rem 1.5rem; }
+  li { margin-bottom: 0.3rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B03-DOM-PAT &middot; Module 03: Spec Templates
+    </div>
+    <h1>Domain Pattern Catalog</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base &middot; Phase 2 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Developer, Architect
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Overview</h2>
+    <p>This catalog defines reusable domain patterns that teams reference inside spec templates. Each pattern provides a standardized approach for common cross-cutting concerns. When writing a feature spec, API spec, or any other template, reference the appropriate pattern by ID rather than reinventing the approach.</p>
+
+    <div class="callout">
+      <div class="callout-title">How to Use This Catalog</div>
+      Reference patterns in your spec by ID (e.g., "Uses DP-PAG: Cursor-Based Pagination"). This signals to reviewers and AI tools that the standard implementation applies, reducing spec size and review time.
+    </div>
+
+    <h2>2. Pattern Index</h2>
+    <table>
+      <tr><th>ID</th><th>Pattern Name</th><th>Domain</th><th>Complexity</th></tr>
+      <tr><td>DP-PAG</td><td>Pagination</td><td>API / Data Access</td><td>Low</td></tr>
+      <tr><td>DP-AUTH</td><td>Authentication &amp; Authorization</td><td>Security</td><td>Medium</td></tr>
+      <tr><td>DP-CACHE</td><td>Caching Strategy</td><td>Performance</td><td>Medium</td></tr>
+      <tr><td>DP-RETRY</td><td>Retry &amp; Circuit Breaker</td><td>Resilience</td><td>Medium</td></tr>
+      <tr><td>DP-AUDIT</td><td>Audit Logging</td><td>Compliance</td><td>Low</td></tr>
+      <tr><td>DP-SEARCH</td><td>Search &amp; Filtering</td><td>API / UX</td><td>Medium</td></tr>
+      <tr><td>DP-FILE</td><td>File Upload &amp; Storage</td><td>Infrastructure</td><td>Medium</td></tr>
+      <tr><td>DP-NOTIFY</td><td>Notification Dispatch</td><td>Integration</td><td>High</td></tr>
+    </table>
+
+    <h2>3. DP-PAG: Pagination</h2>
+    <h3>When to Use</h3>
+    <p>Any API endpoint that returns a list of resources. Choose offset-based for small datasets with simple UI, or cursor-based for large datasets and real-time feeds.</p>
+
+    <h3>Offset-Based Pagination</h3>
+    <pre>GET /api/v1/users?page=2&amp;pageSize=20&amp;sortBy=createdAt&amp;sortOrder=desc
+
+Response:
+{
+  "data": [...],
+  "pagination": {
+    "page": 2,
+    "pageSize": 20,
+    "totalItems": 342,
+    "totalPages": 18
+  }
+}</pre>
+
+    <h3>Cursor-Based Pagination</h3>
+    <pre>GET /api/v1/events?cursor=eyJpZCI6MTIzfQ&amp;limit=50
+
+Response:
+{
+  "data": [...],
+  "pagination": {
+    "nextCursor": "eyJpZCI6MTczfQ",
+    "hasMore": true
+  }
+}</pre>
+
+    <table>
+      <tr><th>Aspect</th><th>Offset</th><th>Cursor</th></tr>
+      <tr><td>Best for</td><td>Small datasets, admin UIs</td><td>Large datasets, feeds, real-time</td></tr>
+      <tr><td>Supports "jump to page"</td><td>Yes</td><td>No</td></tr>
+      <tr><td>Handles inserts/deletes</td><td>Inconsistent (pages shift)</td><td>Consistent</td></tr>
+      <tr><td>Performance at scale</td><td>Degrades (OFFSET is O(n))</td><td>Constant (WHERE id > cursor)</td></tr>
+    </table>
+
+    <h2>4. DP-AUTH: Authentication &amp; Authorization</h2>
+    <h3>When to Use</h3>
+    <p>Every API endpoint requires authentication. Use this pattern to standardize token handling, scope validation, and permission checks.</p>
+
+    <table>
+      <tr><th>Component</th><th>Standard</th><th>Implementation</th></tr>
+      <tr><td>Token Type</td><td>Bearer JWT (RS256)</td><td>Authorization header only</td></tr>
+      <tr><td>Token Lifetime</td><td>Access: 15 min, Refresh: 7 days</td><td>Short-lived access, long-lived refresh</td></tr>
+      <tr><td>Scopes</td><td>resource:action format</td><td><code>users:read</code>, <code>users:write</code></td></tr>
+      <tr><td>RBAC</td><td>Role-based with scope mapping</td><td>Roles map to scope sets</td></tr>
+      <tr><td>API Keys</td><td>Server-to-server only</td><td>Never exposed to clients</td></tr>
+    </table>
+
+    <pre>// Middleware pattern
+async function authorize(requiredScope: string) {
+  return async (req, res, next) =&gt; {
+    const token = extractBearerToken(req);
+    const claims = await validateJWT(token);
+    if (!claims.scopes.includes(requiredScope)) {
+      return res.status(403).json({
+        error: { code: "FORBIDDEN", message: "Insufficient scope" }
+      });
+    }
+    req.user = claims;
+    next();
+  };
+}</pre>
+
+    <h2>5. DP-CACHE: Caching Strategy</h2>
+    <h3>When to Use</h3>
+    <p>Any read-heavy endpoint where data freshness tolerance is greater than zero. Apply the cache-aside pattern for most use cases.</p>
+
+    <table>
+      <tr><th>Pattern</th><th>TTL</th><th>Invalidation</th><th>Use Case</th></tr>
+      <tr><td>Cache-Aside</td><td>5&ndash;60 min</td><td>Write-through on mutation</td><td>User profiles, config data</td></tr>
+      <tr><td>Read-Through</td><td>1&ndash;5 min</td><td>TTL expiry</td><td>Product catalogs, reference data</td></tr>
+      <tr><td>Write-Behind</td><td>N/A</td><td>Async flush</td><td>Analytics, event counters</td></tr>
+    </table>
+
+    <pre>// Cache-aside pattern
+async function getUser(id: string): Promise&lt;User&gt; {
+  const cached = await cache.get(`user:${id}`);
+  if (cached) return cached;
+
+  const user = await db.users.findById(id);
+  await cache.set(`user:${id}`, user, { ttl: 300 }); // 5 min
+  return user;
+}
+
+// Invalidate on write
+async function updateUser(id: string, data: Partial&lt;User&gt;) {
+  await db.users.update(id, data);
+  await cache.del(`user:${id}`);
+}</pre>
+
+    <h2>6. DP-RETRY: Retry &amp; Circuit Breaker</h2>
+    <h3>When to Use</h3>
+    <p>Any outbound call to external services, databases, or message queues. Combine exponential backoff retries with a circuit breaker for resilience.</p>
+
+    <table>
+      <tr><th>Parameter</th><th>Default</th><th>Range</th></tr>
+      <tr><td>Max Retries</td><td>3</td><td>1&ndash;5</td></tr>
+      <tr><td>Base Delay</td><td>200ms</td><td>100ms&ndash;1s</td></tr>
+      <tr><td>Max Delay</td><td>10s</td><td>5s&ndash;30s</td></tr>
+      <tr><td>Jitter</td><td>Full jitter</td><td>&mdash;</td></tr>
+      <tr><td>Circuit Breaker Threshold</td><td>5 failures / 60s</td><td>3&ndash;10</td></tr>
+      <tr><td>Circuit Recovery Time</td><td>30s</td><td>10s&ndash;60s</td></tr>
+    </table>
+
+    <h2>7. DP-AUDIT: Audit Logging</h2>
+    <h3>When to Use</h3>
+    <p>Any mutation operation (create, update, delete) on business-critical entities. Audit logs are immutable and must capture who, what, when, and where.</p>
+
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+      <tr><td>timestamp</td><td>ISO 8601</td><td>When the action occurred</td></tr>
+      <tr><td>actor</td><td>string</td><td>User ID or service name</td></tr>
+      <tr><td>action</td><td>enum</td><td>CREATE, UPDATE, DELETE, ACCESS</td></tr>
+      <tr><td>resource</td><td>string</td><td>Entity type and ID</td></tr>
+      <tr><td>changes</td><td>object</td><td>Before/after values (for updates)</td></tr>
+      <tr><td>ipAddress</td><td>string</td><td>Client IP address</td></tr>
+      <tr><td>requestId</td><td>string</td><td>Correlation ID for tracing</td></tr>
+    </table>
+
+    <h2>8. DP-SEARCH: Search &amp; Filtering</h2>
+    <h3>When to Use</h3>
+    <p>API endpoints that support user-driven search and filtering. Standardize query parameter naming and response format.</p>
+
+    <table>
+      <tr><th>Param</th><th>Format</th><th>Example</th></tr>
+      <tr><td>q</td><td>Free-text search</td><td><code>?q=john+smith</code></td></tr>
+      <tr><td>filter[field]</td><td>Field-specific filter</td><td><code>?filter[role]=admin</code></td></tr>
+      <tr><td>filter[field][op]</td><td>Operator filter</td><td><code>?filter[age][gte]=18</code></td></tr>
+      <tr><td>sortBy</td><td>Sort field</td><td><code>?sortBy=createdAt</code></td></tr>
+      <tr><td>sortOrder</td><td>asc / desc</td><td><code>?sortOrder=desc</code></td></tr>
+    </table>
+
+    <h2>9. DP-FILE: File Upload &amp; Storage</h2>
+    <h3>When to Use</h3>
+    <p>Any feature that accepts file uploads from users. Standardize upload flow, validation, and storage.</p>
+
+    <table>
+      <tr><th>Aspect</th><th>Standard</th></tr>
+      <tr><td>Upload Method</td><td>Presigned URL (direct to storage)</td></tr>
+      <tr><td>Max File Size</td><td>50MB (configurable per endpoint)</td></tr>
+      <tr><td>Allowed Types</td><td>Whitelist MIME types per endpoint</td></tr>
+      <tr><td>Virus Scan</td><td>Async scan after upload, quarantine on detection</td></tr>
+      <tr><td>Storage</td><td>Object storage (S3-compatible) with CDN</td></tr>
+      <tr><td>Naming</td><td>UUID-based, never user-supplied filenames</td></tr>
+    </table>
+
+    <h2>10. DP-NOTIFY: Notification Dispatch</h2>
+    <h3>When to Use</h3>
+    <p>Any feature that sends notifications to users via email, SMS, push, or in-app channels.</p>
+
+    <table>
+      <tr><th>Aspect</th><th>Standard</th></tr>
+      <tr><td>Architecture</td><td>Event-driven via message queue</td></tr>
+      <tr><td>Template Engine</td><td>Centralized template service</td></tr>
+      <tr><td>Channels</td><td>Email, SMS, Push, In-App (configurable per user)</td></tr>
+      <tr><td>Rate Limiting</td><td>Max 10 notifications/user/hour</td></tr>
+      <tr><td>Preferences</td><td>Users control channel + frequency per notification type</td></tr>
+      <tr><td>Retry</td><td>3 retries with exponential backoff per channel</td></tr>
+    </table>
+
+    <h2>11. Quick Reference</h2>
+    <table>
+      <tr><th>Pattern</th><th>Key Decision</th><th>Default Choice</th></tr>
+      <tr><td>DP-PAG</td><td>Offset vs. Cursor</td><td>Cursor for &gt;10K records</td></tr>
+      <tr><td>DP-AUTH</td><td>JWT vs. Opaque</td><td>JWT for stateless APIs</td></tr>
+      <tr><td>DP-CACHE</td><td>TTL duration</td><td>5 min for user data</td></tr>
+      <tr><td>DP-RETRY</td><td>Max retries</td><td>3 with exponential backoff</td></tr>
+      <tr><td>DP-AUDIT</td><td>What to log</td><td>All mutations on business entities</td></tr>
+      <tr><td>DP-SEARCH</td><td>Query param style</td><td>filter[field][op] format</td></tr>
+      <tr><td>DP-FILE</td><td>Upload method</td><td>Presigned URL to object storage</td></tr>
+      <tr><td>DP-NOTIFY</td><td>Architecture</td><td>Event-driven via message queue</td></tr>
+    </table>
+
+  </div>
+  <footer>B03-DOM-PAT &middot; Domain Pattern Catalog &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

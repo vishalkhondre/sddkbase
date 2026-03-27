@@ -1,0 +1,19 @@
+{
+  "title": "AI-Era Career Path Guide",
+  "slug": "B12-change-career-paths",
+  "description": "Guide to how engineering roles evolve in an AI-accelerated organization, with role evolution mapping, new skills to develop, career ladders, and upskilling roadmaps.",
+  "category": "knowledge-base",
+  "roles": ["all-roles"],
+  "branch": 12,
+  "phase": 4,
+  "format": "docx",
+  "file": "content/change-mgmt/B12-change-career-paths.docx",
+  "html_file": "content/change-mgmt/B12-change-career-paths.html",
+  "status": "published",
+  "tags": ["change-management", "career", "skills", "upskilling", "roles"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B12-change-comms-plan", "B12-change-stakeholder-deck", "B07-training-developer"],
+  "source": "engineering-platform"
+}

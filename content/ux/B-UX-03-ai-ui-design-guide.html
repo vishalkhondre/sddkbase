@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Assisted UI Design How-To — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  .callout-warn { border-left: 4px solid #d97706; background: #fef3c7;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-warn .callout-title { color: #d97706; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.85rem; }
+  strong { color: #0f172a; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.35rem; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B-UX-03 &middot; Module UX: Pre-SDD Design
+    </div>
+    <h1>AI-Assisted UI Design How-To</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">How-To &middot; Phase 0 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> UX Designer, Developer
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. What You'll Produce</h2>
+    <p>By following this guide, you will produce:</p>
+    <ul>
+      <li><strong>High-Fidelity Mockups</strong> &mdash; Pixel-accurate screen designs for every wireframed screen, using the project's design system</li>
+      <li><strong>Design System Tokens</strong> &mdash; A documented set of colors, typography, spacing, and component styles (or reference to existing system)</li>
+      <li><strong>Interactive Prototype</strong> &mdash; A clickable prototype linking key screens together for stakeholder review</li>
+      <li><strong>Component Inventory</strong> &mdash; A list of reusable UI components identified during design, mapped to the design system</li>
+    </ul>
+    <p>These artifacts become the visual specification for developers and feed directly into UI spec templates (B03-tpl-ui-spec) and the DesignBriefs handoff (B-UX-04).</p>
+
+    <h2>2. When to Do This</h2>
+    <div class="callout">
+      <div class="callout-title">Timing</div>
+      AI-Assisted UI Design happens after IA &amp; Wireframing (B-UX-02) is complete. It sits in <strong>Phase 0 &mdash; Planning &amp; Architecture</strong>, directly before spec writing begins.
+    </div>
+    <table>
+      <tr><th>Trigger</th><th>Scope</th><th>Duration</th></tr>
+      <tr><td>Wireframes approved</td><td>Full hi-fi design for all screens</td><td>1&ndash;3 weeks</td></tr>
+      <tr><td>New feature wireframed</td><td>Hi-fi design for new screens only</td><td>2&ndash;5 days</td></tr>
+      <tr><td>Design system update</td><td>Refresh existing mockups to new tokens</td><td>1&ndash;3 days</td></tr>
+      <tr><td>Usability test revision</td><td>Targeted mockup updates</td><td>1&ndash;2 days</td></tr>
+    </table>
+
+    <h2>3. Who Does This</h2>
+    <table>
+      <tr><th>Role</th><th>Responsibility</th></tr>
+      <tr><td>UX Designer</td><td>Creates hi-fi mockups and prototype; defines or extends design system tokens; leads design review</td></tr>
+      <tr><td>Developer</td><td>Reviews component inventory for reuse; validates that designs map to existing UI framework components</td></tr>
+      <tr><td>Product Owner</td><td>Approves final visual direction; validates brand alignment</td></tr>
+    </table>
+
+    <h2>4. Steps</h2>
+
+    <h3>Step 1 &mdash; Establish Design Tokens</h3>
+    <p>Before designing screens, lock down the foundational tokens. If a design system exists, reference it. If not, define:</p>
+    <table>
+      <tr><th>Token Category</th><th>What to Define</th><th>Example</th></tr>
+      <tr><td>Colors</td><td>Primary, secondary, neutral, semantic (success/warn/error)</td><td>Primary: #0D9488</td></tr>
+      <tr><td>Typography</td><td>Font families, size scale, weight scale, line heights</td><td>Body: 15px/1.65 Segoe UI</td></tr>
+      <tr><td>Spacing</td><td>Base unit and scale (4px, 8px, 12px, 16px, 24px, 32px, 48px)</td><td>Base: 4px</td></tr>
+      <tr><td>Border radius</td><td>Small, medium, large, pill</td><td>Medium: 6px</td></tr>
+      <tr><td>Shadows</td><td>Elevation levels (sm, md, lg)</td><td>md: 0 4px 6px rgba(0,0,0,0.1)</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">AI Assist Tip</div>
+      Prompt: <em>"Generate a design token JSON file for a SaaS dashboard app with a teal primary color (#0D9488), dark slate text, and a clean modern aesthetic. Include color, typography, spacing, and elevation tokens."</em>
+    </div>
+
+    <h3>Step 2 &mdash; Generate Initial Screen Designs with AI</h3>
+    <p>Use AI to generate a first draft of each screen based on wireframes. Provide the AI with:</p>
+    <ul>
+      <li>The wireframe image or description</li>
+      <li>Design token values</li>
+      <li>Target framework (e.g., Tailwind CSS, Material UI)</li>
+      <li>Content priorities from the wireframe annotations</li>
+    </ul>
+    <div class="callout">
+      <div class="callout-title">AI Assist Tip</div>
+      Prompt: <em>"Convert this wireframe into a high-fidelity React component using Tailwind CSS. Use these design tokens: [paste tokens]. The screen shows [describe purpose and key elements]. Include hover states for interactive elements."</em>
+    </div>
+
+    <h3>Step 3 &mdash; Refine and Polish</h3>
+    <p>AI-generated designs require manual refinement. Check and fix:</p>
+    <ul>
+      <li>Alignment and spacing consistency &mdash; verify grid adherence</li>
+      <li>Typography hierarchy &mdash; verify heading/body/caption sizes match tokens</li>
+      <li>Color contrast &mdash; verify WCAG AA compliance (4.5:1 for text, 3:1 for large text)</li>
+      <li>Interactive states &mdash; add hover, focus, active, disabled states</li>
+      <li>Empty states &mdash; design what screens look like with no data</li>
+      <li>Error states &mdash; inline validation messages, toast notifications</li>
+    </ul>
+
+    <h3>Step 4 &mdash; Build Component Inventory</h3>
+    <p>As you design screens, identify repeating UI patterns. Document each as a reusable component:</p>
+    <table>
+      <tr><th>Component</th><th>Variants</th><th>States</th><th>Used On</th></tr>
+      <tr><td>Button</td><td>Primary, secondary, ghost, danger</td><td>Default, hover, active, disabled, loading</td><td>All screens</td></tr>
+      <tr><td>Data table</td><td>Simple, sortable, paginated</td><td>Loading, empty, populated, error</td><td>List views</td></tr>
+      <tr><td>Form field</td><td>Text, select, checkbox, radio</td><td>Default, focus, error, disabled</td><td>Forms</td></tr>
+      <tr><td>Card</td><td>Content card, stat card, action card</td><td>Default, hover, selected</td><td>Dashboards</td></tr>
+    </table>
+
+    <h3>Step 5 &mdash; Assemble Interactive Prototype</h3>
+    <p>Link screens together into a clickable prototype. Cover the primary user flows identified in B-UX-02. The prototype must demonstrate:</p>
+    <ul>
+      <li>Navigation between sections</li>
+      <li>At least one complete task flow (create, edit, or complete a workflow)</li>
+      <li>Key micro-interactions (dropdowns, modals, toasts)</li>
+    </ul>
+
+    <h3>Step 6 &mdash; Conduct Design Review</h3>
+    <p>Walk through the prototype with the development team and Product Owner. Capture feedback, iterate, and finalize. Document any design decisions and their rationale.</p>
+
+    <h3>Step 7 &mdash; Export and Store</h3>
+    <p>Export final mockups as PNGs and store alongside source files in <code>DesignBriefs/ui-design/</code>. Update the component inventory document.</p>
+
+    <h2>5. AI Pitfalls</h2>
+    <div class="callout-warn">
+      <div class="callout-title">What AI Gets Wrong in UI Design</div>
+      <ul>
+        <li><strong>Inconsistent tokens:</strong> AI may use slightly different colors or spacing across screens. Always cross-check against your token definitions.</li>
+        <li><strong>Accessibility gaps:</strong> AI-generated designs frequently fail WCAG contrast ratios. Run every screen through a contrast checker.</li>
+        <li><strong>Over-decoration:</strong> AI tends to add gradients, shadows, and decorative elements that clutter the interface. Strip back to essentials.</li>
+        <li><strong>Missing states:</strong> AI designs the "happy path" populated state but omits empty, loading, error, and disabled states. Request each explicitly.</li>
+        <li><strong>Component drift:</strong> The same component may look different across AI-generated screens. Build a component library early and reuse it.</li>
+      </ul>
+    </div>
+
+    <h2>6. Handoff Checklist</h2>
+    <table>
+      <tr><th>#</th><th>Criterion</th><th>Done?</th></tr>
+      <tr><td>1</td><td>Design tokens documented (colors, typography, spacing, elevation)</td><td></td></tr>
+      <tr><td>2</td><td>Hi-fi mockup exists for every wireframed screen</td><td></td></tr>
+      <tr><td>3</td><td>All screens pass WCAG AA contrast check</td><td></td></tr>
+      <tr><td>4</td><td>Interactive states designed (hover, focus, disabled, error, empty)</td><td></td></tr>
+      <tr><td>5</td><td>Component inventory created with variants and states</td><td></td></tr>
+      <tr><td>6</td><td>Clickable prototype covers primary user flows</td><td></td></tr>
+      <tr><td>7</td><td>Design review completed with dev team and PO</td><td></td></tr>
+      <tr><td>8</td><td>All artifacts stored in <code>DesignBriefs/ui-design/</code></td><td></td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Next Step</div>
+      Once this checklist is complete, proceed to <strong>B-UX-04: DesignBriefs Folder Structure How-To</strong> to organize all design artifacts for developer handoff.
+    </div>
+
+  </div>
+  <footer>B-UX-03 &middot; AI-Assisted UI Design How-To &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

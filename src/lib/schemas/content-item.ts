@@ -2,11 +2,11 @@ import { z } from 'zod';
 
 export const contentItemSchema = z.object({
   title: z.string().min(1),
-  slug: z.string().regex(/^B\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  slug: z.string().regex(/^B(?:\d{2}|-UX-\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*$/),
   description: z.string().min(1),
   category: z.string().min(1),
   roles: z.array(z.string().min(1)).min(1),
-  branch: z.number().int().min(1).max(15),
+  branch: z.number().int().min(0).max(16),
   phase: z.number().int().min(0).max(4),
   format: z.enum(['docx', 'pptx', 'html', 'png']),
   file: z.string().min(1),

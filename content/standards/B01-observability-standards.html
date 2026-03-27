@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Observability Standards — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.85rem; }
+  pre { background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; font-size: 0.85rem; line-height: 1.5; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  .principle { margin-bottom: 0.5rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B01-OBS-STD &middot; Module 01: Organization-Level Standards
+    </div>
+    <h1>Observability Standards</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base &middot; Phase 1 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Developer, Architect, Support
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Overview</h2>
+    <p>This document defines the organization-level standards for observability across all production systems. It establishes consistent patterns for structured logging, distributed tracing, metrics collection, alerting, dashboards, health checks, and SLI/SLO definitions. All teams operating services in production must follow these standards to maintain system reliability, accelerate incident response, and provide data-driven insights into system behavior.</p>
+
+    <h2>2. Traditional SDLC vs. AI-Accelerated SDD</h2>
+    <table>
+      <tr><th>Aspect</th><th>Traditional Approach</th><th>SDD Approach</th></tr>
+      <tr><td>Logging</td><td>Ad-hoc log statements added during debugging; inconsistent formats</td><td>Structured JSON logging patterns defined in spec.md; AI generates compliant log calls</td></tr>
+      <tr><td>Monitoring</td><td>Dashboards built reactively after incidents; tribal knowledge</td><td>Dashboard-as-code templates generated from spec; monitoring is a first-class deliverable</td></tr>
+      <tr><td>Tracing</td><td>Added as an afterthought; incomplete trace propagation</td><td>OpenTelemetry instrumentation specified in spec; AI ensures trace context propagation</td></tr>
+      <tr><td>Alerting</td><td>Noisy alerts with unclear ownership; alert fatigue</td><td>Alert definitions codified in constitution; AI validates thresholds against SLOs</td></tr>
+      <tr><td>Incident Response</td><td>Manual log searching across multiple systems</td><td>Correlation IDs and structured metadata enable automated root cause analysis</td></tr>
+      <tr><td>SLOs</td><td>Informal availability targets; no measurement</td><td>SLI/SLO definitions required in spec template; tracked via automated dashboards</td></tr>
+    </table>
+
+    <h2>3. Principles</h2>
+    <p class="principle"><strong>P1 — Observe Everything:</strong> Every service, endpoint, and critical code path must emit telemetry signals (logs, metrics, traces). If it runs in production, it must be observable. Gaps in observability are treated as technical debt.</p>
+    <p class="principle"><strong>P2 — Structured Logging:</strong> All log output must use structured JSON format with mandatory fields (timestamp, level, service, correlationId, message). Unstructured text logs are not permitted in production.</p>
+    <p class="principle"><strong>P3 — Distributed Tracing:</strong> Every request must carry a trace context (W3C Trace Context standard). All inter-service calls must propagate this context.</p>
+    <p class="principle"><strong>P4 — Actionable Alerts:</strong> Every alert must have a clear owner, a runbook link, and a defined severity level. Alerts that fire without requiring action must be eliminated.</p>
+    <p class="principle"><strong>P5 — Dashboards as Code:</strong> All dashboards must be version-controlled and reproducible from code. No manually-created dashboards in production monitoring systems.</p>
+
+    <h2>4. Standards</h2>
+
+    <h3>4.1 Structured JSON Logging Format</h3>
+    <p>All services must emit logs in structured JSON format. Every log entry must contain these mandatory fields:</p>
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+      <tr><td><code>timestamp</code></td><td>string (ISO 8601)</td><td>Yes</td><td>UTC timestamp: 2026-03-27T10:30:00.123Z</td></tr>
+      <tr><td><code>level</code></td><td>string</td><td>Yes</td><td>Log level: DEBUG, INFO, WARN, ERROR, FATAL</td></tr>
+      <tr><td><code>service</code></td><td>string</td><td>Yes</td><td>Service name matching deployment identifier</td></tr>
+      <tr><td><code>correlationId</code></td><td>string</td><td>Yes</td><td>Request correlation ID for cross-service tracing</td></tr>
+      <tr><td><code>traceId</code></td><td>string</td><td>Yes</td><td>OpenTelemetry trace ID (32-char hex)</td></tr>
+      <tr><td><code>spanId</code></td><td>string</td><td>Yes</td><td>OpenTelemetry span ID (16-char hex)</td></tr>
+      <tr><td><code>message</code></td><td>string</td><td>Yes</td><td>Human-readable description of the event</td></tr>
+      <tr><td><code>context</code></td><td>object</td><td>No</td><td>Structured key-value pairs with domain context</td></tr>
+      <tr><td><code>error</code></td><td>object</td><td>Conditional</td><td>Error details (required when level is ERROR or FATAL)</td></tr>
+      <tr><td><code>userId</code></td><td>string</td><td>No</td><td>Authenticated user identifier (never PII)</td></tr>
+      <tr><td><code>duration_ms</code></td><td>number</td><td>No</td><td>Operation duration in milliseconds</td></tr>
+    </table>
+
+    <div class="callout">
+      <div class="callout-title">Example Log Entry</div>
+<pre>{
+  "timestamp": "2026-03-27T10:30:00.123Z",
+  "level": "INFO",
+  "service": "order-api",
+  "correlationId": "corr-abc123",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "spanId": "00f067aa0ba902b7",
+  "message": "Order created",
+  "context": { "orderId": "ord-789", "amount": 149.99 },
+  "duration_ms": 42
+}</pre>
+    </div>
+
+    <h3>4.2 Log Levels and When to Use Each</h3>
+    <table>
+      <tr><th>Level</th><th>When to Use</th><th>Production Default</th><th>Example</th></tr>
+      <tr><td><code>DEBUG</code></td><td>Detailed diagnostic info; variable values, flow tracing</td><td>Off (enable per-request via feature flag)</td><td>Parsed request body: {fields}</td></tr>
+      <tr><td><code>INFO</code></td><td>Normal operations: request received, task completed, state changes</td><td>On</td><td>Order ord-789 created for user usr-456</td></tr>
+      <tr><td><code>WARN</code></td><td>Unexpected but recoverable: retries, fallbacks, deprecated usage</td><td>On</td><td>Cache miss for user profile; falling back to database</td></tr>
+      <tr><td><code>ERROR</code></td><td>Operation failed but service continues: unhandled exception, integration failure</td><td>On</td><td>Payment gateway returned 503; retry 2/3 scheduled</td></tr>
+      <tr><td><code>FATAL</code></td><td>Service cannot continue: startup failure, data corruption, resource exhaustion</td><td>On</td><td>Database connection pool exhausted; shutting down</td></tr>
+    </table>
+
+    <h3>4.3 Correlation IDs Across Services</h3>
+    <p>Every inbound request must receive a correlation ID. If the incoming request includes an <code>X-Correlation-ID</code> header, the service must propagate it. If absent, the entry-point service must generate one.</p>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Header name</td><td><code>X-Correlation-ID</code> (primary), <code>X-Request-ID</code> (alias)</td><td>Industry standard; supported by API gateways and load balancers</td></tr>
+      <tr><td>Format</td><td>UUID v4 or prefixed ID: <code>corr-{uuid}</code></td><td>Prefixed IDs are easier to search in log aggregation tools</td></tr>
+      <tr><td>Propagation</td><td>Every outbound HTTP call, message queue publish, and async job must include the correlation ID</td><td>Enables end-to-end request tracing across all service boundaries</td></tr>
+      <tr><td>Logging</td><td>Every log entry must include <code>correlationId</code> field</td><td>Allows filtering all logs for a single user request across all services</td></tr>
+      <tr><td>Response header</td><td>Return <code>X-Correlation-ID</code> in every HTTP response</td><td>Enables client-side correlation and support ticket debugging</td></tr>
+    </table>
+
+    <h3>4.4 Distributed Tracing with OpenTelemetry</h3>
+    <p>All services must implement distributed tracing using OpenTelemetry (OTel) as the instrumentation standard.</p>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th><th>Notes</th></tr>
+      <tr><td>SDK</td><td>OpenTelemetry SDK for your language runtime</td><td>Use auto-instrumentation where available; add manual spans for business logic</td></tr>
+      <tr><td>Context propagation</td><td>W3C Trace Context (<code>traceparent</code>, <code>tracestate</code> headers)</td><td>Required for all HTTP and gRPC calls; use OTel propagators for message queues</td></tr>
+      <tr><td>Span naming</td><td><code>{HTTP_METHOD} {route_template}</code> for HTTP spans</td><td>Use route templates not actual paths: <code>GET /users/:id</code> not <code>GET /users/123</code></td></tr>
+      <tr><td>Span attributes</td><td>Include <code>service.name</code>, <code>http.status_code</code>, <code>db.system</code>, error flag</td><td>Follow OTel semantic conventions for attribute naming</td></tr>
+      <tr><td>Sampling</td><td>Head-based sampling at 10% default; 100% for errors</td><td>Configure via environment variable <code>OTEL_TRACES_SAMPLER_ARG</code></td></tr>
+      <tr><td>Export</td><td>OTLP/gRPC to collector; collector fans out to backend</td><td>Never send traces directly to backend from application code</td></tr>
+    </table>
+
+    <h3>4.5 Metrics Collection: RED and USE Methods</h3>
+    <p>Services must collect metrics using two complementary methods:</p>
+    <div class="callout">
+      <div class="callout-title">Metrics Methods</div>
+      <p><strong>RED Method</strong> (for request-driven services): Rate (requests/sec), Errors (failed requests/sec), Duration (latency distribution).</p>
+      <p><strong>USE Method</strong> (for resource-driven systems): Utilization (% busy), Saturation (queue depth), Errors (error count).</p>
+    </div>
+    <table>
+      <tr><th>Metric</th><th>Type</th><th>Labels</th><th>Description</th></tr>
+      <tr><td><code>http_requests_total</code></td><td>Counter</td><td>method, path, status</td><td>Total HTTP requests received</td></tr>
+      <tr><td><code>http_request_duration_seconds</code></td><td>Histogram</td><td>method, path</td><td>Request latency distribution</td></tr>
+      <tr><td><code>http_requests_in_flight</code></td><td>Gauge</td><td>method</td><td>Current number of in-flight requests</td></tr>
+      <tr><td><code>db_query_duration_seconds</code></td><td>Histogram</td><td>operation, table</td><td>Database query latency distribution</td></tr>
+      <tr><td><code>cache_hits_total</code></td><td>Counter</td><td>cache_name</td><td>Cache hit count</td></tr>
+      <tr><td><code>cache_misses_total</code></td><td>Counter</td><td>cache_name</td><td>Cache miss count</td></tr>
+      <tr><td><code>queue_depth</code></td><td>Gauge</td><td>queue_name</td><td>Current message queue depth</td></tr>
+      <tr><td><code>process_cpu_seconds_total</code></td><td>Counter</td><td>n/a</td><td>Total CPU time consumed</td></tr>
+      <tr><td><code>process_resident_memory_bytes</code></td><td>Gauge</td><td>n/a</td><td>Current memory usage</td></tr>
+    </table>
+
+    <h3>4.6 Alerting Thresholds and Escalation</h3>
+    <p>Alerts must be defined in code (alert-as-code) and reviewed during PR review. Every alert must meet these criteria:</p>
+    <table>
+      <tr><th>Criterion</th><th>Requirement</th><th>Example</th></tr>
+      <tr><td>Owner</td><td>Every alert must have a defined team owner</td><td><code>team: order-platform</code></td></tr>
+      <tr><td>Severity</td><td>P1 (page immediately), P2 (page during business hours), P3 (ticket), P4 (dashboard only)</td><td><code>severity: P2</code></td></tr>
+      <tr><td>Runbook</td><td>Every P1/P2 alert must link to a runbook</td><td><code>runbook: https://runbooks.internal/...</code></td></tr>
+      <tr><td>Threshold</td><td>Based on SLO burn rate, not arbitrary values</td><td>error_rate > 1% for 5 minutes (SLO 99.5%)</td></tr>
+      <tr><td>Evaluation window</td><td>Minimum 5-minute evaluation window to prevent flapping</td><td><code>for: 5m</code></td></tr>
+      <tr><td>Auto-resolve</td><td>Alerts must auto-resolve when condition clears</td><td><code>resolve_timeout: 10m</code></td></tr>
+      <tr><td>Escalation</td><td>P1 alerts escalate to engineering manager after 15 minutes unacknowledged</td><td><code>escalate_after: 15m</code></td></tr>
+    </table>
+
+    <h3>4.7 Dashboard Requirements</h3>
+    <p>Every service must have a standard service dashboard containing these panels:</p>
+    <table>
+      <tr><th>Panel</th><th>Metrics Displayed</th><th>Time Range</th></tr>
+      <tr><td>Request Rate</td><td><code>http_requests_total</code> rate by status code</td><td>Last 1 hour, 5-minute intervals</td></tr>
+      <tr><td>Error Rate</td><td><code>http_requests_total{status=~"5.."} / http_requests_total</code></td><td>Last 1 hour, 1-minute intervals</td></tr>
+      <tr><td>Latency (p50, p95, p99)</td><td><code>http_request_duration_seconds</code> histogram quantiles</td><td>Last 1 hour, 5-minute intervals</td></tr>
+      <tr><td>Saturation</td><td>CPU, memory, connection pool, queue depth</td><td>Last 1 hour, 5-minute intervals</td></tr>
+      <tr><td>Dependencies</td><td>Upstream/downstream service latency and error rates</td><td>Last 1 hour, 5-minute intervals</td></tr>
+      <tr><td>SLO Burn Rate</td><td>Error budget remaining and burn rate</td><td>Last 30 days, daily intervals</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Dashboard as Code</div>
+      <p>Dashboards must be defined in Grafana JSON or equivalent dashboard-as-code format. Store dashboard definitions in the <code>/dashboards</code> directory of each service repository. Deploy dashboards via CI/CD pipeline.</p>
+    </div>
+
+    <h3>4.8 Health Check Endpoints</h3>
+    <p>Every service must expose health check endpoints following this specification:</p>
+    <table>
+      <tr><th>Endpoint</th><th>Purpose</th><th>Response</th><th>Used By</th></tr>
+      <tr><td><code>/health/live</code></td><td>Liveness probe: is the process running?</td><td>200 OK with <code>{"status":"UP"}</code></td><td>Kubernetes liveness probe</td></tr>
+      <tr><td><code>/health/ready</code></td><td>Readiness probe: can it accept traffic?</td><td>200 OK or 503 with dependency status</td><td>Kubernetes readiness probe; load balancer</td></tr>
+      <tr><td><code>/health/startup</code></td><td>Startup probe: has initialization completed?</td><td>200 OK when all startup tasks done</td><td>Kubernetes startup probe</td></tr>
+      <tr><td><code>/metrics</code></td><td>Prometheus-format metrics endpoint</td><td>text/plain with Prometheus exposition format</td><td>Metrics scraper (Prometheus/OTel collector)</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Readiness Check Rule</div>
+      <p>The <code>/health/ready</code> endpoint must check all critical dependencies (database, cache, message queue) and return 503 with details if any dependency is unhealthy. Never return 200 if the service cannot fulfill its core function.</p>
+    </div>
+
+    <h3>4.9 SLI/SLO Definitions</h3>
+    <p>Every production service must define Service Level Indicators (SLIs) and Service Level Objectives (SLOs). These are documented in the service spec and tracked via automated dashboards.</p>
+    <table>
+      <tr><th>SLI Type</th><th>Definition</th><th>Typical SLO Target</th><th>Measurement Window</th></tr>
+      <tr><td>Availability</td><td>Proportion of successful requests (non-5xx) to total requests</td><td>99.9% (3 nines)</td><td>30-day rolling window</td></tr>
+      <tr><td>Latency</td><td>Proportion of requests served within threshold</td><td>p99 &lt; 500ms for 99% of requests</td><td>30-day rolling window</td></tr>
+      <tr><td>Throughput</td><td>Sustained requests per second without degradation</td><td>System-specific; documented per service</td><td>1-hour peak window</td></tr>
+      <tr><td>Error Rate</td><td>Proportion of requests returning errors</td><td>&lt; 0.1% error rate</td><td>30-day rolling window</td></tr>
+      <tr><td>Freshness</td><td>Data staleness for eventually consistent systems</td><td>Data updated within 60 seconds</td><td>Continuous</td></tr>
+    </table>
+    <p><strong>Error Budget Policy:</strong> When a service exhausts its error budget (SLO violation), the team must halt feature work and prioritize reliability improvements until the error budget is restored.</p>
+
+    <h3>4.10 AI-Generated Code Observability</h3>
+    <p>Code generated by AI tools (Cursor, Copilot, SpecKit) must meet additional observability requirements:</p>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Log coverage</td><td>AI-generated functions must include entry/exit logging at INFO level</td><td>AI code is less familiar to teams; logging aids comprehension and debugging</td></tr>
+      <tr><td>Error handling</td><td>Every try/catch in AI-generated code must log the error with full context</td><td>Prevents silent failures in code that developers did not write line-by-line</td></tr>
+      <tr><td>Span creation</td><td>AI-generated service calls must create child spans with operation name</td><td>Ensures AI-generated integration code appears in distributed traces</td></tr>
+      <tr><td>Metric emission</td><td>AI-generated endpoints must emit RED metrics</td><td>Prevents observability gaps in auto-generated API routes</td></tr>
+      <tr><td>Review gate</td><td>PR review SOP requires observability checklist sign-off for AI-generated code</td><td>Human verification that AI did not skip instrumentation</td></tr>
+    </table>
+
+    <h2>5. Good and Bad Examples</h2>
+
+    <h3>Logging</h3>
+    <table>
+      <tr><th>Pattern</th><th>Good Example</th><th>Bad Example</th><th>Why</th></tr>
+      <tr><td>Log format</td><td>Structured JSON with level, service, correlationId, message, error object</td><td><code>console.log("Payment failed for order " + orderId)</code></td><td>Structured JSON is parseable and queryable; string concatenation is not</td></tr>
+      <tr><td>Sensitive data</td><td>Log userId as <code>usr-hash-abc</code>; never log email or IP</td><td><code>logger.info("User logged in: john@example.com")</code></td><td>PII in logs violates privacy regulations and creates compliance risk</td></tr>
+      <tr><td>Log level</td><td>WARN for retry attempts; ERROR only when operation fails</td><td><code>logger.error("Retrying request...")</code> on first retry</td><td>Misusing ERROR triggers false alerts and creates alert fatigue</td></tr>
+      <tr><td>Context</td><td><code>{"message":"Order created","context":{"orderId":"ord-789","items":3}}</code></td><td><code>logger.info("Order created")</code></td><td>Without context, logs are useless for debugging</td></tr>
+    </table>
+
+    <h3>Alerting</h3>
+    <table>
+      <tr><th>Pattern</th><th>Good Example</th><th>Bad Example</th><th>Why</th></tr>
+      <tr><td>Threshold</td><td>Alert when error rate > 1% for 5 min (based on 99.5% SLO)</td><td>Alert when any single 500 error occurs</td><td>SLO-based thresholds prevent alert fatigue</td></tr>
+      <tr><td>Runbook</td><td>Alert includes link to step-by-step investigation runbook</td><td>Alert says "Check the logs"</td><td>On-call engineers need actionable guidance</td></tr>
+      <tr><td>Ownership</td><td>Alert routes to team-specific Slack channel and PagerDuty</td><td>Alert goes to #general channel</td><td>Unowned alerts are ignored; specific routing ensures accountability</td></tr>
+    </table>
+
+    <h2>6. Quick Reference</h2>
+    <table>
+      <tr><th>Area</th><th>Standard</th><th>Key Rule</th></tr>
+      <tr><td>Logging</td><td>Structured JSON with mandatory fields</td><td>timestamp, level, service, correlationId, message required</td></tr>
+      <tr><td>Log Levels</td><td>DEBUG/INFO/WARN/ERROR/FATAL</td><td>DEBUG off in prod; ERROR only for actual failures</td></tr>
+      <tr><td>Correlation</td><td>X-Correlation-ID header on every request</td><td>Generate if missing; propagate always; return in response</td></tr>
+      <tr><td>Tracing</td><td>OpenTelemetry with W3C Trace Context</td><td>Auto-instrument HTTP/gRPC; manual spans for business logic</td></tr>
+      <tr><td>Metrics</td><td>RED method (Rate, Errors, Duration) for services</td><td>Prometheus-format; histogram for latency; counter for requests</td></tr>
+      <tr><td>Alerting</td><td>SLO-based thresholds with owner and runbook</td><td>P1/P2 require runbook; 5-min minimum eval window</td></tr>
+      <tr><td>Dashboards</td><td>Version-controlled dashboard-as-code</td><td>Request rate, error rate, latency, saturation, SLO burn rate</td></tr>
+      <tr><td>Health checks</td><td>/health/live, /health/ready, /health/startup</td><td>Ready probe checks all critical dependencies</td></tr>
+      <tr><td>SLOs</td><td>Availability, latency, error rate per service</td><td>30-day rolling window; error budget policy enforced</td></tr>
+      <tr><td>AI code</td><td>Entry/exit logging, span creation, RED metrics</td><td>PR review checklist verifies observability in AI-generated code</td></tr>
+    </table>
+
+    <h2>7. Enforcement</h2>
+    <p>Observability standards are enforced through multiple mechanisms:</p>
+    <table>
+      <tr><th>Mechanism</th><th>What It Checks</th><th>When</th></tr>
+      <tr><td>Linting Rules</td><td>Structured log format compliance, log level usage, no <code>console.log</code> in production code</td><td>Pre-commit hook and CI pipeline</td></tr>
+      <tr><td>PR Review SOP</td><td>Observability checklist: logging, tracing, metrics, health checks present</td><td>Every PR; mandatory sign-off for AI-generated code</td></tr>
+      <tr><td>CI Enforcement Gates</td><td>Health check endpoint existence, metrics endpoint responding, dashboard definition present</td><td>Merge gate; blocks on violation</td></tr>
+      <tr><td>Spec Validation</td><td>/specify validates that observability requirements are included in spec.md</td><td>During spec creation</td></tr>
+      <tr><td>SLO Review</td><td>Monthly SLO compliance review; error budget tracking</td><td>Monthly governance meeting</td></tr>
+      <tr><td>Incident Postmortem</td><td>Observability gaps identified during incidents flagged as action items</td><td>After every P1/P2 incident</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Enforcement Note</div>
+      <p>Non-compliance with these standards blocks merge via CI enforcement gates. Services deployed without health check endpoints or metrics endpoints will be flagged for immediate remediation. Deviations require a formal deviation request through the governance workflow (B02-deviation-workflow).</p>
+    </div>
+
+  </div>
+  <footer>B01-OBS-STD &middot; Observability Standards &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Definition of Ready & Definition of Done for SDD — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout strong { color: #0d9488; }
+  .callout-warn { border-left: 4px solid #d97706; background: #fef3c7;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-warn strong { color: #d97706; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  p { margin-bottom: 0.75rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B06-DOR-DOD · Module 06: Process & Methodology Impact
+    </div>
+    <h1>Definition of Ready & Definition of Done for SDD</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base · Phase 3 · v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b"><strong style="color:#0d9488">Roles:</strong> Scrum Master, Product Owner, Developer</span>
+    <span style="font-size:.8rem;color:#64748b"><strong style="color:#0d9488">Published:</strong> 2026-03-27</span>
+  </div>
+  <div class="content">
+    <h2>1. Overview</h2>
+    <p>Under SDD, Definition of Ready (DoR) and Definition of Done (DoD) expand to include specification quality, AI-generated code validation, and constitution compliance. This document provides complete checklists for SDD teams along with enforcement guidance.</p>
+    <div class="callout"><strong>Key Insight:</strong> DoR is the most impactful quality gate in SDD. A poor spec entering a sprint causes 3-5x more rework than the time saved by skipping the gate.</div>
+
+    <h2>2. Why DoR/DoD Must Change for SDD</h2>
+    <p>Traditional DoR checks whether a user story has enough detail. SDD adds a requirement that the specification must be machine-readable, constitution-compliant, and testable before AI can generate code. Similarly, DoD now includes spec traceability and AI audit results.</p>
+
+    <h2>3. Definition of Ready (DoR) for SDD</h2>
+
+    <h3>3.1 Spec Content Checklist</h3>
+    <table>
+      <tr><th>#</th><th>Criterion</th><th>Verified By</th><th>Hard Gate?</th></tr>
+      <tr><td>R1</td><td>spec.md file exists and is linked to the user story</td><td>Developer</td><td>Yes</td></tr>
+      <tr><td>R2</td><td>Spec has a clear Problem Statement section</td><td>PO / BA</td><td>Yes</td></tr>
+      <tr><td>R3</td><td>Spec has Acceptance Criteria with testable conditions</td><td>QA</td><td>Yes</td></tr>
+      <tr><td>R4</td><td>Spec references the applicable constitution (L1/L2/L3)</td><td>Architect</td><td>Yes</td></tr>
+      <tr><td>R5</td><td>Spec identifies affected components and dependencies</td><td>Developer</td><td>Yes</td></tr>
+      <tr><td>R6</td><td>Spec includes data model changes (if applicable)</td><td>Developer</td><td>No</td></tr>
+      <tr><td>R7</td><td>Spec includes API contract changes (if applicable)</td><td>Developer</td><td>No</td></tr>
+      <tr><td>R8</td><td>Spec has been reviewed in Spec Review ceremony</td><td>Scrum Master</td><td>Yes</td></tr>
+      <tr><td>R9</td><td>Spec has no unresolved comments or open questions</td><td>Developer</td><td>Yes</td></tr>
+      <tr><td>R10</td><td>Spec complexity has been estimated (spec points assigned)</td><td>Team</td><td>Yes</td></tr>
+    </table>
+
+    <h3>3.2 Constitution Compliance Checklist</h3>
+    <table>
+      <tr><th>#</th><th>Criterion</th><th>Verified By</th><th>Hard Gate?</th></tr>
+      <tr><td>C1</td><td>Spec does not violate any L1 (org) constitution rules</td><td>Architect</td><td>Yes</td></tr>
+      <tr><td>C2</td><td>Spec does not violate any L2 (platform) constitution rules</td><td>Architect</td><td>Yes</td></tr>
+      <tr><td>C3</td><td>Spec aligns with L3 (project) constitution patterns</td><td>Developer</td><td>Yes</td></tr>
+      <tr><td>C4</td><td>If deviation is needed, deviation request has been filed</td><td>Developer</td><td>Yes</td></tr>
+      <tr><td>C5</td><td>Technology choices in spec are on the approved stack</td><td>Architect</td><td>Yes</td></tr>
+    </table>
+
+    <div class="callout-warn"><strong>Warning:</strong> Never bypass DoR under schedule pressure. Admitting an unready spec creates 3-5x more rework than the time saved.</div>
+
+    <h2>4. Definition of Done (DoD) for SDD</h2>
+
+    <h3>4.1 Code Quality Checklist</h3>
+    <table>
+      <tr><th>#</th><th>Criterion</th><th>Verified By</th><th>Hard Gate?</th></tr>
+      <tr><td>D1</td><td>All acceptance criteria from spec are implemented</td><td>Developer</td><td>Yes</td></tr>
+      <tr><td>D2</td><td>Unit tests cover all spec-defined behaviors</td><td>Developer</td><td>Yes</td></tr>
+      <tr><td>D3</td><td>Integration tests pass (if spec involves integrations)</td><td>QA</td><td>Yes</td></tr>
+      <tr><td>D4</td><td>Code passes all CI pipeline gates</td><td>CI</td><td>Yes</td></tr>
+      <tr><td>D5</td><td>PR has passed 4-Lens review</td><td>Reviewer</td><td>Yes</td></tr>
+      <tr><td>D6</td><td>No critical or high-severity security findings</td><td>CI + QA</td><td>Yes</td></tr>
+      <tr><td>D7</td><td>Performance benchmarks met (if spec defines them)</td><td>QA</td><td>No</td></tr>
+      <tr><td>D8</td><td>API contract matches OpenAPI spec (if API changes)</td><td>CI</td><td>Yes</td></tr>
+    </table>
+
+    <h3>4.2 AI-Specific Checklist</h3>
+    <table>
+      <tr><th>#</th><th>Criterion</th><th>Verified By</th><th>Hard Gate?</th></tr>
+      <tr><td>A1</td><td>AI-generated code has been manually reviewed</td><td>Reviewer</td><td>Yes</td></tr>
+      <tr><td>A2</td><td>AI hallucinations identified and corrected</td><td>Reviewer</td><td>Yes</td></tr>
+      <tr><td>A3</td><td>AI-generated tests test meaningful behavior</td><td>QA</td><td>Yes</td></tr>
+      <tr><td>A4</td><td>Code does not contain AI artifacts (TODO placeholders)</td><td>Reviewer</td><td>Yes</td></tr>
+      <tr><td>A5</td><td>AI accuracy rate logged for this spec</td><td>Developer</td><td>No</td></tr>
+    </table>
+
+    <h3>4.3 Documentation Checklist</h3>
+    <table>
+      <tr><th>#</th><th>Criterion</th><th>Verified By</th><th>Hard Gate?</th></tr>
+      <tr><td>T1</td><td>spec.md updated to reflect any implementation deviations</td><td>Developer</td><td>Yes</td></tr>
+      <tr><td>T2</td><td>README or inline docs updated if public API changed</td><td>Developer</td><td>No</td></tr>
+      <tr><td>T3</td><td>Changelog entry added for user-facing changes</td><td>Developer</td><td>No</td></tr>
+      <tr><td>T4</td><td>Test coverage report shows no regression</td><td>CI</td><td>Yes</td></tr>
+    </table>
+
+    <h2>5. Traditional vs. SDD Comparison</h2>
+    <table>
+      <tr><th>Gate</th><th>Traditional</th><th>SDD</th><th>Why It Changed</th></tr>
+      <tr><td>DoR entry</td><td>Story has acceptance criteria</td><td>Spec.md with testable criteria + constitution ref</td><td>AI needs structured input</td></tr>
+      <tr><td>DoR review</td><td>PO approves in grooming</td><td>Spec Review with Architect, QA, PO sign-off</td><td>Spec quality determines AI output</td></tr>
+      <tr><td>DoD code</td><td>Tests pass, code reviewed</td><td>Tests pass + 4-Lens review + AI audit</td><td>AI code needs specific validation</td></tr>
+      <tr><td>DoD docs</td><td>Optional</td><td>Spec updated to reflect deviations</td><td>Spec is source of truth</td></tr>
+      <tr><td>DoD tracking</td><td>Story marked Done</td><td>Spec Done + AI accuracy logged</td><td>Velocity depends on AI tracking</td></tr>
+    </table>
+
+    <h2>6. Common Failures</h2>
+    <table>
+      <tr><th>Failure</th><th>Impact</th><th>Prevention</th></tr>
+      <tr><td>Spec enters sprint without QA review</td><td>Untestable criteria discovered mid-sprint</td><td>QA must sign off on R3 in Spec Review</td></tr>
+      <tr><td>Constitution check skipped</td><td>Code violates org standards; fails CI gates</td><td>Architect validates C1-C3 before planning</td></tr>
+      <tr><td>AI code accepted without review</td><td>Hallucinated APIs, security vulnerabilities</td><td>A1-A4 are Hard Gates; PR cannot merge</td></tr>
+      <tr><td>Spec not updated after implementation</td><td>Spec becomes stale; wrong context</td><td>T1 is a Hard Gate; must reflect actual code</td></tr>
+      <tr><td>Partial credit counted</td><td>Velocity inflated; capacity unreliable</td><td>Binary Done/Not-Done rule enforced</td></tr>
+    </table>
+
+    <h2>7. Quick Reference Card</h2>
+    <div class="callout"><strong>One-Liner Summary:</strong> DoR: spec.md exists + acceptance criteria testable + constitution compliant + Spec Review passed + estimated. DoD: all criteria implemented + tests pass + 4-Lens review passed + AI audit clean + spec updated. No partial credit. No exceptions for Hard Gates.</div>
+
+    <h2>8. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Slug</th><th>Relevance</th></tr>
+      <tr><td>Sprint Model for SDD</td><td>B06-sprint-model-sdd</td><td>Sprint structure and estimation</td></tr>
+      <tr><td>Process & Ceremony Changes</td><td>B06-process-ceremony-changes</td><td>How ceremonies enforce DoR/DoD</td></tr>
+      <tr><td>Spec Quality Gates</td><td>B15-spec-quality-gates</td><td>Automated spec validation</td></tr>
+      <tr><td>PR Review SOP</td><td>B08-sop-pr-review-ai</td><td>4-Lens review process</td></tr>
+    </table>
+
+    <div class="callout"><strong>Adoption Tip:</strong> Print the DoR and DoD checklists from Sections 3 and 4 and post them in your team space. Physical visibility reinforces adoption. Update quarterly based on retrospective feedback.</div>
+  </div>
+  <footer>B06-DOR-DOD · Definition of Ready & Definition of Done for SDD · Engineering Excellence Portal · v1.0 · 2026-03-27</footer>
+</body>
+</html>

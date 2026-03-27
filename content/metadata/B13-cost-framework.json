@@ -1,0 +1,19 @@
+{
+  "title": "Cost & Investment Framework",
+  "slug": "B13-cost-framework",
+  "description": "Framework for quantifying SDD adoption costs, value drivers, and ROI. Includes cost categories, ROI calculation model, 3-year TCO projection, and budget request template.",
+  "category": "knowledge-base",
+  "roles": ["engineering-manager", "product-owner"],
+  "branch": 13,
+  "phase": 4,
+  "format": "docx",
+  "file": "content/cost/B13-cost-framework.docx",
+  "html_file": "content/cost/B13-cost-framework.html",
+  "status": "published",
+  "tags": ["cost", "investment", "roi", "budget", "framework", "tco"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B12-change-stakeholder-deck", "B14-kpi-definitions", "B10-adoption-pilot-playbook"],
+  "source": "engineering-platform"
+}

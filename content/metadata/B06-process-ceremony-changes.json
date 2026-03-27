@@ -1,0 +1,19 @@
+{
+  "title": "Process & Ceremony Changes for SDD",
+  "slug": "B06-process-ceremony-changes",
+  "description": "How every Agile ceremony transforms when adopting Specification-Driven Development. Before/after comparison for sprint planning, standups, refinement, reviews, retrospectives, and the new Spec Review ceremony.",
+  "category": "knowledge-base",
+  "roles": ["scrum-master", "engineering-manager"],
+  "branch": 6,
+  "phase": 3,
+  "format": "docx",
+  "file": "content/sops/B06-process-ceremony-changes.docx",
+  "html_file": "content/sops/B06-process-ceremony-changes.html",
+  "status": "published",
+  "tags": ["process", "ceremonies", "agile", "sdd", "sprint", "standup"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B06-sprint-model-sdd", "B06-dor-dod-sdd", "B07-training-scrum-master"],
+  "source": "engineering-platform"
+}

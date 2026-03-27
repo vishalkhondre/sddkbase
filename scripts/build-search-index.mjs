@@ -12,7 +12,7 @@ const root = path.join(__dirname, '..');
 const metaDir = path.join(root, 'content', 'metadata');
 const outDir = path.join(root, 'public', '_data');
 const outFile = path.join(outDir, 'search-index.json');
-const ITEM_PATTERN = /^B\d{2}-.+\.json$/i;
+const ITEM_PATTERN = /^B(?:\d{2}-.+|-UX-\d{2}-.+)\.json$/i;
 
 function loadItems() {
   if (!fs.existsSync(metaDir)) return [];
