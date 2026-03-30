@@ -35,6 +35,7 @@ export type RoleSlug =
 /**
  * Catalog registration type (Zod: {@link ContentItemRecord}) — aligns with PORTAL_SYSTEM_ARCHITECTURE.md.
  * Includes `html_file`, `thumbnail`, `featured`, `source`, plus title, slug, description, category,
- * roles, branch, phase, format, file, status, tags, dates, related, author.
+ * roles, `branch` (module / M01–M15 + UX per `config/branches.json`), phase, format, file, status,
+ * tags, dates, related, author. Metadata uses `branch`, not a separate `module` field.
  */
 export type ContentItem = ContentItemRecord;

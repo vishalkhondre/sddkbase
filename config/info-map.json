@@ -273,7 +273,8 @@
                 { "slug": "B06-phase2-design-slides", "title": "Phase 2: Design", "category": "interactive-slides" },
                 { "slug": "B06-phase3-code-slides", "title": "Phase 3: Code", "category": "interactive-slides" },
                 { "slug": "B06-phase4-test-slides", "title": "Phase 4: Test", "category": "interactive-slides" },
-                { "slug": "B06-phase5-release-slides", "title": "Phase 5: Release & Support", "category": "interactive-slides" }
+                { "slug": "B06-phase5-release-slides", "title": "Phase 5: Release & Support", "category": "interactive-slides" },
+                { "slug": "B06-feature-release-pipeline", "title": "Feature Release Pipeline", "category": "interactive-slides" }
               ]
             }
           ],

@@ -34,7 +34,7 @@ async function main() {
   const index = new FlexSearch.Document({
     document: {
       id: 'slug',
-      index: ['title', 'description'],
+      index: ['title', 'description', 'tags'],
       store: ['title', 'slug', 'description', 'category', 'tags'],
     },
     tokenize: 'forward',

@@ -12,10 +12,17 @@ export default async function HomePage() {
   const items = loadAllContentItems(bundle);
   const counts = computeCounts(items, bundle);
 
-  const featuredItems = items
-    .filter((i) => i.status === 'published' && i.featured)
-    .sort((a, b) => (b.date_published ?? '').localeCompare(a.date_published ?? ''))
-    .slice(0, 3);
+  const featuredPool = items.filter((i) => i.status === 'published' && i.featured);
+  const order = bundle.featured.slugs;
+  const featuredItems =
+    order.length > 0
+      ? order
+          .map((slug) => featuredPool.find((i) => i.slug === slug))
+          .filter((i): i is NonNullable<typeof i> => i != null)
+          .slice(0, 3)
+      : featuredPool
+          .sort((a, b) => (b.date_published ?? '').localeCompare(a.date_published ?? ''))
+          .slice(0, 3);
 
   const rrds =
     process.env.NEXT_PUBLIC_RRDS_URL?.trim() || 'http://10.254.14.53.ip.int:8080/';

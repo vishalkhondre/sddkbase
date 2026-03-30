@@ -7,7 +7,7 @@
   { "slug": "template", "name": "Template", "order": 6, "hideOnHome": false },
   { "slug": "playbook", "name": "Playbook", "order": 7, "hideOnHome": false },
   { "slug": "slides", "name": "Slides", "order": 8, "hideOnHome": true },
-  { "slug": "interactive-slides", "name": "Interactive Slides", "order": 9, "hideOnHome": true },
+  { "slug": "interactive-slides", "name": "Interactive Slides", "order": 9, "hideOnHome": false },
   { "slug": "training-material", "name": "Training Material", "order": 10, "hideOnHome": true },
   { "slug": "tool-guide", "name": "Tool Guide", "order": 11, "hideOnHome": true },
   { "slug": "blog", "name": "Blog", "order": 12, "hideOnHome": true },

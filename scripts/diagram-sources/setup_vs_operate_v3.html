@@ -28,7 +28,11 @@ body{font-family:var(--font-sans);font-size:13px;color:var(--color-text-primary)
 .f-feat{background:color-mix(in srgb,#f59e0b 14%,transparent);color:#854f0b}
 .f-need{background:color-mix(in srgb,#64748b 14%,transparent);color:#475569}
 .pill{display:inline-block;font-size:9px;font-weight:700;padding:2px 6px;border-radius:9999px;width:fit-content}
-.p-done{background:#085041;color:#ccfbf1}
+/* published / completed = compact dot (label via title / aria-label) */
+.p-done{
+  width:8px;height:8px;min-width:8px;padding:0;font-size:0;line-height:0;letter-spacing:0;font-weight:400;
+  border-radius:50%;background:#085041;color:transparent;overflow:hidden;vertical-align:middle;flex-shrink:0
+}
 .p-ns{background:var(--color-border-secondary);color:var(--color-text-secondary)}
 .done{background:#e1f5ee;border-color:#5dcaa5;color:#085041}
 .done .mn{color:#0f6e56;opacity:1}
@@ -58,21 +62,21 @@ hr.dv{border:none;border-top:1px dashed var(--color-border-tertiary);margin:7px 
         <div class="freq f-org">once / org</div>
         <div class="ct">L1 org constitution</div>
         <div class="cs">constitution.md root</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M02</div>
         <div class="freq f-proj">once / platform</div>
         <div class="ct">L2 platform constitution</div>
         <div class="cs">extends L1</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M02</div>
         <div class="freq f-proj">once / project</div>
         <div class="ct">L3 project constitution</div>
         <div class="cs">extends L2</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
     </div>
     <hr class="dv">
@@ -82,56 +86,56 @@ hr.dv{border:none;border-top:1px dashed var(--color-border-tertiary);margin:7px 
         <div class="freq f-org">once / org</div>
         <div class="ct">UI/UX standards</div>
         <div class="cs">ui.md</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M01</div>
         <div class="freq f-org">once / org</div>
         <div class="ct">API standards</div>
         <div class="cs">api.md</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M01</div>
         <div class="freq f-org">once / org</div>
         <div class="ct">Security eng.</div>
         <div class="cs">security.md</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M01</div>
         <div class="freq f-org">once / org</div>
         <div class="ct">Data standards</div>
         <div class="cs">data.md</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M01</div>
         <div class="freq f-org">once / org</div>
         <div class="ct">Observability</div>
         <div class="cs">observability.md</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M01</div>
         <div class="freq f-org">once / org</div>
         <div class="ct">DevOps / CI-CD</div>
         <div class="cs">devops.md</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M01</div>
         <div class="freq f-org">once / org</div>
         <div class="ct">AI/ML lifecycle</div>
         <div class="cs">ai-ml.md</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M01</div>
         <div class="freq f-org">once / org</div>
         <div class="ct">Testing standards</div>
         <div class="cs">testing.md</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
     </div>
   </div>
@@ -145,28 +149,28 @@ hr.dv{border:none;border-top:1px dashed var(--color-border-tertiary);margin:7px 
         <div class="freq f-feat">per feature</div>
         <div class="ct">UX research &amp; discovery</div>
         <div class="cs">personas · journeys · problem statement</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M-UX-02</div>
         <div class="freq f-feat">per feature</div>
         <div class="ct">IA + wireframes</div>
         <div class="cs">sitemap · flows · lo-fi screens</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M-UX-03</div>
         <div class="freq f-feat">per feature</div>
         <div class="ct">AI-assisted UI design</div>
         <div class="cs">hi-fi · design system use</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M-UX-04</div>
         <div class="freq f-feat">per feature</div>
         <div class="ct">DesignBriefs folder</div>
         <div class="cs">/ux /research /requirements /design-system</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
     </div>
     <hr class="dv">
@@ -176,14 +180,14 @@ hr.dv{border:none;border-top:1px dashed var(--color-border-tertiary);margin:7px 
         <div class="freq f-proj">once / project</div>
         <div class="ct">Project bootstrap SOP</div>
         <div class="cs">repo setup · standards wiring</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M08</div>
         <div class="freq f-proj">once / project</div>
         <div class="ct">Team onboarding SOP</div>
         <div class="cs">roles · tools · ceremonies</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
     </div>
   </div>
@@ -202,28 +206,28 @@ hr.dv{border:none;border-top:1px dashed var(--color-border-tertiary);margin:7px 
         <div class="freq f-proj">once / project</div>
         <div class="ct">Repo structure template</div>
         <div class="cs">B15-repo-structure</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M03</div>
         <div class="freq f-proj">once / project</div>
         <div class="ct">Spec templates ×6</div>
         <div class="cs">feature · bugfix · API · UI · refactor · migration</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M03</div>
         <div class="freq f-proj">once / project</div>
         <div class="ct">Domain pattern catalog</div>
         <div class="cs">reusable patterns</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M03</div>
         <div class="freq f-proj">once / project</div>
         <div class="ct">Env config guide</div>
         <div class="cs">environment setup</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
     </div>
   </div>
@@ -238,28 +242,28 @@ hr.dv{border:none;border-top:1px dashed var(--color-border-tertiary);margin:7px 
         <div class="freq f-feat">per feature</div>
         <div class="ct">/specify</div>
         <div class="cs">spec.md from DesignBriefs</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M15</div>
         <div class="freq f-feat">per feature</div>
         <div class="ct">/clarify + /checklist</div>
         <div class="cs">refine · validate</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M15</div>
         <div class="freq f-feat">per feature</div>
         <div class="ct">/plan + /tasks</div>
         <div class="cs">plan.md + tasks.md</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M15</div>
         <div class="freq f-feat">per task</div>
         <div class="ct">/implement</div>
         <div class="cs">Cursor AI generates code</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
     </div>
   </div>
@@ -278,28 +282,28 @@ hr.dv{border:none;border-top:1px dashed var(--color-border-tertiary);margin:7px 
         <div class="freq f-proj">once / project</div>
         <div class="ct">Test strategy playbook</div>
         <div class="cs">functional + security + perf</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M05</div>
         <div class="freq f-proj">once / project</div>
         <div class="ct">CI/CD enforcement</div>
         <div class="cs">gates · pipelines · hooks</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M08</div>
         <div class="freq f-proj">once / project</div>
         <div class="ct">Deviation request template</div>
         <div class="cs">standards override process</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M07</div>
         <div class="freq f-proj">once / project</div>
         <div class="ct">Role training decks</div>
         <div class="cs">dev · QA · BA · PM · architect</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
     </div>
   </div>
@@ -313,28 +317,28 @@ hr.dv{border:none;border-top:1px dashed var(--color-border-tertiary);margin:7px 
         <div class="freq f-feat">per PR</div>
         <div class="ct">PR review SOP</div>
         <div class="cs">4-Lens framework</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M04</div>
         <div class="freq f-feat">per feature</div>
         <div class="ct">Test execution</div>
         <div class="cs">functional + security + perf</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M08</div>
         <div class="freq f-feat">per sprint</div>
         <div class="ct">Retrospective template</div>
         <div class="cs">AI-era retro format</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
       <div class="card done">
         <div class="mn">M08</div>
         <div class="freq f-need">as needed</div>
         <div class="ct">Incident response SOP</div>
         <div class="cs">AI code incident handling</div>
-        <div class="pill p-done">completed</div>
+        <div class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></div>
       </div>
     </div>
   </div>
@@ -343,7 +347,7 @@ hr.dv{border:none;border-top:1px dashed var(--color-border-tertiary);margin:7px 
 <!-- LEGEND -->
 <div class="legend">
   <span style="font-size:11px;font-weight:500;color:var(--color-text-secondary)">Status:</span>
-  <div class="leg"><div class="lsq" style="background:#e1f5ee;border-color:#5dcaa5"></div><span class="pill p-done" style="font-size:9px">completed</span><span>published to portal</span></div>
+  <div class="leg"><div class="lsq" style="background:#e1f5ee;border-color:#5dcaa5"></div><span class="pill p-done" role="img" aria-label="Published to portal" title="Published to portal"></span><span>published to portal</span></div>
   <span style="font-size:10px;color:var(--color-text-tertiary);margin-left:6px">Frequency: </span>
   <div class="leg"><span class="freq f-org">once / org</span></div>
   <div class="leg"><span class="freq f-proj">once / project</span></div>

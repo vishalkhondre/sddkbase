@@ -12,6 +12,8 @@ export interface AutoHeightIframeProps {
   src: string;
   title: string;
   className?: string;
+  /** Minimum height before resize observer fills to document height (default 600). */
+  minHeightPx?: number;
   sandbox?: string;
   onError?: ReactEventHandler<HTMLIFrameElement>;
 }
@@ -35,7 +37,14 @@ function applyIframeHeight(iframe: HTMLIFrameElement) {
  * Same-origin iframe sized to embedded document height so inner content does not scroll.
  * Requires sandbox (or origin) that allows reading iframe.contentDocument.
  */
-export function AutoHeightIframe({ src, title, className, sandbox, onError }: AutoHeightIframeProps) {
+export function AutoHeightIframe({
+  src,
+  title,
+  className,
+  minHeightPx = 600,
+  sandbox,
+  onError,
+}: AutoHeightIframeProps) {
   const observerRef = useRef<ResizeObserver | null>(null);
 
   const teardownObserver = useCallback(() => {
@@ -82,6 +91,7 @@ export function AutoHeightIframe({ src, title, className, sandbox, onError }: Au
       title={title}
       src={src}
       className={className}
+      style={{ minHeight: minHeightPx }}
       sandbox={sandbox}
       onLoad={onLoad}
       onError={onError}

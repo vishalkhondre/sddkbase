@@ -24,21 +24,21 @@ describe('computeCounts (golden fixture)', () => {
 
     expect(c.byCategory).toEqual({
       'training-material': 1,
-      sop: 1,
+      sop: 0,
       diagram: 1,
     });
 
-    expect(c.byRole.developer).toBe(3);
-    expect(c.byRole.qa).toBe(2);
+    expect(c.byRole.developer).toBe(2);
+    expect(c.byRole.qa).toBe(1);
 
     expect(c.byPhase[1]).toEqual({ total: 1, published: 0 });
     expect(c.byPhase[2]).toEqual({ total: 2, published: 2 });
 
-    expect(c.byDomain['dom-a']).toBe(2);
+    expect(c.byDomain['dom-a']).toBe(1);
     expect(c.byDomain['dom-b']).toBe(1);
 
     expect(c.byBranch[1]).toBe(1);
-    expect(c.byBranch[2]).toBe(1);
+    expect(c.byBranch[2] ?? 0).toBe(0);
     expect(c.byBranch[15]).toBe(1);
 
     expect(c.overall).toEqual({ total: 3, published: 2 });

@@ -32,24 +32,6 @@ export function SiteHeader({ siteName }: Props) {
         Learning Paths
       </Link>
       <Link
-        href="/info-map"
-        className="text-sm font-medium text-muted-foreground hover:text-primary min-h-[44px] inline-flex items-center"
-      >
-        Info Map
-      </Link>
-      <Link
-        href="/roadmap"
-        className="text-sm font-medium text-muted-foreground hover:text-primary min-h-[44px] inline-flex items-center"
-      >
-        Roadmap
-      </Link>
-      <Link
-        href="/content/B15-sdlc-coverage-map"
-        className="text-sm font-medium text-muted-foreground hover:text-primary min-h-[44px] inline-flex items-center"
-      >
-        SDLC map
-      </Link>
-      <Link
         href="/content/B15-setup-vs-operate"
         className="text-sm font-medium text-muted-foreground hover:text-primary min-h-[44px] inline-flex items-center"
       >
@@ -60,12 +42,6 @@ export function SiteHeader({ siteName }: Props) {
         className="text-sm font-medium text-muted-foreground hover:text-primary min-h-[44px] inline-flex items-center"
       >
         Resources
-      </Link>
-      <Link
-        href="/about"
-        className="text-sm font-medium text-muted-foreground hover:text-primary min-h-[44px] inline-flex items-center"
-      >
-        About
       </Link>
     </>
   );

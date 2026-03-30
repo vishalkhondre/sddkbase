@@ -5,15 +5,18 @@ import { AutoHeightIframe } from '@/components/content/AutoHeightIframe';
 interface Props {
   src: string;
   title: string;
+  /** Minimum iframe height (px). Defaults to 600. */
+  minHeightPx?: number;
 }
 
 /** Full standalone HTML page (`format: html`, no `html_file`) — embed in iframe with new-tab full screen. */
-export function HtmlEmbed({ src, title }: Props) {
+export function HtmlEmbed({ src, title, minHeightPx = 600 }: Props) {
   return (
     <div className="space-y-3 mb-8">
       <AutoHeightIframe
         title={title}
         src={src}
+        minHeightPx={minHeightPx}
         className="w-full min-h-[600px] border-0 bg-background"
         sandbox="allow-scripts allow-same-origin allow-top-navigation-by-user-activation"
       />

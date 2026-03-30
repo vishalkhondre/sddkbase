@@ -9,6 +9,7 @@ import { HtmlEmbedWithFallback } from '@/components/content/HtmlEmbedWithFallbac
 import { repoPathToPublicUrl } from '@/lib/catalog/repo-path-to-url';
 import { LearningPathNav } from '@/components/LearningPathNav';
 import { catalogContentFileExists } from '@/lib/catalog/content-file-exists';
+import { htmlCompanionContainsScriptTag } from '@/lib/catalog/html-companion-uses-script';
 import { readHtmlFragment } from '@/lib/catalog/read-html-fragment';
 
 function categoryLabel(bundle: CatalogBundle, slug: string): string {
@@ -39,11 +40,22 @@ interface Props {
 
 export function ContentDetail({ item, bundle, related, learningPathNav }: Props) {
   const fileOk = catalogContentFileExists(item);
+  /** Inline `dangerouslySetInnerHTML` does not run `<script>` — use iframe for interactive companions. */
+  const embedHtmlCompanionInIframe =
+    Boolean(item.html_file) &&
+    item.status === 'published' &&
+    item.format !== 'html' &&
+    htmlCompanionContainsScriptTag(item.html_file!);
+
   const htmlFragment =
-    item.html_file && item.status === 'published'
+    item.html_file && item.status === 'published' && !embedHtmlCompanionInIframe
       ? readHtmlFragment(item.html_file)
       : null;
   const hasInlineHtml = Boolean(htmlFragment);
+
+  const htmlCompanionPublicPath = item.html_file
+    ? `/${item.html_file}`.replace(/\/+/g, '/')
+    : null;
 
   const publicPath = `/${item.file}`.replace(/\/+/g, '/');
   const fileName = item.file.split('/').pop() ?? 'download';
@@ -65,7 +77,9 @@ export function ContentDetail({ item, bundle, related, learningPathNav }: Props)
           : 'Download';
 
   const showInlinePlusArtifactDownload =
-    hasInlineHtml && item.format !== 'html' && item.status === 'published';
+    (hasInlineHtml || embedHtmlCompanionInIframe) &&
+    item.format !== 'html' &&
+    item.status === 'published';
 
   const showPrimaryDownloadOnly =
     canDownloadNonHtml && !hasInlineHtml && !showStandaloneIframe;
@@ -149,6 +163,14 @@ export function ContentDetail({ item, bundle, related, learningPathNav }: Props)
           </p>
         )}
 
+        {embedHtmlCompanionInIframe && htmlCompanionPublicPath && (
+          <HtmlEmbed
+            src={htmlCompanionPublicPath}
+            title={`${item.title} — interactive view`}
+            minHeightPx={item.iframe_min_height_px ?? 720}
+          />
+        )}
+
         {hasInlineHtml && (
           <div
             className={
@@ -172,9 +194,10 @@ export function ContentDetail({ item, bundle, related, learningPathNav }: Props)
               src={publicPath}
               title={item.title}
               thumbnailSrc={repoPathToPublicUrl(item.thumbnail)}
+              minHeightPx={item.iframe_min_height_px ?? 600}
             />
           ) : (
-            <HtmlEmbed src={publicPath} title={item.title} />
+            <HtmlEmbed src={publicPath} title={item.title} minHeightPx={item.iframe_min_height_px ?? 600} />
           ))}
 
         {/* 3) Binary / non-HTML only — primary download */}
@@ -190,6 +213,7 @@ export function ContentDetail({ item, bundle, related, learningPathNav }: Props)
         {item.status === 'published' &&
           !fileOk &&
           !hasInlineHtml &&
+          !embedHtmlCompanionInIframe &&
           !isStandaloneHtml && (
             <p className="text-muted-foreground text-sm">File is not yet on the server.</p>
           )}

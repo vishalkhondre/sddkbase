@@ -7,10 +7,11 @@ interface Props {
   src: string;
   title: string;
   thumbnailSrc: string;
+  minHeightPx?: number;
 }
 
 /** Standalone HTML in iframe; if the iframe errors, show PNG thumbnail instead. */
-export function HtmlEmbedWithFallback({ src, title, thumbnailSrc }: Props) {
+export function HtmlEmbedWithFallback({ src, title, thumbnailSrc, minHeightPx = 600 }: Props) {
   const [useFallback, setUseFallback] = useState(false);
 
   const onError = useCallback(() => {
@@ -23,6 +24,7 @@ export function HtmlEmbedWithFallback({ src, title, thumbnailSrc }: Props) {
         <AutoHeightIframe
           title={title}
           src={src}
+          minHeightPx={minHeightPx}
           className="w-full min-h-[600px] border-0 bg-background"
           sandbox="allow-scripts allow-same-origin allow-top-navigation-by-user-activation"
           onError={onError}

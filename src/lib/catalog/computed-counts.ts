@@ -19,6 +19,9 @@ function domainForBranch(branch: number, bundle: CatalogBundle): string | null {
 
 /**
  * Role counts: items with `all-roles` increment every visible role except `all-roles`.
+ * Category, role, domain, and branch tallies on the home page count **published** items only so
+ * they align with the hero published total and Explore’s default `status=published` filter.
+ * Phase stats still track total vs published for roadmap.
  */
 export function computeCounts(items: ContentItemRecord[], bundle: CatalogBundle): ComputedCounts {
   const visibleRoles = bundle.roles.filter((r) => !r.hidden).map((r) => r.slug);
@@ -38,35 +41,39 @@ export function computeCounts(items: ContentItemRecord[], bundle: CatalogBundle)
   }
 
   for (const item of items) {
-    byCategory[item.category] = (byCategory[item.category] ?? 0) + 1;
+    const isPub = item.status === 'published';
 
-    const incRole = (role: string) => {
-      if (byRole[role] !== undefined) byRole[role] += 1;
-    };
+    if (isPub) {
+      byCategory[item.category] = (byCategory[item.category] ?? 0) + 1;
 
-    if (item.roles.includes('all-roles')) {
-      for (const r of visibleRoles) {
-        if (r !== 'all-roles') incRole(r);
+      const incRole = (role: string) => {
+        if (byRole[role] !== undefined) byRole[role] += 1;
+      };
+
+      if (item.roles.includes('all-roles')) {
+        for (const r of visibleRoles) {
+          if (r !== 'all-roles') incRole(r);
+        }
+      } else {
+        for (const r of item.roles) {
+          if (byRole[r] !== undefined) incRole(r);
+        }
       }
-    } else {
-      for (const r of item.roles) {
-        if (byRole[r] !== undefined) incRole(r);
+
+      byBranch[item.branch] = (byBranch[item.branch] ?? 0) + 1;
+
+      const dom = domainForBranch(item.branch, bundle);
+      if (dom) {
+        byDomain[dom] = (byDomain[dom] ?? 0) + 1;
       }
     }
 
     const ph = item.phase;
     if (!byPhase[ph]) byPhase[ph] = { total: 0, published: 0 };
     byPhase[ph].total += 1;
-    if (item.status === 'published') {
+    if (isPub) {
       byPhase[ph].published += 1;
       published += 1;
-    }
-
-    byBranch[item.branch] = (byBranch[item.branch] ?? 0) + 1;
-
-    const dom = domainForBranch(item.branch, bundle);
-    if (dom) {
-      byDomain[dom] = (byDomain[dom] ?? 0) + 1;
     }
   }
 

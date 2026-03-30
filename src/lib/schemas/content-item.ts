@@ -22,6 +22,8 @@ export const contentItemSchema = z.object({
   html_file: z.string().min(1).optional(),
   /** Repo-relative PNG (or image) path for card thumbnails and iframe fallback on detail pages. */
   thumbnail: z.string().min(1).optional(),
+  /** For `format: html` standalone embeds: minimum iframe height in px (default 600 in UI). */
+  iframe_min_height_px: z.number().int().min(400).max(2000).optional(),
 });
 
 export type ContentItemRecord = z.infer<typeof contentItemSchema>;

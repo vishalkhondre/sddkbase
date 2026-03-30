@@ -15,6 +15,27 @@ export function SiteFooter({ footerText, footerSubtext, rrdsUrl }: Props) {
           <Link href="/explore" className="hover:text-primary min-h-[44px] inline-flex items-center">
             Explore
           </Link>
+          <Link href="/info-map" className="hover:text-primary min-h-[44px] inline-flex items-center">
+            Info Map
+          </Link>
+          <Link href="/roadmap" className="hover:text-primary min-h-[44px] inline-flex items-center">
+            Roadmap
+          </Link>
+          <Link
+            href="/content/B15-sdlc-coverage-map"
+            className="hover:text-primary min-h-[44px] inline-flex items-center"
+          >
+            SDLC map
+          </Link>
+          <Link
+            href="/content/B15-setup-vs-operate"
+            className="hover:text-primary min-h-[44px] inline-flex items-center"
+          >
+            Setup vs operate
+          </Link>
+          <Link href="/about" className="hover:text-primary min-h-[44px] inline-flex items-center">
+            About
+          </Link>
           <a
             href={rrdsUrl}
             target="_blank"

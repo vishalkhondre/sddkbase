@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feature Release Pipeline — Engineering Excellence Portal</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    color: #1e293b;
+    background: #f8fafc;
+    min-height: 100vh;
+    padding: 2rem;
+  }
+
+  .page-header {
+    margin-bottom: 1.5rem;
+  }
+  .page-header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.25rem;
+  }
+  .page-header p {
+    font-size: 0.875rem;
+    color: #64748b;
+  }
+
+  .wrap { max-width: 1200px; margin: 0 auto; }
+
+  .type-selector { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .type-btn {
+    font-size: 12px; font-weight: 500; padding: 7px 15px; border-radius: 8px;
+    border: 1px solid #cbd5e1; background: #fff;
+    color: #64748b; cursor: pointer; transition: all .15s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .type-btn:hover { background: #f1f5f9; }
+  .type-btn.active { font-weight: 600; }
+  .type-icon { width: 14px; height: 14px; }
+
+  .belt-track {
+    display: flex; align-items: stretch; gap: 0;
+    background: #f1f5f9; border: 1px solid #e2e8f0;
+    border-radius: 12px; padding: 12px 12px 8px;
+    overflow-x: auto; position: relative;
+  }
+  .belt-line {
+    position: absolute; bottom: 10px; left: 12px; right: 12px; height: 3px;
+    background: repeating-linear-gradient(90deg, #cbd5e1 0, #cbd5e1 14px, transparent 14px, transparent 22px);
+    animation: belt 1.2s linear infinite; border-radius: 2px;
+  }
+  @keyframes belt { from { background-position: 0 0; } to { background-position: 36px 0; } }
+
+  .station { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 110px; position: relative; z-index: 1; }
+  .arrow-sep { display: flex; align-items: center; padding: 0 3px; flex-shrink: 0; color: #94a3b8; font-size: 16px; padding-bottom: 30px; position: relative; z-index: 1; }
+
+  .scard {
+    width: 100%; border-radius: 9px; padding: 9px 8px 7px;
+    border: 1px solid transparent; cursor: pointer;
+    transition: transform .15s, box-shadow .15s; margin-bottom: 6px;
+    min-height: 90px; display: flex; flex-direction: column; align-items: center;
+  }
+  .scard:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+  .scard.dimmed { opacity: .35; pointer-events: none; }
+
+  .sicon {
+    width: 32px; height: 32px; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 5px;
+  }
+  .slabel { font-size: 11px; font-weight: 600; text-align: center; line-height: 1.3; margin-bottom: 2px; }
+  .ssub { font-size: 10px; text-align: center; line-height: 1.3; opacity: .72; }
+
+  .gate { width: 100%; height: 3px; border-radius: 9999px; margin-bottom: 4px; opacity: .3; }
+  .glabel { font-size: 9px; font-weight: 600; text-align: center; letter-spacing: .04em; text-transform: uppercase; opacity: .6; }
+
+  .controls { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .cbtn {
+    font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 6px;
+    border: 1px solid #cbd5e1; background: #fff; color: #1e293b;
+    cursor: pointer; transition: background .12s;
+  }
+  .cbtn:hover { background: #f1f5f9; }
+  .cbtn.go {
+    background: #f0fdfa; border-color: #5eead4; color: #085041;
+  }
+  .cbtn.go:hover { background: #ccfbf1; }
+
+  .feature-pill {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 500;
+    padding: 4px 10px; border-radius: 9999px; border: 1px solid #e2e8f0;
+    background: #fff; transition: all .4s; white-space: nowrap;
+  }
+  .fdot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+  .detail-panel {
+    margin-top: 12px; border-radius: 10px;
+    border: 1px solid #e2e8f0; background: #fff; display: none;
+  }
+  .dinnr { padding: 14px 16px; }
+  .dtitle { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+  .dgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 9px; }
+  .ditem { font-size: 11px; padding: 7px 10px; border-radius: 6px; background: #f8fafc; color: #475569; line-height: 1.4; }
+  .ditem b { display: block; font-size: 10px; font-weight: 600; color: #1e293b; margin-bottom: 2px; }
+  .chip { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 9999px; background: #f1f5f9; color: #475569; }
+
+  .log-line { font-size: 10px; font-family: 'Consolas', 'Monaco', monospace; color: #475569; padding: 3px 0; border-bottom: 1px solid #f1f5f9; line-height: 1.5; }
+  .log-line:last-child { border-bottom: none; }
+  .log-pass { color: #085041; }
+
+  .section-label { font-size: 10px; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px; }
+
+  @keyframes gp { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="page-header">
+    <h1>Feature release pipeline</h1>
+    <p>AI-accelerated SDLC · SDD → Functional · Security · Performance testing · Release &nbsp;·&nbsp; Engineering Excellence Portal</p>
+  </div>
+
+  <div class="type-selector" id="typeSelector">
+    <div class="type-btn active" id="btn-ui" onclick="setType('ui')">
+      <svg class="type-icon" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 12h6M7 10v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      UI feature
+    </div>
+    <div class="type-btn" id="btn-backend" onclick="setType('backend')">
+      <svg class="type-icon" viewBox="0 0 14 14" fill="none"><rect x="1" y="2" width="12" height="3.5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="8.5" width="12" height="3.5" rx="1" stroke="currentColor" stroke-width="1.2"/><circle cx="11" cy="3.75" r=".8" fill="currentColor"/><circle cx="11" cy="10.25" r=".8" fill="currentColor"/></svg>
+      Backend / API
+    </div>
+    <div class="type-btn" id="btn-storage" onclick="setType('storage')">
+      <svg class="type-icon" viewBox="0 0 14 14" fill="none"><ellipse cx="7" cy="4" rx="5" ry="2" stroke="currentColor" stroke-width="1.2"/><path d="M2 4v6c0 1.1 2.24 2 5 2s5-.9 5-2V4" stroke="currentColor" stroke-width="1.2"/><path d="M2 7c0 1.1 2.24 2 5 2s5-.9 5-2" stroke="currentColor" stroke-width="1.2"/></svg>
+      Data / Storage
+    </div>
+  </div>
+
+  <div class="belt-track" id="track">
+    <div class="belt-line"></div>
+
+    <div class="station" id="st-entry">
+      <div class="scard" id="sc-entry" onclick="selectStation('entry')">
+        <div class="sicon" id="ei"></div>
+        <div class="slabel" id="el"></div>
+        <div class="ssub" id="es"></div>
+      </div>
+      <div class="gate" id="gate-entry"></div>
+      <div class="glabel" id="gl-entry"></div>
+    </div>
+
+    <div class="arrow-sep">▶</div>
+
+    <div class="station">
+      <div class="scard" style="background:rgba(13,148,136,.08);border-color:rgba(13,148,136,.3)" onclick="selectStation('spec')">
+        <div class="sicon" style="background:rgba(13,148,136,.14)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="1.5" width="12" height="13" rx="1.5" stroke="#0d9488" stroke-width="1.3"/><path d="M5 6h6M5 9h4" stroke="#0d9488" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="slabel" style="color:#085041">/specify + /clarify</div>
+        <div class="ssub" style="color:#0f6e56">spec.md · acceptance criteria</div>
+      </div>
+      <div class="gate" style="background:#0d9488" id="gate-spec"></div>
+      <div class="glabel" style="color:#0f6e56">gate 1 — spec</div>
+    </div>
+
+    <div class="arrow-sep">▶</div>
+
+    <div class="station">
+      <div class="scard" style="background:rgba(13,148,136,.08);border-color:rgba(13,148,136,.3)" onclick="selectStation('design')">
+        <div class="sicon" style="background:rgba(13,148,136,.14)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 14L7 4l3 6 2-3.5L14 14" stroke="#0d9488" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="slabel" style="color:#085041">/plan + /tasks</div>
+        <div class="ssub" style="color:#0f6e56" id="design-sub">constitution · HLD · LLD</div>
+      </div>
+      <div class="gate" style="background:#0d9488" id="gate-design"></div>
+      <div class="glabel" style="color:#0f6e56">gate 2 — design</div>
+    </div>
+
+    <div class="arrow-sep">▶</div>
+
+    <div class="station">
+      <div class="scard" style="background:rgba(13,148,136,.08);border-color:rgba(13,148,136,.3)" onclick="selectStation('code')">
+        <div class="sicon" style="background:rgba(13,148,136,.14)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 5.5L2 8l2.5 2.5M11.5 5.5L14 8l-2.5 2.5M9.5 3.5l-3 9" stroke="#0d9488" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="slabel" style="color:#085041">/implement</div>
+        <div class="ssub" style="color:#0f6e56">Cursor AI · PR review</div>
+      </div>
+      <div class="gate" style="background:#0d9488" id="gate-code"></div>
+      <div class="glabel" style="color:#0f6e56">gate 3 — code</div>
+    </div>
+
+    <div class="arrow-sep">▶</div>
+
+    <div class="station">
+      <div class="scard" style="background:rgba(14,165,233,.08);border-color:rgba(14,165,233,.3)" onclick="selectStation('func')">
+        <div class="sicon" style="background:rgba(14,165,233,.14)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="#185fa5" stroke-width="1.3"/><path d="M5.5 8l2 2 3-3.5" stroke="#185fa5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="slabel" style="color:#0c447c">Functional testing</div>
+        <div class="ssub" style="color:#185fa5" id="func-sub">acceptance criteria</div>
+      </div>
+      <div class="gate" style="background:#0ea5e9" id="gate-func"></div>
+      <div class="glabel" style="color:#185fa5">gate 4 — functional</div>
+    </div>
+
+    <div class="arrow-sep">▶</div>
+
+    <div class="station">
+      <div class="scard" style="background:rgba(220,38,38,.07);border-color:rgba(220,38,38,.22)" onclick="selectStation('sec')">
+        <div class="sicon" style="background:rgba(220,38,38,.11)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5l5.5 2.25V8c0 3.25-2.5 5.5-5.5 6-3-.5-5.5-2.75-5.5-6V3.75L8 1.5z" stroke="#a32d2d" stroke-width="1.3"/><path d="M5.5 8l2 2 3-3" stroke="#a32d2d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="slabel" style="color:#791f1f">Security testing</div>
+        <div class="ssub" style="color:#a32d2d" id="sec-sub">OWASP · pen tests</div>
+      </div>
+      <div class="gate" style="background:#dc2626" id="gate-sec"></div>
+      <div class="glabel" style="color:#a32d2d">gate 5 — security</div>
+    </div>
+
+    <div class="arrow-sep">▶</div>
+
+    <div class="station">
+      <div class="scard" style="background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.3)" onclick="selectStation('perf')">
+        <div class="sicon" style="background:rgba(245,158,11,.14)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="#854f0b" stroke-width="1.3"/><path d="M8 5v3l2 1.5" stroke="#854f0b" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="slabel" style="color:#633806">Performance testing</div>
+        <div class="ssub" style="color:#854f0b" id="perf-sub">load · throughput</div>
+      </div>
+      <div class="gate" style="background:#f59e0b" id="gate-perf"></div>
+      <div class="glabel" style="color:#854f0b">gate 6 — performance</div>
+    </div>
+
+    <div class="arrow-sep">▶</div>
+
+    <div class="station">
+      <div class="scard" style="background:rgba(22,163,74,.08);border-color:rgba(22,163,74,.3)" onclick="selectStation('rel')">
+        <div class="sicon" style="background:rgba(22,163,74,.14)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5l1.8 4.5h4.7l-3.8 2.8 1.5 4.7L8 11l-4.2 2.5 1.5-4.7L1.5 6h4.7L8 1.5z" stroke="#15803d" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="slabel" style="color:#14532d">Release</div>
+        <div class="ssub" style="color:#15803d">go/no-go · deploy</div>
+      </div>
+      <div class="gate" style="background:#16a34a" id="gate-rel"></div>
+      <div class="glabel" style="color:#15803d">release gate</div>
+    </div>
+
+  </div>
+
+  <div class="controls">
+    <button class="cbtn go" onclick="runFeature()">▶ Run pipeline</button>
+    <button class="cbtn" onclick="injectDefect()">Inject defect</button>
+    <button class="cbtn" onclick="resetPipeline()">Reset</button>
+    <div id="featureTrack" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-left:6px"></div>
+  </div>
+
+  <div class="detail-panel" id="detailPanel">
+    <div class="dinnr" id="detailInner"></div>
+  </div>
+
+</div>
+
+<script>
+const types = {
+  ui: {
+    label:'UI feature',
+    color:'#534ab7', bg:'rgba(124,58,237,.08)',
+    borderColor:'rgba(124,58,237,.28)',
+    iconBg:'rgba(124,58,237,.14)', iconStroke:'#534ab7',
+    gateColor:'#7c3aed', gateLabelColor:'#534ab7', gateLabel:'handoff gate',
+    slabel:'UX design', ssub:'DesignBriefs · wireframes',
+    btnColor:'rgba(124,58,237,.1)', btnBorder:'rgba(124,58,237,.35)', btnText:'#3c3489',
+    entry:{label:'UX design',role:'UX Designer · PM/PO',duration:'2–5 days',inputs:'Business requirements · stakeholder interviews · existing design system',outputs:'DesignBriefs folder · wireframes · hi-fi Figma designs · interaction specs',gate:'Handoff gate — DesignBriefs complete, PM/PO reviewed, ready for /specify',checks:['Problem statement clearly defined','Wireframes reviewed and approved','Hi-fi designs complete and in Figma','DesignBriefs folder structured (/ux /research /requirements /design-system)','PM/PO sign-off obtained'],aiTool:'Figma Make · AI research synthesis · AI persona generation'},
+    spec:{sub:'spec.md · UI acceptance criteria',checks:['All UI acceptance criteria unambiguous','User flows documented in spec.md','Edge cases (empty states, errors) covered','/checklist quality passed','PM/PO sign-off']},
+    design:{sub:'constitution · component specs · HLD',checks:['constitution.md covers component standards','UI component breakdown in LLD','Accessibility requirements in plan.md','tasks.md actionable per component','/analyze — no conflicts']},
+    func:{sub:'UI flows · edge states · responsive',checks:['All user journeys tested against spec.md','Empty/error/loading states verified','Responsive behaviour checked (mobile/tablet/desktop)','Cross-browser tested','Accessibility (WCAG 2.1 AA) verified']},
+    sec:{sub:'XSS · CSRF · auth flows',checks:['XSS vulnerabilities checked','CSRF protection verified','Auth and session handling tested','Sensitive data not exposed in UI','Input validation on all forms']},
+    perf:{sub:'FCP · LCP · bundle size',checks:['First Contentful Paint within NFR','Largest Contentful Paint within NFR','JS bundle size within budget','Images optimised','No layout shift (CLS) issues']},
+  },
+  backend: {
+    label:'Backend / API',
+    color:'#0c447c', bg:'rgba(14,165,233,.08)',
+    borderColor:'rgba(14,165,233,.28)',
+    iconBg:'rgba(14,165,233,.14)', iconStroke:'#185fa5',
+    gateColor:'#0ea5e9', gateLabelColor:'#185fa5', gateLabel:'requirements gate',
+    slabel:'Requirements', ssub:'API contracts · business logic',
+    btnColor:'rgba(14,165,233,.1)', btnBorder:'rgba(14,165,233,.35)', btnText:'#0c447c',
+    entry:{label:'Requirements',role:'Business Analyst · Architect · PM/PO',duration:'1–3 days',inputs:'Business requirements · existing API contracts · integration specs · data models',outputs:'Requirements doc · API contract sketches · functional acceptance criteria · integration requirements',gate:'Requirements gate — scope agreed, acceptance criteria defined, architecture constraints captured',checks:['Business goals and scope defined','API endpoints and contracts sketched','Integration points and dependencies identified','Non-functional requirements (SLA, rate limits) documented','Architect sign-off on feasibility'],aiTool:'Cursor AI for requirements structuring · AI for API contract generation'},
+    spec:{sub:'spec.md · API contracts · endpoints',checks:['All endpoints defined with request/response schemas','Error codes and edge cases specified','Auth requirements documented in spec.md','Rate limiting and SLA requirements captured','/checklist quality passed']},
+    design:{sub:'constitution · API design · service boundaries',checks:['Service boundaries defined in HLD','API versioning strategy in constitution.md','Error handling patterns in LLD','Data flow and integration points in plan.md','tasks.md has clear acceptance criteria per endpoint']},
+    func:{sub:'API contracts · business logic · integrations',checks:['All endpoints return correct response schemas','Business logic rules verified against spec.md','Error handling returns correct status codes','Integration with dependent services tested','Contract tests passing']},
+    sec:{sub:'auth · injection · API security',checks:['Authentication and authorisation on all endpoints','SQL/NoSQL injection tests passed','Sensitive data encrypted in transit','Rate limiting verified','API keys and secrets not in logs or responses']},
+    perf:{sub:'latency · throughput · concurrency',checks:['API response time within SLA','Throughput target under load verified','Concurrent user simulation passed','Database query performance reviewed','No N+1 query issues']},
+  },
+  storage: {
+    label:'Data / Storage',
+    color:'#633806', bg:'rgba(245,158,11,.08)',
+    borderColor:'rgba(245,158,11,.28)',
+    iconBg:'rgba(245,158,11,.14)', iconStroke:'#854f0b',
+    gateColor:'#f59e0b', gateLabelColor:'#854f0b', gateLabel:'data requirements gate',
+    slabel:'Data requirements', ssub:'schema · data model · migration plan',
+    btnColor:'rgba(245,158,11,.1)', btnBorder:'rgba(245,158,11,.35)', btnText:'#633806',
+    entry:{label:'Data requirements',role:'Architect · Data Engineer · DBA',duration:'1–3 days',inputs:'Business requirements · existing data model · data governance standards · compliance constraints',outputs:'Entity-relationship model · schema design · migration plan · data retention policy · access control requirements',gate:'Data requirements gate — schema agreed, migration strategy defined, compliance checked',checks:['Entity relationships clearly modelled (ERD)','Schema design reviewed by Architect and DBA','Migration strategy (forward and rollback) documented','Data retention and archival policy confirmed','Compliance requirements (GDPR, etc.) captured'],aiTool:'Cursor AI for schema generation · AI for migration script scaffolding'},
+    spec:{sub:'spec.md · schema contracts · data flows',checks:['Schema spec documented in spec.md','Data flows and transformation rules defined','Seed/test data requirements captured','Backwards compatibility requirements specified','/checklist quality passed']},
+    design:{sub:'constitution · schema · migration scripts',checks:['Schema in constitution.md matches data standards','Migration scripts in tasks.md (up + down)','Index strategy defined in LLD','Data access patterns documented in plan.md','/analyze — no conflicts with existing data model']},
+    func:{sub:'data integrity · CRUD · constraints',checks:['All CRUD operations verified against spec.md','Constraint violations handled gracefully','Foreign key integrity maintained','Data transformations produce correct output','Rollback migration verified']},
+    sec:{sub:'access control · encryption · data exposure',checks:['Row-level access control verified','PII fields encrypted at rest','No sensitive data in query logs','Backup and restore process tested','Data masking in non-production environments']},
+    perf:{sub:'query perf · index efficiency · volume',checks:['Query performance within SLA under expected volume','Index efficiency verified with EXPLAIN plans','Migration performance tested on production-size dataset','No table locks during migration','Connection pooling configured correctly']},
+  }
+};
+
+const stationOrder = ['entry','spec','design','code','func','sec','perf','rel'];
+const gateColors = { entry:null, spec:'#0d9488', design:'#0d9488', code:'#0d9488', func:'#0ea5e9', sec:'#dc2626', perf:'#f59e0b', rel:'#16a34a' };
+
+const stationData = {
+  spec:{label:'Spec creation',color:'#0f6e56',role:'Business Analyst · Architect',duration:'1–2 days',inputs:'Requirements / DesignBriefs · constitution.md · org standards',outputs:'spec.md · clarified acceptance criteria',gate:'Gate 1 — /checklist passed · PM/PO sign-off',aiTool:'/speckit.specify · /speckit.clarify · /speckit.checklist'},
+  design:{label:'Technical design',color:'#0f6e56',role:'Architect · Dev Lead',duration:'1–3 days',inputs:'spec.md · existing architecture · org standards',outputs:'constitution.md · HLD · LLD · plan.md · tasks.md',gate:'Gate 2 — /analyze passed · Architect sign-off',aiTool:'/speckit.constitution · /speckit.plan · /speckit.tasks · /speckit.analyze'},
+  code:{label:'AI-assisted coding',color:'#0f6e56',role:'Developer · Lead/Architect',duration:'1–5 days',inputs:'tasks.md · constitution.md · spec.md',outputs:'Feature code · unit tests · PR with review trail',gate:'Gate 3 — 4-Lens PR review · Lead approval · CI green',aiTool:'Cursor AI /speckit.implement',checks:['4-Lens self-review complete','No constitution drift','No hallucinated APIs','PR approved by Lead/Architect','Unit tests passing · CI green']},
+  rel:{label:'Release',color:'#15803d',role:'PM/PO · Dev Lead · QA',duration:'0.5–1 day',inputs:'All gate reports · QA sign-off · stakeholder approval',outputs:'Production deployment · release notes · monitoring baseline',gate:'Release gate — Go/No-Go · all gates passed · rollback ready',aiTool:'Cursor AI for release notes · automated deployment',checks:['All 6 gates passed','Go/No-Go meeting complete','Rollback plan confirmed','UAT sign-off obtained','Monitoring dashboards configured']},
+};
+
+let currentType = 'ui';
+let animInterval = null;
+let defectAt = null;
+
+function setType(t) {
+  currentType = t;
+  ['ui','backend','storage'].forEach(id => {
+    const btn = document.getElementById('btn-'+id);
+    const cfg = types[id];
+    if (t === id) {
+      btn.style.background = cfg.btnColor;
+      btn.style.borderColor = cfg.btnBorder;
+      btn.style.color = cfg.btnText;
+      btn.classList.add('active');
+    } else {
+      btn.style.background = '#fff';
+      btn.style.borderColor = '#cbd5e1';
+      btn.style.color = '#64748b';
+      btn.classList.remove('active');
+    }
+  });
+  const cfg = types[t];
+  const sc = document.getElementById('sc-entry');
+  sc.style.background = cfg.bg;
+  sc.style.borderColor = cfg.borderColor;
+  document.getElementById('ei').style.background = cfg.iconBg;
+  document.getElementById('ei').innerHTML = entryIcon(t, cfg.iconStroke);
+  document.getElementById('el').textContent = cfg.slabel;
+  document.getElementById('el').style.color = cfg.color;
+  document.getElementById('es').textContent = cfg.ssub;
+  document.getElementById('es').style.color = cfg.color;
+  const g = document.getElementById('gate-entry');
+  g.style.background = cfg.gateColor;
+  document.getElementById('gl-entry').textContent = cfg.gateLabel;
+  document.getElementById('gl-entry').style.color = cfg.gateLabelColor;
+  document.getElementById('func-sub').textContent = cfg.func.sub;
+  document.getElementById('sec-sub').textContent = cfg.sec.sub;
+  document.getElementById('perf-sub').textContent = cfg.perf.sub;
+  document.getElementById('design-sub').textContent = cfg.design.sub;
+  resetPipeline();
+}
+
+function entryIcon(t, stroke) {
+  if (t === 'ui') return `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1.5" width="14" height="10" rx="1.5" stroke="${stroke}" stroke-width="1.3"/><path d="M5 14h6M8 11.5V14" stroke="${stroke}" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+  if (t === 'backend') return `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="2" width="14" height="4" rx="1" stroke="${stroke}" stroke-width="1.3"/><rect x="1" y="10" width="14" height="4" rx="1" stroke="${stroke}" stroke-width="1.3"/><circle cx="13" cy="4" r="1" fill="${stroke}"/><circle cx="13" cy="12" r="1" fill="${stroke}"/></svg>`;
+  return `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><ellipse cx="8" cy="4.5" rx="6" ry="2.5" stroke="${stroke}" stroke-width="1.3"/><path d="M2 4.5v7c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-7" stroke="${stroke}" stroke-width="1.3"/><path d="M2 8c0 1.4 2.7 2.5 6 2.5S14 9.4 14 8" stroke="${stroke}" stroke-width="1.3"/></svg>`;
+}
+
+function selectStation(id) {
+  const cfg = types[currentType];
+  let s, checks;
+  if (id === 'entry') {
+    s = { ...cfg.entry, color: cfg.color };
+    checks = cfg.entry.checks;
+  } else if (['spec','design','code','rel'].includes(id)) {
+    s = stationData[id];
+    checks = s.checks || cfg[id]?.checks || [];
+  } else {
+    const labels = { func:'Functional testing', sec:'Security testing', perf:'Performance testing' };
+    const roles = { func:'QA Engineer', sec:'Security Engineer · QA', perf:'QA Engineer · Dev Lead' };
+    const durations = { func:'1–3 days', sec:'1–2 days', perf:'0.5–1 day' };
+    const colors = { func:'#0c447c', sec:'#791f1f', perf:'#633806' };
+    const gates = { func:'Gate 4 — all acceptance criteria pass · no critical defects', sec:'Gate 5 — no high/critical vulnerabilities', perf:'Gate 6 — NFR thresholds met' };
+    const tools = { func:'AI test case generation · Copilot', sec:'SAST tools · AI pen test scenarios', perf:'k6 · Locust · AI load scenario generation' };
+    s = {
+      label: labels[id], color: colors[id], role: roles[id], duration: durations[id],
+      inputs: id==='func'?`Feature build · spec.md acceptance criteria`:id==='sec'?`Feature build · ${cfg.label} security baseline`:`Feature build · NFRs from HLD`,
+      outputs: id==='func'?'Test results · defect log · regression report':id==='sec'?'Security report · vulnerability log':'Performance report · latency + throughput metrics',
+      gate: gates[id], aiTool: tools[id],
+    };
+    checks = cfg[id]?.checks || [];
+  }
+  const panel = document.getElementById('detailPanel');
+  panel.style.display = 'block';
+  document.getElementById('detailInner').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:9px">
+      <div class="dtitle" style="color:${s.color}">${s.label}</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <span class="chip">${s.role}</span>
+        <span class="chip">${s.duration}</span>
+      </div>
+    </div>
+    <div class="dgrid">
+      <div class="ditem"><b>Inputs</b>${s.inputs}</div>
+      <div class="ditem"><b>Outputs</b>${s.outputs}</div>
+      <div class="ditem"><b>AI tool</b>${s.aiTool}</div>
+      <div class="ditem"><b>Exit gate</b>${s.gate}</div>
+    </div>
+    ${checks.length ? `<div class="section-label">Gate checklist</div>${checks.map(c=>`<div class="log-line log-pass">✓  ${c}</div>`).join('')}` : ''}`;
+}
+
+function updateGate(id, state, color) {
+  const g = document.getElementById('gate-' + id);
+  if (!g) return;
+  const c = color || gateColors[id] || '#0d9488';
+  if (state === 'active') { g.style.background = c; g.style.animation = 'gp .6s ease-in-out infinite'; g.style.opacity = '1'; }
+  else if (state === 'pass') { g.style.animation = ''; g.style.opacity = '1'; g.style.background = c; }
+  else if (state === 'fail') { g.style.background = '#dc2626'; g.style.animation = ''; g.style.opacity = '1'; }
+  else { g.style.animation = ''; g.style.opacity = '.3'; }
+}
+
+function runFeature() { resetPipeline(); defectAt = null; animate(); }
+function injectDefect() { resetPipeline(); const opts = ['func','sec','perf']; defectAt = opts[Math.floor(Math.random() * 3)]; animate(); }
+
+function animate() {
+  let step = 0;
+  const track = document.getElementById('featureTrack');
+  const pill = document.createElement('div');
+  pill.className = 'feature-pill';
+  const dot = document.createElement('div');
+  dot.className = 'fdot';
+  dot.style.background = '#0d9488';
+  const lbl = document.createTextNode(' ' + types[currentType].label);
+  pill.appendChild(dot); pill.appendChild(lbl);
+  track.appendChild(pill);
+  const cfg = types[currentType];
+
+  animInterval = setInterval(() => {
+    if (step >= stationOrder.length) {
+      clearInterval(animInterval);
+      dot.style.background = '#16a34a'; dot.style.animation = 'none';
+      pill.lastChild.textContent = ' ' + types[currentType].label + ' — released ✓';
+      pill.style.borderColor = 'rgba(22,163,74,.4)';
+      pill.style.background = 'rgba(22,163,74,.08)';
+      return;
+    }
+    const id = stationOrder[step];
+    const gc = id === 'entry' ? cfg.gateColor : gateColors[id];
+    updateGate(id, 'active', gc);
+    setTimeout(() => {
+      if (id === defectAt) {
+        updateGate(id, 'fail');
+        dot.style.background = '#dc2626';
+        pill.lastChild.textContent = ' ' + types[currentType].label + ' — blocked at ' + id;
+        pill.style.borderColor = 'rgba(220,38,38,.4)';
+        pill.style.background = 'rgba(220,38,38,.07)';
+        clearInterval(animInterval);
+        selectStation(id);
+        return;
+      }
+      updateGate(id, 'pass', gc);
+      step++;
+    }, 900);
+  }, 1400);
+}
+
+function resetPipeline() {
+  clearInterval(animInterval);
+  document.getElementById('featureTrack').innerHTML = '';
+  document.getElementById('detailPanel').style.display = 'none';
+  const cfg = types[currentType];
+  stationOrder.forEach(id => {
+    const gc = id === 'entry' ? cfg.gateColor : gateColors[id];
+    const g = document.getElementById('gate-' + id);
+    if (g) { g.style.background = gc || '#0d9488'; g.style.opacity = '.3'; g.style.animation = ''; }
+  });
+}
+
+setType('ui');
+</script>
+</body>
+</html>

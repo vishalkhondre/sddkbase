@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample Project Constitution (Greenfield Reference) - Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #1e293b;
+    background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.85rem; font-weight: 700; }
+  .content { max-width: 920px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1e293b;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid #0d9488;
+    margin: 2rem 0 0.8rem;
+  }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.2rem 0 0.5rem; }
+  p, li { margin-bottom: 0.75rem; }
+  ul { margin: 0.75rem 0 0.75rem 1.25rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  th { background: #0d9488; color: #fff; padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  td { padding: 0.55rem 0.75rem; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code, pre {
+    font-family: Consolas, "Courier New", monospace;
+  }
+  code {
+    background: #e2e8f0;
+    border-radius: 4px;
+    padding: 0.05rem 0.35rem;
+    font-size: 0.88em;
+    color: #0f172a;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 1rem;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 1rem 0;
+    font-size: 0.85rem;
+  }
+  .callout {
+    border-left: 4px solid #0d9488;
+    background: #f0fdfa;
+    padding: 0.9rem 1.1rem;
+    border-radius: 0 6px 6px 0;
+    margin: 1.25rem 0;
+  }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.35rem; font-size: 0.92rem; }
+  .note {
+    background: #fff;
+    border: 1px solid #dbe4ea;
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    margin: 1rem 0;
+  }
+  .diagram {
+    margin: 1.2rem 0;
+    border: 1px solid #dbe4ea;
+    border-radius: 12px;
+    background: #fff;
+    padding: 1rem;
+  }
+  .diagram svg { width: 100%; height: auto; display: block; }
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: #94a3b8;
+    font-size: 0.78rem;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 2rem;
+  }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B02-CONST-SAMPLE-GF &middot; Module 02: Governance Layer
+    </div>
+    <h1>Sample Project Constitution (Greenfield Reference)</h1>
+    <div style="font-size:.92rem;color:#ccfbf1">Reference Sample &middot; Phase 1 &middot; v1.0</div>
+  </div>
+
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Engineering Manager, Architect, Scrum Master, Developer
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+
+  <div class="content">
+    <div class="callout">
+      <div class="callout-title">How to Use This Sample</div>
+      This is a curated example of a strong greenfield <code>constitution.md</code> file for a SpecKit or Cursor AI project. It is not a universal standard. Use it to understand the expected level of specificity, structure, and enforceability. Then adapt the L3 template for your own project.
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Why This Sample Exists</div>
+      A template shows what sections should exist. A sample shows what "good" looks like. This example demonstrates how to write rules that Cursor AI can actually follow without filling gaps with generic assumptions.
+    </div>
+
+    <h2>1. What Makes This a Good Reference</h2>
+    <ul>
+      <li>It is specific enough for AI-assisted implementation, not just human discussion.</li>
+      <li>It uses exact repository paths, not high-level descriptions.</li>
+      <li>It names required tools, contracts, and workflows explicitly.</li>
+      <li>It combines architecture, delivery, governance, security, and testing into one operational rulebook.</li>
+      <li>It is written for a greenfield full-stack product where the target shape of the codebase can be declared up front.</li>
+    </ul>
+
+    <h2>2. Where This Sample Fits in the Constitution Hierarchy</h2>
+    <div class="diagram">
+      <svg viewBox="0 0 860 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sample constitution positioning">
+        <defs>
+          <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#0d9488"/>
+          </marker>
+        </defs>
+        <rect x="20" y="35" width="220" height="95" rx="14" fill="#ecfeff" stroke="#0d9488" stroke-width="2"/>
+        <rect x="320" y="35" width="220" height="95" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <rect x="620" y="35" width="220" height="95" rx="14" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+        <text x="40" y="60" font-size="16" font-weight="700" fill="#134e4a">L1 Organization</text>
+        <text x="40" y="84" font-size="13" fill="#334155">Enterprise baseline</text>
+        <text x="40" y="103" font-size="13" fill="#334155">Security and standards</text>
+        <text x="340" y="60" font-size="16" font-weight="700" fill="#1d4ed8">L2 Platform</text>
+        <text x="340" y="84" font-size="13" fill="#334155">Shared stack and patterns</text>
+        <text x="340" y="103" font-size="13" fill="#334155">Domain-level constraints</text>
+        <text x="640" y="60" font-size="16" font-weight="700" fill="#115e59">L3 Project</text>
+        <text x="640" y="84" font-size="13" fill="#334155">This sample shows</text>
+        <text x="640" y="103" font-size="13" fill="#334155">repo-specific AI rules</text>
+        <line x1="240" y1="82" x2="320" y2="82" stroke="#0d9488" stroke-width="3" marker-end="url(#arrow)"/>
+        <line x1="540" y1="82" x2="620" y2="82" stroke="#0d9488" stroke-width="3" marker-end="url(#arrow)"/>
+      </svg>
+    </div>
+
+    <h2>3. Curated Takeaways from the Example</h2>
+    <table>
+      <tr><th>Strength</th><th>Why It Matters</th></tr>
+      <tr><td>Layered architecture is explicit</td><td>AI can place logic correctly instead of mixing routing, business logic, and persistence.</td></tr>
+      <tr><td>Folder structure is named precisely</td><td>AI knows where to create files and where not to create them.</td></tr>
+      <tr><td>Stack and tooling are pinned</td><td>Reduces accidental framework drift and incompatible generated code.</td></tr>
+      <tr><td>Security and testing rules are operationalized</td><td>Quality and compliance are enforced as design-time rules, not post-hoc reminders.</td></tr>
+      <tr><td>SpecKit alignment is embedded</td><td>The constitution becomes part of the implementation workflow, not a detached governance artifact.</td></tr>
+    </table>
+
+    <h2>4. Example Excerpts Worth Imitating</h2>
+
+    <h3>4.1 Layered Separation with Exact Paths</h3>
+    <pre>| Layer | Responsibility | Location |
+|---|---|---|
+| Router / API | HTTP routing, request parsing, response serialization | backend/app/api/ |
+| Schema / DTO | Request and response contracts | backend/app/schemas/ |
+| Service | Domain logic, orchestration, business rules | backend/app/services/ |
+| Repository / DB | Persistence, queries, transactions | backend/app/db/ |</pre>
+    <div class="note">
+      This works because it defines both the architectural role and the exact file location. It is much stronger than saying "keep concerns separate."
+    </div>
+
+    <h3>4.2 One-Directional Dependency Rule</h3>
+    <pre>Cross-layer dependencies MUST flow in one direction: API -> Service -> Repository / DB. No reverse or circular calls.</pre>
+    <div class="note">
+      This is a good AI rule because it is binary and testable. There is no room for "generally" or "prefer."
+    </div>
+
+    <h3>4.3 Folder Structure as an Enforcement Tool</h3>
+    <pre>All new features MUST integrate within the established folder structure. MUST NOT create structural folders or modules outside these paths without a formal amendment.</pre>
+    <div class="note">
+      Strong L3 constitutions do not just describe the repo. They constrain how the repo is allowed to evolve.
+    </div>
+
+    <h3>4.4 Tooling and Workflow Alignment</h3>
+    <pre>After any backend change that affects the OpenAPI schema, the frontend client MUST be regenerated and committed in the same changeset or an immediate follow-up.</pre>
+    <div class="note">
+      This is the kind of rule that prevents subtle drift between teams and surfaces. It is concrete, local, and actionable.
+    </div>
+
+    <h2>5. Sample Constitution Outline You Can Expect</h2>
+    <p>The attached example is large, but its structure can be understood in five major layers:</p>
+    <table>
+      <tr><th>Layer</th><th>What It Covers</th></tr>
+      <tr><td>Architecture</td><td>Layering, separation, async model, type safety, modularity</td></tr>
+      <tr><td>Repository shape</td><td>Folder structure, frontend/backend split, stack expectations</td></tr>
+      <tr><td>Operational quality</td><td>Docker reproducibility, security, testing discipline, migrations</td></tr>
+      <tr><td>Governance</td><td>Authority, amendments, compliance rules, review cadence</td></tr>
+      <tr><td>Workflow integration</td><td>SpecKit alignment, client generation, constitution check gates, phase constraints</td></tr>
+    </table>
+
+    <h2>6. What This Sample Is Optimized For</h2>
+    <table>
+      <tr><th>Dimension</th><th>Sample Position</th></tr>
+      <tr><td>Project type</td><td>Greenfield</td></tr>
+      <tr><td>Application shape</td><td>Full-stack web application</td></tr>
+      <tr><td>Backend style</td><td>Async API-first service</td></tr>
+      <tr><td>Frontend style</td><td>Typed component-driven UI</td></tr>
+      <tr><td>Delivery model</td><td>Spec-driven development with CI enforcement</td></tr>
+      <tr><td>Governance posture</td><td>High-specificity, compliance-aware, production-minded from day one</td></tr>
+    </table>
+
+    <h2>7. What to Reuse and What to Adapt</h2>
+    <table>
+      <tr><th>Keep / Reuse</th><th>Adapt per Project</th></tr>
+      <tr><td>Level of specificity</td><td>Stack choices and versions</td></tr>
+      <tr><td>Binary enforcement language</td><td>Repository paths and module names</td></tr>
+      <tr><td>Architecture and layering discipline</td><td>Framework and library decisions</td></tr>
+      <tr><td>Testing and security mindset</td><td>Deployment topology and tooling</td></tr>
+      <tr><td>SpecKit integration pattern</td><td>Compliance targets and governance details</td></tr>
+    </table>
+
+    <div class="callout">
+      <div class="callout-title">Do Not Copy Blindly</div>
+      This sample is intentionally opinionated. Teams should copy the quality of the rules, not assume every tool and every folder path applies to their own stack.
+    </div>
+
+    <h2>8. How to Use This for a New Greenfield Project</h2>
+    <ol>
+      <li>Start from the L3 Project Constitution Template.</li>
+      <li>Use this sample to calibrate the right level of detail and enforceability.</li>
+      <li>Replace generic placeholders with exact versions, exact paths, exact patterns, and named restrictions.</li>
+      <li>Drop any sections that are stack-specific to this example and rewrite them for your own target architecture.</li>
+      <li>Run the specificity test on every rule: would Cursor AI generate the right code from this alone?</li>
+    </ol>
+
+    <h2>9. Why This Sample Should Not Be Used for Brownfield as-is</h2>
+    <p>Brownfield projects need one extra layer of realism: they must encode existing repository constraints, frozen files, technical debt boundaries, and compatibility rules. A greenfield sample like this is useful for tone and structure, but not sufficient for projects where AI must adapt to existing code rather than shape a new codebase from scratch.</p>
+
+    <h2>10. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>ID</th><th>Relationship</th></tr>
+      <tr><td>L3 Project Constitution Template</td><td>B02-constitution-template-l3</td><td>Use this sample alongside the reusable template</td></tr>
+      <tr><td>L2 Platform Constitution Template</td><td>B02-constitution-template-l2</td><td>Parent level for platform-specific rules</td></tr>
+      <tr><td>L1 Organization Constitution Template</td><td>B02-constitution-template-l1</td><td>Top-level inherited rules</td></tr>
+      <tr><td>Project Bootstrap SOP</td><td>B08-sop-project-bootstrap</td><td>Operational process for creating a live project constitution</td></tr>
+    </table>
+  </div>
+
+  <footer>B02-CONST-SAMPLE-GF &middot; Sample Project Constitution (Greenfield Reference) &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>
