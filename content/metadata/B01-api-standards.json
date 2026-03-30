@@ -1,0 +1,24 @@
+{
+  "title": "API Standards",
+  "slug": "B01-api-standards",
+  "description": "Organization-level standards for REST API design, versioning, pagination, error handling, authentication, and documentation. Includes traditional vs. AI-accelerated comparison and quick reference.",
+  "category": "knowledge-base",
+  "roles": ["developer", "architect"],
+  "branch": 1,
+  "phase": 1,
+  "format": "docx",
+  "file": "content/standards/B01-api-standards.docx",
+  "html_file": "content/standards/B01-api-standards.html",
+  "status": "published",
+  "tags": ["api", "rest", "standards", "versioning", "pagination", "error-handling", "authentication"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": [
+    "B01-security-standards",
+    "B01-data-standards",
+    "B05-ci-enforcement-gates"
+  ],
+  "source": "engineering-platform",
+  "author": "Platform Engineering"
+}

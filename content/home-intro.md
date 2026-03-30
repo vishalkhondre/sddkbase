@@ -1,4 +1,4 @@
-# Welcome to the SDD Knowledge Portal
+# Welcome to the Spec-Driven Development Hub
 
 This portal is the central hub for **Spec-Driven Development (SDD)** and **AI-Accelerated SDLC** adoption across our organization.
 

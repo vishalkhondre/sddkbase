@@ -1,0 +1,19 @@
+{
+  "title": "Phase 3: Code — Interactive Process Map",
+  "slug": "B06-phase3-code-slides",
+  "description": "Step-by-step visual process map of the Code phase: task-by-task /implement, unit testing, developer self-review (4-Lens Framework), PR creation, code review, merge cycle, integration validation, and Exit Gate 3.",
+  "category": "interactive-slides",
+  "roles": ["developer", "architect", "all-roles"],
+  "branch": 6,
+  "phase": 3,
+  "format": "html",
+  "file": "content/slides/phase3-code.html",
+  "thumbnail": "content/slides/phase3-code.png",
+  "status": "published",
+  "tags": ["sdlc", "phase-3", "code", "process-map", "implement", "code-review", "pr", "interactive"],
+  "date_published": "2026-03-22",
+  "date_updated": "2026-03-22",
+  "author": "Platform Engineering",
+  "related": ["B06-phase2-design-slides", "B06-phase4-test-slides", "B15-speckit-workflow"],
+  "source": "ai-sdlc-project"
+}

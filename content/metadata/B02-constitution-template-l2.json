@@ -1,0 +1,19 @@
+{
+  "title": "L2 Platform Constitution Template",
+  "slug": "B02-constitution-template-l2",
+  "description": "Reusable template for defining platform-specific standards, tech stack constraints, shared services, and API contracts. Extends the L1 Organization Constitution with platform-level decisions.",
+  "category": "template",
+  "roles": ["engineering-manager", "architect"],
+  "branch": 2,
+  "phase": 1,
+  "format": "docx",
+  "file": "content/governance/B02-constitution-template-l2.docx",
+  "html_file": "content/governance/B02-constitution-template-l2.html",
+  "status": "published",
+  "tags": ["constitution", "governance", "template", "l2", "platform"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B02-constitution-template-l1", "B02-constitution-template-l3", "B02-deviation-workflow"],
+  "source": "engineering-platform"
+}

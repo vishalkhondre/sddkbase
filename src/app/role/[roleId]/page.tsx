@@ -39,10 +39,10 @@ export default async function RolePage({ params }: PageProps) {
           { label: roleLabel },
         ]}
       />
-      <h1 className="text-3xl font-bold text-slate-900 mb-2">
+      <h1 className="text-3xl font-bold text-foreground mb-2">
         Content for {roleLabel}
       </h1>
-      <p className="text-muted mb-8">
+      <p className="text-muted-foreground mb-8">
         {roleContent.length}{' '}
         {roleContent.length === 1 ? 'item' : 'items'} curated for this role
       </p>
@@ -61,7 +61,7 @@ export default async function RolePage({ params }: PageProps) {
             if (!items || items.length === 0) return null;
             return (
               <section key={ct.id}>
-                <h2 className="text-xl font-semibold text-slate-900 mb-4">
+                <h2 className="text-xl font-semibold text-foreground mb-4">
                   {ct.label}
                 </h2>
                 <CardGrid items={getContentMeta(items)} />

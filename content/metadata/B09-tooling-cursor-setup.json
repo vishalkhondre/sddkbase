@@ -1,0 +1,19 @@
+{
+  "title": "Cursor IDE Setup Guide",
+  "slug": "B09-tooling-cursor-setup",
+  "description": "Step-by-step guide for installing and configuring Cursor IDE for AI-assisted Specification-Driven Development, including .cursorrules setup, context loading, and SDD workflow integration.",
+  "category": "tool-guide",
+  "roles": ["developer", "architect"],
+  "branch": 9,
+  "phase": 3,
+  "format": "docx",
+  "file": "content/tooling/B09-tooling-cursor-setup.docx",
+  "html_file": "content/tooling/B09-tooling-cursor-setup.html",
+  "status": "published",
+  "tags": ["tooling", "cursor", "ide", "setup", "ai-assistant"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B09-tooling-speckit-setup", "B07-training-developer", "B15-speckit-workflow"],
+  "source": "engineering-platform"
+}

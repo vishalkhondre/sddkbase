@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Process & Ceremony Changes for SDD — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout strong { color: #0d9488; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  p { margin-bottom: 0.75rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B06-PROC-CEREMONY · Module 06: Process & Methodology Impact
+    </div>
+    <h1>Process & Ceremony Changes for SDD</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base · Phase 3 · v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b"><strong style="color:#0d9488">Roles:</strong> Scrum Master, Engineering Manager</span>
+    <span style="font-size:.8rem;color:#64748b"><strong style="color:#0d9488">Published:</strong> 2026-03-27</span>
+  </div>
+  <div class="content">
+    <h2>1. Overview</h2>
+    <p>Adopting Specification-Driven Development (SDD) changes how teams plan, collaborate, and deliver. This guide walks through every standard Agile ceremony and explains what shifts, what stays the same, and what new rituals appear. The goal is not to replace Agile but to sharpen it: specs replace ambiguity, AI accelerates execution, and quality gates move left.</p>
+
+    <h2>2. Why Ceremonies Change</h2>
+    <p>In traditional Agile, ceremonies center on verbal communication and emergent design. SDD introduces written specifications as the primary artifact, which means conversations shift from "what should we build?" to "is this spec correct?" The result is shorter meetings, clearer acceptance criteria, and fewer mid-sprint surprises.</p>
+    <div class="callout"><strong>Key Principle:</strong> SDD does not replace Agile ceremonies. It gives them sharper inputs and clearer outputs. Every ceremony still happens; the content and focus change.</div>
+
+    <h2>3. Ceremony-by-Ceremony Transformation</h2>
+
+    <h3>3.1 Sprint Planning</h3>
+    <table>
+      <tr><th>Aspect</th><th>Before SDD</th><th>After SDD</th></tr>
+      <tr><td>Input</td><td>User stories with acceptance criteria</td><td>User stories with linked spec.md files</td></tr>
+      <tr><td>Estimation</td><td>Story points based on team discussion</td><td>Story points informed by spec complexity and AI effort estimate</td></tr>
+      <tr><td>Commitment</td><td>Team commits to stories</td><td>Team commits to specs; AI generates implementation plan</td></tr>
+      <tr><td>Duration</td><td>2-4 hours for a 2-week sprint</td><td>1-2 hours (specs reduce ambiguity)</td></tr>
+      <tr><td>Output</td><td>Sprint backlog with stories</td><td>Sprint backlog with stories, linked specs, and AI task breakdown</td></tr>
+      <tr><td>Who speaks most</td><td>Product Owner describes intent</td><td>Developer walks through spec structure and flags gaps</td></tr>
+    </table>
+
+    <h3>3.2 Daily Standup</h3>
+    <table>
+      <tr><th>Aspect</th><th>Before SDD</th><th>After SDD</th></tr>
+      <tr><td>Format</td><td>What I did / will do / blockers</td><td>Spec status (drafting / implementing / reviewing) + blockers</td></tr>
+      <tr><td>Duration</td><td>15 minutes</td><td>10 minutes (less ambiguity to discuss)</td></tr>
+      <tr><td>Blocker type</td><td>Unclear requirements, waiting on decisions</td><td>Spec gaps, constitution conflicts, AI-generated code issues</td></tr>
+      <tr><td>Visibility</td><td>Verbal updates only</td><td>Spec board shows status; standup confirms and flags</td></tr>
+    </table>
+
+    <h3>3.3 Backlog Refinement</h3>
+    <table>
+      <tr><th>Aspect</th><th>Before SDD</th><th>After SDD</th></tr>
+      <tr><td>Activity</td><td>Discuss upcoming stories, add detail</td><td>Draft specs for upcoming stories; review spec completeness</td></tr>
+      <tr><td>Output</td><td>Refined stories with updated acceptance criteria</td><td>Draft spec.md files attached to stories; DoR checklist applied</td></tr>
+      <tr><td>AI role</td><td>None</td><td>AI generates initial spec draft from story description; team reviews</td></tr>
+      <tr><td>Duration</td><td>1 hour per week</td><td>1-1.5 hours (spec drafting takes more upfront time but saves sprint time)</td></tr>
+      <tr><td>Quality gate</td><td>PO approves story text</td><td>Spec passes DoR checklist before entering sprint</td></tr>
+    </table>
+
+    <h3>3.4 Sprint Review / Demo</h3>
+    <table>
+      <tr><th>Aspect</th><th>Before SDD</th><th>After SDD</th></tr>
+      <tr><td>Demo source</td><td>Working software shown live</td><td>Working software shown live, traced back to spec</td></tr>
+      <tr><td>Verification</td><td>PO accepts or rejects based on judgment</td><td>PO verifies against spec acceptance criteria and DoD checklist</td></tr>
+      <tr><td>Stakeholder feedback</td><td>Free-form feedback captured as new stories</td><td>Feedback mapped to spec sections; delta specs created for changes</td></tr>
+      <tr><td>Metrics shown</td><td>Velocity, burndown</td><td>Velocity, spec-to-code time, AI accuracy rate, quality gate pass rate</td></tr>
+    </table>
+
+    <h3>3.5 Sprint Retrospective</h3>
+    <table>
+      <tr><th>Aspect</th><th>Before SDD</th><th>After SDD</th></tr>
+      <tr><td>Discussion topics</td><td>Process friction, team dynamics, tooling</td><td>Spec quality, AI effectiveness, ceremony efficiency, gate feedback</td></tr>
+      <tr><td>Data inputs</td><td>Team feelings, velocity trend</td><td>Spec revision count, AI rework rate, gate failure rate, cycle time</td></tr>
+      <tr><td>Action items</td><td>Process tweaks, team agreements</td><td>Spec template updates, constitution amendments, AI prompt improvements</td></tr>
+      <tr><td>Facilitation</td><td>Scrum Master leads open discussion</td><td>Scrum Master uses SDD retro template (B08-tpl-retro) with data-driven prompts</td></tr>
+    </table>
+
+    <h3>3.6 New Ceremony: Spec Review</h3>
+    <div class="callout"><strong>New Ritual:</strong> SDD introduces one new ceremony: the Spec Review. This is a 30-minute session where the team reviews draft specifications before they enter the sprint.</div>
+    <table>
+      <tr><th>Attribute</th><th>Detail</th></tr>
+      <tr><td>Frequency</td><td>Once per sprint, after refinement and before planning</td></tr>
+      <tr><td>Duration</td><td>30 minutes</td></tr>
+      <tr><td>Attendees</td><td>Developer (author), QA, Architect, PO</td></tr>
+      <tr><td>Input</td><td>Draft spec.md files for next sprint candidates</td></tr>
+      <tr><td>Process</td><td>Author walks through spec; QA checks testability; Architect checks constitution compliance; PO confirms intent</td></tr>
+      <tr><td>Output</td><td>Approved specs marked "Ready"; rejected specs returned with comments</td></tr>
+      <tr><td>Gate</td><td>Spec must pass DoR checklist to enter sprint</td></tr>
+    </table>
+
+    <h2>4. Impact Summary</h2>
+    <table>
+      <tr><th>Ceremony</th><th>Time Impact</th><th>Quality Impact</th><th>Key Shift</th></tr>
+      <tr><td>Sprint Planning</td><td>Shorter (30-50%)</td><td>Higher</td><td>From discussion to spec validation</td></tr>
+      <tr><td>Daily Standup</td><td>Shorter (10-15 min)</td><td>Same</td><td>From verbal updates to spec status</td></tr>
+      <tr><td>Refinement</td><td>Slightly longer</td><td>Much higher</td><td>From story discussion to spec drafting</td></tr>
+      <tr><td>Sprint Review</td><td>Same duration</td><td>Higher</td><td>From subjective to criteria-based</td></tr>
+      <tr><td>Retrospective</td><td>Same duration</td><td>Higher</td><td>From feelings to metrics</td></tr>
+      <tr><td>Spec Review (new)</td><td>+30 min per sprint</td><td>High</td><td>New quality gate ceremony</td></tr>
+    </table>
+
+    <h2>5. Transition Tips</h2>
+    <p><strong>Start with refinement:</strong> Introduce spec drafting in refinement first. This is the lowest-risk ceremony to change and produces immediate quality improvements.</p>
+    <p><strong>Keep standups short:</strong> Resist the urge to discuss spec content in standup. Use a "spec board" (kanban with spec states) to make status visible without verbal overhead.</p>
+    <p><strong>Add Spec Review gradually:</strong> In the first 2-3 sprints, combine spec review with refinement. Separate it only once the team is comfortable with spec quality expectations.</p>
+    <p><strong>Use the retro template:</strong> The SDD retrospective template (B08-tpl-retro) includes data-driven prompts that help teams measure the impact of SDD adoption.</p>
+    <p><strong>Coach, do not mandate:</strong> Scrum Masters should guide teams toward spec-first thinking rather than enforcing rigid ceremony scripts. Each team adapts at its own pace.</p>
+
+    <h2>6. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Slug</th><th>Relevance</th></tr>
+      <tr><td>Sprint Model for SDD</td><td>B06-sprint-model-sdd</td><td>Detailed sprint structure and velocity model</td></tr>
+      <tr><td>DoR/DoD for SDD</td><td>B06-dor-dod-sdd</td><td>Definition of Ready and Done checklists for specs</td></tr>
+      <tr><td>Scrum Master Training</td><td>B07-training-scrum-master</td><td>How to facilitate SDD ceremonies</td></tr>
+      <tr><td>Retrospective Template</td><td>B08-tpl-retro</td><td>Data-driven retro template for SDD teams</td></tr>
+    </table>
+
+    <div class="callout"><strong>Module Context:</strong> This document is part of Module 06: Process & Methodology Impact. Read alongside the Sprint Model and DoR/DoD guides for a complete picture of how SDD transforms your Agile practice.</div>
+  </div>
+  <footer>B06-PROC-CEREMONY · Process & Ceremony Changes for SDD · Engineering Excellence Portal · v1.0 · 2026-03-27</footer>
+</body>
+</html>

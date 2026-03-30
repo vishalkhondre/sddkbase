@@ -22,6 +22,7 @@ Thumbs.db
 
 # Testing
 coverage/
+test-results/
 
 # Logs
 *.log
@@ -30,3 +31,7 @@ npm-debug.log*
 # Misc
 *.tmp
 *.tsbuildinfo
+
+# Generated static assets (prebuild)
+public/content/
+public/_data/

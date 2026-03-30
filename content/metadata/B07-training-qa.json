@@ -1,0 +1,19 @@
+{
+  "title": "SDD Training Module — QA Engineer",
+  "slug": "B07-training-qa",
+  "description": "Training module for QA engineers adopting SDD. Covers spec-driven test design, AI-specific defect detection, security testing for AI code, and test theater identification.",
+  "category": "training-material",
+  "roles": ["qa"],
+  "branch": 7,
+  "phase": 3,
+  "format": "docx",
+  "file": "content/training/B07-training-qa.docx",
+  "html_file": "content/training/B07-training-qa.html",
+  "status": "published",
+  "tags": ["training", "qa", "testing", "ai-code", "security"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B07-training-developer", "B04-test-strategy-playbook", "B04-security-testing"],
+  "source": "engineering-platform"
+}

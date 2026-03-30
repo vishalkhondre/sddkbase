@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Incident Response SOP — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout strong { color: #0d9488; }
+  .callout-danger { border-left: 4px solid #dc2626; background: #fef2f2;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-danger strong { color: #dc2626; }
+  .callout-warning { border-left: 4px solid #d97706; background: #fffbeb;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-warning strong { color: #d97706; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B08-SOP-INCIDENT · Module 08: Templates &amp; SOPs
+    </div>
+    <h1>Incident Response SOP</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">SOP · Phase 2 · v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Developer, Engineering Manager, Support
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Purpose</h2>
+    <p>This SOP defines the standard process for responding to production incidents. It establishes severity classifications, role assignments, escalation paths, and communication protocols. It also addresses special considerations for incidents caused by AI-generated code, which require additional traceability and root-cause analysis steps.</p>
+
+    <h2>2. Scope</h2>
+    <p><strong>In scope:</strong> All production incidents affecting user-facing services, data integrity, security posture, or system availability. Includes incidents in staging environments that indicate imminent production risk.</p>
+    <p><strong>Out of scope:</strong> Development environment issues, feature requests, planned maintenance windows, and non-production performance degradation that does not affect users.</p>
+
+    <h2>3. Severity Levels</h2>
+    <table>
+      <tr><th>Severity</th><th>Definition</th><th>Response Time</th><th>Update Cadence</th><th>Examples</th></tr>
+      <tr><td>P1 — Critical</td><td>Complete service outage or data loss affecting all users</td><td>15 minutes</td><td>Every 30 minutes</td><td>Site down, database corruption, security breach</td></tr>
+      <tr><td>P2 — High</td><td>Major feature degraded or unavailable; significant user impact</td><td>30 minutes</td><td>Every 1 hour</td><td>Payment processing failure, auth service degraded</td></tr>
+      <tr><td>P3 — Medium</td><td>Minor feature degraded; workaround available; limited user impact</td><td>2 hours</td><td>Every 4 hours</td><td>Search results slow, non-critical API errors</td></tr>
+      <tr><td>P4 — Low</td><td>Cosmetic issue or minor inconvenience; no business impact</td><td>Next business day</td><td>Daily</td><td>UI alignment bug, non-critical log errors</td></tr>
+    </table>
+
+    <div class="callout-danger">
+      <strong>P1 Protocol:</strong> P1 incidents require immediate all-hands response. The incident commander must be designated within 15 minutes. All other work stops until the incident is mitigated.
+    </div>
+
+    <h2>4. Roles</h2>
+    <table>
+      <tr><th>Role</th><th>Actor</th><th>Responsibility</th></tr>
+      <tr><td>Incident Commander (IC)</td><td>Engineering Manager or Senior Dev</td><td>Coordinates the response; makes decisions; owns the incident until resolution</td></tr>
+      <tr><td>Technical Responders</td><td>Developers / DevOps</td><td>Investigate root cause; implement fixes; deploy mitigations</td></tr>
+      <tr><td>Communications Lead</td><td>Engineering Manager or Support Lead</td><td>Sends status updates to stakeholders; manages customer communication</td></tr>
+      <tr><td>Scribe</td><td>Any team member</td><td>Documents the timeline, actions taken, and decisions made in real-time</td></tr>
+      <tr><td>Subject Matter Expert (SME)</td><td>Varies by incident domain</td><td>Provides domain expertise when the incident crosses service boundaries</td></tr>
+    </table>
+
+    <h2>5. Process Steps</h2>
+
+    <h3>Phase 1: Detection</h3>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Who</th><th>Output</th></tr>
+      <tr><td>1.1</td><td>Automated alert fires from monitoring system (per B01-observability-standards)</td><td>Monitoring System</td><td>Alert notification in incident channel</td></tr>
+      <tr><td>1.2</td><td>On-call engineer acknowledges the alert within SLA window</td><td>On-Call Engineer</td><td>Alert acknowledged; initial assessment started</td></tr>
+      <tr><td>1.3</td><td>Determine severity level using the classification table above</td><td>On-Call Engineer</td><td>Severity assigned (P1-P4)</td></tr>
+      <tr><td>1.4</td><td>Create incident ticket with severity, description, and affected services</td><td>On-Call Engineer</td><td>Incident ticket created in tracking system</td></tr>
+    </table>
+
+    <h3>Phase 2: Triage</h3>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Who</th><th>Output</th></tr>
+      <tr><td>2.1</td><td>Designate Incident Commander (IC) based on severity and domain</td><td>Eng Manager</td><td>IC assigned and announced in incident channel</td></tr>
+      <tr><td>2.2</td><td>IC assembles the response team (responders, comms lead, scribe)</td><td>IC</td><td>Response team assembled in war room or video call</td></tr>
+      <tr><td>2.3</td><td>Review recent deployments, config changes, and AI-generated code merges</td><td>Responders</td><td>Change log reviewed; potential causes identified</td></tr>
+      <tr><td>2.4</td><td>Identify blast radius: which services, users, and data are affected</td><td>Responders</td><td>Impact assessment documented</td></tr>
+    </table>
+
+    <h3>Phase 3: Mitigate</h3>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Who</th><th>Output</th></tr>
+      <tr><td>3.1</td><td>Implement immediate mitigation (rollback, feature flag, traffic reroute)</td><td>Responders</td><td>Mitigation deployed; user impact reduced</td></tr>
+      <tr><td>3.2</td><td>Verify mitigation effectiveness via monitoring dashboards</td><td>Responders</td><td>Metrics confirm improvement</td></tr>
+      <tr><td>3.3</td><td>Communicate mitigation status to stakeholders</td><td>Comms Lead</td><td>Status update sent (email, Slack, status page)</td></tr>
+      <tr><td>3.4</td><td>If mitigation fails, escalate to next severity level and expand team</td><td>IC</td><td>Escalation executed if needed</td></tr>
+    </table>
+
+    <h3>Phase 4: Resolve</h3>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Who</th><th>Output</th></tr>
+      <tr><td>4.1</td><td>Implement permanent fix (code change, config update, infrastructure fix)</td><td>Responders</td><td>Fix implemented and tested</td></tr>
+      <tr><td>4.2</td><td>Deploy fix through standard CI/CD pipeline with all gates enabled</td><td>Responders</td><td>Fix deployed to production</td></tr>
+      <tr><td>4.3</td><td>Verify resolution via monitoring; confirm metrics return to baseline</td><td>Responders</td><td>All metrics at baseline; incident resolved</td></tr>
+      <tr><td>4.4</td><td>IC declares incident resolved and closes the war room</td><td>IC</td><td>Incident status set to Resolved</td></tr>
+    </table>
+
+    <h3>Phase 5: Postmortem</h3>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Who</th><th>Output</th></tr>
+      <tr><td>5.1</td><td>Schedule postmortem within 48 hours of resolution (72 hours max)</td><td>IC</td><td>Postmortem meeting scheduled</td></tr>
+      <tr><td>5.2</td><td>IC prepares postmortem document: timeline, root cause, impact, lessons</td><td>IC</td><td>Draft postmortem document</td></tr>
+      <tr><td>5.3</td><td>Conduct blameless postmortem meeting with all responders</td><td>All Responders</td><td>Postmortem meeting completed</td></tr>
+      <tr><td>5.4</td><td>Identify action items with owners and deadlines; track to completion</td><td>IC</td><td>Action items logged in tracking system</td></tr>
+      <tr><td>5.5</td><td>Share postmortem summary with broader engineering organization</td><td>Comms Lead</td><td>Postmortem shared in engineering newsletter/channel</td></tr>
+    </table>
+
+    <h2>6. AI-Generated Code: Special Considerations</h2>
+    <p>Incidents involving AI-generated code require additional investigation steps because AI-produced code can introduce subtle bugs that are difficult to trace through standard debugging approaches.</p>
+
+    <div class="callout-warning">
+      <strong>AI Code Incident Protocol:</strong> When an incident is traced to AI-generated code, the postmortem must include the additional checks listed below. These are mandatory for all P1 and P2 incidents and recommended for P3.
+    </div>
+
+    <table>
+      <tr><th>Check</th><th>Question to Answer</th><th>Action if Yes</th></tr>
+      <tr><td>Spec compliance</td><td>Did the AI-generated code match the approved spec?</td><td>Review spec-to-code alignment; update spec quality gates</td></tr>
+      <tr><td>Hallucination</td><td>Did the AI hallucinate APIs, libraries, or patterns that do not exist?</td><td>Add hallucination check to PR review SOP; flag AI tool</td></tr>
+      <tr><td>Test coverage</td><td>Were AI-generated code paths covered by tests?</td><td>Add missing test cases; review test generation prompts</td></tr>
+      <tr><td>Review gap</td><td>Did the PR review process catch the issue?</td><td>Update 4-Lens PR review checklist; add specific check</td></tr>
+      <tr><td>Spec gap</td><td>Was the spec missing edge cases or error handling?</td><td>Update spec template to include the missing section</td></tr>
+      <tr><td>CI gate miss</td><td>Did CI enforcement gates miss the defect?</td><td>Add new gate or rule to catch similar defects</td></tr>
+    </table>
+
+    <h2>7. Completion Checklist</h2>
+    <table>
+      <tr><th>Check</th><th>Criteria</th><th>Verified By</th></tr>
+      <tr><td>[ ]</td><td>Incident detected and alert acknowledged within SLA</td><td>IC</td></tr>
+      <tr><td>[ ]</td><td>Severity level assigned correctly</td><td>IC</td></tr>
+      <tr><td>[ ]</td><td>Incident Commander designated and response team assembled</td><td>Eng Manager</td></tr>
+      <tr><td>[ ]</td><td>Stakeholders notified per communication protocol</td><td>Comms Lead</td></tr>
+      <tr><td>[ ]</td><td>Mitigation deployed and verified effective</td><td>Responders</td></tr>
+      <tr><td>[ ]</td><td>Permanent fix deployed through standard CI/CD pipeline</td><td>Responders</td></tr>
+      <tr><td>[ ]</td><td>Monitoring confirms all metrics at baseline</td><td>Responders</td></tr>
+      <tr><td>[ ]</td><td>Postmortem conducted within 48-72 hours</td><td>IC</td></tr>
+      <tr><td>[ ]</td><td>Action items logged with owners and deadlines</td><td>IC</td></tr>
+      <tr><td>[ ]</td><td>AI-generated code checks completed (if applicable)</td><td>IC</td></tr>
+    </table>
+
+    <h2>8. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Slug</th><th>Relevance</th></tr>
+      <tr><td>Observability Standards</td><td>B01-observability-standards</td><td>Defines alerting and monitoring standards used in detection phase</td></tr>
+      <tr><td>Risk Register &amp; Mitigation</td><td>B11-risk-register</td><td>Maps known risks that may cause incidents; feeds prevention</td></tr>
+      <tr><td>Project Bootstrap SOP</td><td>B08-sop-project-bootstrap</td><td>Sets up monitoring and alerting during project initialization</td></tr>
+      <tr><td>PR Review SOP</td><td>B08-sop-pr-review-ai</td><td>Review process that should catch defects before they reach production</td></tr>
+      <tr><td>Error Handling Standards</td><td>B01-error-handling-standards</td><td>Standard error patterns that aid incident debugging</td></tr>
+    </table>
+
+  </div>
+  <footer>B08-SOP-INCIDENT · Incident Response SOP · Engineering Excellence Portal · v1.0 · 2026-03-27</footer>
+</body>
+</html>

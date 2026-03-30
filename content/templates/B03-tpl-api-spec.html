@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Endpoint Spec Template &mdash; Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  .callout-warn { border-left: 4px solid #d97706; background: #fef3c7;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-warn .callout-title { color: #d97706; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.85rem; }
+  pre { background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; font-size: 0.85rem; line-height: 1.5; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  .placeholder { color: #64748b; font-style: italic; }
+  ul, ol { margin: 0.5rem 0 0.75rem 1.5rem; }
+  li { margin-bottom: 0.3rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B03-TPL-API &middot; Module 03: Spec Templates
+    </div>
+    <h1>API Endpoint Spec Template</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Template &middot; Phase 2 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Developer, Architect
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <div class="callout">
+      <div class="callout-title">How to Use This Template</div>
+      Use this template to specify individual API endpoints or groups of related endpoints. It complements the Feature Spec Template by providing detailed API contract definitions. All endpoints must comply with <strong>B01-api-standards</strong>.
+    </div>
+
+    <h2>1. API Overview</h2>
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>API Name</td><td class="placeholder">[e.g., User Management API]</td></tr>
+      <tr><td>Base Path</td><td class="placeholder">[/api/v1/users]</td></tr>
+      <tr><td>Spec Author</td><td class="placeholder">[Author name]</td></tr>
+      <tr><td>Date Created</td><td class="placeholder">[YYYY-MM-DD]</td></tr>
+      <tr><td>API Version</td><td class="placeholder">[v1]</td></tr>
+      <tr><td>Status</td><td class="placeholder">[Draft / In Review / Approved]</td></tr>
+      <tr><td>Auth Method</td><td class="placeholder">[Bearer JWT / API Key / OAuth 2.0]</td></tr>
+    </table>
+
+    <h2>2. Endpoint Definitions</h2>
+
+    <h3>2.1 Endpoint: <span class="placeholder">[GET /api/v1/users]</span></h3>
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>Method</td><td class="placeholder">[GET]</td></tr>
+      <tr><td>Path</td><td class="placeholder">[/api/v1/users]</td></tr>
+      <tr><td>Description</td><td class="placeholder">[Retrieve a paginated list of users]</td></tr>
+      <tr><td>Auth Required</td><td class="placeholder">[Yes &mdash; users:read scope]</td></tr>
+      <tr><td>Rate Limit</td><td class="placeholder">[100 req/min]</td></tr>
+    </table>
+
+    <p><strong>Query Parameters:</strong></p>
+    <table>
+      <tr><th>Param</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr>
+      <tr><td class="placeholder">[page]</td><td class="placeholder">[integer]</td><td>No</td><td class="placeholder">[1]</td><td class="placeholder">[Page number]</td></tr>
+      <tr><td class="placeholder">[pageSize]</td><td class="placeholder">[integer]</td><td>No</td><td class="placeholder">[20]</td><td class="placeholder">[Items per page (max 100)]</td></tr>
+      <tr><td class="placeholder">[role]</td><td class="placeholder">[string]</td><td>No</td><td class="placeholder">[null]</td><td class="placeholder">[Filter by role]</td></tr>
+    </table>
+
+    <p><strong>Success Response (200):</strong></p>
+    <pre>{
+  "data": [
+    {
+      "id": "usr_abc123",
+      "email": "user@example.com",
+      "name": "Jane Smith",
+      "role": "developer",
+      "createdAt": "2026-01-15T10:30:00Z"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "pageSize": 20,
+    "totalItems": 142,
+    "totalPages": 8
+  }
+}</pre>
+
+    <p><strong>Error Responses:</strong></p>
+    <table>
+      <tr><th>Code</th><th>Condition</th><th>Error Code</th></tr>
+      <tr><td>401</td><td class="placeholder">[Missing or invalid token]</td><td class="placeholder">[UNAUTHORIZED]</td></tr>
+      <tr><td>403</td><td class="placeholder">[Insufficient scope]</td><td class="placeholder">[FORBIDDEN]</td></tr>
+      <tr><td>422</td><td class="placeholder">[Invalid query params]</td><td class="placeholder">[VALIDATION_ERROR]</td></tr>
+      <tr><td>429</td><td class="placeholder">[Rate limit exceeded]</td><td class="placeholder">[RATE_LIMITED]</td></tr>
+    </table>
+
+    <h3>2.2 Endpoint: <span class="placeholder">[POST /api/v1/users]</span></h3>
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>Method</td><td class="placeholder">[POST]</td></tr>
+      <tr><td>Path</td><td class="placeholder">[/api/v1/users]</td></tr>
+      <tr><td>Description</td><td class="placeholder">[Create a new user]</td></tr>
+      <tr><td>Auth Required</td><td class="placeholder">[Yes &mdash; users:write scope]</td></tr>
+    </table>
+
+    <p><strong>Request Body:</strong></p>
+    <pre>{
+  "email": "newuser@example.com",
+  "name": "John Doe",
+  "role": "developer",
+  "teamId": "team_xyz789"
+}</pre>
+
+    <p><strong>Request Body Schema:</strong></p>
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Required</th><th>Validation</th></tr>
+      <tr><td class="placeholder">[email]</td><td class="placeholder">[string]</td><td>Yes</td><td class="placeholder">[Valid email format, max 255 chars]</td></tr>
+      <tr><td class="placeholder">[name]</td><td class="placeholder">[string]</td><td>Yes</td><td class="placeholder">[1-100 chars, no special chars]</td></tr>
+      <tr><td class="placeholder">[role]</td><td class="placeholder">[string]</td><td>Yes</td><td class="placeholder">[Enum: developer, qa, admin]</td></tr>
+      <tr><td class="placeholder">[teamId]</td><td class="placeholder">[string]</td><td>No</td><td class="placeholder">[Must reference existing team]</td></tr>
+    </table>
+
+    <h2>3. Data Models</h2>
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Nullable</th><th>Description</th></tr>
+      <tr><td class="placeholder">[id]</td><td class="placeholder">[string]</td><td>No</td><td class="placeholder">[Prefixed ID: usr_xxx]</td></tr>
+      <tr><td class="placeholder">[email]</td><td class="placeholder">[string]</td><td>No</td><td class="placeholder">[Unique email address]</td></tr>
+      <tr><td class="placeholder">[name]</td><td class="placeholder">[string]</td><td>No</td><td class="placeholder">[Display name]</td></tr>
+      <tr><td class="placeholder">[role]</td><td class="placeholder">[enum]</td><td>No</td><td class="placeholder">[User role]</td></tr>
+      <tr><td class="placeholder">[createdAt]</td><td class="placeholder">[datetime]</td><td>No</td><td class="placeholder">[ISO 8601 UTC]</td></tr>
+      <tr><td class="placeholder">[updatedAt]</td><td class="placeholder">[datetime]</td><td>No</td><td class="placeholder">[ISO 8601 UTC]</td></tr>
+    </table>
+
+    <h2>4. Versioning &amp; Deprecation</h2>
+    <table>
+      <tr><th>Aspect</th><th>Specification</th></tr>
+      <tr><td>Current Version</td><td class="placeholder">[v1]</td></tr>
+      <tr><td>Previous Version</td><td class="placeholder">[N/A &mdash; first version]</td></tr>
+      <tr><td>Breaking Changes</td><td class="placeholder">[None &mdash; new API]</td></tr>
+      <tr><td>Deprecation Timeline</td><td class="placeholder">[N/A]</td></tr>
+    </table>
+
+    <h2>5. Security Requirements</h2>
+    <table>
+      <tr><th>Requirement</th><th>Implementation</th></tr>
+      <tr><td>Authentication</td><td class="placeholder">[Bearer JWT via Authorization header]</td></tr>
+      <tr><td>Authorization</td><td class="placeholder">[Scope-based: users:read, users:write]</td></tr>
+      <tr><td>Input Validation</td><td class="placeholder">[All inputs validated and sanitized]</td></tr>
+      <tr><td>Rate Limiting</td><td class="placeholder">[100 req/min per client]</td></tr>
+      <tr><td>Data Masking</td><td class="placeholder">[PII fields masked in logs]</td></tr>
+    </table>
+
+    <h2>6. Contract Testing</h2>
+    <div class="callout">
+      <div class="callout-title">Contract Tests Are Mandatory</div>
+      Every endpoint must have contract tests that verify request/response schemas match the spec. These tests run in CI on every PR.
+    </div>
+    <table>
+      <tr><th>Test ID</th><th>Description</th><th>Type</th></tr>
+      <tr><td class="placeholder">[CT-001]</td><td class="placeholder">[GET /users returns paginated response matching schema]</td><td>Contract</td></tr>
+      <tr><td class="placeholder">[CT-002]</td><td class="placeholder">[POST /users with valid body returns 201]</td><td>Contract</td></tr>
+      <tr><td class="placeholder">[CT-003]</td><td class="placeholder">[POST /users with invalid email returns 422]</td><td>Contract</td></tr>
+    </table>
+
+    <h2>7. AI-Assist Notes</h2>
+    <div class="callout">
+      <div class="callout-title">Using AI with API Specs</div>
+      <ul>
+        <li>Use AI to generate OpenAPI 3.x YAML from this spec</li>
+        <li>AI can draft contract test stubs from endpoint definitions</li>
+        <li>Ask AI to validate your spec against B01-api-standards</li>
+      </ul>
+    </div>
+
+    <div class="callout-warn">
+      <div class="callout-title">AI Pitfalls</div>
+      <ul>
+        <li>AI may invent fields not present in your data model</li>
+        <li>Generated pagination often defaults to offset-based &mdash; verify your pattern</li>
+        <li>AI tends to omit rate limiting and deprecation headers</li>
+      </ul>
+    </div>
+
+    <h2>8. Completion Checklist</h2>
+    <table>
+      <tr><th>Check</th><th>Status</th></tr>
+      <tr><td>All endpoints documented with request/response schemas</td><td>&#9744;</td></tr>
+      <tr><td>Error responses defined for each endpoint</td><td>&#9744;</td></tr>
+      <tr><td>Compliant with B01-api-standards</td><td>&#9744;</td></tr>
+      <tr><td>Security requirements specified (auth, scopes, rate limits)</td><td>&#9744;</td></tr>
+      <tr><td>Contract tests written for each endpoint</td><td>&#9744;</td></tr>
+      <tr><td>Versioning strategy documented</td><td>&#9744;</td></tr>
+      <tr><td>OpenAPI spec generated and validated</td><td>&#9744;</td></tr>
+    </table>
+
+    <h2>9. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Slug</th><th>Relationship</th></tr>
+      <tr><td>API Standards</td><td>B01-api-standards</td><td>Compliance reference for all API decisions</td></tr>
+      <tr><td>Feature Spec Template</td><td>B03-tpl-feature-spec</td><td>Parent spec for this API</td></tr>
+      <tr><td>Domain Pattern Catalog</td><td>B03-domain-patterns</td><td>Reusable patterns (pagination, auth, etc.)</td></tr>
+    </table>
+
+  </div>
+  <footer>B03-TPL-API &middot; API Endpoint Spec Template &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

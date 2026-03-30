@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA &amp; Wireframing How-To — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  .callout-warn { border-left: 4px solid #d97706; background: #fef3c7;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-warn .callout-title { color: #d97706; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.85rem; }
+  strong { color: #0f172a; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.35rem; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B-UX-02 &middot; Module UX: Pre-SDD Design
+    </div>
+    <h1>IA &amp; Wireframing How-To</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">How-To &middot; Phase 0 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> UX Designer, Developer
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. What You'll Produce</h2>
+    <p>By following this guide, you will produce:</p>
+    <ul>
+      <li><strong>Information Architecture (IA) Map</strong> &mdash; A hierarchical sitemap showing all screens, their grouping, and navigation paths</li>
+      <li><strong>User Flow Diagrams</strong> &mdash; Step-by-step flow diagrams for each primary task (happy path + error paths)</li>
+      <li><strong>Lo-Fi Wireframes</strong> &mdash; Grayscale layout sketches for every unique screen, annotated with content priorities and interaction notes</li>
+      <li><strong>Navigation Model</strong> &mdash; A document defining the navigation pattern (tabs, sidebar, breadcrumbs) and its rationale</li>
+    </ul>
+    <p>These artifacts feed into AI-Assisted UI Design (B-UX-03) and become inputs for feature spec templates (B03-tpl-ui-spec).</p>
+
+    <h2>2. When to Do This</h2>
+    <div class="callout">
+      <div class="callout-title">Timing</div>
+      IA &amp; Wireframing happens after UX Research (B-UX-01) is complete and before high-fidelity UI design begins. It sits in <strong>Phase 0 &mdash; Planning &amp; Architecture</strong>.
+    </div>
+    <table>
+      <tr><th>Trigger</th><th>Scope</th><th>Duration</th></tr>
+      <tr><td>Research pack delivered</td><td>Full IA + wireframes for entire product</td><td>1&ndash;3 weeks</td></tr>
+      <tr><td>New feature area added</td><td>IA extension + wireframes for new screens</td><td>3&ndash;5 days</td></tr>
+      <tr><td>Navigation redesign</td><td>Revised IA map + updated wireframes</td><td>3&ndash;5 days</td></tr>
+      <tr><td>Usability test findings</td><td>Targeted wireframe revisions</td><td>1&ndash;2 days</td></tr>
+    </table>
+
+    <h2>3. Who Does This</h2>
+    <table>
+      <tr><th>Role</th><th>Responsibility</th></tr>
+      <tr><td>UX Designer</td><td>Creates IA map, user flows, and wireframes; leads review sessions</td></tr>
+      <tr><td>Developer</td><td>Reviews wireframes for technical feasibility; flags component reuse opportunities</td></tr>
+      <tr><td>Product Owner</td><td>Validates that flows match business requirements; approves navigation model</td></tr>
+    </table>
+
+    <h2>4. Steps</h2>
+
+    <h3>Step 1 &mdash; Inventory Content and Features</h3>
+    <p>List every piece of content, feature, and function the product must support. Group them by domain area. This becomes the raw material for your IA.</p>
+    <div class="callout">
+      <div class="callout-title">AI Assist Tip</div>
+      Prompt: <em>"From this product brief and research summary [paste], list all screens, features, and content types the product must support. Group by functional domain."</em>
+    </div>
+
+    <h3>Step 2 &mdash; Define the IA Hierarchy</h3>
+    <p>Organize the inventory into a tree structure. Apply card sorting principles: group items by user mental model, not by internal system structure.</p>
+    <ul>
+      <li>Top level: 5&ndash;7 primary sections maximum</li>
+      <li>Second level: no more than 7&ndash;10 items per section</li>
+      <li>Third level: use only when content volume requires it</li>
+    </ul>
+
+    <h3>Step 3 &mdash; Choose a Navigation Pattern</h3>
+    <table>
+      <tr><th>Pattern</th><th>Best For</th><th>Avoid When</th></tr>
+      <tr><td>Top nav + tabs</td><td>5&ndash;7 primary sections; broad audience</td><td>Deep hierarchies; many sections</td></tr>
+      <tr><td>Sidebar nav</td><td>Deep content hierarchies; power users</td><td>Mobile-first products; simple apps</td></tr>
+      <tr><td>Bottom tabs (mobile)</td><td>3&ndash;5 core actions; mobile apps</td><td>More than 5 sections</td></tr>
+      <tr><td>Hub-and-spoke</td><td>Dashboard-centric products</td><td>Linear task flows</td></tr>
+    </table>
+
+    <h3>Step 4 &mdash; Map User Flows</h3>
+    <p>For each primary task identified in research, draw a flow diagram showing: entry point, decision points, screens visited, success state, and error/edge-case branches.</p>
+    <div class="callout">
+      <div class="callout-title">AI Assist Tip</div>
+      Prompt: <em>"Given this task description [paste], generate a user flow in Mermaid syntax showing: start, each screen/step, decision points, success end, and 2 error paths."</em> Validate against actual user journey maps from B-UX-01.
+    </div>
+
+    <h3>Step 5 &mdash; Sketch Lo-Fi Wireframes</h3>
+    <p>For each unique screen in your flows, create a grayscale wireframe. Focus on:</p>
+    <ul>
+      <li>Content hierarchy &mdash; what information appears first, second, third</li>
+      <li>Layout zones &mdash; header, main content, sidebar, footer</li>
+      <li>Interactive elements &mdash; buttons, forms, toggles (no styling)</li>
+      <li>Annotations &mdash; notes explaining behavior on click, hover, error states</li>
+    </ul>
+    <div class="callout">
+      <div class="callout-title">AI Assist Tip</div>
+      Prompt: <em>"Generate an HTML wireframe for a [screen type] screen that shows [key elements]. Use only grayscale colors, no styling, box placeholders for images."</em> Use the output as a starting point, then refine layout and content priority manually.
+    </div>
+
+    <h3>Step 6 &mdash; Annotate and Review</h3>
+    <p>Add annotations to each wireframe explaining interaction behavior, data requirements, and any open questions. Walk through the wireframes with the development team to catch feasibility issues early.</p>
+
+    <h3>Step 7 &mdash; Store Deliverables</h3>
+    <p>Save all artifacts to <code>DesignBriefs/ia-wireframes/</code>. Name files consistently: <code>{feature}-sitemap.png</code>, <code>{feature}-flow-{task}.png</code>, <code>{feature}-wf-{screen}.png</code>.</p>
+
+    <h2>5. AI Pitfalls</h2>
+    <div class="callout-warn">
+      <div class="callout-title">What AI Gets Wrong in IA &amp; Wireframing</div>
+      <ul>
+        <li><strong>System-model bias:</strong> AI organizes by database entities, not user mental models. Always validate IA against card-sort data or user feedback.</li>
+        <li><strong>Happy-path only:</strong> AI-generated flows often omit error states, empty states, and edge cases. Explicitly ask for them.</li>
+        <li><strong>Over-designed wireframes:</strong> AI wireframes tend to include styling and polish. Strip them back to grayscale boxes and text.</li>
+        <li><strong>Ignoring mobile:</strong> AI defaults to desktop layouts. Specify the target viewport explicitly in your prompt.</li>
+        <li><strong>Navigation bloat:</strong> AI may suggest exposing every feature in the nav. Apply the 5&ndash;7 section limit.</li>
+      </ul>
+    </div>
+
+    <h2>6. Handoff Checklist</h2>
+    <table>
+      <tr><th>#</th><th>Criterion</th><th>Done?</th></tr>
+      <tr><td>1</td><td>IA map covers all features identified in research</td><td></td></tr>
+      <tr><td>2</td><td>Navigation pattern chosen and documented with rationale</td><td></td></tr>
+      <tr><td>3</td><td>User flows created for all primary tasks (happy + error paths)</td><td></td></tr>
+      <tr><td>4</td><td>Lo-fi wireframes exist for every unique screen</td><td></td></tr>
+      <tr><td>5</td><td>Wireframes annotated with interaction notes</td><td></td></tr>
+      <tr><td>6</td><td>Developer feasibility review completed</td><td></td></tr>
+      <tr><td>7</td><td>All artifacts stored in <code>DesignBriefs/ia-wireframes/</code></td><td></td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Next Step</div>
+      Once this checklist is complete, proceed to <strong>B-UX-03: AI-Assisted UI Design How-To</strong> to turn wireframes into high-fidelity mockups.
+    </div>
+
+  </div>
+  <footer>B-UX-02 &middot; IA &amp; Wireframing How-To &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

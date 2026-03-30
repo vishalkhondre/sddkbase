@@ -5,14 +5,15 @@ interface FilterChipProps {
 
 export function FilterChip({ label, onRemove }: FilterChipProps) {
   return (
-    <span className="inline-flex items-center gap-1 px-2.5 py-1 text-sm bg-blue-50 text-primary rounded-full">
-      {label}
+    <span className="inline-flex items-center gap-1 px-2.5 py-1 text-sm bg-accent text-accent-foreground rounded-full">
+      <span>{label}</span>
       <button
+        type="button"
         onClick={onRemove}
-        className="w-4 h-4 flex items-center justify-center rounded-full hover:bg-blue-200 transition-colors"
-        aria-label={`Remove filter: ${label}`}
+        className="w-4 h-4 flex items-center justify-center rounded-full hover:bg-primary/10 transition-colors"
+        aria-label={`Remove filter ${label}`}
       >
-        ×
+        &times;
       </button>
     </span>
   );

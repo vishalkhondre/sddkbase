@@ -1,0 +1,71 @@
+<article style="max-width: 720px; margin: 0 auto; font-family: Georgia, 'Times New Roman', serif; color: #1f2937; line-height: 1.8; font-size: 16px;">
+
+  <p style="margin-bottom: 16px;">Every engineering team we talk to has the same story. Someone on the team discovered Cursor AI or GitHub Copilot. They started generating code faster. The team noticed. Within weeks, everyone was using AI tools — each in their own way, with their own prompts, their own standards, their own definition of "done."</p>
+  <p style="margin-bottom: 16px;">And for a while, it felt like progress. Features shipped faster. PRs got bigger. The velocity charts looked great.</p>
+  <p style="margin-bottom: 16px;">Then the bugs started arriving. Not immediately — AI-generated bugs are subtle. A missing edge case here. An inconsistent error format there. A function that looks right but quietly violates an architectural pattern the team agreed on two years ago. The kind of bugs that pass code review because the reviewer is looking at AI-generated code they didn't write and don't fully trace.</p>
+
+  <blockquote style="border-left: 4px solid #94a3b8; margin: 32px 0; padding: 12px 24px; font-style: italic; font-size: 18px; color: #6b7280;">Speed without structure doesn't accelerate delivery. It accelerates chaos.</blockquote>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">The real problem isn't AI. It's context.</h2>
+  <p style="margin-bottom: 16px;">AI coding tools are remarkably capable. Give Cursor AI a well-written specification, clear architectural constraints, and defined acceptance criteria, and it will generate code that works, follows your patterns, and handles edge cases. The technology is not the bottleneck.</p>
+  <p style="margin-bottom: 16px;">The bottleneck is context. Specifically, the context that gets lost every time work moves from one person to another:</p>
+  <ul style="margin: 0 0 20px 24px; padding: 0; list-style: disc;">
+    <li style="margin-bottom: 8px;">The PM knows why the feature exists, but that rationale doesn't make it into the developer's prompt.</li>
+    <li style="margin-bottom: 8px;">The architect knows which modules are frozen and which patterns are mandatory, but that knowledge lives in their head, not in a file the AI can read.</li>
+    <li style="margin-bottom: 8px;">The BA wrote detailed acceptance criteria in a Confluence page that nobody links to from the GitHub issue.</li>
+    <li style="margin-bottom: 8px;">The QA engineer discovers in week three that the spec never defined what happens when the payment fails.</li>
+  </ul>
+  <p style="margin-bottom: 16px;">Every one of these is a context failure. And context failures are the single most expensive category of software defect, because they produce code that works perfectly — for the wrong requirements.</p>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">What Spec-Driven Development actually is</h2>
+  <p style="margin-bottom: 16px;">SDD is not a new methodology. It's not a framework you install. It's a discipline: every feature begins with a structured specification that flows through the entire development lifecycle, giving both humans and AI tools the context they need at every phase.</p>
+  <p style="margin-bottom: 16px;">In practice, this means four markdown documents that live in your GitHub repo alongside your code:</p>
+  <p style="margin-bottom: 12px;"><strong style="color: #0f172a;">spec.md</strong> — what needs to be built. Written by the BA. User stories, acceptance criteria, edge cases, personas. The requirements contract.</p>
+  <p style="margin-bottom: 12px;"><strong style="color: #0f172a;">constitution.md</strong> — how to build it. Written by the Architect. Coding standards, architectural constraints, naming conventions, forbidden patterns. The AI's rulebook.</p>
+  <p style="margin-bottom: 12px;"><strong style="color: #0f172a;">plan.md</strong> — the implementation strategy. Written by the Dev Lead. Tech stack, data models, API contracts, integration points. The blueprint.</p>
+  <p style="margin-bottom: 12px;"><strong style="color: #0f172a;">tasks.md</strong> — the work breakdown. Written by the Dev Lead. Atomic tasks with acceptance criteria, sequenced with dependencies. The AI's to-do list.</p>
+  <p style="margin-bottom: 16px; margin-top: 20px;">These documents form a chain. Each one references the previous. When a developer sits down to code, Cursor AI has access to the entire chain — from business intent through architectural decisions to the specific task at hand. Context is never lost because context is never undocumented.</p>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">The Google Paper insight</h2>
+  <p style="margin-bottom: 16px;">In 2015, Google published a paper called "Hidden Technical Debt in ML Systems." The key insight was a diagram showing that the actual machine learning code in a production ML system is a tiny box at the centre of a much larger system. Everything around it — data pipelines, configuration, serving infrastructure, monitoring, testing — dwarfs the ML code itself.</p>
+  <p style="margin-bottom: 16px;">The same principle applies to AI-accelerated development. "Using Cursor AI to write code" is the tiny box. Everything around it — standards, governance, test automation, review gates, training, process changes, tooling configuration — is what makes it work reliably at scale.</p>
+  <p style="margin-bottom: 16px;">That surrounding infrastructure is what we're building. The Engineering Excellence Portal exists because we recognised that the hard part isn't getting AI to generate code. The hard part is making AI-generated code consistently correct, architecturally sound, properly tested, and maintainable by the humans who will own it next month.</p>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">What changes (and what doesn't)</h2>
+  <p style="margin-bottom: 16px;">SDD doesn't change the fundamental nature of software development. You still need requirements. You still need architecture. You still need testing. You still need code review.</p>
+  <p style="margin-bottom: 16px;">What changes is how these activities are structured and how context flows between them:</p>
+  <p style="margin-bottom: 12px;"><strong style="color: #0f172a;">Before:</strong> The BA writes requirements in Confluence. The architect draws diagrams in Miro. The developer reads the Jira ticket and asks Copilot to generate code. The QA engineer discovers the requirements were ambiguous after the sprint is over.</p>
+  <p style="margin-bottom: 12px;"><strong style="color: #0f172a;">After:</strong> The BA writes spec.md using Cursor AI, validated through /clarify and /checklist. The architect writes constitution.md with explicit rules the AI must follow. The developer runs /implement one task at a time, with the full specification chain as context. The QA tests against spec.md acceptance criteria that were validated before coding began.</p>
+  <p style="margin-bottom: 16px; margin-top: 20px;">The difference isn't the people or the activities. It's the connective tissue between them. SDD makes the handoffs explicit, documented, validated, and machine-readable.</p>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">The sceptic's objections</h2>
+
+  <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 28px; margin-bottom: 10px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">"This adds overhead. We'll ship slower."</h3>
+  <p style="margin-bottom: 16px;">You'll ship the right thing slower and the wrong thing not at all. The overhead of writing a spec is measured in hours. The cost of building the wrong feature is measured in sprints. Teams that adopt SDD consistently report a 20–30% reduction in rework — the single largest hidden cost in most delivery pipelines.</p>
+
+  <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 28px; margin-bottom: 10px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">"We're already using AI. Why formalise it?"</h3>
+  <p style="margin-bottom: 16px;">Because ad-hoc AI usage doesn't scale. It works when one skilled developer uses it well. It breaks when ten developers use it ten different ways, with no shared standards, no consistent prompts, and no quality gate on the output. SDD doesn't slow down AI usage — it makes AI usage reliable enough to trust at team and organisation scale.</p>
+
+  <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 28px; margin-bottom: 10px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">"Specs will become stale."</h3>
+  <p style="margin-bottom: 16px;">They live in Git, next to the code. They go through PRs. They're referenced by every SpecKit command. Unlike a Confluence page that nobody reads after sprint planning, spec.md is a working document that the AI reads hundreds of times during implementation. If it's wrong, the code will be wrong — which creates a strong incentive to keep it accurate.</p>
+
+  <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 28px; margin-bottom: 10px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">"Our team is too small for this."</h3>
+  <p style="margin-bottom: 16px;">The smaller the team, the more each person carries context in their head. And the bigger the risk when someone is on holiday, moves to another project, or leaves. SDD externalises that context into documents that persist regardless of team changes. A two-person team benefits more from SDD than a twenty-person team, because the bus factor is lower.</p>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">How we're rolling this out</h2>
+  <p style="margin-bottom: 12px;"><strong style="color: #0f172a;">Phase 1 (Weeks 1–4):</strong> Lay the foundation. Publish cross-cutting standards, governance model, and CI enforcement rules.</p>
+  <p style="margin-bottom: 12px;"><strong style="color: #0f172a;">Phase 2 (Weeks 5–8):</strong> Introduce SpecKit. Publish the workflow guide, spec templates, SOPs, and test automation strategy. Teams begin using the framework.</p>
+  <p style="margin-bottom: 12px;"><strong style="color: #0f172a;">Phase 3 (Weeks 9–12):</strong> Train and enable. Role-specific training, updated sprint ceremonies, tooling configuration.</p>
+  <p style="margin-bottom: 16px;"><strong style="color: #0f172a;">Phase 4 (Ongoing):</strong> Measure and scale. Track adoption metrics, assess maturity, expand to all teams.</p>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">The bottom line</h2>
+  <p style="margin-bottom: 16px;">AI coding tools are here to stay. They're going to keep getting better. The question isn't whether to use them — it's whether to use them with structure or without it.</p>
+  <p style="margin-bottom: 16px;">Without structure, AI accelerates the production of code. With structure, AI accelerates the production of correct, consistent, maintainable software that solves the right problem.</p>
+  <p style="margin-bottom: 16px;">That's the difference SDD makes. Not more code. Better outcomes.</p>
+
+  <div style="border-left: 4px solid #0d9488; background: #f0fdfa; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 32px 0;">
+    <p style="font-weight: 600; color: #0d9488; font-size: 14px; margin: 0 0 4px 0; font-family: -apple-system, sans-serif;">Get started</p>
+    <p style="color: #334155; font-size: 14px; margin: 0; line-height: 1.6; font-family: -apple-system, sans-serif;">Visit the Engineering Excellence Portal to explore the SDD framework, read the Spec Anatomy Guide, and review the SpecKit Workflow Guide.</p>
+  </div>
+
+</article>

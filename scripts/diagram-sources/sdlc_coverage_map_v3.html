@@ -1,0 +1,405 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);font-size:13px;color:var(--color-text-primary)}
+.sec{margin-bottom:8px}
+.sec-hd{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:5px 11px;border-radius:6px 6px 0 0;margin-bottom:3px}
+.sh-pre{background:color-mix(in srgb,#7c3aed 13%,transparent);color:#534ab7}
+.sh-found{background:color-mix(in srgb,#0d9488 13%,transparent);color:#085041}
+.sh-exec{background:color-mix(in srgb,#0ea5e9 13%,transparent);color:#0c447c}
+.sh-enab{background:color-mix(in srgb,#f59e0b 13%,transparent);color:#854f0b}
+.sh-scale{background:color-mix(in srgb,#64748b 13%,transparent);color:#334155}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.g8{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.card{border-radius:6px;padding:8px 10px;border:1px solid transparent;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:opacity .15s}
+.card:hover{opacity:.8}
+.mn{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.ct{font-size:11px;font-weight:500;line-height:1.3}
+.cs{font-size:10px;line-height:1.3;opacity:.72}
+/* completed */
+.done{background:#e1f5ee;border-color:#5dcaa5;color:#085041}
+.done .mn{color:#0f6e56}
+/* not started */
+.ns{background:var(--color-background-secondary);border-color:var(--color-border-secondary);color:var(--color-text-primary)}
+.ns .mn{color:var(--color-text-tertiary)}
+/* gap */
+.gap{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+.gap .mn{color:#b91c1c}
+/* status pill */
+.pill{display:inline-block;font-size:9px;font-weight:700;padding:2px 7px;border-radius:9999px;letter-spacing:.03em;width:fit-content}
+/* two-dot row: published (green) + pending review (amber) on live catalog cards */
+.st-dots{display:inline-flex;align-items:center;gap:5px;margin-top:1px}
+.dot{display:inline-block;width:8px;height:8px;min-width:8px;border-radius:50%;flex-shrink:0;overflow:hidden;vertical-align:middle}
+.dot-pub{background:#085041}
+.dot-pending{background:#d97706}
+.dot-approved{background:#1d4ed8}
+.p-ns{background:var(--color-border-secondary);color:var(--color-text-secondary)}
+.p-gap{background:#fca5a5;color:#7f1d1d}
+.divider{border:none;border-top:1px dashed var(--color-border-tertiary);margin:5px 0}
+.legend{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:7px 11px;background:var(--color-background-secondary);border-radius:7px;margin-top:6px}
+.leg{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--color-text-secondary)}
+.lsq{width:11px;height:11px;border-radius:3px;border:1px solid transparent}
+</style>
+
+<!-- PRE-DELIVERY -->
+<div class="sec">
+  <div class="sec-hd sh-pre">Pre-delivery — upstream of SDLC</div>
+  <div class="g4">
+    <div class="card done">
+      <div class="mn">M-UX-01</div>
+      <div class="ct">UX research &amp; discovery</div>
+      <div class="cs">personas · journeys · problem framing</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M-UX-02</div>
+      <div class="ct">IA + wireframing</div>
+      <div class="cs">sitemap · flows · lo-fi screens</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M-UX-03</div>
+      <div class="ct">AI-assisted UI design</div>
+      <div class="cs">hi-fi · design system · Figma</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M-UX-04</div>
+      <div class="ct">DesignBriefs handoff</div>
+      <div class="cs">/ux /research /requirements /design-system</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOUNDATION -->
+<div class="sec">
+  <div class="sec-hd sh-found">Foundation — governance &amp; standards</div>
+  <div class="g4" style="margin-bottom:5px">
+    <div class="card done">
+      <div class="mn">M01 — UI/UX standards</div>
+      <div class="ct">UI/UX standards</div>
+      <div class="cs">ui.md · design tokens · accessibility</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M01 — API standards</div>
+      <div class="ct">API standards</div>
+      <div class="cs">api.md · contracts · versioning</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M01 — Data standards</div>
+      <div class="ct">Data standards</div>
+      <div class="cs">data.md · schemas · governance</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M01 — Security</div>
+      <div class="ct">Security engineering</div>
+      <div class="cs">security.md · baseline · compliance</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M01 — Observability</div>
+      <div class="ct">Observability</div>
+      <div class="cs">observability.md · logging · monitoring</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M01 — Error handling</div>
+      <div class="ct">Error handling</div>
+      <div class="cs">error-handling.md · patterns</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M01 — DevOps</div>
+      <div class="ct">DevOps / CI-CD</div>
+      <div class="cs">devops.md · pipelines · gates</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M01 — AI/ML</div>
+      <div class="ct">AI/ML lifecycle</div>
+      <div class="cs">ai-ml.md · model governance</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="card done">
+      <div class="mn">M02 — Constitution</div>
+      <div class="ct">L1–L3 constitution templates</div>
+      <div class="cs">org → platform → project inheritance</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M02 — Governance</div>
+      <div class="ct">Governance anti-patterns</div>
+      <div class="cs">deviation workflow · change process</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M05 — CI enforcement</div>
+      <div class="ct">CI/CD enforcement gates</div>
+      <div class="cs">ESLint · PR hooks · auto-checks</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXECUTION -->
+<div class="sec">
+  <div class="sec-hd sh-exec">Execution — SDLC phases 1–5</div>
+  <div class="g5" style="margin-bottom:5px">
+    <div class="card done">
+      <div class="mn">M15 — Requirements</div>
+      <div class="ct">Requirements phase (Phase 1)</div>
+      <div class="cs">SDD overview · spec anatomy · quality gates</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M15 — Design</div>
+      <div class="ct">Design phase (Phase 2)</div>
+      <div class="cs">SpecKit workflow · command reference</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M15 + M08 — Code</div>
+      <div class="ct">Code phase (Phase 3)</div>
+      <div class="cs">Spec-to-code journey · PR review SOP</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M04 — Test</div>
+      <div class="ct">Test phase (Phase 4)</div>
+      <div class="cs">functional · security · performance</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M06 — Release</div>
+      <div class="ct">Release phase (Phase 5)</div>
+      <div class="cs">5 SDLC phase maps published</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+  </div>
+  <div class="g4">
+    <div class="card done">
+      <div class="mn">M03 — Spec templates</div>
+      <div class="ct">Spec templates ×6</div>
+      <div class="cs">feature · bugfix · API · UI · refactor · migration</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M03 — Domain patterns</div>
+      <div class="ct">Domain pattern catalog</div>
+      <div class="cs">reusable patterns · env config</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M08 — SOPs</div>
+      <div class="ct">Bootstrap + onboarding SOPs</div>
+      <div class="cs">project setup · team onboarding · retro</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M15 — SDD framework</div>
+      <div class="ct">SDD framework (full)</div>
+      <div class="cs">10 items · workflow · blog · slides</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ENABLEMENT -->
+<div class="sec">
+  <div class="sec-hd sh-enab">Enablement — people &amp; tooling</div>
+  <div class="g4">
+    <div class="card done">
+      <div class="mn">M07 — Training</div>
+      <div class="ct">Role training ×6 modules</div>
+      <div class="cs">dev · QA · BA · PM · architect · scrum-master</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M06 — Process</div>
+      <div class="ct">Process &amp; ceremony changes</div>
+      <div class="cs">sprint model · DoR/DoD · estimation</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M09 — Tooling</div>
+      <div class="ct">Tooling setup guides</div>
+      <div class="cs">Cursor · SpecKit · CI/CD · test framework</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card gap">
+      <div class="mn">M-GAP — Accessibility</div>
+      <div class="ct">Accessibility standards</div>
+      <div class="cs">WCAG 2.1 AA · ARIA · keyboard nav</div>
+      <div class="pill p-gap">gap — not in tracker</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCALE & MEASURE -->
+<div class="sec">
+  <div class="sec-hd sh-scale">Scale &amp; measure — programme management</div>
+  <div class="g4">
+    <div class="card done">
+      <div class="mn">M10 — Adoption</div>
+      <div class="ct">Scaling &amp; adoption</div>
+      <div class="cs">pilot selection · rollout · CoP · maturity</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M11 — Risk</div>
+      <div class="ct">Risk &amp; mitigation</div>
+      <div class="cs">risk register · mitigation playbook</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M12 — Change mgmt</div>
+      <div class="ct">Change management</div>
+      <div class="cs">comms plan · stakeholder deck · career paths</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M13 — Cost</div>
+      <div class="ct">Cost framework</div>
+      <div class="cs">investment model · ROI · cost of inaction</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card done">
+      <div class="mn">M14 — KPIs</div>
+      <div class="ct">KPIs &amp; measurement</div>
+      <div class="cs">definitions · cadence · dashboard</div>
+      <div class="st-dots" role="group" aria-label="Publication and review status">
+        <span class="dot dot-pub" role="img" aria-label="Published to portal" title="Published to portal"></span>
+        <span class="dot dot-pending" role="img" aria-label="Pending review" title="Pending review"></span>
+      </div>
+    </div>
+    <div class="card gap">
+      <div class="mn">M-GAP — Vendor eval</div>
+      <div class="ct">Vendor / tool selection</div>
+      <div class="cs">Cursor vs alternatives · licensing</div>
+      <div class="pill p-gap">gap — not in tracker</div>
+    </div>
+    <div class="card gap">
+      <div class="mn">M-GAP — Compliance</div>
+      <div class="ct">Compliance &amp; audit trail</div>
+      <div class="cs">AI code audit · GDPR · regulated envs</div>
+      <div class="pill p-gap">gap — not in tracker</div>
+    </div>
+    <div class="card gap">
+      <div class="mn">M-GAP — Inner source</div>
+      <div class="ct">Inner source model</div>
+      <div class="cs">cross-team spec reuse · contribution</div>
+      <div class="pill p-gap">gap — not in tracker</div>
+    </div>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <span style="font-size:11px;font-weight:500;color:var(--color-text-secondary)">Status:</span>
+  <div class="leg"><span class="dot dot-pub" role="img" aria-hidden="true"></span><span>content published to portal</span></div>
+  <div class="leg"><span class="dot dot-pending" role="img" aria-hidden="true"></span><span>content pending for review</span></div>
+  <div class="leg"><span class="dot dot-approved" role="img" aria-hidden="true"></span><span>content approved</span></div>
+  <div class="leg"><div class="lsq" style="background:#fee2e2;border-color:#fca5a5"></div><span class="pill p-gap" style="font-size:9px">not in catalog</span><span>gap — needs decision</span></div>
+</div>

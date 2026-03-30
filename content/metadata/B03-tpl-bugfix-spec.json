@@ -1,0 +1,19 @@
+{
+  "title": "Bug Fix Spec Template",
+  "slug": "B03-tpl-bugfix-spec",
+  "description": "Structured template for documenting bug fixes with root cause analysis, five-whys, impact assessment, and regression test planning.",
+  "category": "template",
+  "roles": ["developer", "qa"],
+  "branch": 3,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/templates/B03-tpl-bugfix-spec.docx",
+  "html_file": "content/templates/B03-tpl-bugfix-spec.html",
+  "status": "published",
+  "tags": ["template", "spec", "bugfix", "regression", "root-cause"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B03-tpl-feature-spec", "B04-functional-testing", "B03-tpl-refactor-spec"],
+  "source": "engineering-platform"
+}

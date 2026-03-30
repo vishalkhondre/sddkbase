@@ -1,0 +1,19 @@
+{
+  "title": "UX Research & Discovery How-To",
+  "slug": "B-UX-01-ux-research-guide",
+  "description": "Step-by-step guide for conducting UX research and discovery, producing personas, journey maps, and a research summary that feed into the pre-SDD design process.",
+  "category": "how-to",
+  "roles": ["ux-designer", "product-owner", "business-analyst"],
+  "branch": 16,
+  "phase": 0,
+  "format": "docx",
+  "file": "content/ux/B-UX-01-ux-research-guide.docx",
+  "html_file": "content/ux/B-UX-01-ux-research-guide.html",
+  "status": "published",
+  "tags": ["ux", "research", "personas", "journey-maps", "discovery", "design"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B-UX-02-ia-wireframing-guide", "B01-ui-ux-standards", "B-UX-04-design-briefs-guide"],
+  "source": "engineering-platform"
+}

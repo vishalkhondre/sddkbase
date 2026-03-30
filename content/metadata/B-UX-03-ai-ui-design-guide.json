@@ -1,0 +1,19 @@
+{
+  "title": "AI-Assisted UI Design How-To",
+  "slug": "B-UX-03-ai-ui-design-guide",
+  "description": "Step-by-step guide for using AI tools to create high-fidelity mockups, design tokens, and interactive prototypes from wireframes in the pre-SDD design process.",
+  "category": "how-to",
+  "roles": ["ux-designer", "developer"],
+  "branch": 16,
+  "phase": 0,
+  "format": "docx",
+  "file": "content/ux/B-UX-03-ai-ui-design-guide.docx",
+  "html_file": "content/ux/B-UX-03-ai-ui-design-guide.html",
+  "status": "published",
+  "tags": ["ux", "ui-design", "ai-assisted", "hi-fi", "design-system", "mockups"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B-UX-02-ia-wireframing-guide", "B01-ui-ux-standards", "B-UX-04-design-briefs-guide"],
+  "source": "engineering-platform"
+}

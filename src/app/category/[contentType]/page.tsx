@@ -31,8 +31,8 @@ export default async function CategoryPage({ params }: PageProps) {
       <Breadcrumb
         items={[{ label: 'Home', href: '/' }, { label: label }]}
       />
-      <h1 className="text-3xl font-bold text-slate-900 mb-2">{label}</h1>
-      <p className="text-muted mb-8">
+      <h1 className="text-3xl font-bold text-foreground mb-2">{label}</h1>
+      <p className="text-muted-foreground mb-8">
         {meta.length} {meta.length === 1 ? 'item' : 'items'}
       </p>
 

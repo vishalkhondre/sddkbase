@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refactor Spec Template &mdash; Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  .callout-warn { border-left: 4px solid #d97706; background: #fef3c7;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-warn .callout-title { color: #d97706; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.85rem; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  .placeholder { color: #64748b; font-style: italic; }
+  ul, ol { margin: 0.5rem 0 0.75rem 1.5rem; }
+  li { margin-bottom: 0.3rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B03-TPL-REFACTOR &middot; Module 03: Spec Templates
+    </div>
+    <h1>Refactor Spec Template</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Template &middot; Phase 2 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Developer, Architect
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <div class="callout">
+      <div class="callout-title">How to Use This Template</div>
+      Use this template for refactoring work that changes code structure without altering external behavior. Download the DOCX and replace all <span class="placeholder">[PLACEHOLDER]</span> markers.
+    </div>
+
+    <h2>1. Refactor Overview</h2>
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>Refactor Name</td><td class="placeholder">[Descriptive name, e.g., "Extract Payment Service"]</td></tr>
+      <tr><td>Spec Author</td><td class="placeholder">[Author name]</td></tr>
+      <tr><td>Date Created</td><td class="placeholder">[YYYY-MM-DD]</td></tr>
+      <tr><td>Target Sprint</td><td class="placeholder">[Sprint or release]</td></tr>
+      <tr><td>Risk Level</td><td class="placeholder">[Low / Medium / High / Critical]</td></tr>
+      <tr><td>Status</td><td class="placeholder">[Draft / In Review / Approved]</td></tr>
+    </table>
+
+    <h2>2. Motivation</h2>
+    <h3>2.1 Current State</h3>
+    <p class="placeholder">[Describe the current code structure and why it is problematic. Include metrics if possible: cyclomatic complexity, file sizes, coupling indicators, build times.]</p>
+
+    <h3>2.2 Target State</h3>
+    <p class="placeholder">[Describe the desired code structure after refactoring. What principles does it follow? What problems does it solve?]</p>
+
+    <h3>2.3 Business Justification</h3>
+    <table>
+      <tr><th>Benefit</th><th>Metric</th><th>Current</th><th>Target</th></tr>
+      <tr><td class="placeholder">[Reduced build time]</td><td class="placeholder">[CI minutes]</td><td class="placeholder">[12 min]</td><td class="placeholder">[5 min]</td></tr>
+      <tr><td class="placeholder">[Improved testability]</td><td class="placeholder">[Code coverage]</td><td class="placeholder">[45%]</td><td class="placeholder">[80%]</td></tr>
+      <tr><td class="placeholder">[Reduced coupling]</td><td class="placeholder">[Afferent coupling]</td><td class="placeholder">[High]</td><td class="placeholder">[Low]</td></tr>
+    </table>
+
+    <h2>3. Scope</h2>
+    <h3>3.1 In Scope</h3>
+    <table>
+      <tr><th>Component / File</th><th>Change Type</th><th>Description</th></tr>
+      <tr><td class="placeholder">[src/services/PaymentService.ts]</td><td class="placeholder">[Extract]</td><td class="placeholder">[Split into PaymentProcessor and PaymentValidator]</td></tr>
+      <tr><td class="placeholder">[src/controllers/OrderController.ts]</td><td class="placeholder">[Update imports]</td><td class="placeholder">[Point to new service locations]</td></tr>
+    </table>
+
+    <h3>3.2 Out of Scope</h3>
+    <ul>
+      <li class="placeholder">[Database schema changes &mdash; handled separately]</li>
+      <li class="placeholder">[API contract changes &mdash; external behavior unchanged]</li>
+      <li class="placeholder">[UI changes &mdash; no frontend impact]</li>
+    </ul>
+
+    <h2>4. Migration Strategy</h2>
+    <div class="callout-warn">
+      <div class="callout-title">Incremental Approach Required</div>
+      All refactors must be delivered incrementally. Each PR must leave the system in a working state. Big-bang refactors are not permitted.
+    </div>
+
+    <table>
+      <tr><th>Phase</th><th>PR</th><th>Description</th><th>Rollback Plan</th></tr>
+      <tr><td>1</td><td class="placeholder">[PR-001]</td><td class="placeholder">[Add new service with tests, no callers]</td><td class="placeholder">[Delete new files]</td></tr>
+      <tr><td>2</td><td class="placeholder">[PR-002]</td><td class="placeholder">[Migrate first caller behind feature flag]</td><td class="placeholder">[Toggle flag off]</td></tr>
+      <tr><td>3</td><td class="placeholder">[PR-003]</td><td class="placeholder">[Migrate remaining callers]</td><td class="placeholder">[Revert PR]</td></tr>
+      <tr><td>4</td><td class="placeholder">[PR-004]</td><td class="placeholder">[Remove old code and feature flag]</td><td class="placeholder">[Revert PR]</td></tr>
+    </table>
+
+    <h2>5. Risk Assessment</h2>
+    <table>
+      <tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr>
+      <tr><td class="placeholder">[Regression in payment flow]</td><td class="placeholder">[Medium]</td><td class="placeholder">[Critical]</td><td class="placeholder">[Feature flag + comprehensive E2E tests]</td></tr>
+      <tr><td class="placeholder">[Performance degradation]</td><td class="placeholder">[Low]</td><td class="placeholder">[High]</td><td class="placeholder">[Benchmark before/after each phase]</td></tr>
+    </table>
+
+    <h2>6. Test Strategy</h2>
+    <table>
+      <tr><th>Test Type</th><th>Purpose</th><th>Coverage Target</th><th>Owner</th></tr>
+      <tr><td>Characterization Tests</td><td class="placeholder">[Capture current behavior before refactor]</td><td class="placeholder">[100% of public API]</td><td class="placeholder">[Developer]</td></tr>
+      <tr><td>Unit Tests</td><td class="placeholder">[Verify new module behavior]</td><td class="placeholder">[90%+ line coverage]</td><td class="placeholder">[Developer]</td></tr>
+      <tr><td>Integration Tests</td><td class="placeholder">[Verify module interactions]</td><td class="placeholder">[All integration points]</td><td class="placeholder">[Developer/QA]</td></tr>
+      <tr><td>E2E Tests</td><td class="placeholder">[Verify user-facing behavior unchanged]</td><td class="placeholder">[Critical paths]</td><td class="placeholder">[QA]</td></tr>
+    </table>
+
+    <div class="callout">
+      <div class="callout-title">Characterization Tests Are Mandatory</div>
+      Before touching any code, write characterization tests that document the current behavior. These tests must pass both before and after the refactor.
+    </div>
+
+    <h2>7. AI-Assist Notes</h2>
+    <div class="callout">
+      <div class="callout-title">Using AI with Refactor Specs</div>
+      <ul>
+        <li>Use AI to generate characterization tests from existing code</li>
+        <li>AI can suggest extraction boundaries based on coupling analysis</li>
+        <li>Use <code>/specify</code> to draft the migration plan phases</li>
+      </ul>
+    </div>
+
+    <div class="callout-warn">
+      <div class="callout-title">AI Pitfalls</div>
+      <ul>
+        <li>AI may propose over-abstracted designs &mdash; keep it pragmatic</li>
+        <li>Generated migration plans often underestimate the number of callers</li>
+        <li>AI tends to suggest big-bang rewrites &mdash; insist on incremental delivery</li>
+      </ul>
+    </div>
+
+    <h2>8. Completion Checklist</h2>
+    <table>
+      <tr><th>Check</th><th>Status</th></tr>
+      <tr><td>Characterization tests written and passing</td><td>&#9744;</td></tr>
+      <tr><td>Migration plan reviewed with architect</td><td>&#9744;</td></tr>
+      <tr><td>Each phase leaves system in working state</td><td>&#9744;</td></tr>
+      <tr><td>Rollback plan documented for each PR</td><td>&#9744;</td></tr>
+      <tr><td>Performance benchmarks captured (before)</td><td>&#9744;</td></tr>
+      <tr><td>Feature flags configured for gradual rollout</td><td>&#9744;</td></tr>
+      <tr><td>All existing tests pass after each phase</td><td>&#9744;</td></tr>
+      <tr><td>Old code removed after migration complete</td><td>&#9744;</td></tr>
+    </table>
+
+    <h2>9. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Slug</th><th>Relationship</th></tr>
+      <tr><td>Feature Spec Template</td><td>B03-tpl-feature-spec</td><td>If refactor adds new functionality</td></tr>
+      <tr><td>Data Migration Spec Template</td><td>B03-tpl-migration-spec</td><td>If refactor involves data changes</td></tr>
+      <tr><td>Test Strategy Playbook</td><td>B04-test-strategy-playbook</td><td>Test strategy reference</td></tr>
+    </table>
+
+  </div>
+  <footer>B03-TPL-REFACTOR &middot; Refactor Spec Template &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

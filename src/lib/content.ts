@@ -1,30 +1,18 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
-import { remark } from 'remark';
-import remarkGfm from 'remark-gfm';
-import remarkRehype from 'remark-rehype';
-import rehypeRaw from 'rehype-raw';
-import rehypeSanitize from 'rehype-sanitize';
-import rehypeStringify from 'rehype-stringify';
+import { markdownToSafeHtml } from '@/lib/markdown-to-html';
 import type { ContentItem, ContentItemMeta } from '@/types/content';
 import { validateFrontmatter } from '@/lib/validation';
+import { loadCatalogConfig } from '@/lib/catalog/load-config';
+import { loadAllContentItems } from '@/lib/catalog/load-metadata';
+import type { ContentItemRecord } from '@/lib/schemas/content-item';
+import { repoPathToPublicUrl } from '@/lib/catalog/repo-path-to-url';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content');
 
 function getSlugFromFilename(filename: string): string {
   return path.basename(filename, path.extname(filename));
-}
-
-async function renderMarkdown(content: string): Promise<string> {
-  const result = await remark()
-    .use(remarkGfm)
-    .use(remarkRehype, { allowDangerousHtml: true })
-    .use(rehypeRaw)
-    .use(rehypeSanitize)
-    .use(rehypeStringify)
-    .process(content);
-  return result.toString();
 }
 
 function findMarkdownFiles(dir: string): string[] {
@@ -34,6 +22,9 @@ function findMarkdownFiles(dir: string): string[] {
   const entries = fs.readdirSync(dir, { withFileTypes: true });
   for (const entry of entries) {
     const fullPath = path.join(dir, entry.name);
+    if (entry.name === 'metadata') {
+      continue;
+    }
     if (entry.isDirectory()) {
       files.push(...findMarkdownFiles(fullPath));
     } else if (entry.isFile() && entry.name.endsWith('.md') && entry.name !== 'home-intro.md') {
@@ -43,7 +34,37 @@ function findMarkdownFiles(dir: string): string[] {
   return files;
 }
 
-export async function getAllContent(): Promise<ContentItem[]> {
+function catalogRecordToContentItem(record: ContentItemRecord): ContentItem {
+  const publicFile = `/${record.file}`.replace(/\/+/g, '/');
+  const lastUpdated = record.date_updated ?? record.date_published ?? '';
+  return {
+    slug: record.slug,
+    title: record.title,
+    summary: record.description,
+    tags: record.tags ?? [],
+    roles: record.roles,
+    tools: [],
+    contentType: record.category,
+    status: 'published',
+    lastUpdated,
+    author: record.author ?? 'Platform Engineering',
+    featured: record.featured ?? false,
+    thumbnail: record.thumbnail ? repoPathToPublicUrl(record.thumbnail) : undefined,
+    attachments: record.status === 'published' ? [publicFile] : undefined,
+    relatedSlugs: record.related,
+    journeyStage: undefined,
+    learningPath: undefined,
+    order: undefined,
+    category: record.category,
+    body: `<p class="text-muted-foreground text-sm">Delivered as <strong>${record.format}</strong>. <a class="text-primary underline" href="/content/${record.slug}">Open detail page</a> for download or embed.</p>`,
+    filePath: path.join('content', 'metadata', `${record.slug}.json`),
+  };
+}
+
+/**
+ * Published Markdown pages under content/ (excludes content/metadata/).
+ */
+async function loadMarkdownContentItems(): Promise<ContentItem[]> {
   const files = findMarkdownFiles(CONTENT_DIR);
   const items: ContentItem[] = [];
   const slugMap = new Map<string, string[]>();
@@ -54,7 +75,6 @@ export async function getAllContent(): Promise<ContentItem[]> {
     const relativePath = path.relative(process.cwd(), filePath);
     const slug = getSlugFromFilename(filePath);
 
-    // Track slugs for duplicate detection
     const existing = slugMap.get(slug) || [];
     existing.push(relativePath);
     slugMap.set(slug, existing);
@@ -76,7 +96,7 @@ export async function getAllContent(): Promise<ContentItem[]> {
       continue;
     }
 
-    const html = await renderMarkdown(content);
+    const html = await markdownToSafeHtml(content);
 
     items.push({
       slug,
@@ -102,16 +122,12 @@ export async function getAllContent(): Promise<ContentItem[]> {
     });
   }
 
-  // Check for duplicate slugs
-  for (const [slug, files] of slugMap) {
-    if (files.length > 1) {
-      throw new Error(
-        `Duplicate slug "${slug}" found in files: ${files.join(', ')}`
-      );
+  for (const [slug, paths] of slugMap) {
+    if (paths.length > 1) {
+      throw new Error(`Duplicate slug "${slug}" found in files: ${paths.join(', ')}`);
     }
   }
 
-  // Sort by lastUpdated descending
   items.sort(
     (a, b) =>
       new Date(b.lastUpdated).getTime() - new Date(a.lastUpdated).getTime()
@@ -120,16 +136,39 @@ export async function getAllContent(): Promise<ContentItem[]> {
   return items;
 }
 
-export async function getContentBySlug(
-  slug: string
-): Promise<ContentItem | null> {
+/**
+ * All discoverable published items: `content/metadata/*.json` (catalog) + Markdown under `content/`.
+ * On slug collision, Markdown wins.
+ */
+export async function getAllContent(): Promise<ContentItem[]> {
+  const bundle = loadCatalogConfig();
+  const catalogRecords = loadAllContentItems(bundle);
+  const fromMetadata = catalogRecords
+    .filter((r) => r.status === 'published')
+    .map(catalogRecordToContentItem);
+
+  const fromMarkdown = await loadMarkdownContentItems();
+
+  const bySlug = new Map<string, ContentItem>();
+  for (const item of fromMetadata) {
+    bySlug.set(item.slug, item);
+  }
+  for (const item of fromMarkdown) {
+    bySlug.set(item.slug, item);
+  }
+
+  return [...bySlug.values()].sort(
+    (a, b) =>
+      new Date(b.lastUpdated).getTime() - new Date(a.lastUpdated).getTime()
+  );
+}
+
+export async function getContentBySlug(slug: string): Promise<ContentItem | null> {
   const allContent = await getAllContent();
   return allContent.find((item) => item.slug === slug) || null;
 }
 
-export async function getContentByType(
-  contentType: string
-): Promise<ContentItem[]> {
+export async function getContentByType(contentType: string): Promise<ContentItem[]> {
   const allContent = await getAllContent();
   return allContent.filter((item) => item.contentType === contentType);
 }
@@ -148,9 +187,3 @@ export function getContentMeta(items: ContentItem[]): ContentItemMeta[] {
   return items.map(({ body, ...meta }) => meta);
 }
 
-export async function getHomeIntro(): Promise<string> {
-  const introPath = path.join(CONTENT_DIR, 'home-intro.md');
-  if (!fs.existsSync(introPath)) return '';
-  const content = fs.readFileSync(introPath, 'utf-8');
-  return renderMarkdown(content);
-}

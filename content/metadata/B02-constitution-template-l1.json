@@ -1,0 +1,19 @@
+{
+  "title": "L1 Organization Constitution Template",
+  "slug": "B02-constitution-template-l1",
+  "description": "Reusable template for defining organization-wide engineering principles, standards references, enforcement policies, and amendment procedures. Includes placeholder markers and instructions for customization.",
+  "category": "template",
+  "roles": ["engineering-manager", "architect", "scrum-master"],
+  "branch": 2,
+  "phase": 1,
+  "format": "docx",
+  "file": "content/governance/B02-constitution-template-l1.docx",
+  "html_file": "content/governance/B02-constitution-template-l1.html",
+  "status": "published",
+  "tags": ["constitution", "governance", "template", "l1", "organization", "principles"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B02-constitution-template-l2", "B02-governance-anti-patterns", "B02-deviation-workflow"],
+  "source": "engineering-platform"
+}

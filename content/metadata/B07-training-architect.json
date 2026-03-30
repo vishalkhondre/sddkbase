@@ -1,0 +1,19 @@
+{
+  "title": "SDD Training Module — Architect",
+  "slug": "B07-training-architect",
+  "description": "Training module for Architects working within SDD. Covers constitution writing at L1/L2/L3, spec compliance validation, AI architecture violation detection, and deviation management.",
+  "category": "training-material",
+  "roles": ["architect"],
+  "branch": 7,
+  "phase": 3,
+  "format": "docx",
+  "file": "content/training/B07-training-architect.docx",
+  "html_file": "content/training/B07-training-architect.html",
+  "status": "published",
+  "tags": ["training", "architect", "constitution", "standards", "patterns"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B02-constitution-template-l1", "B03-domain-patterns", "B07-training-developer"],
+  "source": "engineering-platform"
+}

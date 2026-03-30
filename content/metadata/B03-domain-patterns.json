@@ -1,0 +1,19 @@
+{
+  "title": "Domain Pattern Catalog",
+  "slug": "B03-domain-patterns",
+  "description": "Catalog of reusable domain patterns for pagination, authentication, caching, retry logic, audit logging, search, file uploads, and notifications. Reference these by ID in spec templates.",
+  "category": "knowledge-base",
+  "roles": ["developer", "architect"],
+  "branch": 3,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/patterns/B03-domain-patterns.docx",
+  "html_file": "content/patterns/B03-domain-patterns.html",
+  "status": "published",
+  "tags": ["patterns", "domain", "pagination", "auth", "caching", "reusable"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B03-tpl-api-spec", "B03-env-config", "B01-api-standards"],
+  "source": "engineering-platform"
+}

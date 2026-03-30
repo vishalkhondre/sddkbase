@@ -1,0 +1,19 @@
+{
+  "title": "SDD Training Module — Business Analyst",
+  "slug": "B07-training-ba",
+  "description": "Training module for Business Analysts working within SDD. Covers spec-ready requirements writing, testable acceptance criteria, BA-developer handoff, and scope management.",
+  "category": "training-material",
+  "roles": ["business-analyst"],
+  "branch": 7,
+  "phase": 3,
+  "format": "docx",
+  "file": "content/training/B07-training-ba.docx",
+  "html_file": "content/training/B07-training-ba.html",
+  "status": "published",
+  "tags": ["training", "business-analyst", "requirements", "specs"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B07-training-pm", "B03-tpl-feature-spec", "B15-spec-anatomy"],
+  "source": "engineering-platform"
+}

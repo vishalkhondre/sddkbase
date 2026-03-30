@@ -1,0 +1,23 @@
+{
+  "title": "Functional Testing Standards",
+  "slug": "B04-functional-testing",
+  "description": "Standards for functional testing including test naming conventions, AAA pattern, assertion patterns, test data management, mocking strategy, BDD scenarios, and AI-generated test validation.",
+  "category": "knowledge-base",
+  "roles": ["developer", "qa"],
+  "branch": 4,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/testing/B04-functional-testing.docx",
+  "html_file": "content/testing/B04-functional-testing.html",
+  "status": "published",
+  "tags": ["testing", "functional", "unit-test", "integration-test", "bdd", "tdd"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": [
+    "B04-test-strategy-playbook",
+    "B01-error-handling-standards",
+    "B04-security-testing"
+  ],
+  "source": "engineering-platform"
+}

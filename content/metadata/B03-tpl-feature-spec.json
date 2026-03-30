@@ -1,0 +1,19 @@
+{
+  "title": "Feature Spec Template",
+  "slug": "B03-tpl-feature-spec",
+  "description": "Reusable template for specifying new features, covering user stories, acceptance criteria, functional and non-functional requirements, UI specs, dependencies, and test strategy.",
+  "category": "template",
+  "roles": ["developer", "architect", "business-analyst", "product-owner"],
+  "branch": 3,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/templates/B03-tpl-feature-spec.docx",
+  "html_file": "content/templates/B03-tpl-feature-spec.html",
+  "status": "published",
+  "tags": ["template", "spec", "feature", "requirements", "user-stories"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B03-tpl-bugfix-spec", "B03-tpl-api-spec", "B15-spec-anatomy"],
+  "source": "engineering-platform"
+}

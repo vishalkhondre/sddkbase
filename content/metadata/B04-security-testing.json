@@ -1,0 +1,23 @@
+{
+  "title": "Security Testing Standards",
+  "slug": "B04-security-testing",
+  "description": "Security testing standards covering OWASP Top 10 coverage, SAST/DAST integration, dependency vulnerability scanning, secrets detection, penetration testing cadence, and AI-generated code security review.",
+  "category": "knowledge-base",
+  "roles": ["developer", "qa", "architect"],
+  "branch": 4,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/testing/B04-security-testing.docx",
+  "html_file": "content/testing/B04-security-testing.html",
+  "status": "published",
+  "tags": ["testing", "security", "owasp", "sast", "dast", "vulnerability", "penetration"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": [
+    "B01-security-standards",
+    "B04-test-strategy-playbook",
+    "B05-ci-enforcement-gates"
+  ],
+  "source": "engineering-platform"
+}

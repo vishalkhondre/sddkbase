@@ -1,0 +1,19 @@
+{
+  "title": "Refactor Spec Template",
+  "slug": "B03-tpl-refactor-spec",
+  "description": "Template for planning code refactoring work with current/target state analysis, incremental migration strategy, risk assessment, and characterization testing.",
+  "category": "template",
+  "roles": ["developer", "architect"],
+  "branch": 3,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/templates/B03-tpl-refactor-spec.docx",
+  "html_file": "content/templates/B03-tpl-refactor-spec.html",
+  "status": "published",
+  "tags": ["template", "spec", "refactor", "migration", "risk"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B03-tpl-feature-spec", "B03-tpl-migration-spec", "B04-test-strategy-playbook"],
+  "source": "engineering-platform"
+}

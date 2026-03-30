@@ -1,0 +1,31 @@
+{
+  "resources": [
+    {
+      "slug": "github-speckit",
+      "title": "GitHub SpecKit Documentation",
+      "description": "The official SpecKit documentation from GitHub. Covers the specification framework, command reference, configuration, and integration guides. This is the upstream source for the SpecKit methodology our SDD workflow is built on.",
+      "url": "https://github.github.com/spec-kit/index.html",
+      "tags": ["speckit", "specifications", "github", "framework"],
+      "category": "Frameworks",
+      "icon": null
+    },
+    {
+      "slug": "cursor-ai-docs",
+      "title": "Cursor AI Documentation",
+      "description": "Official documentation for Cursor AI — the primary AI coding tool in our SDD workflow. Covers installation, configuration, keyboard shortcuts, context management, and best practices for using AI-assisted code generation effectively.",
+      "url": "https://cursor.com/docs",
+      "tags": ["cursor", "ai-tools", "ide", "code-generation"],
+      "category": "AI Tools",
+      "icon": null
+    },
+    {
+      "slug": "full-stack-ai-agent-template",
+      "title": "Full-Stack AI Agent Template",
+      "description": "A reference implementation showing how to build a full-stack application using AI agents. Demonstrates patterns for AI-assisted development workflows, agent orchestration, and the kind of structured approach SDD formalises at enterprise scale.",
+      "url": "https://vstorm-co.github.io/full-stack-ai-agent-template/",
+      "tags": ["ai-agents", "full-stack", "template", "reference-implementation"],
+      "category": "Templates",
+      "icon": null
+    }
+  ]
+}

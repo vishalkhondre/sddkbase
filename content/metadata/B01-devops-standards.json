@@ -1,0 +1,23 @@
+{
+  "title": "DevOps & CI/CD Standards",
+  "slug": "B01-devops-standards",
+  "description": "Organization-level standards for DevOps practices and CI/CD pipeline design, covering branching strategy, commit conventions, pipeline stages, containerization, deployment strategies, secret management, and SDD integration.",
+  "category": "knowledge-base",
+  "roles": ["developer", "architect", "release-manager"],
+  "branch": 1,
+  "phase": 1,
+  "format": "docx",
+  "file": "content/standards/B01-devops-standards.docx",
+  "html_file": "content/standards/B01-devops-standards.html",
+  "status": "published",
+  "tags": ["devops", "ci-cd", "pipeline", "deployment", "docker", "infrastructure", "branching"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": [
+    "B05-ci-enforcement-gates",
+    "B01-security-standards",
+    "B09-tooling-cicd-setup"
+  ],
+  "source": "engineering-platform"
+}

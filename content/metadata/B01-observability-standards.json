@@ -1,0 +1,19 @@
+{
+  "title": "Observability Standards",
+  "slug": "B01-observability-standards",
+  "description": "Organization-level standards for structured logging, distributed tracing, metrics collection, alerting, dashboards, health checks, and SLI/SLO definitions. Required for all teams operating production services.",
+  "category": "knowledge-base",
+  "roles": ["developer", "architect", "support"],
+  "branch": 1,
+  "phase": 1,
+  "format": "docx",
+  "file": "content/standards/B01-observability-standards.docx",
+  "html_file": "content/standards/B01-observability-standards.html",
+  "status": "published",
+  "tags": ["observability", "logging", "monitoring", "tracing", "alerting", "metrics", "slo"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B01-error-handling-standards", "B01-devops-standards", "B04-performance-testing"],
+  "source": "engineering-platform"
+}

@@ -1,0 +1,38 @@
+﻿---
+description: Project Development Guidelines
+globs: ["**/*"]
+alwaysApply: true
+---
+# sddportal Development Guidelines
+
+Auto-generated from all feature plans. Last updated: 2026-03-21
+
+## Active Technologies
+- TypeScript 5.3+ (strict), Node.js 20+ + Next.js 14 (App Router, `output: 'export'`), React 18, Tailwind CSS 3, Zod (schemas), Flexsearch (client search index), gray-matter/remark/rehype retained only if Markdown legacy paths remain during migration (003-engineering-excellence-portal)
+- Filesystem — `metadata/*.json` (per-item registration), `config/*.json`, `content/` (artifacts); optional generated `public/_data/*.json` for index payloads (003-engineering-excellence-portal)
+
+- TypeScript 5.x, Node.js 20+ + Next.js 14 (App Router, `output: 'export'`), React 18, Tailwind CSS 3, Flexsearch, gray-matter, remark/rehype, Zod; alignment adds **CSS custom properties (HSL)** per RRDS, optional **Radix + shadcn-style** primitives where needed, **next-themes** if dark mode is in scope for documented themes (002-system-design-conformance)
+
+## Project Structure
+
+```text
+backend/
+frontend/
+tests/
+```
+
+## Commands
+
+npm test; npm run lint
+
+## Code Style
+
+TypeScript 5.x, Node.js 20+: Follow standard conventions
+
+## Recent Changes
+- 003-engineering-excellence-portal: Added TypeScript 5.3+ (strict), Node.js 20+ + Next.js 14 (App Router, `output: 'export'`), React 18, Tailwind CSS 3, Zod (schemas), Flexsearch (client search index), gray-matter/remark/rehype retained only if Markdown legacy paths remain during migration
+
+- 002-system-design-conformance: Added TypeScript 5.x, Node.js 20+ + Next.js 14 (App Router, `output: 'export'`), React 18, Tailwind CSS 3, Flexsearch, gray-matter, remark/rehype, Zod; alignment adds **CSS custom properties (HSL)** per RRDS, optional **Radix + shadcn-style** primitives where needed, **next-themes** if dark mode is in scope for documented themes
+
+<!-- MANUAL ADDITIONS START -->
+<!-- MANUAL ADDITIONS END -->

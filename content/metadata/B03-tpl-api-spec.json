@@ -1,0 +1,19 @@
+{
+  "title": "API Endpoint Spec Template",
+  "slug": "B03-tpl-api-spec",
+  "description": "Detailed template for specifying API endpoints including request/response schemas, authentication, rate limiting, versioning, and contract testing requirements.",
+  "category": "template",
+  "roles": ["developer", "architect"],
+  "branch": 3,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/templates/B03-tpl-api-spec.docx",
+  "html_file": "content/templates/B03-tpl-api-spec.html",
+  "status": "published",
+  "tags": ["template", "spec", "api", "endpoint", "contract", "versioning"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B01-api-standards", "B03-tpl-feature-spec", "B03-domain-patterns"],
+  "source": "engineering-platform"
+}

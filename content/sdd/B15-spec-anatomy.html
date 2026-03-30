@@ -1,0 +1,137 @@
+<article style="max-width: 820px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1f2937; line-height: 1.7; font-size: 15px;">
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">1. Why spec anatomy matters</h2>
+  <p style="margin-bottom: 14px;">spec.md is the most referenced artifact in the entire SpecKit workflow. Every downstream command — /clarify, /checklist, /plan, /tasks, /implement — reads it. A poorly structured spec cascades through the entire project as flawed plans, incomplete tasks, and buggy code.</p>
+  <div style="border-left: 4px solid #0d9488; background: #f0fdfa; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 24px 0;">
+    <p style="font-weight: 600; color: #0d9488; font-size: 14px; margin: 0 0 4px 0;">The cascade effect</p>
+    <p style="color: #334155; font-size: 14px; margin: 0;">A vague requirement in spec.md becomes a vague plan entry, which becomes a vague task, which produces code that "works" but doesn't match what the business needed. Fix the spec, fix everything downstream.</p>
+  </div>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">2. The complete spec.md structure</h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin: 20px 0; border: 1px solid #e2e8f0; overflow: hidden;">
+    <thead><tr style="background: #0f172a;"><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Section</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Purpose</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Audience</th></tr></thead>
+    <tbody>
+      <tr style="background: #fff; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Feature Overview</td><td style="padding: 8px 14px; color: #475569;">What, why, and success criteria</td><td style="padding: 8px 14px; color: #475569;">All roles</td></tr>
+      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Personas</td><td style="padding: 8px 14px; color: #475569;">Named users with goals and context</td><td style="padding: 8px 14px; color: #475569;">BA, UX, QA</td></tr>
+      <tr style="background: #fff; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">User Stories</td><td style="padding: 8px 14px; color: #475569;">What each persona does, with acceptance criteria</td><td style="padding: 8px 14px; color: #475569;">BA, Dev, QA</td></tr>
+      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Functional Requirements</td><td style="padding: 8px 14px; color: #475569;">Detailed business logic and rules</td><td style="padding: 8px 14px; color: #475569;">Dev, Architect</td></tr>
+      <tr style="background: #fff; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Edge Cases</td><td style="padding: 8px 14px; color: #475569;">What happens when things go wrong</td><td style="padding: 8px 14px; color: #475569;">Dev, QA</td></tr>
+      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Data Validation Rules</td><td style="padding: 8px 14px; color: #475569;">Exact constraints on inputs</td><td style="padding: 8px 14px; color: #475569;">Dev, QA</td></tr>
+      <tr style="background: #fff; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Key Entities</td><td style="padding: 8px 14px; color: #475569;">Domain objects with fields and types</td><td style="padding: 8px 14px; color: #475569;">Dev, Architect</td></tr>
+      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">UI/UX References</td><td style="padding: 8px 14px; color: #475569;">Links to mockups and design decisions</td><td style="padding: 8px 14px; color: #475569;">Dev, UX</td></tr>
+      <tr style="background: #fff; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Scope Boundaries</td><td style="padding: 8px 14px; color: #475569;">What is IN and OUT</td><td style="padding: 8px 14px; color: #475569;">All roles</td></tr>
+      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Dependencies & Assumptions</td><td style="padding: 8px 14px; color: #475569;">What must be true</td><td style="padding: 8px 14px; color: #475569;">Architect, Dev</td></tr>
+      <tr style="background: #fff;"><td style="padding: 8px 14px; font-weight: 500;">Non-Functional Hints</td><td style="padding: 8px 14px; color: #475569;">Performance, security, accessibility</td><td style="padding: 8px 14px; color: #475569;">Architect, QA</td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">3. Section-by-section deep dive</h2>
+
+  <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 28px; margin-bottom: 12px;">3.1 Feature overview</h3>
+  <p style="margin-bottom: 14px;">Answer three questions in 3–5 sentences: What is this feature? Why does it exist? What does success look like?</p>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; border: 1px solid #e2e8f0; overflow: hidden;">
+    <thead><tr style="background: #0f172a;"><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600; width: 50%;">Weak</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Strong</th></tr></thead>
+    <tbody><tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 10px 14px; color: #94a3b8; background: #fef2f2;">We are building a checkout feature.</td><td style="padding: 10px 14px; color: #166534; background: #f0fdf4;">Guest Checkout allows first-time visitors to purchase without an account. Addresses 34% cart abandonment from mandatory registration. Success: purchase in under 3 min, 15% conversion increase.</td></tr></tbody>
+  </table>
+
+  <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 28px; margin-bottom: 12px;">3.2 Personas</h3>
+  <p style="margin-bottom: 14px;">Named, specific user archetypes with goals, context, and device preferences. Every user story must reference a persona.</p>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; border: 1px solid #e2e8f0; overflow: hidden;">
+    <thead><tr style="background: #0f172a;"><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600; width: 50%;">Weak</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Strong</th></tr></thead>
+    <tbody>
+      <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 10px 14px; color: #94a3b8; background: #fef2f2;">User A: A person who uses the system.</td><td style="padding: 10px 14px; color: #166534; background: #f0fdf4;">Guest Shopper (Primary): First-time visitor, 70% mobile, wants to buy 1–2 items without registration. Values speed. Age 25–35.</td></tr>
+      <tr><td style="padding: 10px 14px; color: #94a3b8; background: #fef2f2;">Admin: Someone who manages things.</td><td style="padding: 10px 14px; color: #166534; background: #f0fdf4;">Store Admin (Secondary): Ops team member monitoring guest orders, handling refunds and payment disputes. Desktop only.</td></tr>
+    </tbody>
+  </table>
+  <div style="border-left: 4px solid #0d9488; background: #f0fdfa; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 20px 0;">
+    <p style="font-weight: 600; color: #0d9488; font-size: 14px; margin: 0 0 4px 0;">Persona test</p>
+    <p style="color: #334155; font-size: 14px; margin: 0;">If you can't picture a real person matching the description, it's too generic. Add device context, goals, and frustrations.</p>
+  </div>
+
+  <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 28px; margin-bottom: 12px;">3.3 User stories + acceptance criteria</h3>
+  <p style="margin-bottom: 14px;">Format: As a [Persona], I want [action], so that [benefit]. Every story must have Given/When/Then acceptance criteria. Stories without criteria are wishes, not requirements.</p>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; border: 1px solid #e2e8f0; overflow: hidden;">
+    <thead><tr style="background: #0f172a;"><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600; width: 50%;">Weak</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Strong</th></tr></thead>
+    <tbody>
+      <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 10px 14px; color: #94a3b8; background: #fef2f2;">As a user, I want to checkout so I can buy things.</td><td style="padding: 10px 14px; color: #166534; background: #f0fdf4;">As a Guest Shopper, I want to complete a purchase without creating an account, so I can buy items quickly on my first visit.</td></tr>
+      <tr><td style="padding: 10px 14px; color: #94a3b8; background: #fef2f2;">AC: The checkout should work properly and be fast.</td><td style="padding: 10px 14px; color: #166534; background: #f0fdf4;">AC: Given a guest with items in cart, When they enter shipping + payment, Then order is placed and confirmation email sent within 30 seconds.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 28px; margin-bottom: 12px;">3.4 Edge cases</h3>
+  <p style="margin-bottom: 14px;">What happens when things go wrong, hit boundaries, or encounter unexpected states. Each edge case needs a trigger and an explicit expected behaviour.</p>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; border: 1px solid #e2e8f0; overflow: hidden;">
+    <thead><tr style="background: #0f172a;"><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600; width: 50%;">Weak</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Strong</th></tr></thead>
+    <tbody>
+      <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 10px 14px; color: #94a3b8; background: #fef2f2;">Handle errors gracefully.</td><td style="padding: 10px 14px; color: #166534; background: #f0fdf4;">EC-001: Payment fails after 3 retries → show error with support link, preserve cart, log for ops dashboard.</td></tr>
+      <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 10px 14px; color: #94a3b8; background: #fef2f2;">Deal with edge cases.</td><td style="padding: 10px 14px; color: #166534; background: #f0fdf4;">EC-002: Session expires mid-checkout (30 min) → preserve cart in localStorage, prompt re-entry of shipping, payment re-entered (PCI).</td></tr>
+      <tr><td style="padding: 10px 14px; color: #94a3b8; background: #fef2f2;">Consider concurrent users.</td><td style="padding: 10px 14px; color: #166534; background: #f0fdf4;">EC-003: Last item purchased by another user during checkout → "Item no longer available" on review step, offer alternatives, do not charge.</td></tr>
+    </tbody>
+  </table>
+  <div style="border-left: 4px solid #0d9488; background: #f0fdfa; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 20px 0;">
+    <p style="font-weight: 600; color: #0d9488; font-size: 14px; margin: 0 0 4px 0;">Edge case categories</p>
+    <p style="color: #334155; font-size: 14px; margin: 0;">Systematically check: error states (payment, network, validation), boundary conditions (min/max, empty, overflow), concurrency (two users, same item), timeout/expiry (sessions, tokens), and integration failures (third-party APIs down).</p>
+  </div>
+
+  <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 28px; margin-bottom: 12px;">3.5 Data validation rules</h3>
+  <p style="margin-bottom: 14px;">Exact constraints on every input field. Eliminates ambiguity about what "valid" means.</p>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; border: 1px solid #e2e8f0; overflow: hidden;">
+    <thead><tr style="background: #0f172a;"><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Field</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Type</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Required</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Constraints</th></tr></thead>
+    <tbody>
+      <tr style="background: #fff; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-family: monospace; color: #0d9488;">email</td><td style="padding: 8px 14px; color: #475569;">string</td><td style="padding: 8px 14px; color: #475569;">Yes</td><td style="padding: 8px 14px; color: #475569;">RFC 5322 format. Max 254 chars. Lowercase on storage.</td></tr>
+      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-family: monospace; color: #0d9488;">phone</td><td style="padding: 8px 14px; color: #475569;">string</td><td style="padding: 8px 14px; color: #475569;">No</td><td style="padding: 8px 14px; color: #475569;">E.164 format. 7–15 digits. Display formatted per locale.</td></tr>
+      <tr style="background: #fff; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-family: monospace; color: #0d9488;">coupon_code</td><td style="padding: 8px 14px; color: #475569;">string</td><td style="padding: 8px 14px; color: #475569;">No</td><td style="padding: 8px 14px; color: #475569;">Alphanumeric, 6–12 chars, case-insensitive. Trimmed on input.</td></tr>
+      <tr style="background: #f8fafc;"><td style="padding: 8px 14px; font-family: monospace; color: #0d9488;">shipping_zip</td><td style="padding: 8px 14px; color: #475569;">string</td><td style="padding: 8px 14px; color: #475569;">Yes</td><td style="padding: 8px 14px; color: #475569;">US: 5 digits or 5+4 (XXXXX-XXXX). Validated against USPS.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 28px; margin-bottom: 12px;">3.6 Key entities</h3>
+  <p style="margin-bottom: 14px;">Domain objects with fields, types, and relationships. Bridges the spec to the data model in plan.md.</p>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; border: 1px solid #e2e8f0; overflow: hidden;">
+    <thead><tr style="background: #0f172a;"><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600; width: 50%;">Weak</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Strong</th></tr></thead>
+    <tbody><tr><td style="padding: 10px 14px; color: #94a3b8; background: #fef2f2;">Order: stores order data.</td><td style="padding: 10px 14px; color: #166534; background: #f0fdf4;">Order: order_id (UUID, PK), guest_email (string), items (OrderItem[]), shipping_address (Address), payment_status (enum: pending|paid|failed|refunded), created_at (timestamp), total_amount (decimal, 2dp).</td></tr></tbody>
+  </table>
+
+  <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 28px; margin-bottom: 12px;">3.7 Scope boundaries</h3>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; border: 1px solid #e2e8f0; overflow: hidden;">
+    <thead><tr style="background: #0f172a;"><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600; width: 50%;">Weak</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Strong</th></tr></thead>
+    <tbody><tr><td style="padding: 10px 14px; color: #94a3b8; background: #fef2f2;">Standard checkout features.</td><td style="padding: 10px 14px; color: #166534; background: #f0fdf4;">IN: Guest checkout, coupon codes, cart restore, shipping selection. OUT: Subscriptions (Phase 2), gift cards (Phase 3), international shipping (separate initiative).</td></tr></tbody>
+  </table>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">4. Quality rubric</h2>
+  <p style="margin-bottom: 14px;">Score 1–5 per dimension. Target 4+ before proceeding to /clarify:</p>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; border: 1px solid #e2e8f0; overflow: hidden;">
+    <thead><tr style="background: #0f172a;"><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Dimension</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">1 — Poor</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">3 — Acceptable</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">5 — Excellent</th></tr></thead>
+    <tbody>
+      <tr style="background: #fff; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Clarity</td><td style="padding: 8px 14px; color: #94a3b8;">Vague, untestable</td><td style="padding: 8px 14px; color: #475569;">Mostly clear, few ambiguities</td><td style="padding: 8px 14px; color: #166534;">QA could write tests from spec alone</td></tr>
+      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Completeness</td><td style="padding: 8px 14px; color: #94a3b8;">Missing personas or flows</td><td style="padding: 8px 14px; color: #475569;">Main flows + some edge cases</td><td style="padding: 8px 14px; color: #166534;">Error, boundary, concurrency all covered</td></tr>
+      <tr style="background: #fff; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Consistency</td><td style="padding: 8px 14px; color: #94a3b8;">Multiple contradictions</td><td style="padding: 8px 14px; color: #475569;">Minor inconsistencies</td><td style="padding: 8px 14px; color: #166534;">Fully aligned with glossary</td></tr>
+      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Traceability</td><td style="padding: 8px 14px; color: #94a3b8;">Hallucinated requirements</td><td style="padding: 8px 14px; color: #475569;">Most trace to brief</td><td style="padding: 8px 14px; color: #166534;">Full traceability, zero hallucinations</td></tr>
+      <tr style="background: #fff;"><td style="padding: 8px 14px; font-weight: 500;">Actionability</td><td style="padding: 8px 14px; color: #94a3b8;">Can't derive design</td><td style="padding: 8px 14px; color: #475569;">Design possible with clarification</td><td style="padding: 8px 14px; color: #166534;">Spec alone drives design + tasks</td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">5. Common AI pitfalls</h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; border: 1px solid #e2e8f0; overflow: hidden;">
+    <thead><tr style="background: #0f172a;"><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Pitfall</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">What it looks like</th><th style="text-align: left; padding: 10px 14px; color: #fff; font-weight: 600;">Fix</th></tr></thead>
+    <tbody>
+      <tr style="background: #fff; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Vague criteria</td><td style="padding: 8px 14px; color: #94a3b8;">"System should be fast"</td><td style="padding: 8px 14px; color: #166534;">"Page loads in under 2s on 3G"</td></tr>
+      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Hallucinated reqs</td><td style="padding: 8px 14px; color: #94a3b8;">Features not in Design Brief</td><td style="padding: 8px 14px; color: #166534;">Cross-check every story against brief</td></tr>
+      <tr style="background: #fff; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Generic personas</td><td style="padding: 8px 14px; color: #94a3b8;">"User A" and "User B"</td><td style="padding: 8px 14px; color: #166534;">Named, specific: "Guest Shopper Sarah"</td></tr>
+      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Happy path only</td><td style="padding: 8px 14px; color: #94a3b8;">No error scenarios</td><td style="padding: 8px 14px; color: #166534;">Add edge cases per integration point</td></tr>
+      <tr style="background: #fff; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Mixed terminology</td><td style="padding: 8px 14px; color: #94a3b8;">"order"/"purchase"/"transaction"</td><td style="padding: 8px 14px; color: #166534;">Standardise against glossary</td></tr>
+      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;"><td style="padding: 8px 14px; font-weight: 500;">Implementation leaking</td><td style="padding: 8px 14px; color: #94a3b8;">"Use React hooks" in the spec</td><td style="padding: 8px 14px; color: #166534;">Specs say WHAT, not HOW</td></tr>
+      <tr style="background: #fff;"><td style="padding: 8px 14px; font-weight: 500;">Training data bleed</td><td style="padding: 8px 14px; color: #94a3b8;">Generic reqs from other projects</td><td style="padding: 8px 14px; color: #166534;">If not in your brief, remove it</td></tr>
+    </tbody>
+  </table>
+
+  <div style="border-left: 4px solid #0d9488; background: #f0fdfa; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 24px 0;">
+    <p style="font-weight: 600; color: #0d9488; font-size: 14px; margin: 0 0 4px 0;">Where to go next</p>
+    <p style="color: #334155; font-size: 14px; margin: 0;">
+      <strong>Spec Quality Gates</strong> (B15-spec-quality-gates) — the formal checklist for spec validation.<br>
+      <strong>SpecKit Workflow Guide</strong> (B15-speckit-workflow) — the end-to-end workflow reference.<br>
+      <strong>SpecKit Command Reference</strong> (B15-speckit-commands) — quick reference for all 8 commands.
+    </p>
+  </div>
+
+</article>

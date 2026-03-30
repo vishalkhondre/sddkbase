@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performance Testing Standards — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin: 0.5rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-amber { border-left: 4px solid #d97706; background: #fffbeb;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout strong { color: #0d9488; }
+  .callout-amber strong { color: #d97706; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B04-PERF-TEST · Module 04: Test Automation Layer
+    </div>
+    <h1>Performance Testing Standards</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base · Phase 2 · v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Developer, QA, Architect
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Overview</h2>
+    <p>This document defines the performance testing standards for all product teams. Performance is a feature, not an afterthought. Slow applications lose users, increase infrastructure costs, and degrade the overall product experience. These standards establish measurable performance budgets, required test types, tooling choices, and CI integration patterns.</p>
+    <p>Performance testing must happen continuously, not just before releases. Every PR that touches performance-sensitive code paths must include benchmark results. Performance regressions must be detected and blocked before they reach production.</p>
+
+    <h2>2. Principles</h2>
+    <p><strong>P1 — Measure First:</strong> Every performance claim must be backed by data. No optimization without measurement, no release without benchmarks.</p>
+    <p><strong>P2 — Budget-Driven:</strong> Performance budgets are hard limits, not guidelines. Exceeding a budget blocks the build just like a failing test.</p>
+    <p><strong>P3 — Production-Like Testing:</strong> Performance tests must run against environments that mirror production in infrastructure, data volume, and configuration.</p>
+    <p><strong>P4 — Continuous Monitoring:</strong> Performance testing does not end at release. Production performance monitoring detects regressions that test environments cannot reproduce.</p>
+    <p><strong>P5 — Regression Prevention:</strong> Performance regressions are bugs. Treat them with the same urgency as functional regressions.</p>
+
+    <h2>3. Performance Test Types</h2>
+
+    <h3>3.1 Load Testing</h3>
+    <p>Load testing validates that the application performs acceptably under expected production traffic.</p>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th></tr>
+      <tr><td>Objective</td><td>Verify response times, throughput, and error rates meet SLAs under normal load</td></tr>
+      <tr><td>Load profile</td><td>Simulate expected peak traffic (e.g., Monday morning, end-of-month processing)</td></tr>
+      <tr><td>Duration</td><td>Minimum 30 minutes sustained load; 1 hour for mission-critical services</td></tr>
+      <tr><td>Ramp-up</td><td>Gradual ramp-up over 5 minutes to avoid connection storms</td></tr>
+      <tr><td>Success criteria</td><td>P95 response time within budget; error rate below 0.1%; zero timeouts</td></tr>
+      <tr><td>Data volume</td><td>Test database must contain production-representative data volume (minimum 80% of prod)</td></tr>
+    </table>
+
+    <h3>3.2 Stress Testing</h3>
+    <p>Stress testing pushes the application beyond expected load to identify breaking points and recovery behavior.</p>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th></tr>
+      <tr><td>Objective</td><td>Identify the breaking point and understand degradation behavior</td></tr>
+      <tr><td>Load profile</td><td>150%, 200%, 300% of expected peak traffic in stepped increases</td></tr>
+      <tr><td>Duration</td><td>Hold each step for 10 minutes; observe recovery after load drops</td></tr>
+      <tr><td>Success criteria</td><td>Graceful degradation (not crash); auto-recovery within 5 minutes of load reduction</td></tr>
+      <tr><td>Monitoring</td><td>CPU, memory, disk I/O, network, connection pools, queue depth during test</td></tr>
+      <tr><td>Frequency</td><td>Before every major release; quarterly for steady-state services</td></tr>
+    </table>
+
+    <h3>3.3 Soak Testing</h3>
+    <p>Soak testing runs the application under sustained moderate load for extended periods to detect memory leaks, connection pool exhaustion, and other time-dependent issues.</p>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th></tr>
+      <tr><td>Objective</td><td>Detect memory leaks, connection leaks, and time-dependent degradation</td></tr>
+      <tr><td>Load profile</td><td>70-80% of expected peak traffic</td></tr>
+      <tr><td>Duration</td><td>Minimum 4 hours; 24 hours for mission-critical services</td></tr>
+      <tr><td>Success criteria</td><td>No memory growth trend; stable response times; no resource exhaustion</td></tr>
+      <tr><td>Monitoring</td><td>Heap usage trend, GC frequency, connection pool utilization over time</td></tr>
+      <tr><td>Frequency</td><td>Before every major release</td></tr>
+    </table>
+
+    <h3>3.4 Spike Testing</h3>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th></tr>
+      <tr><td>Objective</td><td>Verify the system handles sudden traffic spikes without data loss or crashes</td></tr>
+      <tr><td>Load profile</td><td>Instant jump from baseline to 500% for 2-5 minutes, then back to baseline</td></tr>
+      <tr><td>Success criteria</td><td>No data loss; no crashes; recovery to normal response times within 2 minutes</td></tr>
+      <tr><td>Auto-scaling</td><td>Verify auto-scaling policies trigger correctly and scale-down is graceful</td></tr>
+      <tr><td>Frequency</td><td>Before every major release; after infrastructure changes</td></tr>
+    </table>
+
+    <h2>4. Performance Budgets</h2>
+    <p>Performance budgets define the maximum acceptable values for key metrics. Exceeding any budget blocks the deployment pipeline.</p>
+
+    <h3>4.1 API Performance Budgets</h3>
+    <table>
+      <tr><th>Metric</th><th>Budget</th><th>Measurement</th></tr>
+      <tr><td>P50 response time</td><td>200ms</td><td>Median response time across all endpoints</td></tr>
+      <tr><td>P95 response time</td><td>500ms</td><td>95th percentile response time</td></tr>
+      <tr><td>P99 response time</td><td>1000ms</td><td>99th percentile response time</td></tr>
+      <tr><td>Error rate</td><td>0.1%</td><td>Percentage of 5xx responses under normal load</td></tr>
+      <tr><td>Throughput</td><td>Per SLA</td><td>Requests per second as defined in service SLA</td></tr>
+      <tr><td>Time to first byte</td><td>100ms</td><td>Server processing time before response starts</td></tr>
+    </table>
+
+    <h3>4.2 Frontend Performance Budgets</h3>
+    <table>
+      <tr><th>Metric</th><th>Budget</th><th>Measurement</th></tr>
+      <tr><td>JavaScript bundle size</td><td>200KB gzipped</td><td>Total JS transferred on initial page load</td></tr>
+      <tr><td>CSS bundle size</td><td>50KB gzipped</td><td>Total CSS transferred on initial page load</td></tr>
+      <tr><td>Image payload</td><td>500KB</td><td>Total image weight on initial viewport</td></tr>
+      <tr><td>Total page weight</td><td>1MB</td><td>All resources transferred on initial page load</td></tr>
+      <tr><td>Third-party scripts</td><td>100KB gzipped</td><td>Total third-party JS</td></tr>
+      <tr><td>Font payload</td><td>100KB</td><td>Total web font weight (prefer system fonts)</td></tr>
+    </table>
+
+    <h2>5. Core Web Vitals</h2>
+    <p>Core Web Vitals are Google metrics that measure real user experience. All user-facing web applications must meet these thresholds.</p>
+    <table>
+      <tr><th>Metric</th><th>Good</th><th>Needs Improvement</th><th>Poor</th><th>What It Measures</th></tr>
+      <tr><td>LCP (Largest Contentful Paint)</td><td>Under 2.5s</td><td>2.5s - 4.0s</td><td>Over 4.0s</td><td>Loading performance</td></tr>
+      <tr><td>INP (Interaction to Next Paint)</td><td>Under 200ms</td><td>200ms - 500ms</td><td>Over 500ms</td><td>Interactivity</td></tr>
+      <tr><td>CLS (Cumulative Layout Shift)</td><td>Under 0.1</td><td>0.1 - 0.25</td><td>Over 0.25</td><td>Visual stability</td></tr>
+      <tr><td>FCP (First Contentful Paint)</td><td>Under 1.8s</td><td>1.8s - 3.0s</td><td>Over 3.0s</td><td>Perceived speed</td></tr>
+      <tr><td>TTFB (Time to First Byte)</td><td>Under 800ms</td><td>800ms - 1.8s</td><td>Over 1.8s</td><td>Server responsiveness</td></tr>
+    </table>
+    <div class="callout"><strong>Core Web Vitals Gate:</strong> All user-facing pages must score "Good" on LCP, INP, and CLS as measured by Chrome UX Report (CrUX) data or Lighthouse CI. Pages scoring "Poor" on any Core Web Vital must not ship.</div>
+
+    <h2>6. Profiling Standards</h2>
+    <p>Profiling identifies specific code paths causing performance issues. It must be used for targeted optimization, not guesswork.</p>
+    <table>
+      <tr><th>Profiling Type</th><th>Tool</th><th>When to Use</th><th>Output</th></tr>
+      <tr><td>CPU profiling</td><td>Node.js --prof / Chrome DevTools</td><td>High CPU usage, slow functions</td><td>Flame graph showing hot code paths</td></tr>
+      <tr><td>Memory profiling</td><td>Node.js --inspect / Chrome Heap Snapshot</td><td>Memory leaks, high GC pressure</td><td>Heap snapshot with allocation timeline</td></tr>
+      <tr><td>Database profiling</td><td>pg_stat_statements / EXPLAIN ANALYZE</td><td>Slow queries, missing indexes</td><td>Query plan with cost breakdown</td></tr>
+      <tr><td>Network profiling</td><td>Chrome Network tab / Wireshark</td><td>Slow API calls, excessive requests</td><td>Waterfall chart of request timing</td></tr>
+      <tr><td>Bundle analysis</td><td>webpack-bundle-analyzer / source-map-explorer</td><td>Large JS bundles, dead code</td><td>Treemap of module sizes</td></tr>
+      <tr><td>Rendering profiling</td><td>React DevTools Profiler / Chrome Performance</td><td>UI jank, excessive re-renders</td><td>Component render timeline</td></tr>
+    </table>
+    <div class="callout-amber"><strong>Profile Before Optimizing:</strong> Never optimize without profiling data. "I think this function is slow" is not a valid optimization justification. Profile first, identify the bottleneck, optimize the bottleneck, and measure the improvement.</div>
+
+    <h2>7. Performance Regression Detection</h2>
+    <p>Performance regressions must be detected automatically in the CI pipeline before reaching production.</p>
+    <table>
+      <tr><th>Detection Method</th><th>What It Catches</th><th>Implementation</th></tr>
+      <tr><td>Benchmark comparison</td><td>Code-level performance changes</td><td>Run benchmarks on PR; compare against baseline from main branch</td></tr>
+      <tr><td>Lighthouse CI</td><td>Frontend performance regressions</td><td>Run Lighthouse on every PR; fail if scores drop below threshold</td></tr>
+      <tr><td>Bundle size check</td><td>JavaScript and CSS growth</td><td>Track bundle size in CI; alert on increases above 5KB</td></tr>
+      <tr><td>API response time tracking</td><td>Backend latency regressions</td><td>Run load tests on PR environment; compare P95 to baseline</td></tr>
+      <tr><td>Database query analysis</td><td>N+1 queries, missing indexes</td><td>Log query count and duration in tests; alert on increases</td></tr>
+      <tr><td>Memory usage tracking</td><td>Memory leak introduction</td><td>Track heap size in CI tests; fail on growth trend</td></tr>
+    </table>
+    <div class="callout"><strong>Automation Required:</strong> Performance regression detection must be automated. Manual performance reviews miss regressions because humans cannot detect 50ms latency increases. Machines can.</div>
+
+    <h2>8. Tool Selection</h2>
+    <table>
+      <tr><th>Category</th><th>Recommended Tool</th><th>Alternative</th><th>Notes</th></tr>
+      <tr><td>Load testing</td><td>k6</td><td>Artillery / Gatling</td><td>k6 for JavaScript scripting; Gatling for JVM teams</td></tr>
+      <tr><td>Frontend performance</td><td>Lighthouse CI</td><td>WebPageTest</td><td>Lighthouse CI for automated PR checks</td></tr>
+      <tr><td>APM</td><td>Datadog / New Relic</td><td>Grafana + Prometheus</td><td>Full-stack APM for production monitoring</td></tr>
+      <tr><td>Bundle analysis</td><td>webpack-bundle-analyzer</td><td>source-map-explorer</td><td>Visual treemap of module sizes</td></tr>
+      <tr><td>Database profiling</td><td>pg_stat_statements + EXPLAIN</td><td>Datadog DBM</td><td>Built-in Postgres; Datadog for dashboards</td></tr>
+      <tr><td>Synthetic monitoring</td><td>Datadog Synthetics</td><td>Checkly / Pingdom</td><td>Ongoing production performance monitoring</td></tr>
+      <tr><td>Benchmarking</td><td>Benchmark.js / Vitest bench</td><td>hyperfine (CLI)</td><td>Microbenchmarks for critical code paths</td></tr>
+      <tr><td>Core Web Vitals</td><td>Chrome UX Report (CrUX)</td><td>web-vitals library</td><td>Real user data from Chrome</td></tr>
+    </table>
+
+    <h2>9. CI Integration</h2>
+    <p>Performance tests integrate into the CI/CD pipeline at multiple stages:</p>
+    <table>
+      <tr><th>Pipeline Stage</th><th>Performance Check</th><th>Timeout</th><th>Failure Action</th></tr>
+      <tr><td>PR Build</td><td>Lighthouse CI + bundle size check + benchmark comparison</td><td>5 minutes</td><td>Block merge if regression detected</td></tr>
+      <tr><td>Staging Deploy</td><td>Load test (30 min) + API response time validation</td><td>35 minutes</td><td>Block promotion to production</td></tr>
+      <tr><td>Pre-Release</td><td>Stress test + soak test + spike test</td><td>2 hours</td><td>Block release; requires manual sign-off to override</td></tr>
+      <tr><td>Post-Deploy</td><td>Synthetic monitoring + Core Web Vitals tracking</td><td>Continuous</td><td>Alert on degradation; auto-rollback if SLA breached</td></tr>
+      <tr><td>Weekly</td><td>Full performance regression suite + trend analysis</td><td>4 hours</td><td>Generate performance report; flag degradation trends</td></tr>
+    </table>
+
+    <h2>10. Quick Reference</h2>
+    <table>
+      <tr><th>Area</th><th>Standard</th><th>Key Rule</th></tr>
+      <tr><td>Load testing</td><td>Sustained 30min at expected peak</td><td>P95 under 500ms; error rate under 0.1%</td></tr>
+      <tr><td>Stress testing</td><td>Up to 300% of peak</td><td>Graceful degradation; auto-recovery within 5min</td></tr>
+      <tr><td>API budgets</td><td>P50: 200ms, P95: 500ms, P99: 1000ms</td><td>Budgets are hard limits, not guidelines</td></tr>
+      <tr><td>Frontend budgets</td><td>JS: 200KB, CSS: 50KB, Total: 1MB gzipped</td><td>Bundle size tracked in CI</td></tr>
+      <tr><td>Core Web Vitals</td><td>LCP &lt;2.5s, INP &lt;200ms, CLS &lt;0.1</td><td>All pages must score Good</td></tr>
+      <tr><td>Profiling</td><td>Profile before optimizing</td><td>No optimization without data</td></tr>
+      <tr><td>Regression detection</td><td>Automated in CI pipeline</td><td>Compare against main branch baseline</td></tr>
+      <tr><td>Tool chain</td><td>k6 + Lighthouse CI + Datadog</td><td>Standardized across all teams</td></tr>
+    </table>
+
+    <h2>11. Enforcement</h2>
+    <p>Performance testing standards are enforced through multiple mechanisms:</p>
+    <table>
+      <tr><th>Mechanism</th><th>What It Checks</th><th>When</th></tr>
+      <tr><td>Lighthouse CI Gate</td><td>Frontend performance scores and Core Web Vitals</td><td>Every PR</td></tr>
+      <tr><td>Bundle Size Gate</td><td>JavaScript and CSS bundle size limits</td><td>Every PR</td></tr>
+      <tr><td>Load Test Gate</td><td>API response time and throughput SLAs</td><td>Staging deploy</td></tr>
+      <tr><td>APM Alerts</td><td>Production performance degradation</td><td>Continuous</td></tr>
+      <tr><td>PR Review SOP</td><td>Performance test plan included for perf-sensitive changes</td><td>Every PR touching perf-sensitive code</td></tr>
+      <tr><td>Quarterly Review</td><td>Performance trend analysis and budget adjustment</td><td>Quarterly</td></tr>
+    </table>
+    <div class="callout"><strong>Enforcement Note:</strong> Performance budget violations block deployment. Deviations require engineering manager approval and a formal deviation request through the governance workflow (B02-deviation-workflow). Budget adjustments must be approved in the quarterly performance review.</div>
+
+  </div>
+  <footer>B04-PERF-TEST · Performance Testing Standards · Engineering Excellence Portal · v1.0 · 2026-03-27</footer>
+</body>
+</html>

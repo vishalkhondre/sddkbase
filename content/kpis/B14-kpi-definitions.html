@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPI Definitions &amp; Measurement Guide — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.35rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B14-KPI-DEF &middot; Module 14: KPIs &amp; Measurement
+    </div>
+    <h1>KPI Definitions &amp; Measurement Guide</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base &middot; Phase 4 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Engineering Manager, Scrum Master
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Purpose</h2>
+    <p>This guide defines the key performance indicators (KPIs) for measuring SDD adoption effectiveness, engineering quality, and delivery performance. Each KPI includes a definition, calculation method, data source, target range, and reporting cadence.</p>
+
+    <div class="callout">
+      <div class="callout-title">Measurement Philosophy</div>
+      Measure outcomes, not activity. The goal is better software delivered faster — not more specs written or more gates passed. KPIs must drive the right behavior, not just the right numbers.
+    </div>
+
+    <h2>2. KPI Categories</h2>
+    <table>
+      <tr><th>Category</th><th>What It Measures</th><th>KPI Count</th></tr>
+      <tr><td>Adoption</td><td>How broadly and deeply SDD is adopted</td><td>4</td></tr>
+      <tr><td>Quality</td><td>Impact on defect rates and code quality</td><td>4</td></tr>
+      <tr><td>Velocity</td><td>Impact on delivery speed and throughput</td><td>3</td></tr>
+      <tr><td>Process Health</td><td>Efficiency of SDD-specific processes</td><td>3</td></tr>
+    </table>
+
+    <h2>3. Adoption KPIs</h2>
+    <table>
+      <tr><th>KPI</th><th>Definition</th><th>Formula</th><th>Target</th><th>Cadence</th></tr>
+      <tr><td>Spec Coverage</td><td>% of work items with approved specs before implementation</td><td>(Items with specs / Total items) x 100</td><td>&gt;85%</td><td>Weekly</td></tr>
+      <tr><td>Team Adoption Rate</td><td>% of teams actively using SDD workflow</td><td>(SDD teams / Total teams) x 100</td><td>&gt;80% by month 6</td><td>Monthly</td></tr>
+      <tr><td>Constitution Compliance</td><td>% of projects with active L3 constitution</td><td>(Projects with L3 / Total projects) x 100</td><td>100%</td><td>Monthly</td></tr>
+      <tr><td>CI Gate Pass Rate</td><td>% of PRs that pass spec validation gates on first attempt</td><td>(First-pass PRs / Total PRs) x 100</td><td>&gt;75%</td><td>Weekly</td></tr>
+    </table>
+
+    <h2>4. Quality KPIs</h2>
+    <table>
+      <tr><th>KPI</th><th>Definition</th><th>Formula</th><th>Target</th><th>Cadence</th></tr>
+      <tr><td>Defect Escape Rate</td><td>Defects found in production per release</td><td>Production defects / Total defects found</td><td>&lt;10%</td><td>Per release</td></tr>
+      <tr><td>Rework Percentage</td><td>% of sprint capacity spent on rework</td><td>(Rework points / Total points) x 100</td><td>&lt;15%</td><td>Per sprint</td></tr>
+      <tr><td>Spec-Code Alignment</td><td>% of code that matches its specification</td><td>Automated check: spec assertions passed</td><td>&gt;90%</td><td>Per PR</td></tr>
+      <tr><td>Test Coverage Delta</td><td>Change in test coverage after SDD adoption</td><td>Current coverage - Baseline coverage</td><td>&gt;+10%</td><td>Monthly</td></tr>
+    </table>
+
+    <h2>5. Velocity KPIs</h2>
+    <table>
+      <tr><th>KPI</th><th>Definition</th><th>Formula</th><th>Target</th><th>Cadence</th></tr>
+      <tr><td>PR Review Cycle Time</td><td>Time from PR creation to approval</td><td>Avg(approval_time - creation_time)</td><td>&lt;8 hours</td><td>Weekly</td></tr>
+      <tr><td>Lead Time for Changes</td><td>Time from commit to production deployment</td><td>Avg(deploy_time - commit_time)</td><td>&lt;2 days</td><td>Weekly</td></tr>
+      <tr><td>Sprint Velocity Trend</td><td>Story points completed per sprint (trend)</td><td>3-sprint rolling average</td><td>Stable or increasing</td><td>Per sprint</td></tr>
+    </table>
+
+    <h2>6. Process Health KPIs</h2>
+    <table>
+      <tr><th>KPI</th><th>Definition</th><th>Formula</th><th>Target</th><th>Cadence</th></tr>
+      <tr><td>Deviation Request Rate</td><td>Frequency of governance deviation requests</td><td>Deviations / Total PRs</td><td>&lt;5%</td><td>Monthly</td></tr>
+      <tr><td>CoP Participation</td><td>Active members in Community of Practice</td><td>Attendees / Total eligible</td><td>&gt;60%</td><td>Monthly</td></tr>
+      <tr><td>Maturity Score</td><td>Organization SDD maturity level</td><td>Weighted assessment (see B10-adoption-maturity-model)</td><td>Level 3+</td><td>Quarterly</td></tr>
+    </table>
+
+    <h2>7. Data Sources</h2>
+    <table>
+      <tr><th>Data Source</th><th>KPIs Fed</th><th>Collection Method</th></tr>
+      <tr><td>GitHub / GitLab</td><td>PR cycle time, spec coverage, CI pass rate</td><td>API integration, automated</td></tr>
+      <tr><td>Jira / Linear</td><td>Sprint velocity, rework %, lead time</td><td>API integration, automated</td></tr>
+      <tr><td>CI/CD Pipeline</td><td>Gate pass rate, deployment frequency</td><td>Pipeline metrics, automated</td></tr>
+      <tr><td>Bug Tracker</td><td>Defect escape rate, production incidents</td><td>API integration, automated</td></tr>
+      <tr><td>Surveys</td><td>Team satisfaction, NPS</td><td>Quarterly survey, manual</td></tr>
+      <tr><td>Assessment Tool</td><td>Maturity score</td><td>Quarterly assessment, semi-automated</td></tr>
+    </table>
+
+    <h2>8. Reporting Cadence</h2>
+    <table>
+      <tr><th>Report</th><th>Audience</th><th>Frequency</th><th>Content</th></tr>
+      <tr><td>Team Dashboard</td><td>Individual teams</td><td>Real-time</td><td>All KPIs for their team</td></tr>
+      <tr><td>Manager Summary</td><td>Engineering Managers</td><td>Weekly</td><td>Cross-team comparison, trends</td></tr>
+      <tr><td>Executive Report</td><td>VP/C-Suite</td><td>Monthly</td><td>Top-level metrics, ROI progress</td></tr>
+      <tr><td>Quarterly Review</td><td>All stakeholders</td><td>Quarterly</td><td>Deep analysis, maturity assessment</td></tr>
+    </table>
+
+    <h2>9. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Purpose</th></tr>
+      <tr><td>B14-kpi-dashboard-spec</td><td>Dashboard design and visualization specification</td></tr>
+      <tr><td>B10-adoption-maturity-model</td><td>Maturity model that feeds the maturity score KPI</td></tr>
+      <tr><td>B13-cost-framework</td><td>Cost framework that uses KPIs to calculate ROI</td></tr>
+    </table>
+
+  </div>
+  <footer>B14-KPI-DEF &middot; KPI Definitions &amp; Measurement Guide &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

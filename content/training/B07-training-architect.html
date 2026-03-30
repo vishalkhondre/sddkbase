@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDD Training Module — Architect — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.65; color: #1e293b; background: #f8fafc; }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b; padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa; padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout strong { color: #0d9488; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8; font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  p { margin-bottom: 0.75rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">B07-TRAIN-ARCH · Module 07: Training & Enablement</div>
+    <h1>SDD Training Module — Architect</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Training Material · Phase 3 · v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b"><strong style="color:#0d9488">Roles:</strong> Architect</span>
+    <span style="font-size:.8rem;color:#64748b"><strong style="color:#0d9488">Published:</strong> 2026-03-27</span>
+  </div>
+  <div class="content">
+    <h2>1. Training Overview</h2>
+    <p>This module prepares Architects to govern technical decisions within SDD. You will learn to write constitutions at three levels, validate specs for compliance, catch AI architecture violations, and manage deviations. Estimated time: 4 hours self-paced.</p>
+
+    <h2>2. How the Architect Role Changes</h2>
+    <table>
+      <tr><th>Dimension</th><th>Traditional</th><th>SDD</th></tr>
+      <tr><td>Primary output</td><td>Architecture diagrams, stack decisions</td><td>Constitutions (L1/L2/L3) + pattern catalogs</td></tr>
+      <tr><td>Governance</td><td>Ad-hoc reviews</td><td>Constitution-based automated + manual governance</td></tr>
+      <tr><td>Enforcement</td><td>Verbal guidance</td><td>CI gates + Spec Review validation</td></tr>
+      <tr><td>AI interaction</td><td>None</td><td>Constitution is AI context; validate AI follows it</td></tr>
+      <tr><td>Ceremony role</td><td>Occasional design reviews</td><td>Active in every Spec Review</td></tr>
+    </table>
+
+    <h2>3. The Constitution Hierarchy</h2>
+    <table>
+      <tr><th>Level</th><th>Scope</th><th>Owner</th><th>Change Frequency</th></tr>
+      <tr><td>L1 — Organization</td><td>All teams</td><td>Platform Engineering</td><td>Quarterly</td></tr>
+      <tr><td>L2 — Platform</td><td>Platform-wide</td><td>Platform Architect</td><td>Monthly</td></tr>
+      <tr><td>L3 — Project</td><td>Single project</td><td>Tech Lead</td><td>Per sprint</td></tr>
+    </table>
+
+    <h3>Constitution Content</h3>
+    <table>
+      <tr><th>Section</th><th>Purpose</th><th>Example</th></tr>
+      <tr><td>Tech Stack</td><td>Approved tech and versions</td><td>"React 18.x, TypeScript 5.x, Node 20 LTS"</td></tr>
+      <tr><td>Architecture Patterns</td><td>Required design patterns</td><td>"Repository pattern; CQRS for read-heavy services"</td></tr>
+      <tr><td>File Structure</td><td>Project organization</td><td>"Feature-based folders; co-locate tests"</td></tr>
+      <tr><td>Naming Conventions</td><td>Code naming rules</td><td>"PascalCase components; camelCase functions"</td></tr>
+      <tr><td>Forbidden Patterns</td><td>What NOT to do</td><td>"No direct DB access from route handlers"</td></tr>
+    </table>
+    <div class="callout"><strong>Key Insight:</strong> The constitution is the most important document in SDD. A weak constitution produces inconsistent AI output. A strong constitution produces code that follows your architecture from the first generation.</div>
+
+    <h2>4. Spec Review: The Architect Lens</h2>
+    <table>
+      <tr><th>Check</th><th>Question</th><th>Action if Fails</th></tr>
+      <tr><td>L1 compliance</td><td>Violates org-level standards?</td><td>Reject; cite specific L1 rule</td></tr>
+      <tr><td>L2 compliance</td><td>Follows platform patterns?</td><td>Reject; suggest correct pattern</td></tr>
+      <tr><td>L3 compliance</td><td>Uses approved stack and patterns?</td><td>Reject or flag deviation</td></tr>
+      <tr><td>Pattern consistency</td><td>Consistent with existing code?</td><td>Flag if deviation needed</td></tr>
+      <tr><td>Dependency check</td><td>New deps on approved list?</td><td>Reject; suggest alternative</td></tr>
+    </table>
+
+    <h2>5. Catching AI Architecture Violations</h2>
+    <table>
+      <tr><th>Violation</th><th>What AI Does Wrong</th><th>How to Catch</th></tr>
+      <tr><td>Pattern drift</td><td>Uses training data patterns, not constitution</td><td>Compare against L3 patterns</td></tr>
+      <tr><td>Wrong abstraction</td><td>Unnecessary layers or missing required ones</td><td>Check architecture diagram</td></tr>
+      <tr><td>Dependency smuggling</td><td>Imports unapproved libraries</td><td>Review package.json diff</td></tr>
+      <tr><td>Cross-boundary access</td><td>Bypasses service boundaries</td><td>Review import paths</td></tr>
+      <tr><td>Configuration drift</td><td>Config contradicts environment standards</td><td>Compare against env config</td></tr>
+    </table>
+
+    <h2>6. Hands-On Exercises</h2>
+    <table>
+      <tr><th>Exercise</th><th>Duration</th><th>What You Do</th></tr>
+      <tr><td>Write L3 constitution</td><td>60 min</td><td>Draft constitution for sample project</td></tr>
+      <tr><td>Spec Review simulation</td><td>30 min</td><td>Review 3 specs for compliance</td></tr>
+      <tr><td>Find AI violations</td><td>45 min</td><td>Review AI code for architecture issues</td></tr>
+      <tr><td>Process deviation</td><td>30 min</td><td>Handle deviation request end-to-end</td></tr>
+      <tr><td>Amend constitution</td><td>30 min</td><td>Propose 3 amendments from retro data</td></tr>
+    </table>
+
+    <h2>7. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Slug</th><th>Relevance</th></tr>
+      <tr><td>L1 Constitution Template</td><td>B02-constitution-template-l1</td><td>Organization constitution</td></tr>
+      <tr><td>Domain Patterns</td><td>B03-domain-patterns</td><td>Pattern catalog</td></tr>
+      <tr><td>Developer Training</td><td>B07-training-developer</td><td>How developers consume constitutions</td></tr>
+    </table>
+    <div class="callout"><strong>Architect Mandate:</strong> You are the guardian of architectural consistency. Your constitution is the rulebook AI follows. Write it well, maintain it actively, and enforce it through Spec Review.</div>
+  </div>
+  <footer>B07-TRAIN-ARCH · SDD Training Module — Architect · Engineering Excellence Portal · v1.0 · 2026-03-27</footer>
+</body>
+</html>

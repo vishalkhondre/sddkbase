@@ -1,0 +1,19 @@
+{
+  "title": "Incident Response SOP",
+  "slug": "B08-sop-incident-response",
+  "description": "Standard operating procedure for production incident detection, triage, mitigation, resolution, and postmortem. Includes severity classification (P1-P4), role assignments, and special handling for AI-generated code incidents.",
+  "category": "sop",
+  "roles": ["developer", "engineering-manager", "support"],
+  "branch": 8,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/sops/B08-sop-incident-response.docx",
+  "html_file": "content/sops/B08-sop-incident-response.html",
+  "status": "published",
+  "tags": ["sop", "incident", "response", "postmortem", "severity", "escalation", "monitoring", "ai-code"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B01-observability-standards", "B11-risk-register", "B08-sop-project-bootstrap"],
+  "source": "engineering-platform"
+}

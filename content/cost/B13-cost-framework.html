@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cost &amp; Investment Framework — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.35rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B13-COST-FRM &middot; Module 13: Cost Framework
+    </div>
+    <h1>Cost &amp; Investment Framework</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base &middot; Phase 4 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Engineering Manager, Product Owner
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Purpose</h2>
+    <p>This framework provides a structured approach to quantifying the costs, investments, and return on investment (ROI) of SDD adoption. It enables engineering leaders to build business cases, justify budgets, and track financial outcomes of the transformation.</p>
+
+    <h2>2. Cost Categories</h2>
+    <table>
+      <tr><th>Category</th><th>Description</th><th>Type</th><th>Typical Range</th></tr>
+      <tr><td>AI Tooling Licenses</td><td>Enterprise AI coding assistants (Cursor, Copilot, Claude)</td><td>Recurring</td><td>$20–50/dev/month</td></tr>
+      <tr><td>Training Investment</td><td>Workshop time, materials, external trainers if needed</td><td>One-time</td><td>2–4 days/team</td></tr>
+      <tr><td>Productivity Dip</td><td>Temporary slowdown during adoption (learning curve)</td><td>One-time</td><td>10–20% for 2–4 weeks</td></tr>
+      <tr><td>Portal &amp; Tooling</td><td>Engineering Excellence Portal hosting, SpecKit maintenance</td><td>Recurring</td><td>0.1–0.2 FTE</td></tr>
+      <tr><td>CoP Operations</td><td>Community of Practice lead time, meeting overhead</td><td>Recurring</td><td>0.1–0.2 FTE</td></tr>
+      <tr><td>CI/CD Enhancement</td><td>Enforcement gates, spec validation pipeline additions</td><td>One-time</td><td>1–2 sprint investment</td></tr>
+    </table>
+
+    <h2>3. Value Drivers</h2>
+    <table>
+      <tr><th>Value Driver</th><th>Metric</th><th>Expected Improvement</th><th>Financial Impact</th></tr>
+      <tr><td>Defect Reduction</td><td>Defect escape rate</td><td>30–50% fewer production defects</td><td>Reduced rework cost, fewer incidents</td></tr>
+      <tr><td>Faster Code Review</td><td>PR review cycle time</td><td>40–60% faster reviews</td><td>Developer time savings</td></tr>
+      <tr><td>Onboarding Speed</td><td>Time to first productive PR</td><td>30–40% faster ramp-up</td><td>Faster ROI on new hires</td></tr>
+      <tr><td>Reduced Rework</td><td>Rework percentage</td><td>25–40% less rework</td><td>Reclaimed sprint capacity</td></tr>
+      <tr><td>Knowledge Retention</td><td>Spec coverage</td><td>Specs survive attrition</td><td>Lower knowledge-loss risk</td></tr>
+      <tr><td>Compliance</td><td>Audit readiness</td><td>Always audit-ready</td><td>Reduced compliance overhead</td></tr>
+    </table>
+
+    <h2>4. ROI Calculation Model</h2>
+    <div class="callout">
+      <div class="callout-title">ROI Formula</div>
+      ROI = (Total Value Gained - Total Investment) / Total Investment x 100%
+    </div>
+
+    <h3>4.1 Investment Side (Year 1)</h3>
+    <table>
+      <tr><th>Item</th><th>Formula</th><th>Example (50 devs)</th></tr>
+      <tr><td>AI Tooling</td><td>$35/dev/month x devs x 12</td><td>$21,000</td></tr>
+      <tr><td>Training Time</td><td>3 days x devs x daily rate</td><td>$75,000</td></tr>
+      <tr><td>Productivity Dip</td><td>15% x 3 weeks x team cost</td><td>$28,000</td></tr>
+      <tr><td>Infrastructure</td><td>Portal + CI enhancements</td><td>$15,000</td></tr>
+      <tr><td>CoP Operations</td><td>0.15 FTE x annual salary</td><td>$22,500</td></tr>
+      <tr><td><strong>Total Investment</strong></td><td></td><td><strong>$161,500</strong></td></tr>
+    </table>
+
+    <h3>4.2 Value Side (Year 1)</h3>
+    <table>
+      <tr><th>Item</th><th>Formula</th><th>Example (50 devs)</th></tr>
+      <tr><td>Defect Reduction</td><td>40% fewer defects x avg fix cost</td><td>$120,000</td></tr>
+      <tr><td>Review Time Savings</td><td>50% faster x hours/week x devs</td><td>$95,000</td></tr>
+      <tr><td>Rework Reduction</td><td>30% less rework x sprint cost</td><td>$85,000</td></tr>
+      <tr><td>Onboarding Savings</td><td>35% faster x new hires x cost</td><td>$30,000</td></tr>
+      <tr><td><strong>Total Value</strong></td><td></td><td><strong>$330,000</strong></td></tr>
+    </table>
+
+    <div class="callout">
+      <div class="callout-title">Example ROI</div>
+      ($330,000 - $161,500) / $161,500 = 104% ROI in Year 1. Year 2+ ROI improves as one-time costs are removed and value compounds.
+    </div>
+
+    <h2>5. Total Cost of Ownership (3-Year View)</h2>
+    <table>
+      <tr><th>Year</th><th>Investment</th><th>Value</th><th>Net</th><th>Cumulative ROI</th></tr>
+      <tr><td>Year 1</td><td>$161,500</td><td>$330,000</td><td>+$168,500</td><td>104%</td></tr>
+      <tr><td>Year 2</td><td>$58,500</td><td>$380,000</td><td>+$321,500</td><td>223%</td></tr>
+      <tr><td>Year 3</td><td>$58,500</td><td>$420,000</td><td>+$361,500</td><td>306%</td></tr>
+    </table>
+
+    <h2>6. Budget Request Template</h2>
+    <table>
+      <tr><th>Line Item</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Annual</th></tr>
+      <tr><td>AI Tooling Licenses</td><td>[Amt]</td><td>[Amt]</td><td>[Amt]</td><td>[Amt]</td><td>[Total]</td></tr>
+      <tr><td>Training &amp; Workshops</td><td>[Amt]</td><td>[Amt]</td><td>—</td><td>—</td><td>[Total]</td></tr>
+      <tr><td>Infrastructure</td><td>[Amt]</td><td>[Amt]</td><td>—</td><td>—</td><td>[Total]</td></tr>
+      <tr><td>CoP Operations</td><td>[Amt]</td><td>[Amt]</td><td>[Amt]</td><td>[Amt]</td><td>[Total]</td></tr>
+      <tr><td><strong>Total</strong></td><td></td><td></td><td></td><td></td><td><strong>[Grand Total]</strong></td></tr>
+    </table>
+
+    <h2>7. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Purpose</th></tr>
+      <tr><td>B12-change-stakeholder-deck</td><td>Presentation deck with ROI slides for stakeholders</td></tr>
+      <tr><td>B14-kpi-definitions</td><td>KPI definitions for measuring value realization</td></tr>
+      <tr><td>B10-adoption-pilot-playbook</td><td>Pilot approach that generates initial ROI data</td></tr>
+    </table>
+
+  </div>
+  <footer>B13-COST-FRM &middot; Cost &amp; Investment Framework &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

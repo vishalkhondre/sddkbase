@@ -1,0 +1,27 @@
+{
+  "title": "SpecKit Command Reference",
+  "slug": "B15-speckit-commands",
+  "description": "Interactive reference for all 8 SpecKit commands. Click any command in the flow strip to explore its purpose, inputs, outputs, review gate, entry/exit criteria, AI pitfalls, and key principle. Filter by role to see only the commands relevant to you.",
+  "category": "cheat-sheet",
+  "roles": ["developer", "qa", "architect", "business-analyst", "product-owner", "scrum-master", "engineering-manager", "all-roles"],
+  "branch": 15,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/sdd/SpecKit_Command_Reference_Matrix.docx",
+  "html_file": "content/sdd/B15-speckit-commands.html",
+  "iframe_min_height_px": 820,
+  "status": "published",
+  "tags": ["speckit", "commands", "reference", "specify", "clarify", "checklist", "plan", "tasks", "analyze", "implement", "sdd", "cheat-sheet", "interactive"],
+  "featured": true,
+  "date_published": "2026-03-28",
+  "date_updated": "2026-03-28",
+  "related": [
+    "B15-sdd-overview",
+    "B15-speckit-workflow",
+    "B15-spec-anatomy",
+    "B15-spec-quality-gates",
+    "B06-phase2-design-slides"
+  ],
+  "source": "engineering-platform",
+  "author": "Platform Engineering"
+}

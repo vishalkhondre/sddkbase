@@ -1,0 +1,19 @@
+{
+  "title": "Project Bootstrap SOP",
+  "slug": "B08-sop-project-bootstrap",
+  "description": "Standard operating procedure for bootstrapping new projects under the SDD framework. Covers repo creation, constitution setup, standards wiring, CI pipeline configuration, SpecKit initialization, and first spec exercise.",
+  "category": "sop",
+  "roles": ["architect", "engineering-manager", "scrum-master"],
+  "branch": 8,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/sops/B08-sop-project-bootstrap.docx",
+  "html_file": "content/sops/B08-sop-project-bootstrap.html",
+  "status": "published",
+  "tags": ["sop", "bootstrap", "project-setup", "onboarding", "scaffolding", "repository", "constitution", "ci-pipeline"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B02-constitution-template-l3", "B09-tooling-speckit-setup", "B08-sop-onboarding"],
+  "source": "engineering-platform"
+}

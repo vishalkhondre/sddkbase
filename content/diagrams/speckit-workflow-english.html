@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpecKit Workflow — English</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #fff;
+  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 20px 12px 12px;
+}
+</style>
+</head>
+<body>
+
+<svg width="1380" height="340" viewBox="0 0 1380 340" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+  <marker id="ah" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#333"/></marker>
+</defs>
+
+<!-- Init box -->
+<rect x="16" y="8" width="260" height="28" rx="14" fill="#fff" stroke="#2B7DE9" stroke-width="2"/>
+<text x="146" y="27" text-anchor="middle" font-family="'Courier New',monospace" font-size="12" font-weight="700" fill="#2B7DE9">$ specify init &lt;PROJECT_NAME&gt;</text>
+<text x="18" y="52" font-size="10" fill="#666">(Preparation) Project Initialization</text>
+
+<!-- Arrow down from init -->
+<line x1="68" y1="36" x2="68" y2="96" stroke="#333" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<!-- Feedback loop: from /implement Review&Revise box up and back to /specify -->
+<text x="700" y="72" text-anchor="middle" font-size="10" fill="#666">* If spec gaps or errors exist, adjust from Step 2: Create Specification</text>
+<path d="M1310,252 L1310,60 L232,60 L232,96" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<!-- Spec Development group box (behind /specify → /checklist → /plan) -->
+<rect x="150" y="90" width="680" height="155" rx="12" fill="rgba(43,125,233,0.06)" stroke="#2B7DE9" stroke-width="2.5"/>
+<text x="490" y="268" text-anchor="middle" font-size="14" font-weight="700" fill="#333">Specification Development</text>
+
+<!-- Shared sizes: box w=125 h=42, gap between=8, total per block ~158 -->
+
+<!-- === 1. /constitution  x=16 === -->
+<rect x="16" y="106" width="125" height="42" rx="9" fill="#2B7DE9"/>
+<text x="78" y="132" text-anchor="middle" font-family="'Courier New',monospace" font-size="13" font-weight="700" fill="#fff">/constitution</text>
+<text x="78" y="164" text-anchor="middle" font-size="10" font-weight="600" fill="#444">Step 1: Create Project Rules</text>
+<text x="78" y="176" text-anchor="middle" font-size="9" fill="#999">(run only once)</text>
+<line x1="78" y1="180" x2="78" y2="198" stroke="#333" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="18" y="202" width="120" height="28" rx="5" fill="#D0E4F7"/>
+<text x="78" y="220" text-anchor="middle" font-size="10" font-weight="600" fill="#2B7DE9">Review &amp; Revise</text>
+
+<!-- Arrow → -->
+<line x1="141" y1="127" x2="165" y2="127" stroke="#333" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<!-- === 2. /specify  x=168 === -->
+<rect x="168" y="106" width="125" height="42" rx="9" fill="#2B7DE9"/>
+<text x="230" y="132" text-anchor="middle" font-family="'Courier New',monospace" font-size="13" font-weight="700" fill="#fff">/specify</text>
+<text x="230" y="164" text-anchor="middle" font-size="10" font-weight="600" fill="#444">Step 2: Create Specification</text>
+<line x1="230" y1="170" x2="230" y2="198" stroke="#333" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="170" y="202" width="120" height="28" rx="5" fill="#D0E4F7"/>
+<text x="230" y="220" text-anchor="middle" font-size="10" font-weight="600" fill="#2B7DE9">Review &amp; Revise</text>
+
+<!-- Arrow → -->
+<line x1="293" y1="127" x2="317" y2="127" stroke="#333" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<!-- === 3. /clarify  x=320 === -->
+<rect x="320" y="106" width="125" height="42" rx="9" fill="#2B7DE9"/>
+<text x="382" y="132" text-anchor="middle" font-family="'Courier New',monospace" font-size="13" font-weight="700" fill="#fff">/clarify</text>
+<text x="382" y="164" text-anchor="middle" font-size="10" font-weight="600" fill="#444">Step 3: Clarify Spec</text>
+<line x1="382" y1="170" x2="382" y2="198" stroke="#333" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="322" y="202" width="120" height="28" rx="5" fill="#D0E4F7"/>
+<text x="382" y="220" text-anchor="middle" font-size="10" font-weight="600" fill="#2B7DE9">Review &amp; Revise</text>
+
+<!-- Arrow → -->
+<line x1="445" y1="127" x2="469" y2="127" stroke="#333" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<!-- === 4. /checklist  x=472 === -->
+<rect x="472" y="106" width="125" height="42" rx="9" fill="#2B7DE9"/>
+<text x="534" y="132" text-anchor="middle" font-family="'Courier New',monospace" font-size="13" font-weight="700" fill="#fff">/checklist</text>
+<text x="534" y="164" text-anchor="middle" font-size="10" font-weight="600" fill="#444">Step 4: Quality Checklist</text>
+<line x1="534" y1="170" x2="534" y2="198" stroke="#333" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="474" y="202" width="120" height="28" rx="5" fill="#D0E4F7"/>
+<text x="534" y="220" text-anchor="middle" font-size="10" font-weight="600" fill="#2B7DE9">Review &amp; Revise</text>
+
+<!-- Arrow → -->
+<line x1="597" y1="127" x2="621" y2="127" stroke="#333" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<!-- === 5. /plan  x=624 === -->
+<rect x="624" y="106" width="125" height="42" rx="9" fill="#2B7DE9"/>
+<text x="686" y="132" text-anchor="middle" font-family="'Courier New',monospace" font-size="13" font-weight="700" fill="#fff">/plan</text>
+<text x="686" y="164" text-anchor="middle" font-size="10" font-weight="600" fill="#444">Step 5: Technical Plan</text>
+<line x1="686" y1="170" x2="686" y2="198" stroke="#333" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="626" y="202" width="120" height="28" rx="5" fill="#D0E4F7"/>
+<text x="686" y="220" text-anchor="middle" font-size="10" font-weight="600" fill="#2B7DE9">Review &amp; Revise</text>
+
+<!-- Arrow → -->
+<line x1="749" y1="127" x2="781" y2="127" stroke="#333" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<!-- === 6. /tasks  x=784 === -->
+<rect x="784" y="106" width="125" height="42" rx="9" fill="#2B7DE9"/>
+<text x="846" y="132" text-anchor="middle" font-family="'Courier New',monospace" font-size="13" font-weight="700" fill="#fff">/tasks</text>
+<text x="846" y="164" text-anchor="middle" font-size="10" font-weight="600" fill="#444">Step 6: Organize Tasks</text>
+<line x1="846" y1="170" x2="846" y2="198" stroke="#333" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="786" y="202" width="120" height="28" rx="5" fill="#D0E4F7"/>
+<text x="846" y="220" text-anchor="middle" font-size="10" font-weight="600" fill="#2B7DE9">Review &amp; Revise</text>
+
+<!-- Arrow → -->
+<line x1="909" y1="127" x2="941" y2="127" stroke="#333" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<!-- === 7. /analyze  x=944 === -->
+<rect x="944" y="106" width="125" height="42" rx="9" fill="#2B7DE9"/>
+<text x="1006" y="132" text-anchor="middle" font-family="'Courier New',monospace" font-size="13" font-weight="700" fill="#fff">/analyze</text>
+<text x="1006" y="164" text-anchor="middle" font-size="10" font-weight="600" fill="#444">Step 7: Consistency Check</text>
+<line x1="1006" y1="170" x2="1006" y2="198" stroke="#333" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="946" y="202" width="120" height="28" rx="5" fill="#D0E4F7"/>
+<text x="1006" y="220" text-anchor="middle" font-size="10" font-weight="600" fill="#2B7DE9">Review &amp; Revise</text>
+
+<!-- Arrow → -->
+<line x1="1069" y1="127" x2="1101" y2="127" stroke="#333" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<!-- === 8. /implement  x=1104 === -->
+<rect x="1104" y="106" width="125" height="42" rx="9" fill="#2B7DE9"/>
+<text x="1166" y="132" text-anchor="middle" font-family="'Courier New',monospace" font-size="12" font-weight="700" fill="#fff">/implement</text>
+<text x="1166" y="164" text-anchor="middle" font-size="10" font-weight="600" fill="#444">Step 8: Implementation</text>
+<line x1="1166" y1="170" x2="1166" y2="198" stroke="#333" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="1106" y="202" width="120" height="28" rx="5" fill="#D0E4F7"/>
+<text x="1166" y="220" text-anchor="middle" font-size="10" font-weight="600" fill="#2B7DE9">Review &amp; Revise</text>
+
+<!-- Small dot on implement review box where feedback arrow starts -->
+<circle cx="1166" cy="230" r="2.5" fill="#333"/>
+
+<!-- Repeat note bottom right -->
+<text x="1230" y="268" text-anchor="start" font-size="10" fill="#666">(*Repeat per phase / task)</text>
+
+</svg>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+[
+  { "id": "speckit", "label": "GitHub SpecKit" },
+  { "id": "cursor-ai", "label": "Cursor AI" },
+  { "id": "claude-code", "label": "Claude Code" },
+  { "id": "github-copilot", "label": "GitHub Copilot" },
+  { "id": "figma", "label": "Figma" },
+  { "id": "confluence", "label": "Confluence" },
+  { "id": "jira", "label": "JIRA" }
+]

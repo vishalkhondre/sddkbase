@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Bootstrap SOP — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout strong { color: #0d9488; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B08-SOP-BOOTSTRAP · Module 08: Templates &amp; SOPs
+    </div>
+    <h1>Project Bootstrap SOP</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">SOP · Phase 2 · v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Architect, Engineering Manager, Scrum Master
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Purpose</h2>
+    <p>This SOP defines the standard process for bootstrapping a new project within the SDD framework. It covers every step from repository creation through first spec exercise, ensuring that every new project starts with the correct standards wiring, governance structure, and tooling configuration. Following this SOP eliminates ad-hoc project setup and guarantees consistency across all teams.</p>
+
+    <h2>2. Scope</h2>
+    <p><strong>In scope:</strong> New application projects, new microservices, new platform components, and major refactors that require a fresh repository or significant restructuring.</p>
+    <p><strong>Out of scope:</strong> Minor feature branches within existing projects, hotfix branches, documentation-only repositories, and third-party vendor integrations that do not follow SDD practices.</p>
+
+    <h2>3. Roles</h2>
+    <table>
+      <tr><th>Role</th><th>Actor</th><th>Responsibility</th></tr>
+      <tr><td>Bootstrap Lead</td><td>Architect</td><td>Drives the bootstrap process end-to-end; makes structural decisions about repo layout and constitution level</td></tr>
+      <tr><td>Project Sponsor</td><td>Engineering Manager</td><td>Approves the bootstrap request; assigns team members; ensures resource availability</td></tr>
+      <tr><td>Delivery Coordinator</td><td>Scrum Master</td><td>Sets up ceremonies, boards, and sprint cadence; coordinates first sprint planning</td></tr>
+      <tr><td>Standards Reviewer</td><td>Architect / Senior Dev</td><td>Validates that standards wiring and CI gates are correctly configured</td></tr>
+      <tr><td>Tooling Support</td><td>DevOps / Platform Team</td><td>Provisions infrastructure, CI/CD pipelines, and environment access</td></tr>
+    </table>
+
+    <h2>4. Before vs. After: Manual Setup vs. SDD Bootstrap</h2>
+    <table>
+      <tr><th>Aspect</th><th>Before (Manual Wiki)</th><th>After (SDD Bootstrap)</th></tr>
+      <tr><td>Repo creation</td><td>Clone a random existing project; delete irrelevant files manually</td><td>Run scaffolding template with pre-configured structure per B15-repo-structure</td></tr>
+      <tr><td>Standards wiring</td><td>Copy-paste rules from a wiki page; often outdated or incomplete</td><td>Constitution files auto-linked from org-level L1 standards; CI validates compliance</td></tr>
+      <tr><td>CI/CD setup</td><td>Manually create pipeline YAML; miss enforcement gates regularly</td><td>Template pipeline includes all enforcement gates from B05-ci-enforcement-gates</td></tr>
+      <tr><td>Constitution</td><td>No constitution; governance is informal or absent</td><td>L1/L2/L3 constitution hierarchy established using B02 templates</td></tr>
+      <tr><td>First spec</td><td>Developer starts coding immediately without a spec</td><td>Team runs a guided first-spec exercise using SpecKit within the first sprint</td></tr>
+      <tr><td>Onboarding</td><td>New team members figure it out on their own</td><td>Onboarding SOP triggered automatically after bootstrap completion</td></tr>
+      <tr><td>Time to first PR</td><td>2-3 weeks of setup confusion</td><td>2-3 days with automated scaffolding and clear checklists</td></tr>
+    </table>
+
+    <h2>5. Process Steps</h2>
+
+    <h3>Step 1: Repository Creation</h3>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Who</th><th>Output</th></tr>
+      <tr><td>1.1</td><td>Create a new repository from the SDD project template</td><td>Architect</td><td>Empty repo with standard folder structure</td></tr>
+      <tr><td>1.2</td><td>Configure branch protection rules (main, develop)</td><td>Architect</td><td>Protected branches with required reviews</td></tr>
+      <tr><td>1.3</td><td>Set up CODEOWNERS file mapping directories to team members</td><td>Architect</td><td>CODEOWNERS file in repo root</td></tr>
+      <tr><td>1.4</td><td>Initialize README with project name, description, and team roster</td><td>Architect</td><td>README.md with project metadata</td></tr>
+    </table>
+
+    <h3>Step 2: Constitution Setup (L1-L3)</h3>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Who</th><th>Output</th></tr>
+      <tr><td>2.1</td><td>Link L1 organization constitution (read-only reference)</td><td>Architect</td><td>Reference link in project docs/constitution/</td></tr>
+      <tr><td>2.2</td><td>Create L2 platform constitution from B02-constitution-template-l2</td><td>Architect</td><td>docs/constitution/L2-platform.md</td></tr>
+      <tr><td>2.3</td><td>Create L3 project constitution from B02-constitution-template-l3</td><td>Architect</td><td>docs/constitution/L3-project.md</td></tr>
+      <tr><td>2.4</td><td>Review constitutions with Engineering Manager and get sign-off</td><td>Eng Manager</td><td>Signed-off constitution files committed</td></tr>
+    </table>
+
+    <h3>Step 3: Standards Wiring</h3>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Who</th><th>Output</th></tr>
+      <tr><td>3.1</td><td>Configure linting rules aligned with B01 org-level standards</td><td>Architect</td><td>ESLint/Prettier/StyleLint config files</td></tr>
+      <tr><td>3.2</td><td>Set up pre-commit hooks for format and lint checks</td><td>Architect</td><td>.husky/ or .pre-commit-config.yaml</td></tr>
+      <tr><td>3.3</td><td>Add API standards validation if project exposes APIs</td><td>Architect</td><td>OpenAPI linting configuration</td></tr>
+      <tr><td>3.4</td><td>Wire security scanning tools per B01-security-standards</td><td>DevOps</td><td>Security scan config in CI pipeline</td></tr>
+    </table>
+
+    <h3>Step 4: CI Pipeline Configuration</h3>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Who</th><th>Output</th></tr>
+      <tr><td>4.1</td><td>Create CI pipeline from enforcement gates template</td><td>DevOps</td><td>Pipeline YAML with all gates enabled</td></tr>
+      <tr><td>4.2</td><td>Configure quality gates: lint, test, coverage, security scan</td><td>DevOps</td><td>Gate thresholds set per org standards</td></tr>
+      <tr><td>4.3</td><td>Set up environment-specific deployment stages</td><td>DevOps</td><td>Dev/staging/production pipeline stages</td></tr>
+      <tr><td>4.4</td><td>Validate pipeline runs successfully on an empty commit</td><td>DevOps</td><td>Green pipeline run on initial commit</td></tr>
+    </table>
+
+    <h3>Step 5: SpecKit Initialization</h3>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Who</th><th>Output</th></tr>
+      <tr><td>5.1</td><td>Install SpecKit CLI and configure project settings</td><td>Architect</td><td>speckit.config.json in repo root</td></tr>
+      <tr><td>5.2</td><td>Initialize the specs/ directory structure</td><td>Architect</td><td>specs/ folder with README and examples</td></tr>
+      <tr><td>5.3</td><td>Configure AI provider settings for /specify command</td><td>Architect</td><td>.speckit/ai-config.json (gitignored secrets)</td></tr>
+      <tr><td>5.4</td><td>Run a test /specify command to validate setup</td><td>Architect</td><td>Sample spec generated successfully</td></tr>
+    </table>
+
+    <h3>Step 6: First Spec Exercise</h3>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Who</th><th>Output</th></tr>
+      <tr><td>6.1</td><td>Select a small, well-understood feature for the first spec</td><td>Scrum Master</td><td>Backlog item selected for spec exercise</td></tr>
+      <tr><td>6.2</td><td>Run /specify with the team to create the first real spec</td><td>Architect</td><td>First spec.md committed to specs/</td></tr>
+      <tr><td>6.3</td><td>Review the spec against quality gates (B15-spec-quality-gates)</td><td>Team</td><td>Spec passes all quality gate checks</td></tr>
+      <tr><td>6.4</td><td>Implement the spec and run the full CI pipeline</td><td>Developer</td><td>First PR merged with full compliance</td></tr>
+    </table>
+
+    <h2>6. Completion Checklist</h2>
+    <table>
+      <tr><th>Check</th><th>Criteria</th><th>Verified By</th></tr>
+      <tr><td>[ ]</td><td>Repository created with standard folder structure</td><td>Architect</td></tr>
+      <tr><td>[ ]</td><td>Branch protection rules configured on main and develop</td><td>Architect</td></tr>
+      <tr><td>[ ]</td><td>L1 constitution linked, L2 and L3 constitutions created and signed off</td><td>Eng Manager</td></tr>
+      <tr><td>[ ]</td><td>Linting, formatting, and pre-commit hooks configured</td><td>Architect</td></tr>
+      <tr><td>[ ]</td><td>CI pipeline runs green with all enforcement gates enabled</td><td>DevOps</td></tr>
+      <tr><td>[ ]</td><td>SpecKit initialized and /specify command validated</td><td>Architect</td></tr>
+      <tr><td>[ ]</td><td>First spec exercise completed and first PR merged</td><td>Scrum Master</td></tr>
+      <tr><td>[ ]</td><td>Team onboarding SOP triggered for all team members</td><td>Scrum Master</td></tr>
+      <tr><td>[ ]</td><td>Sprint ceremonies and board configured</td><td>Scrum Master</td></tr>
+      <tr><td>[ ]</td><td>Project registered in the Engineering Excellence Portal</td><td>Eng Manager</td></tr>
+    </table>
+
+    <div class="callout">
+      <strong>Gate Rule:</strong> A project is not considered bootstrapped until every item in this checklist is verified. Do not begin feature development until the checklist is complete.
+    </div>
+
+    <h2>7. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Slug</th><th>Relevance</th></tr>
+      <tr><td>L3 Project Constitution Template</td><td>B02-constitution-template-l3</td><td>Used in Step 2 to create project-level governance</td></tr>
+      <tr><td>SpecKit Setup Guide</td><td>B09-tooling-speckit-setup</td><td>Referenced in Step 5 for SpecKit initialization</td></tr>
+      <tr><td>Team Onboarding SOP</td><td>B08-sop-onboarding</td><td>Triggered after bootstrap completion for team ramp-up</td></tr>
+      <tr><td>CI Enforcement Gates</td><td>B05-ci-enforcement-gates</td><td>Template for CI pipeline configuration in Step 4</td></tr>
+      <tr><td>Repo Structure Template</td><td>B15-repo-structure</td><td>Defines the standard folder layout used in Step 1</td></tr>
+    </table>
+
+  </div>
+  <footer>B08-SOP-BOOTSTRAP · Project Bootstrap SOP · Engineering Excellence Portal · v1.0 · 2026-03-27</footer>
+</body>
+</html>

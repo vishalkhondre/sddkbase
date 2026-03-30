@@ -1,0 +1,24 @@
+{
+  "title": "Spec Anatomy Guide — What Goes Into a Great spec.md",
+  "slug": "B15-spec-anatomy",
+  "description": "Section-by-section guide to the spec.md artifact — what each section should contain, what good vs. bad looks like, quality rubrics, and common AI pitfalls to avoid.",
+  "category": "knowledge-base",
+  "roles": ["business-analyst", "developer", "architect"],
+  "branch": 15,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/sdd/B15-spec-anatomy.docx",
+  "html_file": "content/sdd/B15-spec-anatomy.html",
+  "status": "published",
+  "tags": ["speckit", "spec", "anatomy", "requirements", "quality", "best-practices"],
+  "date_published": "2026-03-22",
+  "date_updated": "2026-03-22",
+  "author": "Platform Engineering",
+  "related": [
+    "B15-speckit-workflow",
+    "B15-speckit-commands",
+    "B15-sdd-overview",
+    "B15-spec-quality-gates"
+  ],
+  "source": "engineering-platform"
+}

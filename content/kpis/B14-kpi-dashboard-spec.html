@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPI Dashboard Specification — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.35rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B14-KPI-DSH &middot; Module 14: KPIs &amp; Measurement
+    </div>
+    <h1>KPI Dashboard Specification</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base &middot; Phase 4 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Engineering Manager, Product Owner
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Purpose</h2>
+    <p>This specification defines the requirements for the SDD KPI Dashboard — a real-time visualization tool that displays adoption metrics, quality indicators, and velocity trends. It covers layout, data sources, refresh cadence, and access controls.</p>
+
+    <h2>2. Dashboard Views</h2>
+    <table>
+      <tr><th>View</th><th>Audience</th><th>Primary KPIs</th><th>Refresh Rate</th></tr>
+      <tr><td>Executive Summary</td><td>VP/C-Suite</td><td>Overall adoption %, defect trend, ROI</td><td>Daily</td></tr>
+      <tr><td>Manager View</td><td>Engineering Managers</td><td>Team-level metrics, cross-team comparison</td><td>Hourly</td></tr>
+      <tr><td>Team View</td><td>Individual teams</td><td>Sprint metrics, spec coverage, PR cycle time</td><td>Real-time</td></tr>
+      <tr><td>Trend Analysis</td><td>All stakeholders</td><td>Historical trends, forecasts, baselines</td><td>Daily</td></tr>
+    </table>
+
+    <h2>3. Executive Summary Layout</h2>
+    <h3>3.1 Top Row — Health Indicators (4 cards)</h3>
+    <table>
+      <tr><th>Card</th><th>Metric</th><th>Visualization</th><th>Color Coding</th></tr>
+      <tr><td>Adoption</td><td>Team adoption rate</td><td>Percentage with trend arrow</td><td>Green &gt;80%, Amber 50–80%, Red &lt;50%</td></tr>
+      <tr><td>Quality</td><td>Defect escape rate</td><td>Percentage with trend arrow</td><td>Green &lt;10%, Amber 10–20%, Red &gt;20%</td></tr>
+      <tr><td>Velocity</td><td>PR review cycle time</td><td>Hours with trend arrow</td><td>Green &lt;8h, Amber 8–24h, Red &gt;24h</td></tr>
+      <tr><td>Maturity</td><td>Org maturity score</td><td>Level badge (1–5)</td><td>Green L3+, Amber L2, Red L1</td></tr>
+    </table>
+
+    <h3>3.2 Middle Row — Charts (2 panels)</h3>
+    <table>
+      <tr><th>Panel</th><th>Chart Type</th><th>Data</th><th>Time Range</th></tr>
+      <tr><td>Left</td><td>Line chart</td><td>Spec coverage trend (weekly)</td><td>Last 12 weeks</td></tr>
+      <tr><td>Right</td><td>Stacked bar chart</td><td>Defect source breakdown (spec gap, implementation, other)</td><td>Last 6 sprints</td></tr>
+    </table>
+
+    <h3>3.3 Bottom Row — Team Comparison Table</h3>
+    <p>Sortable table showing all teams with columns: Team Name, Spec Coverage, Defect Rate, PR Cycle Time, Maturity Level, Trend (up/down/flat).</p>
+
+    <h2>4. Manager View Layout</h2>
+    <table>
+      <tr><th>Section</th><th>Content</th><th>Interaction</th></tr>
+      <tr><td>Team Selector</td><td>Dropdown to filter by team or view all</td><td>Filter all panels</td></tr>
+      <tr><td>Sprint Metrics</td><td>Velocity, rework %, spec coverage for selected team</td><td>Click to drill into sprint details</td></tr>
+      <tr><td>PR Analytics</td><td>Review time distribution, gate pass rate, reviewer load</td><td>Click PR to view details</td></tr>
+      <tr><td>Alerts</td><td>KPIs below threshold, declining trends</td><td>Click to see root cause analysis</td></tr>
+    </table>
+
+    <h2>5. Data Integration</h2>
+    <table>
+      <tr><th>Source System</th><th>Data Points</th><th>Integration Method</th><th>Refresh</th></tr>
+      <tr><td>GitHub / GitLab</td><td>PRs, reviews, CI results, spec files</td><td>REST API + webhooks</td><td>Real-time (webhook) + hourly (poll)</td></tr>
+      <tr><td>Jira / Linear</td><td>Stories, bugs, sprint data, rework flags</td><td>REST API</td><td>Every 15 minutes</td></tr>
+      <tr><td>CI/CD Pipeline</td><td>Gate results, deployment events</td><td>Webhook</td><td>Real-time</td></tr>
+      <tr><td>Survey Tool</td><td>NPS, satisfaction scores</td><td>CSV import</td><td>Quarterly</td></tr>
+    </table>
+
+    <h2>6. Access Control</h2>
+    <table>
+      <tr><th>Role</th><th>Views Accessible</th><th>Data Scope</th></tr>
+      <tr><td>Executive</td><td>Executive Summary, Trend Analysis</td><td>All teams (aggregated)</td></tr>
+      <tr><td>Engineering Manager</td><td>All views</td><td>Their teams + org averages</td></tr>
+      <tr><td>Tech Lead</td><td>Team View, Trend Analysis</td><td>Their team only</td></tr>
+      <tr><td>Developer</td><td>Team View</td><td>Their team only</td></tr>
+    </table>
+
+    <h2>7. Technical Requirements</h2>
+    <table>
+      <tr><th>Requirement</th><th>Specification</th></tr>
+      <tr><td>Page load time</td><td>&lt;2 seconds for any view</td></tr>
+      <tr><td>Data freshness</td><td>Indicator showing last refresh timestamp</td></tr>
+      <tr><td>Export</td><td>CSV and PDF export for all views</td></tr>
+      <tr><td>Mobile</td><td>Responsive design; executive view optimized for mobile</td></tr>
+      <tr><td>Accessibility</td><td>WCAG 2.1 AA compliance</td></tr>
+      <tr><td>Authentication</td><td>SSO integration (SAML/OIDC)</td></tr>
+    </table>
+
+    <div class="callout">
+      <div class="callout-title">Implementation Note</div>
+      This specification defines requirements, not implementation. The dashboard can be built using any BI tool (Grafana, Metabase, custom) or integrated into the Engineering Excellence Portal as a dedicated page.
+    </div>
+
+    <h2>8. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Purpose</th></tr>
+      <tr><td>B14-kpi-definitions</td><td>Detailed KPI definitions and calculation methods</td></tr>
+      <tr><td>B10-adoption-maturity-model</td><td>Maturity model feeding the maturity score card</td></tr>
+      <tr><td>B13-cost-framework</td><td>Cost framework using dashboard data for ROI calculation</td></tr>
+    </table>
+
+  </div>
+  <footer>B14-KPI-DSH &middot; KPI Dashboard Specification &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

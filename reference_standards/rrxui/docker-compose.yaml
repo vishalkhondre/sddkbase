@@ -1,0 +1,10 @@
+services:
+  rrds-docs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rrds-docs:latest
+    container_name: rrds-docs
+    ports:
+      - "8080:80"
+    restart: unless-stopped

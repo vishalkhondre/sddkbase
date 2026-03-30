@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DesignBriefs Folder Structure How-To — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  .callout-warn { border-left: 4px solid #d97706; background: #fef3c7;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-warn .callout-title { color: #d97706; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.85rem; }
+  pre { background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; font-size: 0.85rem; line-height: 1.5; }
+  strong { color: #0f172a; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.35rem; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B-UX-04 &middot; Module UX: Pre-SDD Design
+    </div>
+    <h1>DesignBriefs Folder Structure How-To</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">How-To &middot; Phase 0 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> UX Designer, Business Analyst, Product Owner
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. What You'll Produce</h2>
+    <p>By following this guide, you will produce:</p>
+    <ul>
+      <li><strong>DesignBriefs Folder</strong> &mdash; A standardized directory structure in your project repo containing all UX artifacts organized for developer consumption</li>
+      <li><strong>Design Index File</strong> &mdash; A <code>README.md</code> at the root of <code>DesignBriefs/</code> that maps every artifact to its purpose and status</li>
+      <li><strong>Handoff Package</strong> &mdash; A complete, self-contained set of files that a developer can use to implement the UI without additional design input</li>
+    </ul>
+    <p>This folder becomes the single source of truth for all design decisions and feeds directly into SDD spec creation via <code>/specify</code>.</p>
+
+    <h2>2. When to Do This</h2>
+    <div class="callout">
+      <div class="callout-title">Timing</div>
+      The DesignBriefs folder is created at the start of the UX process (B-UX-01) and populated progressively through each phase. The final handoff structure is finalized after AI-Assisted UI Design (B-UX-03) is complete, in <strong>Phase 0 &mdash; Planning &amp; Architecture</strong>.
+    </div>
+    <table>
+      <tr><th>Trigger</th><th>Action</th></tr>
+      <tr><td>Project kickoff</td><td>Create <code>DesignBriefs/</code> folder with empty subdirectories</td></tr>
+      <tr><td>After UX Research (B-UX-01)</td><td>Populate <code>research/</code> subfolder</td></tr>
+      <tr><td>After IA &amp; Wireframing (B-UX-02)</td><td>Populate <code>ia-wireframes/</code> subfolder</td></tr>
+      <tr><td>After UI Design (B-UX-03)</td><td>Populate <code>ui-design/</code> subfolder; finalize handoff</td></tr>
+    </table>
+
+    <h2>3. Who Does This</h2>
+    <table>
+      <tr><th>Role</th><th>Responsibility</th></tr>
+      <tr><td>UX Designer</td><td>Creates and maintains the folder structure; populates design artifacts; writes the design index</td></tr>
+      <tr><td>Business Analyst</td><td>Adds requirements mapping; validates completeness against user stories</td></tr>
+      <tr><td>Product Owner</td><td>Reviews handoff package for completeness; signs off before spec writing begins</td></tr>
+      <tr><td>Developer</td><td>Consumes the handoff package; flags missing information</td></tr>
+    </table>
+
+    <h2>4. Steps</h2>
+
+    <h3>Step 1 &mdash; Create the Folder Structure</h3>
+    <p>At project kickoff, create the following directory structure in your repo:</p>
+    <pre>DesignBriefs/
+  README.md                    # Design index (artifact map)
+  research/
+    personas/                  # Persona cards (PNG, PDF, or MD)
+    journey-maps/              # Current and future state maps
+    competitive-audit/         # Competitor analysis
+    research-summary.md        # Key findings document
+  ia-wireframes/
+    sitemap/                   # IA hierarchy diagrams
+    user-flows/                # Task flow diagrams
+    wireframes/                # Lo-fi wireframe images
+    navigation-model.md        # Nav pattern rationale
+  ui-design/
+    tokens/                    # Design token files (JSON, CSS vars)
+    mockups/                   # Hi-fi screen PNGs
+    prototype/                 # Prototype links or files
+    components/                # Component inventory
+  assets/
+    icons/                     # Icon set (SVG)
+    images/                    # Stock/brand images used
+    fonts/                     # Custom font files (if any)</pre>
+    <div class="callout">
+      <div class="callout-title">AI Assist Tip</div>
+      Prompt: <em>"Generate a shell script that creates this DesignBriefs folder structure with empty README.md files in each subfolder."</em>
+    </div>
+
+    <h3>Step 2 &mdash; Write the Design Index</h3>
+    <p>The <code>README.md</code> at the root of <code>DesignBriefs/</code> is the entry point for anyone consuming design artifacts. It must include:</p>
+    <table>
+      <tr><th>Section</th><th>Content</th></tr>
+      <tr><td>Project overview</td><td>One paragraph describing the product and its users</td></tr>
+      <tr><td>Design status</td><td>Current phase (Research / IA / UI Design / Handoff Complete)</td></tr>
+      <tr><td>Artifact map</td><td>Table listing every file, its purpose, and its status (draft/final)</td></tr>
+      <tr><td>Design decisions log</td><td>Key decisions with date, decision, and rationale</td></tr>
+      <tr><td>Open questions</td><td>Unresolved items that need PO or dev input</td></tr>
+    </table>
+
+    <h3>Step 3 &mdash; Populate After Each UX Phase</h3>
+    <p>As you complete each UX phase, move artifacts into the correct subfolder and update the design index:</p>
+    <table>
+      <tr><th>After Phase</th><th>Folder</th><th>Artifacts to Add</th></tr>
+      <tr><td>B-UX-01 Research</td><td><code>research/</code></td><td>Persona cards, journey maps, competitive audit, research summary</td></tr>
+      <tr><td>B-UX-02 IA &amp; Wireframing</td><td><code>ia-wireframes/</code></td><td>Sitemap, user flows, wireframes, navigation model</td></tr>
+      <tr><td>B-UX-03 UI Design</td><td><code>ui-design/</code></td><td>Design tokens, mockups, prototype link, component inventory</td></tr>
+    </table>
+
+    <h3>Step 4 &mdash; Apply Naming Conventions</h3>
+    <p>Consistent file naming makes artifacts discoverable. Follow these rules:</p>
+    <table>
+      <tr><th>Artifact Type</th><th>Naming Pattern</th><th>Example</th></tr>
+      <tr><td>Persona</td><td><code>persona-{name}.png</code></td><td><code>persona-sarah-ops-lead.png</code></td></tr>
+      <tr><td>Journey map</td><td><code>journey-{persona}-{state}.png</code></td><td><code>journey-sarah-current.png</code></td></tr>
+      <tr><td>Sitemap</td><td><code>sitemap-{scope}.png</code></td><td><code>sitemap-full-app.png</code></td></tr>
+      <tr><td>User flow</td><td><code>flow-{task}.png</code></td><td><code>flow-create-order.png</code></td></tr>
+      <tr><td>Wireframe</td><td><code>wf-{screen}.png</code></td><td><code>wf-dashboard-main.png</code></td></tr>
+      <tr><td>Mockup</td><td><code>mock-{screen}.png</code></td><td><code>mock-dashboard-main.png</code></td></tr>
+      <tr><td>Design tokens</td><td><code>tokens.json</code></td><td><code>tokens.json</code></td></tr>
+    </table>
+
+    <h3>Step 5 &mdash; Validate Handoff Completeness</h3>
+    <p>Before declaring the design handoff complete, walk through the validation checklist with the development lead. Every screen in the IA map must have a corresponding mockup. Every interactive element must have documented states.</p>
+
+    <h3>Step 6 &mdash; Connect to SDD Workflow</h3>
+    <p>The <code>DesignBriefs/</code> folder integrates with the SDD workflow:</p>
+    <ul>
+      <li>During <code>/specify</code>, the AI reads <code>DesignBriefs/</code> to generate UI-aware specs</li>
+      <li>Mockup file paths are referenced in UI spec templates (B03-tpl-ui-spec)</li>
+      <li>Design tokens are consumed by the component library during implementation</li>
+      <li>The design index serves as the traceability link between design and code</li>
+    </ul>
+
+    <h2>5. AI Pitfalls</h2>
+    <div class="callout-warn">
+      <div class="callout-title">What AI Gets Wrong with Design Handoffs</div>
+      <ul>
+        <li><strong>Inconsistent naming:</strong> AI may generate files with different naming conventions. Enforce the naming table above.</li>
+        <li><strong>Missing context:</strong> AI-generated design indexes often list files without explaining why they matter. Add purpose descriptions.</li>
+        <li><strong>Orphaned artifacts:</strong> AI may create artifacts that do not map to any screen or flow. Audit against the IA map.</li>
+        <li><strong>Over-structuring:</strong> AI may create deeply nested folders that are hard to navigate. Keep the structure flat &mdash; max 3 levels.</li>
+        <li><strong>Stale references:</strong> AI does not track file renames. After any restructuring, re-validate all file references in the design index.</li>
+      </ul>
+    </div>
+
+    <h2>6. Handoff Checklist</h2>
+    <table>
+      <tr><th>#</th><th>Criterion</th><th>Done?</th></tr>
+      <tr><td>1</td><td><code>DesignBriefs/</code> folder structure matches the standard template</td><td></td></tr>
+      <tr><td>2</td><td>Design index (<code>README.md</code>) is complete with artifact map</td><td></td></tr>
+      <tr><td>3</td><td>All research artifacts in <code>research/</code></td><td></td></tr>
+      <tr><td>4</td><td>All IA and wireframe artifacts in <code>ia-wireframes/</code></td><td></td></tr>
+      <tr><td>5</td><td>All UI design artifacts in <code>ui-design/</code></td><td></td></tr>
+      <tr><td>6</td><td>File naming follows the standard conventions</td><td></td></tr>
+      <tr><td>7</td><td>Every screen in IA map has a corresponding mockup</td><td></td></tr>
+      <tr><td>8</td><td>Design decisions log is populated</td><td></td></tr>
+      <tr><td>9</td><td>Product Owner sign-off obtained</td><td></td></tr>
+      <tr><td>10</td><td>Developer has reviewed and confirmed no missing information</td><td></td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">What Happens Next</div>
+      With the DesignBriefs handoff complete, the team proceeds to <strong>spec writing</strong> using the SDD workflow. The <code>/specify</code> command reads <code>DesignBriefs/</code> to generate implementation-ready specs.
+    </div>
+
+  </div>
+  <footer>B-UX-04 &middot; DesignBriefs Folder Structure How-To &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

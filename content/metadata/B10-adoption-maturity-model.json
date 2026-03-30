@@ -1,0 +1,19 @@
+{
+  "title": "SDD Maturity Model",
+  "slug": "B10-adoption-maturity-model",
+  "description": "Five-level maturity model for assessing SDD adoption depth, with weighted assessment dimensions, scoring criteria, and level progression requirements.",
+  "category": "assessment",
+  "roles": ["engineering-manager", "architect"],
+  "branch": 10,
+  "phase": 4,
+  "format": "docx",
+  "file": "content/adoption/B10-adoption-maturity-model.docx",
+  "html_file": "content/adoption/B10-adoption-maturity-model.html",
+  "status": "published",
+  "tags": ["adoption", "maturity", "assessment", "levels", "scoring"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B10-adoption-pilot-playbook", "B14-kpi-definitions", "B10-adoption-cop-charter"],
+  "source": "engineering-platform"
+}

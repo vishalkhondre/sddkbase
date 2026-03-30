@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Environment Configuration Guide &mdash; Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  .callout-warn { border-left: 4px solid #d97706; background: #fef3c7;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-warn .callout-title { color: #d97706; }
+  .callout-danger { border-left: 4px solid #dc2626; background: #fee2e2;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-danger .callout-title { color: #dc2626; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.85rem; }
+  pre { background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; font-size: 0.85rem; line-height: 1.5; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  ul, ol { margin: 0.5rem 0 0.75rem 1.5rem; }
+  li { margin-bottom: 0.3rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B03-ENV-CFG &middot; Module 03: Spec Templates
+    </div>
+    <h1>Environment Configuration Guide</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base &middot; Phase 2 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Developer, Architect, Release Manager
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Overview</h2>
+    <p>This guide defines the standard approach to environment configuration across all projects. It covers environment tiers, configuration hierarchies, secrets management, feature flags, and Docker-based local development. All teams must follow these patterns to maintain consistency across development, staging, and production environments.</p>
+
+    <h2>2. Environment Tiers</h2>
+    <table>
+      <tr><th>Tier</th><th>Name</th><th>Purpose</th><th>Data</th><th>Access</th></tr>
+      <tr><td>T0</td><td>Local Development</td><td>Individual developer workstation</td><td>Synthetic / seed data</td><td>Developer only</td></tr>
+      <tr><td>T1</td><td>Development (Dev)</td><td>Shared development and integration</td><td>Synthetic data</td><td>Engineering team</td></tr>
+      <tr><td>T2</td><td>Staging</td><td>Pre-production validation</td><td>Anonymized production clone</td><td>Engineering + QA</td></tr>
+      <tr><td>T3</td><td>Production</td><td>Live user traffic</td><td>Real data</td><td>Authorized operators</td></tr>
+      <tr><td>T4</td><td>DR / Failover</td><td>Disaster recovery</td><td>Replicated from production</td><td>Operations only</td></tr>
+    </table>
+
+    <h2>3. Configuration Hierarchy</h2>
+    <div class="callout">
+      <div class="callout-title">Configuration Priority (Highest to Lowest)</div>
+      <ol>
+        <li><strong>Environment variables</strong> &mdash; runtime overrides, set by deployment platform</li>
+        <li><strong>Secrets manager</strong> &mdash; sensitive values (API keys, DB passwords, tokens)</li>
+        <li><strong>Environment-specific config files</strong> &mdash; <code>config.{env}.yaml</code></li>
+        <li><strong>Default config file</strong> &mdash; <code>config.default.yaml</code></li>
+        <li><strong>Application code defaults</strong> &mdash; hardcoded fallbacks (non-sensitive only)</li>
+      </ol>
+    </div>
+
+    <h3>3.1 Config File Structure</h3>
+    <pre>project-root/
+  config/
+    config.default.yaml     # Shared defaults (committed)
+    config.development.yaml # Dev overrides (committed)
+    config.staging.yaml     # Staging overrides (committed)
+    config.production.yaml  # Prod overrides (committed, no secrets)
+    config.local.yaml       # Personal overrides (gitignored)
+  .env.example              # Template for env vars (committed)
+  .env                      # Actual env vars (gitignored)</pre>
+
+    <h3>3.2 Naming Conventions</h3>
+    <table>
+      <tr><th>Type</th><th>Convention</th><th>Example</th></tr>
+      <tr><td>Environment variables</td><td>UPPER_SNAKE_CASE, prefixed</td><td><code>APP_DATABASE_URL</code></td></tr>
+      <tr><td>Config file keys</td><td>camelCase, nested by domain</td><td><code>database.connectionString</code></td></tr>
+      <tr><td>Feature flags</td><td>kebab-case, prefixed</td><td><code>ff-new-checkout-flow</code></td></tr>
+      <tr><td>Secrets</td><td>UPPER_SNAKE, prefixed by service</td><td><code>AUTH_JWT_SECRET</code></td></tr>
+    </table>
+
+    <h2>4. Secrets Management</h2>
+    <div class="callout-danger">
+      <div class="callout-title">Never Commit Secrets</div>
+      Secrets must never appear in source control, config files, logs, or error messages. Use a secrets manager for all sensitive values. Rotate secrets on a defined schedule.
+    </div>
+
+    <table>
+      <tr><th>Secret Type</th><th>Storage</th><th>Rotation</th><th>Access</th></tr>
+      <tr><td>Database passwords</td><td>Secrets manager (Vault/AWS SM)</td><td>90 days</td><td>Application service account</td></tr>
+      <tr><td>API keys (third-party)</td><td>Secrets manager</td><td>180 days</td><td>Application service account</td></tr>
+      <tr><td>JWT signing keys</td><td>Secrets manager</td><td>365 days</td><td>Auth service only</td></tr>
+      <tr><td>TLS certificates</td><td>Certificate manager (ACM/Let's Encrypt)</td><td>Auto-renew</td><td>Load balancer</td></tr>
+      <tr><td>Encryption keys</td><td>KMS</td><td>365 days</td><td>Application service account</td></tr>
+    </table>
+
+    <h3>4.1 Local Development Secrets</h3>
+    <pre># .env.example (committed — no real values)
+APP_DATABASE_URL=postgresql://user:pass@localhost:5432/myapp
+APP_REDIS_URL=redis://localhost:6379
+AUTH_JWT_SECRET=replace-with-local-dev-secret
+STRIPE_API_KEY=sk_test_replace_with_test_key
+
+# .env (gitignored — real local values)
+APP_DATABASE_URL=postgresql://dev:dev123@localhost:5432/myapp_dev
+APP_REDIS_URL=redis://localhost:6379
+AUTH_JWT_SECRET=local-dev-jwt-secret-not-for-production
+STRIPE_API_KEY=sk_test_abc123def456</pre>
+
+    <h2>5. Feature Flags</h2>
+    <table>
+      <tr><th>Aspect</th><th>Standard</th></tr>
+      <tr><td>Naming</td><td><code>ff-{feature-name}</code> in kebab-case</td></tr>
+      <tr><td>Storage</td><td>Feature flag service (LaunchDarkly, Unleash, or config)</td></tr>
+      <tr><td>Default</td><td>Flags default to OFF (disabled) in production</td></tr>
+      <tr><td>Cleanup</td><td>Remove flag and code branch within 30 days of full rollout</td></tr>
+      <tr><td>Types</td><td>Boolean (on/off), Percentage (0&ndash;100%), User segment</td></tr>
+    </table>
+
+    <h3>5.1 Flag Lifecycle</h3>
+    <table>
+      <tr><th>Phase</th><th>Action</th><th>Owner</th></tr>
+      <tr><td>Create</td><td>Add flag with default OFF, document in spec</td><td>Developer</td></tr>
+      <tr><td>Dev Test</td><td>Enable in dev environment</td><td>Developer</td></tr>
+      <tr><td>Staging</td><td>Enable in staging for QA</td><td>Developer + QA</td></tr>
+      <tr><td>Canary</td><td>Enable for 5% of production users</td><td>Release Manager</td></tr>
+      <tr><td>Rollout</td><td>Increase to 25% &rarr; 50% &rarr; 100%</td><td>Release Manager</td></tr>
+      <tr><td>Cleanup</td><td>Remove flag, delete dead code branch</td><td>Developer</td></tr>
+    </table>
+
+    <h2>6. Docker Local Development</h2>
+    <h3>6.1 Standard docker-compose.yml Structure</h3>
+    <pre>version: "3.8"
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    env_file:
+      - .env
+    depends_on:
+      - db
+      - redis
+
+  db:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: myapp_dev
+      POSTGRES_USER: dev
+      POSTGRES_PASSWORD: dev123
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata:</pre>
+
+    <h3>6.2 Environment Parity Checklist</h3>
+    <table>
+      <tr><th>Aspect</th><th>Local</th><th>Staging</th><th>Production</th></tr>
+      <tr><td>Database engine</td><td>Same version (PostgreSQL 16)</td><td>Same version</td><td>Same version</td></tr>
+      <tr><td>Node.js version</td><td>Same major.minor (via .nvmrc)</td><td>Same</td><td>Same</td></tr>
+      <tr><td>Redis version</td><td>Same major (Redis 7)</td><td>Same</td><td>Same</td></tr>
+      <tr><td>SSL/TLS</td><td>Optional (self-signed)</td><td>Required</td><td>Required</td></tr>
+      <tr><td>Feature flags</td><td>Configurable per dev</td><td>Match production defaults</td><td>Controlled rollout</td></tr>
+    </table>
+
+    <h2>7. Configuration Validation</h2>
+    <div class="callout">
+      <div class="callout-title">Validate Configuration at Startup</div>
+      Applications must validate all required configuration values on startup and fail fast with a clear error message if any are missing or malformed. Never silently fall back to defaults for critical configuration.
+    </div>
+
+    <pre>// config-validator.ts
+function validateConfig(config: AppConfig): void {
+  const required = [
+    'database.url',
+    'redis.url',
+    'auth.jwtSecret',
+    'server.port'
+  ];
+
+  const missing = required.filter(key =&gt; !getNestedValue(config, key));
+  if (missing.length &gt; 0) {
+    throw new Error(
+      `Missing required config: ${missing.join(', ')}. ` +
+      `Check your .env file or environment variables.`
+    );
+  }
+}</pre>
+
+    <h2>8. Environment-Specific Settings Matrix</h2>
+    <table>
+      <tr><th>Setting</th><th>Local</th><th>Dev</th><th>Staging</th><th>Production</th></tr>
+      <tr><td>Log level</td><td>debug</td><td>debug</td><td>info</td><td>warn</td></tr>
+      <tr><td>CORS origins</td><td>*</td><td>*.dev.example.com</td><td>staging.example.com</td><td>app.example.com</td></tr>
+      <tr><td>Rate limiting</td><td>Disabled</td><td>Relaxed (10x)</td><td>Production values</td><td>Enforced</td></tr>
+      <tr><td>Error detail</td><td>Full stack traces</td><td>Full stack traces</td><td>Error codes only</td><td>Error codes only</td></tr>
+      <tr><td>Email sending</td><td>Console log</td><td>Mailtrap/sandbox</td><td>Real provider (test)</td><td>Real provider</td></tr>
+      <tr><td>SSL</td><td>Optional</td><td>Self-signed</td><td>Managed cert</td><td>Managed cert</td></tr>
+    </table>
+
+    <h2>9. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Slug</th><th>Relationship</th></tr>
+      <tr><td>DevOps/CI-CD Standards</td><td>B01-devops-standards</td><td>CI/CD pipeline configuration</td></tr>
+      <tr><td>Domain Pattern Catalog</td><td>B03-domain-patterns</td><td>Patterns referenced in env config</td></tr>
+      <tr><td>Security Standards</td><td>B01-security-standards</td><td>Secrets management policies</td></tr>
+    </table>
+
+  </div>
+  <footer>B03-ENV-CFG &middot; Environment Configuration Guide &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

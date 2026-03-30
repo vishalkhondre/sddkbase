@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 2: Design — SDD Component Diagram</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f5f5f5;
+    font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  .diagram {
+    width: 1280px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 28px 32px 24px;
+  }
+  .header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 4px;
+  }
+  .phase-badge {
+    background: #19647E;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 6px;
+    letter-spacing: .5px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 18px;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 215px 1fr 215px;
+    gap: 18px;
+    min-height: 0;
+  }
+  .side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .side-panel-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #19647E;
+    margin-bottom: 2px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #19647E;
+  }
+  .input-card, .output-card {
+    background: #fff;
+    border: 1.5px solid #ccc;
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .input-card { border-left: 4px solid #19647E; }
+  .output-card { border-right: 4px solid #19647E; }
+  .card-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 2px;
+  }
+  .card-desc {
+    font-size: 10.5px;
+    color: #666;
+    line-height: 1.35;
+  }
+  .workflow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .step-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+  .step-num {
+    width: 36px;
+    min-width: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .step-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #19647E;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 10px;
+  }
+  .step-line {
+    flex: 1;
+    width: 2px;
+    background: #19647E;
+    margin: 0 auto;
+  }
+  .step-box {
+    flex: 1;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 6px;
+    background: #fff;
+  }
+  .step-box.role-meeting {
+    background: #19647E;
+    border-color: #19647E;
+    border-radius: 20px;
+    color: #fff;
+  }
+  .step-box.role-meeting .step-title { color: #fff; }
+  .step-box.role-meeting .step-detail { color: rgba(255,255,255,.8); }
+  .step-box.role-meeting .role-tag { background: rgba(255,255,255,.2); color: #fff; border-color: rgba(255,255,255,.3); }
+  .step-box.artifact-box {
+    background: #f0f7fa;
+    border: 1.5px dashed #19647E;
+  }
+  .step-box.gate-box {
+    background: #fef9f0;
+    border: 2px solid #e8a838;
+  }
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .step-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .role-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    border: 1px solid #19647E;
+    color: #19647E;
+    background: #e8f4f8;
+  }
+  .tool-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #f0f0f0;
+    color: #555;
+    border: 1px solid #ddd;
+  }
+  .cmd-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #fff3eb;
+    color: #d94f1e;
+    border: 1px solid #f0c8a8;
+    font-family: 'Courier New', monospace;
+  }
+  .gate-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #e8a838;
+    color: #fff;
+  }
+  .step-detail {
+    font-size: 11px;
+    color: #555;
+    line-height: 1.4;
+    margin-top: 2px;
+  }
+  .sub-artifacts {
+    margin-top: 6px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .sub-artifact {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #f0f7fa;
+    color: #19647E;
+    border: 1px dashed #19647E;
+  }
+  .gate-checks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 12px;
+    margin-top: 6px;
+  }
+  .gate-check {
+    font-size: 10.5px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .gate-check::before {
+    content: "\2611";
+    color: #19647E;
+    font-size: 12px;
+  }
+  .arrow-down {
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    margin: -2px 0 -2px 36px;
+    color: #19647E;
+    font-size: 16px;
+    line-height: 1;
+  }
+  .ref-panel {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #eee;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .ref-group-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #999;
+    margin-bottom: 6px;
+  }
+  .ref-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .ref-item {
+    font-size: 10.5px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+  .ref-item.role { background: #e8f4f8; color: #19647E; border: 1px solid #b8dce8; }
+  .ref-item.tool { background: #f0f0f0; color: #555; border: 1px solid #ddd; }
+  .ref-item.cmd { background: #fff3eb; color: #d94f1e; border: 1px solid #f0c8a8; font-family: 'Courier New', monospace; font-weight: 700; }
+  .ref-item.event { background: #fef9f0; color: #b8860b; border: 1px solid #e8d5a0; }
+  .criteria-bar {
+    display: flex;
+    gap: 16px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
+  }
+  .criteria-box {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #444;
+  }
+  .criteria-box.entry {
+    background: #f0f7fa;
+    border: 1px solid #b8dce8;
+  }
+  .criteria-box.exit {
+    background: #f0faf0;
+    border: 1px solid #a8d8a8;
+  }
+  .criteria-box strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    margin-bottom: 4px;
+  }
+  .criteria-box.entry strong { color: #19647E; }
+  .criteria-box.exit strong { color: #2e7d32; }
+</style>
+</head>
+<body>
+<div class="diagram">
+
+  <div class="header">
+    <span class="phase-badge">PHASE 2</span>
+    <h1>Design</h1>
+  </div>
+  <div class="header-sub">HLD &rarr; Constitution.md &rarr; LLD &rarr; Plan.md &rarr; Tasks.md &rarr; Analyze &mdash; From approved spec to a fully decomposed, implementation-ready technical blueprint</div>
+
+  <div class="columns">
+
+    <!-- LEFT: INPUTS -->
+    <div class="side-panel">
+      <div class="side-panel-title">Inputs</div>
+      <div class="input-card" style="border-color:#19647E; border-width:2px; border-style:dashed; background:#f0f7fa;">
+        <div class="card-label" style="color:#19647E;">spec.md</div>
+        <div class="card-desc">User stories, functional requirements, personas, edge cases, acceptance criteria &mdash; from Phase 1</div>
+      </div>
+      <div class="input-card">
+        <div class="card-label">Final UX Designs</div>
+        <div class="card-desc">High-fidelity Figma mockups, user flows, interaction specs from Phase 1</div>
+      </div>
+      <div class="input-card">
+        <div class="card-label">PM / PO Sign-off</div>
+        <div class="card-desc">Confirmed requirements approval from Phase 1 exit gate</div>
+      </div>
+      <div class="input-card">
+        <div class="card-label">Existing Architecture</div>
+        <div class="card-desc">Current system context, tech stack, integration points, infrastructure constraints</div>
+      </div>
+      <div class="input-card">
+        <div class="card-label">Org Standards &amp; Patterns</div>
+        <div class="card-desc">Coding standards, design patterns, security policies, compliance requirements</div>
+      </div>
+    </div>
+
+    <!-- CENTER: WORKFLOW -->
+    <div class="workflow">
+
+      <!-- Step 1: HLD -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-header">
+            <span class="step-title">High-Level Design (HLD)</span>
+            <span class="role-tag">Architect</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            Architect reviews spec.md and UX designs to create the High-Level Design document. Defines system architecture, component boundaries, data flow, integration points, technology choices, and non-functional requirements (performance, scalability, security). Identifies risks and trade-offs.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 2: Constitution.md -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box artifact-box">
+          <div class="step-header">
+            <span class="step-title">Create constitution.md</span>
+            <span class="role-tag">Architect</span>
+            <span class="tool-tag">Cursor AI</span>
+            <span class="cmd-tag">/speckit.constitution</span>
+          </div>
+          <div class="step-detail">
+            Architect runs <code>/speckit.constitution</code> in Cursor AI to generate the project rulebook. Encodes the HLD decisions as enforceable rules: coding standards, architecture constraints, technology choices, Do's &amp; Don'ts, file structure conventions, testing requirements, and naming patterns. This becomes the guardrails that keep AI-generated code on track throughout implementation.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 3: Design Review -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box role-meeting">
+          <div class="step-header">
+            <span class="step-title">Design Review Meeting</span>
+            <span class="role-tag">Architect</span>
+            <span class="role-tag">Dev / Lead</span>
+            <span class="role-tag">BA</span>
+          </div>
+          <div class="step-detail">
+            Architect presents HLD + constitution.md to Dev Lead and BA. Team validates architecture against requirements, identifies gaps or concerns, and confirms feasibility. BA verifies all spec.md requirements are addressed. Dev Lead confirms the design is implementable.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 4: LLD -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">4</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-header">
+            <span class="step-title">Low-Level Design (LLD)</span>
+            <span class="role-tag">Dev / Lead</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            Dev Lead takes the HLD and drills down into detailed component design: class/module structures, API contracts, database schemas, sequence diagrams, error handling strategies, and interface definitions. Produces a detailed LLD document that bridges architecture to implementation.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 5: Plan.md -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">5</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box artifact-box">
+          <div class="step-header">
+            <span class="step-title">Create plan.md</span>
+            <span class="role-tag">Dev / Lead</span>
+            <span class="role-tag">Architect</span>
+            <span class="tool-tag">Cursor AI</span>
+            <span class="cmd-tag">/speckit.plan</span>
+          </div>
+          <div class="step-detail">
+            Dev Lead runs <code>/speckit.plan</code> in Cursor AI, feeding in spec.md, constitution.md, and LLD. AI generates a comprehensive technical plan covering: tech stack usage, file changes, logic flow, data models, API contracts, and integration points. Dev Lead and Architect review and refine the output.
+          </div>
+          <div class="sub-artifacts">
+            <span class="sub-artifact">research.md</span>
+            <span class="sub-artifact">data-model.md</span>
+            <span class="sub-artifact">contracts/</span>
+            <span class="sub-artifact">tests/</span>
+            <span class="sub-artifact">quickstart.md</span>
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 6: Tasks.md -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">6</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box artifact-box">
+          <div class="step-header">
+            <span class="step-title">Create tasks.md</span>
+            <span class="role-tag">Dev / Lead</span>
+            <span class="tool-tag">Cursor AI</span>
+            <span class="cmd-tag">/speckit.tasks</span>
+          </div>
+          <div class="step-detail">
+            Dev Lead runs <code>/speckit.tasks</code> to decompose plan.md into bite-sized implementation steps. Each task is a small, concrete unit of work with clear acceptance criteria &mdash; e.g., "Create database schema for User table", "Implement login API endpoint". Tasks are sequenced with dependencies and sized for a single coding session.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 7: Analyze -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">7</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box artifact-box">
+          <div class="step-header">
+            <span class="step-title">Cross-Artifact Consistency Check</span>
+            <span class="role-tag">Dev / Lead</span>
+            <span class="tool-tag">Cursor AI</span>
+            <span class="cmd-tag">/speckit.analyze</span>
+          </div>
+          <div class="step-detail">
+            Dev Lead runs <code>/speckit.analyze</code> to verify that spec.md, constitution.md, plan.md, and tasks.md are all consistent with each other. AI detects: missed requirements not covered by tasks, conflicting architectural decisions, orphaned tasks without spec backing, and gaps in test coverage. All issues must be resolved before proceeding.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 8: Manual Review & Approval -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">8</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box role-meeting">
+          <div class="step-header">
+            <span class="step-title">Manual Review &amp; Approval</span>
+            <span class="role-tag">Architect</span>
+            <span class="role-tag">Dev / Lead</span>
+            <span class="role-tag">BA</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            Team reviews all design artifacts together. Architect validates architecture integrity. Dev Lead confirms tasks.md is actionable and correctly sequenced. BA verifies every spec.md requirement traces to at least one task. All feedback incorporated before sign-off.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Exit Gate -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle" style="background:#e8a838;">G</div>
+        </div>
+        <div class="step-box gate-box">
+          <div class="step-header">
+            <span class="step-title">Exit Gate 2: Design Complete</span>
+            <span class="gate-tag">QUALITY GATE</span>
+          </div>
+          <div class="step-detail">All checkpoints must pass before transitioning to Phase 3: Code</div>
+          <div class="gate-checks">
+            <div class="gate-check">constitution.md committed to GitHub</div>
+            <div class="gate-check">plan.md committed to GitHub</div>
+            <div class="gate-check">tasks.md committed to GitHub</div>
+            <div class="gate-check">HLD &amp; LLD documents reviewed</div>
+            <div class="gate-check">/speckit.analyze passed &mdash; no conflicts</div>
+            <div class="gate-check">All spec.md requirements traced to tasks</div>
+            <div class="gate-check">Dev Lead confirms tasks.md is actionable</div>
+            <div class="gate-check">Architect sign-off on architecture</div>
+            <div class="gate-check">All manual reviews completed</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: OUTPUTS -->
+    <div class="side-panel">
+      <div class="side-panel-title">Outputs</div>
+      <div class="output-card">
+        <div class="card-label">HLD Document</div>
+        <div class="card-desc">System architecture, component boundaries, data flow, tech choices, NFRs</div>
+      </div>
+      <div class="output-card" style="border-color:#19647E; border-width:2px; border-style:dashed; background:#f0f7fa;">
+        <div class="card-label" style="color:#19647E;">constitution.md</div>
+        <div class="card-desc">Project rules, architecture constraints, coding standards, Do's &amp; Don'ts</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">LLD Document</div>
+        <div class="card-desc">Module structures, API contracts, DB schemas, sequence diagrams</div>
+      </div>
+      <div class="output-card" style="border-color:#19647E; border-width:2px; border-style:dashed; background:#f0f7fa;">
+        <div class="card-label" style="color:#19647E;">plan.md</div>
+        <div class="card-desc">Technical plan with research, data models, contracts, tests, quickstart</div>
+      </div>
+      <div class="output-card" style="border-color:#19647E; border-width:2px; border-style:dashed; background:#f0f7fa;">
+        <div class="card-label" style="color:#19647E;">tasks.md</div>
+        <div class="card-desc">Bite-sized implementation steps with acceptance criteria &amp; sequence</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">Architect Sign-off</div>
+        <div class="card-desc">Formal approval that design is sound and ready for implementation</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Entry / Exit Criteria -->
+  <div class="criteria-bar">
+    <div class="criteria-box entry">
+      <strong>&#9654; Entry Criteria (from Phase 1 Exit)</strong>
+      spec.md committed with all acceptance criteria &bull; Final UX designs approved &bull; /speckit.checklist passed &bull; /speckit.clarify passed &bull; PM/PO sign-off obtained
+    </div>
+    <div class="criteria-box exit">
+      <strong>&#9632; Exit Criteria &rarr; Phase 3: Code</strong>
+      constitution.md, plan.md, tasks.md committed to GitHub &bull; /speckit.analyze passed &bull; HLD &amp; LLD reviewed &bull; Dev Lead confirms tasks actionable &bull; Architect sign-off
+    </div>
+  </div>
+
+  <!-- Reference Panel -->
+  <div class="ref-panel">
+    <div>
+      <div class="ref-group-title">Roles</div>
+      <div class="ref-items">
+        <span class="ref-item role">Architect</span>
+        <span class="ref-item role">Dev / Lead</span>
+        <span class="ref-item role">Business Analyst</span>
+      </div>
+    </div>
+    <div>
+      <div class="ref-group-title">Tools</div>
+      <div class="ref-items">
+        <span class="ref-item tool">Manual</span>
+        <span class="ref-item tool">Cursor AI</span>
+      </div>
+    </div>
+    <div>
+      <div class="ref-group-title">SpecKit Commands</div>
+      <div class="ref-items">
+        <span class="ref-item cmd">/speckit.constitution</span>
+        <span class="ref-item cmd">/speckit.plan</span>
+        <span class="ref-item cmd">/speckit.tasks</span>
+        <span class="ref-item cmd">/speckit.analyze</span>
+      </div>
+    </div>
+    <div>
+      <div class="ref-group-title">Key Events</div>
+      <div class="ref-items">
+        <span class="ref-item event">Design Review</span>
+        <span class="ref-item event">Review &amp; Approval</span>
+        <span class="ref-item event">Exit Gate 2</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

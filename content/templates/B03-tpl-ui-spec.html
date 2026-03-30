@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI Screen Spec Template &mdash; Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  .callout-warn { border-left: 4px solid #d97706; background: #fef3c7;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-warn .callout-title { color: #d97706; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.85rem; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  .placeholder { color: #64748b; font-style: italic; }
+  ul, ol { margin: 0.5rem 0 0.75rem 1.5rem; }
+  li { margin-bottom: 0.3rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B03-TPL-UI &middot; Module 03: Spec Templates
+    </div>
+    <h1>UI Screen Spec Template</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Template &middot; Phase 2 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Developer, UX Designer
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <div class="callout">
+      <div class="callout-title">How to Use This Template</div>
+      Use this template to specify individual UI screens or screen groups. It captures layout, components, interactions, states, accessibility requirements, and responsive behavior. Must comply with <strong>B01-ui-ux-standards</strong>.
+    </div>
+
+    <h2>1. Screen Overview</h2>
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>Screen Name</td><td class="placeholder">[e.g., User Profile Settings]</td></tr>
+      <tr><td>Route / URL</td><td class="placeholder">[/settings/profile]</td></tr>
+      <tr><td>Spec Author</td><td class="placeholder">[Author name]</td></tr>
+      <tr><td>Date Created</td><td class="placeholder">[YYYY-MM-DD]</td></tr>
+      <tr><td>Parent Feature</td><td class="placeholder">[Feature spec slug or name]</td></tr>
+      <tr><td>Status</td><td class="placeholder">[Draft / In Review / Approved]</td></tr>
+    </table>
+
+    <h2>2. Wireframe / Mockup</h2>
+    <p class="placeholder">[Link to Figma file, embed wireframe image, or describe the layout structure. Include both desktop and mobile views.]</p>
+    <table>
+      <tr><th>View</th><th>Wireframe Link</th><th>Status</th></tr>
+      <tr><td>Desktop (1280px+)</td><td class="placeholder">[Figma URL]</td><td class="placeholder">[Final / Draft]</td></tr>
+      <tr><td>Tablet (768px&ndash;1279px)</td><td class="placeholder">[Figma URL]</td><td class="placeholder">[Final / Draft]</td></tr>
+      <tr><td>Mobile (320px&ndash;767px)</td><td class="placeholder">[Figma URL]</td><td class="placeholder">[Final / Draft]</td></tr>
+    </table>
+
+    <h2>3. Component Inventory</h2>
+    <table>
+      <tr><th>Component</th><th>Type</th><th>Library</th><th>Props / Config</th></tr>
+      <tr><td class="placeholder">[ProfileAvatar]</td><td class="placeholder">[Image upload]</td><td class="placeholder">[Design system]</td><td class="placeholder">[size: lg, editable: true]</td></tr>
+      <tr><td class="placeholder">[NameField]</td><td class="placeholder">[Text input]</td><td class="placeholder">[Design system]</td><td class="placeholder">[required, maxLength: 100]</td></tr>
+      <tr><td class="placeholder">[SaveButton]</td><td class="placeholder">[Button]</td><td class="placeholder">[Design system]</td><td class="placeholder">[variant: primary, loading state]</td></tr>
+    </table>
+
+    <h2>4. Screen States</h2>
+    <table>
+      <tr><th>State</th><th>Condition</th><th>UI Behavior</th></tr>
+      <tr><td>Loading</td><td class="placeholder">[Initial data fetch]</td><td class="placeholder">[Skeleton placeholders for all fields]</td></tr>
+      <tr><td>Default</td><td class="placeholder">[Data loaded, no edits]</td><td class="placeholder">[Form populated, save button disabled]</td></tr>
+      <tr><td>Editing</td><td class="placeholder">[User modified a field]</td><td class="placeholder">[Save button enabled, unsaved indicator]</td></tr>
+      <tr><td>Saving</td><td class="placeholder">[Form submitted]</td><td class="placeholder">[Save button shows spinner, fields disabled]</td></tr>
+      <tr><td>Success</td><td class="placeholder">[Save completed]</td><td class="placeholder">[Toast notification, revert to Default state]</td></tr>
+      <tr><td>Error</td><td class="placeholder">[Save failed]</td><td class="placeholder">[Inline error message, fields remain editable]</td></tr>
+      <tr><td>Empty</td><td class="placeholder">[No data / new user]</td><td class="placeholder">[Empty state with guidance text]</td></tr>
+    </table>
+
+    <h2>5. Interactions &amp; Behavior</h2>
+    <table>
+      <tr><th>Trigger</th><th>Action</th><th>Result</th><th>Animation</th></tr>
+      <tr><td class="placeholder">[Click Save]</td><td class="placeholder">[Submit form via PUT /api/v1/users/:id]</td><td class="placeholder">[Show success toast]</td><td class="placeholder">[Button spinner, 200ms fade]</td></tr>
+      <tr><td class="placeholder">[Click avatar]</td><td class="placeholder">[Open file picker]</td><td class="placeholder">[Preview selected image]</td><td class="placeholder">[Scale-in preview]</td></tr>
+      <tr><td class="placeholder">[Navigate away with unsaved changes]</td><td class="placeholder">[Show confirmation dialog]</td><td class="placeholder">[Stay or discard]</td><td class="placeholder">[Modal fade-in]</td></tr>
+    </table>
+
+    <h2>6. Form Validation</h2>
+    <table>
+      <tr><th>Field</th><th>Rule</th><th>Error Message</th><th>Validation Trigger</th></tr>
+      <tr><td class="placeholder">[Name]</td><td class="placeholder">[Required, 1&ndash;100 chars]</td><td class="placeholder">[Name is required]</td><td class="placeholder">[On blur + on submit]</td></tr>
+      <tr><td class="placeholder">[Email]</td><td class="placeholder">[Valid email format]</td><td class="placeholder">[Enter a valid email address]</td><td class="placeholder">[On blur + on submit]</td></tr>
+      <tr><td class="placeholder">[Avatar]</td><td class="placeholder">[Max 5MB, JPG/PNG only]</td><td class="placeholder">[File must be JPG or PNG under 5MB]</td><td class="placeholder">[On select]</td></tr>
+    </table>
+
+    <h2>7. Responsive Behavior</h2>
+    <table>
+      <tr><th>Breakpoint</th><th>Layout Change</th><th>Component Changes</th></tr>
+      <tr><td>Desktop (1280px+)</td><td class="placeholder">[Two-column: sidebar + form]</td><td class="placeholder">[Full-size avatar, inline labels]</td></tr>
+      <tr><td>Tablet (768px&ndash;1279px)</td><td class="placeholder">[Single column, collapsible sidebar]</td><td class="placeholder">[Medium avatar, stacked labels]</td></tr>
+      <tr><td>Mobile (320px&ndash;767px)</td><td class="placeholder">[Single column, no sidebar]</td><td class="placeholder">[Small avatar, full-width inputs]</td></tr>
+    </table>
+
+    <h2>8. Accessibility Requirements</h2>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th><th>Implementation</th></tr>
+      <tr><td>Keyboard Navigation</td><td>WCAG 2.1 AA</td><td class="placeholder">[All interactive elements focusable via Tab]</td></tr>
+      <tr><td>Screen Reader</td><td>WCAG 2.1 AA</td><td class="placeholder">[All form fields have aria-label or label]</td></tr>
+      <tr><td>Color Contrast</td><td>WCAG 2.1 AA</td><td class="placeholder">[4.5:1 minimum for text, 3:1 for large text]</td></tr>
+      <tr><td>Focus Indicators</td><td>WCAG 2.1 AA</td><td class="placeholder">[Visible focus ring on all interactive elements]</td></tr>
+      <tr><td>Error Announcements</td><td>WCAG 2.1 AA</td><td class="placeholder">[Errors announced via aria-live="assertive"]</td></tr>
+    </table>
+
+    <h2>9. API Dependencies</h2>
+    <table>
+      <tr><th>Endpoint</th><th>Method</th><th>Used For</th><th>Spec</th></tr>
+      <tr><td class="placeholder">[/api/v1/users/:id]</td><td class="placeholder">[GET]</td><td class="placeholder">[Load profile data]</td><td class="placeholder">[B03-tpl-api-spec]</td></tr>
+      <tr><td class="placeholder">[/api/v1/users/:id]</td><td class="placeholder">[PUT]</td><td class="placeholder">[Save profile changes]</td><td class="placeholder">[B03-tpl-api-spec]</td></tr>
+      <tr><td class="placeholder">[/api/v1/uploads]</td><td class="placeholder">[POST]</td><td class="placeholder">[Upload avatar image]</td><td class="placeholder">[B03-tpl-api-spec]</td></tr>
+    </table>
+
+    <h2>10. AI-Assist Notes</h2>
+    <div class="callout">
+      <div class="callout-title">Using AI with UI Specs</div>
+      <ul>
+        <li>Use AI to generate component inventory from wireframes</li>
+        <li>AI can draft screen state matrices from user flow diagrams</li>
+        <li>Ask AI to generate accessibility test cases from the requirements table</li>
+      </ul>
+    </div>
+
+    <div class="callout-warn">
+      <div class="callout-title">AI Pitfalls</div>
+      <ul>
+        <li>AI-generated responsive layouts often miss edge cases at breakpoint boundaries</li>
+        <li>AI tends to skip empty states and error states &mdash; always verify coverage</li>
+        <li>Generated accessibility specs may miss keyboard trap scenarios</li>
+      </ul>
+    </div>
+
+    <h2>11. Completion Checklist</h2>
+    <table>
+      <tr><th>Check</th><th>Status</th></tr>
+      <tr><td>Wireframes linked for all breakpoints</td><td>&#9744;</td></tr>
+      <tr><td>All screen states documented (loading, empty, error, success)</td><td>&#9744;</td></tr>
+      <tr><td>Component inventory with props and library source</td><td>&#9744;</td></tr>
+      <tr><td>Form validation rules and error messages defined</td><td>&#9744;</td></tr>
+      <tr><td>Responsive behavior specified per breakpoint</td><td>&#9744;</td></tr>
+      <tr><td>Accessibility requirements meet WCAG 2.1 AA</td><td>&#9744;</td></tr>
+      <tr><td>API dependencies listed with spec references</td><td>&#9744;</td></tr>
+      <tr><td>Interactions and animations described</td><td>&#9744;</td></tr>
+      <tr><td>Compliant with B01-ui-ux-standards</td><td>&#9744;</td></tr>
+    </table>
+
+    <h2>12. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Slug</th><th>Relationship</th></tr>
+      <tr><td>UI/UX Standards</td><td>B01-ui-ux-standards</td><td>Design system compliance reference</td></tr>
+      <tr><td>Feature Spec Template</td><td>B03-tpl-feature-spec</td><td>Parent feature specification</td></tr>
+      <tr><td>AI-Assisted UI Design Guide</td><td>B-UX-03-ai-ui-design-guide</td><td>AI workflow for UI design</td></tr>
+    </table>
+
+  </div>
+  <footer>B03-TPL-UI &middot; UI Screen Spec Template &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

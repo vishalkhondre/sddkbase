@@ -1,0 +1,19 @@
+{
+  "title": "Phase 4: Test — Interactive Process Map",
+  "slug": "B06-phase4-test-slides",
+  "description": "Step-by-step visual process map of the Test phase: functional testing, regression, performance, field testing, automated test suite creation, defect resolution cycle, QA sign-off, and Exit Gate 4.",
+  "category": "interactive-slides",
+  "roles": ["qa", "developer", "all-roles"],
+  "branch": 6,
+  "phase": 3,
+  "format": "html",
+  "file": "content/slides/phase4-test.html",
+  "thumbnail": "content/slides/phase4-test.png",
+  "status": "published",
+  "tags": ["sdlc", "phase-4", "test", "process-map", "functional", "regression", "performance", "qa", "interactive"],
+  "date_published": "2026-03-22",
+  "date_updated": "2026-03-22",
+  "author": "Platform Engineering",
+  "related": ["B06-phase3-code-slides", "B06-phase5-release-slides", "B04-test-strategy-playbook"],
+  "source": "ai-sdlc-project"
+}

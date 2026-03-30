@@ -1,0 +1,19 @@
+{
+  "title": "Community of Practice Charter",
+  "slug": "B10-adoption-cop-charter",
+  "description": "Charter for the SDD Community of Practice, defining membership roles, meeting cadence, knowledge sharing channels, activities, and success metrics for cross-team collaboration.",
+  "category": "knowledge-base",
+  "roles": ["engineering-manager", "scrum-master"],
+  "branch": 10,
+  "phase": 4,
+  "format": "docx",
+  "file": "content/adoption/B10-adoption-cop-charter.docx",
+  "html_file": "content/adoption/B10-adoption-cop-charter.html",
+  "status": "published",
+  "tags": ["adoption", "community-of-practice", "cop", "knowledge-sharing"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B10-adoption-pilot-playbook", "B10-adoption-maturity-model", "B07-training-developer"],
+  "source": "engineering-platform"
+}

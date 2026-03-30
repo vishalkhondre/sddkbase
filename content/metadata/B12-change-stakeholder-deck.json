@@ -1,0 +1,19 @@
+{
+  "title": "Stakeholder Presentation Deck",
+  "slug": "B12-change-stakeholder-deck",
+  "description": "Presenter guide and talking points for the SDD stakeholder presentation deck, covering slide structure, ROI projections, audience-specific adjustments, and investment asks.",
+  "category": "knowledge-base",
+  "roles": ["engineering-manager", "product-owner"],
+  "branch": 12,
+  "phase": 4,
+  "format": "docx",
+  "file": "content/change-mgmt/B12-change-stakeholder-deck.docx",
+  "html_file": "content/change-mgmt/B12-change-stakeholder-deck.html",
+  "status": "published",
+  "tags": ["change-management", "stakeholder", "presentation", "roi"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B12-change-comms-plan", "B13-cost-framework", "B12-change-career-paths"],
+  "source": "engineering-platform"
+}

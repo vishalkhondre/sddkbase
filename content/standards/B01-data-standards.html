@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Standards — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.85rem; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  .principle { margin-bottom: 0.5rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B01-DATA-STD &middot; Module 01: Organization-Level Standards
+    </div>
+    <h1>Data Standards</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base &middot; Phase 1 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Developer, Architect, Business Analyst
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Overview</h2>
+    <p>This document defines the organization-level standards for data management across the enterprise. It covers database and schema naming conventions, data quality enforcement, migration governance, referential integrity, privacy and PII handling, retention policies, and AI/ML data lineage. All teams that create, store, transform, or consume data must follow these standards.</p>
+
+    <h2>2. Traditional SDLC vs. AI-Accelerated SDD</h2>
+    <table>
+      <tr><th>Aspect</th><th>Traditional Approach</th><th>SDD Approach</th></tr>
+      <tr><td>Schema Design</td><td>Ad-hoc table creation per feature; naming drift across teams</td><td>Schema templates generated from spec.md; naming rules enforced by AI during /specify</td></tr>
+      <tr><td>Data Quality</td><td>Validation bolted on after bugs surface in production</td><td>Validation rules defined in spec; constraint generation automated at build time</td></tr>
+      <tr><td>Migrations</td><td>Manual SQL scripts with inconsistent review</td><td>Migration files generated from spec diffs; reviewed via PR SOP with rollback plan</td></tr>
+      <tr><td>PII Handling</td><td>Discovered reactively during audits</td><td>PII fields tagged in spec metadata; masking and encryption enforced by CI gates</td></tr>
+      <tr><td>Documentation</td><td>ERD diagrams created once, quickly outdated</td><td>Schema docs auto-generated from migration history; always current</td></tr>
+      <tr><td>Data Lineage</td><td>Traced manually across notebooks and pipelines</td><td>Lineage metadata captured in spec; AI validates upstream/downstream dependencies</td></tr>
+    </table>
+
+    <h2>3. Principles</h2>
+    <p class="principle"><strong>P1 — Single Source of Truth:</strong> Every data entity must have exactly one authoritative system of record. Other systems consume or replicate from the source, never maintain independent copies.</p>
+    <p class="principle"><strong>P2 — Schema-First Design:</strong> Database schemas must be designed before code is written. The schema is the contract between application layers. Changes require a migration plan and review.</p>
+    <p class="principle"><strong>P3 — Data Quality at Ingestion:</strong> Validate data at the point of entry, not after storage. Every field must have type constraints, nullability rules, and domain-specific validation.</p>
+    <p class="principle"><strong>P4 — Privacy by Design:</strong> PII and sensitive data must be identified, classified, and protected from schema design onward. Encryption, masking, and access controls are built into the data model.</p>
+    <p class="principle"><strong>P5 — Immutable Audit Trail:</strong> All data mutations must be traceable. Critical tables require audit logging that captures who changed what, when, and why. Audit records are append-only.</p>
+
+    <h2>4. Standards</h2>
+
+    <h3>4.1 Naming Conventions</h3>
+    <p>Consistent naming across databases, tables, and columns reduces ambiguity and makes schemas self-documenting.</p>
+    <table>
+      <tr><th>Element</th><th>Convention</th><th>Example</th><th>Anti-Pattern</th></tr>
+      <tr><td>Database</td><td>snake_case, singular domain noun</td><td><code>inventory_mgmt</code></td><td><code>InventoryMgmt</code>, <code>inv-db</code></td></tr>
+      <tr><td>Schema</td><td>snake_case, functional grouping</td><td><code>billing</code>, <code>reporting</code></td><td><code>dbo</code>, <code>Schema1</code></td></tr>
+      <tr><td>Table</td><td>snake_case, plural noun</td><td><code>user_accounts</code>, <code>order_items</code></td><td><code>tblUserAccount</code>, <code>UserAccount</code></td></tr>
+      <tr><td>Column</td><td>snake_case, descriptive</td><td><code>created_at</code>, <code>shipping_address_id</code></td><td><code>createdAt</code>, <code>ShipAddrID</code></td></tr>
+      <tr><td>Primary key</td><td><code>id</code> or <code>{entity}_id</code></td><td><code>id</code>, <code>order_id</code></td><td><code>pk_order</code>, <code>OrderPK</code></td></tr>
+      <tr><td>Foreign key</td><td><code>{referenced_table_singular}_id</code></td><td><code>customer_id</code>, <code>product_id</code></td><td><code>fk_cust</code>, <code>CustFK</code></td></tr>
+      <tr><td>Index</td><td><code>idx_{table}_{column(s)}</code></td><td><code>idx_orders_customer_id</code></td><td><code>index1</code>, <code>IX_Orders</code></td></tr>
+      <tr><td>Boolean column</td><td><code>is_</code> or <code>has_</code> prefix</td><td><code>is_active</code>, <code>has_verified_email</code></td><td><code>active</code>, <code>flag</code></td></tr>
+    </table>
+
+    <h3>4.2 Schema Governance and Migration Workflow</h3>
+    <p>All schema changes must follow a controlled migration workflow to prevent data loss, downtime, and cross-team breakage.</p>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Owner</th><th>Gate</th></tr>
+      <tr><td>1</td><td>Propose schema change in spec.md with rationale</td><td>Developer</td><td>Spec review approval</td></tr>
+      <tr><td>2</td><td>Generate migration file (up + down scripts)</td><td>Developer</td><td>Migration file exists</td></tr>
+      <tr><td>3</td><td>Run migration against staging with rollback test</td><td>Developer + QA</td><td>Staging passes; rollback verified</td></tr>
+      <tr><td>4</td><td>PR review with data-owner sign-off</td><td>Architect + Data Owner</td><td>PR approved by data owner</td></tr>
+      <tr><td>5</td><td>Deploy migration in production</td><td>Release Manager</td><td>Zero-downtime or scheduled window</td></tr>
+      <tr><td>6</td><td>Validate post-migration data integrity</td><td>QA</td><td>Integrity checks pass</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Migration Rule</div>
+      Every migration must include both an UP script (apply change) and a DOWN script (rollback). Migrations without rollback scripts are blocked at PR review.
+    </div>
+
+    <h3>4.3 Data Types and Constraints</h3>
+    <p>Use the most specific data type for every column. Overly permissive types degrade performance and bypass validation.</p>
+    <table>
+      <tr><th>Data Category</th><th>Recommended Type</th><th>Constraint</th><th>Rationale</th></tr>
+      <tr><td>Identifiers</td><td>UUID (v4) or BIGINT</td><td>NOT NULL, PRIMARY KEY</td><td>UUIDs for distributed; BIGINT for single-db</td></tr>
+      <tr><td>Timestamps</td><td>TIMESTAMPTZ</td><td>NOT NULL, DEFAULT NOW()</td><td>Always store UTC; convert at display</td></tr>
+      <tr><td>Currency</td><td>DECIMAL(19,4)</td><td>NOT NULL, CHECK >= 0</td><td>Never FLOAT for money</td></tr>
+      <tr><td>Email</td><td>VARCHAR(320)</td><td>NOT NULL, CHECK format</td><td>RFC 5321 max length</td></tr>
+      <tr><td>Status fields</td><td>VARCHAR + CHECK</td><td>CHECK IN (allowed values)</td><td>Enum-like without migration pain</td></tr>
+      <tr><td>Free text</td><td>TEXT</td><td>Optional length CHECK</td><td>TEXT over VARCHAR(MAX)</td></tr>
+      <tr><td>JSON data</td><td>JSONB (PostgreSQL)</td><td>Optional schema validation</td><td>Semi-structured data only</td></tr>
+    </table>
+
+    <h3>4.4 Referential Integrity</h3>
+    <p>Foreign key constraints are mandatory for all relationships between tables.</p>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Foreign keys</td><td>All relationships must have FK constraints</td><td>Prevents orphaned records</td></tr>
+      <tr><td>ON DELETE</td><td>Default RESTRICT; CASCADE only for owned children</td><td>Prevents accidental mass deletion</td></tr>
+      <tr><td>ON UPDATE</td><td>Default RESTRICT</td><td>Immutable PKs eliminate update needs</td></tr>
+      <tr><td>Soft deletes</td><td><code>deleted_at TIMESTAMPTZ</code> instead of hard delete</td><td>Preserves integrity and audit trail</td></tr>
+      <tr><td>Cross-schema refs</td><td>Document in spec.md; use views for access</td><td>Direct cross-schema FKs create coupling</td></tr>
+    </table>
+
+    <h3>4.5 Indexing Strategy</h3>
+    <p>Indexes must be planned during schema design, not added reactively after performance issues.</p>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Primary key</td><td>Automatically indexed</td><td>Database engines index PKs by default</td></tr>
+      <tr><td>Foreign keys</td><td>Always create an index on FK columns</td><td>JOIN performance depends on FK indexes</td></tr>
+      <tr><td>Lookup columns</td><td>Index columns in WHERE with high selectivity</td><td>Low-selectivity indexes waste space</td></tr>
+      <tr><td>Composite indexes</td><td>Order by selectivity (most selective first)</td><td>Column order determines usability</td></tr>
+      <tr><td>Unique constraints</td><td>UNIQUE index for business keys (email, SKU)</td><td>Database-level uniqueness enforcement</td></tr>
+      <tr><td>Covering indexes</td><td>INCLUDE columns for frequent queries</td><td>Eliminates table lookups</td></tr>
+      <tr><td>Review cadence</td><td>Audit unused indexes quarterly</td><td>Unused indexes slow writes</td></tr>
+    </table>
+
+    <h3>4.6 Data Validation Rules</h3>
+    <p>Validation must occur at multiple layers: database constraints, application layer, and API input validation.</p>
+    <table>
+      <tr><th>Layer</th><th>What to Validate</th><th>Mechanism</th></tr>
+      <tr><td>Database</td><td>NOT NULL, CHECK, FK, UNIQUE</td><td>DDL constraints in migration files</td></tr>
+      <tr><td>Application</td><td>Business rules, cross-field validation</td><td>Validation service per domain</td></tr>
+      <tr><td>API Input</td><td>Type, format, required fields, length</td><td>JSON Schema or Zod validation</td></tr>
+      <tr><td>ETL/Pipeline</td><td>Source quality, schema conformance</td><td>Data quality framework at ingestion</td></tr>
+    </table>
+
+    <h3>4.7 PII Handling and Masking</h3>
+    <p>Personally identifiable information requires classification, encryption, access controls, and masking for non-production environments.</p>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th><th>Implementation</th></tr>
+      <tr><td>Classification</td><td>Tag every PII column in schema metadata</td><td><code>pii: true</code> in spec.md</td></tr>
+      <tr><td>Encryption at rest</td><td>AES-256 for PII columns</td><td>TDE or column-level encryption</td></tr>
+      <tr><td>Encryption in transit</td><td>TLS 1.2+ for all DB connections</td><td>SSL mode in connection strings</td></tr>
+      <tr><td>Access control</td><td>Role-based; PII restricted to authorized roles</td><td>GRANT/REVOKE + application RBAC</td></tr>
+      <tr><td>Masking</td><td>Non-prod uses masked/synthetic PII</td><td>Masking pipeline before staging refresh</td></tr>
+      <tr><td>Logging</td><td>Never log raw PII</td><td>Tokenized references in logs</td></tr>
+      <tr><td>Retention</td><td>Deletable per data subject request</td><td>Soft-delete + scheduled hard-purge</td></tr>
+    </table>
+
+    <h3>4.8 Data Retention Policies</h3>
+    <p>Every table must have a defined retention policy. Data that outlives its purpose creates liability and storage cost.</p>
+    <table>
+      <tr><th>Data Category</th><th>Retention Period</th><th>Action After Expiry</th><th>Driver</th></tr>
+      <tr><td>Transaction records</td><td>7 years</td><td>Archive then purge</td><td>SOX, tax regulations</td></tr>
+      <tr><td>User activity logs</td><td>90 days hot, 1 year archive</td><td>Purge after archive</td><td>GDPR</td></tr>
+      <tr><td>Session data</td><td>30 days</td><td>Hard delete</td><td>No regulatory req</td></tr>
+      <tr><td>Audit logs</td><td>5 years minimum</td><td>Immutable archive</td><td>Compliance/forensics</td></tr>
+      <tr><td>PII after deletion</td><td>30 days grace</td><td>Hard purge all PII</td><td>GDPR right to erasure</td></tr>
+      <tr><td>ML training snapshots</td><td>2 years / model lifecycle</td><td>Archive with lineage</td><td>Model reproducibility</td></tr>
+    </table>
+
+    <h3>4.9 Backup and Recovery</h3>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th><th>Target</th></tr>
+      <tr><td>Full backup</td><td>Daily full backup of all production databases</td><td>RPO: 24 hours max</td></tr>
+      <tr><td>Incremental</td><td>Continuous WAL archiving or log shipping</td><td>RPO: 5 minutes (critical)</td></tr>
+      <tr><td>Backup testing</td><td>Monthly restore test to isolated environment</td><td>Verified quarterly</td></tr>
+      <tr><td>Cross-region</td><td>Async replication to secondary region</td><td>RTO: 4 hours failover</td></tr>
+      <tr><td>Encryption</td><td>AES-256 for all backup files</td><td>Keys in separate vault</td></tr>
+      <tr><td>Retention</td><td>30 days daily, 12 months monthly</td><td>Aligned with data policy</td></tr>
+    </table>
+
+    <h3>4.10 AI/ML Data Lineage Requirements</h3>
+    <p>AI and ML systems depend on data pipelines that must be traceable, reproducible, and auditable.</p>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Source registration</td><td>Every ML dataset registered in data catalog</td><td>Discovery; no shadow data</td></tr>
+      <tr><td>Transformation tracking</td><td>ETL/feature steps recorded with versioned code</td><td>Reproducibility</td></tr>
+      <tr><td>Schema versioning</td><td>Feature store schemas versioned independently</td><td>Compatible versions for retraining</td></tr>
+      <tr><td>Data quality checks</td><td>Automated gates before training pipelines</td><td>Garbage-in-garbage-out prevention</td></tr>
+      <tr><td>Bias detection</td><td>Fairness checks on training distributions</td><td>Regulatory/ethical compliance</td></tr>
+      <tr><td>Lineage metadata</td><td>Model links to exact dataset version + code</td><td>Audit trail to raw data</td></tr>
+      <tr><td>Retention alignment</td><td>Training data aligned with model lifecycle</td><td>No orphaned data</td></tr>
+    </table>
+
+    <h2>5. Good and Bad Examples</h2>
+
+    <h3>Naming</h3>
+    <table>
+      <tr><th>Element</th><th style="color:#065f46;background:#d1fae5">Good</th><th style="color:#991b1b;background:#fee2e2">Bad</th><th>Why</th></tr>
+      <tr><td>Table name</td><td><code>order_items</code></td><td><code>tblOrderItem</code></td><td>snake_case, plural, no prefix</td></tr>
+      <tr><td>Column name</td><td><code>created_at</code></td><td><code>createdAt</code></td><td>snake_case, descriptive</td></tr>
+      <tr><td>Foreign key</td><td><code>customer_id</code></td><td><code>fk_cust</code></td><td>{table_singular}_id pattern</td></tr>
+      <tr><td>Boolean</td><td><code>is_active</code></td><td><code>active</code></td><td>is_ prefix makes intent clear</td></tr>
+      <tr><td>Index</td><td><code>idx_orders_customer_id</code></td><td><code>index1</code></td><td>idx_{table}_{columns} pattern</td></tr>
+    </table>
+
+    <h3>Schema Design</h3>
+    <table>
+      <tr><th>Pattern</th><th style="color:#065f46;background:#d1fae5">Good</th><th style="color:#991b1b;background:#fee2e2">Bad</th><th>Why</th></tr>
+      <tr><td>Money</td><td><code>DECIMAL(19,4)</code></td><td><code>FLOAT</code></td><td>Float causes rounding errors</td></tr>
+      <tr><td>Timestamps</td><td><code>TIMESTAMPTZ</code> (UTC)</td><td><code>VARCHAR</code> for dates</td><td>Enables timezone conversion</td></tr>
+      <tr><td>Soft delete</td><td><code>deleted_at TIMESTAMPTZ</code></td><td><code>is_deleted BOOLEAN</code></td><td>Timestamp records when</td></tr>
+      <tr><td>Status</td><td><code>CHECK IN (...)</code></td><td>Unconstrained VARCHAR</td><td>Prevents invalid states</td></tr>
+      <tr><td>PII</td><td>Encrypted + access control</td><td>Plain text SSN</td><td>Regulatory compliance</td></tr>
+    </table>
+
+    <h2>6. Quick Reference</h2>
+    <table>
+      <tr><th>Area</th><th>Standard</th><th>Key Rule</th></tr>
+      <tr><td>Naming</td><td>snake_case everywhere; plural tables</td><td>No prefixes; no camelCase</td></tr>
+      <tr><td>Schema changes</td><td>Migration workflow with UP + DOWN</td><td>No direct DDL in production</td></tr>
+      <tr><td>Data types</td><td>Most specific type; DECIMAL for money</td><td>Never FLOAT for currency</td></tr>
+      <tr><td>Referential integrity</td><td>FK constraints mandatory; RESTRICT default</td><td>Soft deletes preferred</td></tr>
+      <tr><td>Indexes</td><td>FK columns always indexed</td><td>Audit unused quarterly</td></tr>
+      <tr><td>Validation</td><td>Three layers: DB, app, API</td><td>DB constraints are last defense</td></tr>
+      <tr><td>PII</td><td>Classified, encrypted, masked</td><td>Never log raw PII</td></tr>
+      <tr><td>Retention</td><td>Every table has a policy</td><td>No indefinite storage</td></tr>
+      <tr><td>Backups</td><td>Daily full + continuous incremental</td><td>RPO 24h max; encrypted</td></tr>
+      <tr><td>AI/ML lineage</td><td>Registered sources, versioned schemas</td><td>Model links to dataset version</td></tr>
+    </table>
+
+    <h2>7. Enforcement</h2>
+    <table>
+      <tr><th>Mechanism</th><th>What It Checks</th><th>When</th></tr>
+      <tr><td>Migration Linting</td><td>Naming, constraints, rollback scripts</td><td>Pre-commit + CI</td></tr>
+      <tr><td>Schema Validation</td><td>Data types, FKs, indexes, PII annotations</td><td>CI on every migration PR</td></tr>
+      <tr><td>PR Review SOP</td><td>Design decisions, compatibility, data-owner sign-off</td><td>Every schema PR</td></tr>
+      <tr><td>CI Gates</td><td>Breaking changes, missing DOWN scripts, unencrypted PII</td><td>Merge gate</td></tr>
+      <tr><td>Spec Validation</td><td>Data model against standards</td><td>During /specify</td></tr>
+      <tr><td>Data Quality Pipeline</td><td>Ingestion validation, dedup, conformance</td><td>Continuous on every load</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Enforcement Note</div>
+      Non-compliance blocks merge via CI enforcement gates. Schema changes without migration files, rollback scripts, or data-owner approval are automatically rejected. Deviations require a formal request (B02-deviation-workflow).
+    </div>
+
+  </div>
+  <footer>B01-DATA-STD &middot; Data Standards &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

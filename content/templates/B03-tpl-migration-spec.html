@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Migration Spec Template &mdash; Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  .callout-warn { border-left: 4px solid #d97706; background: #fef3c7;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-warn .callout-title { color: #d97706; }
+  .callout-danger { border-left: 4px solid #dc2626; background: #fee2e2;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-danger .callout-title { color: #dc2626; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.85rem; }
+  pre { background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; font-size: 0.85rem; line-height: 1.5; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  .placeholder { color: #64748b; font-style: italic; }
+  ul, ol { margin: 0.5rem 0 0.75rem 1.5rem; }
+  li { margin-bottom: 0.3rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B03-TPL-MIG &middot; Module 03: Spec Templates
+    </div>
+    <h1>Data Migration Spec Template</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Template &middot; Phase 2 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Developer, Architect
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <div class="callout">
+      <div class="callout-title">How to Use This Template</div>
+      Use this template for any data migration: schema changes, database migrations, data transformations, or system-to-system data moves. Every migration must have a tested rollback plan.
+    </div>
+
+    <h2>1. Migration Overview</h2>
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>Migration Name</td><td class="placeholder">[e.g., Migrate user profiles to new schema]</td></tr>
+      <tr><td>Spec Author</td><td class="placeholder">[Author name]</td></tr>
+      <tr><td>Date Created</td><td class="placeholder">[YYYY-MM-DD]</td></tr>
+      <tr><td>Target Date</td><td class="placeholder">[Planned execution date]</td></tr>
+      <tr><td>Risk Level</td><td class="placeholder">[Low / Medium / High / Critical]</td></tr>
+      <tr><td>Downtime Required</td><td class="placeholder">[None / Maintenance window / Full outage]</td></tr>
+      <tr><td>Status</td><td class="placeholder">[Draft / In Review / Approved / Executed]</td></tr>
+    </table>
+
+    <h2>2. Scope &amp; Impact</h2>
+    <h3>2.1 What Changes</h3>
+    <table>
+      <tr><th>Database / Store</th><th>Table / Collection</th><th>Change Type</th><th>Record Count</th></tr>
+      <tr><td class="placeholder">[PostgreSQL main]</td><td class="placeholder">[users]</td><td class="placeholder">[Add columns]</td><td class="placeholder">[~500K rows]</td></tr>
+      <tr><td class="placeholder">[PostgreSQL main]</td><td class="placeholder">[user_profiles]</td><td class="placeholder">[New table]</td><td class="placeholder">[0 &rarr; ~500K]</td></tr>
+    </table>
+
+    <h3>2.2 Affected Services</h3>
+    <table>
+      <tr><th>Service</th><th>Impact</th><th>Action Required</th></tr>
+      <tr><td class="placeholder">[User Service]</td><td class="placeholder">[Reads new columns]</td><td class="placeholder">[Deploy updated code before migration]</td></tr>
+      <tr><td class="placeholder">[Auth Service]</td><td class="placeholder">[No impact]</td><td class="placeholder">[None]</td></tr>
+    </table>
+
+    <h2>3. Schema Changes</h2>
+    <h3>3.1 Before (Current Schema)</h3>
+    <pre>-- Current users table
+CREATE TABLE users (
+  id        UUID PRIMARY KEY,
+  email     VARCHAR(255) NOT NULL UNIQUE,
+  name      VARCHAR(100) NOT NULL,
+  bio       TEXT,
+  avatar    VARCHAR(500),
+  created_at TIMESTAMP DEFAULT NOW()
+);</pre>
+
+    <h3>3.2 After (Target Schema)</h3>
+    <pre>-- Updated users table (bio and avatar moved to profiles)
+CREATE TABLE users (
+  id         UUID PRIMARY KEY,
+  email      VARCHAR(255) NOT NULL UNIQUE,
+  name       VARCHAR(100) NOT NULL,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- New user_profiles table
+CREATE TABLE user_profiles (
+  id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id    UUID NOT NULL REFERENCES users(id),
+  bio        TEXT,
+  avatar_url VARCHAR(500),
+  timezone   VARCHAR(50) DEFAULT 'UTC',
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW()
+);</pre>
+
+    <h3>3.3 Field Mapping</h3>
+    <table>
+      <tr><th>Source</th><th>Target</th><th>Transformation</th></tr>
+      <tr><td class="placeholder">[users.bio]</td><td class="placeholder">[user_profiles.bio]</td><td class="placeholder">[Direct copy, trim whitespace]</td></tr>
+      <tr><td class="placeholder">[users.avatar]</td><td class="placeholder">[user_profiles.avatar_url]</td><td class="placeholder">[Prefix with CDN domain if relative]</td></tr>
+      <tr><td class="placeholder">[N/A]</td><td class="placeholder">[user_profiles.timezone]</td><td class="placeholder">[Default: 'UTC']</td></tr>
+    </table>
+
+    <h2>4. Migration Steps</h2>
+    <div class="callout-danger">
+      <div class="callout-title">Every Step Must Be Reversible</div>
+      Each migration step must have a documented rollback command. Test rollback in staging before production.
+    </div>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Duration (Est.)</th><th>Rollback</th></tr>
+      <tr><td>1</td><td class="placeholder">[Create user_profiles table]</td><td class="placeholder">[&lt;1s]</td><td class="placeholder">[DROP TABLE user_profiles]</td></tr>
+      <tr><td>2</td><td class="placeholder">[Copy data from users to user_profiles]</td><td class="placeholder">[~5 min for 500K rows]</td><td class="placeholder">[TRUNCATE user_profiles]</td></tr>
+      <tr><td>3</td><td class="placeholder">[Verify row counts match]</td><td class="placeholder">[&lt;10s]</td><td class="placeholder">[N/A &mdash; read-only check]</td></tr>
+      <tr><td>4</td><td class="placeholder">[Deploy updated service code]</td><td class="placeholder">[~2 min]</td><td class="placeholder">[Rollback deployment]</td></tr>
+      <tr><td>5</td><td class="placeholder">[Drop old columns from users (deferred)]</td><td class="placeholder">[&lt;1s]</td><td class="placeholder">[ALTER TABLE ADD columns back]</td></tr>
+    </table>
+
+    <h2>5. Rollback Plan</h2>
+    <table>
+      <tr><th>Scenario</th><th>Trigger</th><th>Rollback Action</th><th>Data Loss?</th></tr>
+      <tr><td class="placeholder">[Migration script fails mid-run]</td><td class="placeholder">[Error in step 2]</td><td class="placeholder">[Truncate new table, retry]</td><td class="placeholder">[No]</td></tr>
+      <tr><td class="placeholder">[Data integrity check fails]</td><td class="placeholder">[Row count mismatch]</td><td class="placeholder">[Drop new table, investigate]</td><td class="placeholder">[No]</td></tr>
+      <tr><td class="placeholder">[Service errors after deploy]</td><td class="placeholder">[Error rate &gt;1%]</td><td class="placeholder">[Rollback deployment, keep data]</td><td class="placeholder">[No]</td></tr>
+    </table>
+
+    <h2>6. Data Validation</h2>
+    <table>
+      <tr><th>Check</th><th>Query / Method</th><th>Expected Result</th></tr>
+      <tr><td class="placeholder">[Row count match]</td><td class="placeholder">[SELECT COUNT(*) FROM users vs user_profiles]</td><td class="placeholder">[Counts equal]</td></tr>
+      <tr><td class="placeholder">[Null check]</td><td class="placeholder">[SELECT COUNT(*) WHERE user_id IS NULL]</td><td class="placeholder">[0]</td></tr>
+      <tr><td class="placeholder">[FK integrity]</td><td class="placeholder">[JOIN users ON user_profiles.user_id]</td><td class="placeholder">[All rows match]</td></tr>
+      <tr><td class="placeholder">[Sample verification]</td><td class="placeholder">[Spot-check 100 random records]</td><td class="placeholder">[Data matches source]</td></tr>
+    </table>
+
+    <h2>7. Execution Plan</h2>
+    <table>
+      <tr><th>Phase</th><th>Environment</th><th>Date</th><th>Approver</th></tr>
+      <tr><td>Dry Run</td><td class="placeholder">[Dev]</td><td class="placeholder">[YYYY-MM-DD]</td><td class="placeholder">[Developer]</td></tr>
+      <tr><td>Staging Run</td><td class="placeholder">[Staging]</td><td class="placeholder">[YYYY-MM-DD]</td><td class="placeholder">[Tech Lead]</td></tr>
+      <tr><td>Production Run</td><td class="placeholder">[Production]</td><td class="placeholder">[YYYY-MM-DD]</td><td class="placeholder">[Engineering Manager]</td></tr>
+    </table>
+
+    <h2>8. AI-Assist Notes</h2>
+    <div class="callout">
+      <div class="callout-title">Using AI with Migration Specs</div>
+      <ul>
+        <li>Use AI to generate migration SQL from before/after schema definitions</li>
+        <li>AI can draft data validation queries from the field mapping table</li>
+        <li>Ask AI to identify edge cases in data transformation rules</li>
+      </ul>
+    </div>
+
+    <div class="callout-warn">
+      <div class="callout-title">AI Pitfalls</div>
+      <ul>
+        <li>AI-generated migration scripts may not handle NULL values correctly</li>
+        <li>AI underestimates migration duration for large datasets</li>
+        <li>Generated rollback scripts often miss cascading effects (FK constraints)</li>
+        <li>AI may suggest destructive operations without a safety net &mdash; always use transactions</li>
+      </ul>
+    </div>
+
+    <h2>9. Completion Checklist</h2>
+    <table>
+      <tr><th>Check</th><th>Status</th></tr>
+      <tr><td>Schema changes documented (before and after)</td><td>&#9744;</td></tr>
+      <tr><td>Field mapping with transformations defined</td><td>&#9744;</td></tr>
+      <tr><td>Rollback plan tested in staging</td><td>&#9744;</td></tr>
+      <tr><td>Data validation queries prepared</td><td>&#9744;</td></tr>
+      <tr><td>Affected services identified and updated</td><td>&#9744;</td></tr>
+      <tr><td>Downtime window communicated (if needed)</td><td>&#9744;</td></tr>
+      <tr><td>Dry run completed in dev environment</td><td>&#9744;</td></tr>
+      <tr><td>Staging migration executed and verified</td><td>&#9744;</td></tr>
+      <tr><td>Production execution approved</td><td>&#9744;</td></tr>
+    </table>
+
+    <h2>10. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Slug</th><th>Relationship</th></tr>
+      <tr><td>Data Standards</td><td>B01-data-standards</td><td>Schema naming and type conventions</td></tr>
+      <tr><td>Refactor Spec Template</td><td>B03-tpl-refactor-spec</td><td>If migration accompanies code refactor</td></tr>
+      <tr><td>Environment Configuration Guide</td><td>B03-env-config</td><td>Environment-specific connection settings</td></tr>
+    </table>
+
+  </div>
+  <footer>B03-TPL-MIG &middot; Data Migration Spec Template &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

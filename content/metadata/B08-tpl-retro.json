@@ -1,0 +1,19 @@
+{
+  "title": "Sprint Retrospective Template",
+  "slug": "B08-tpl-retro",
+  "description": "Reusable sprint retrospective template with AI-era retro prompts covering spec quality, AI tool effectiveness, and hallucination incidents. Includes metrics snapshot and action item tracking.",
+  "category": "template",
+  "roles": ["scrum-master", "engineering-manager"],
+  "branch": 8,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/sops/B08-tpl-retro.docx",
+  "html_file": "content/sops/B08-tpl-retro.html",
+  "status": "published",
+  "tags": ["template", "retrospective", "retro", "sprint", "agile", "continuous-improvement", "ai-tools", "metrics"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B06-process-ceremony-changes", "B06-sprint-model-sdd", "B08-sop-project-bootstrap"],
+  "source": "engineering-platform"
+}

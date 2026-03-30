@@ -1,0 +1,19 @@
+{
+  "title": "Security Engineering Standards",
+  "slug": "B01-security-standards",
+  "description": "Organization-level security engineering standards covering authentication, authorization, input validation, encryption, secrets management, dependency scanning, CORS, CSP, session management, and AI-generated code security review. Aligned with OWASP Top 10 and NIST 800-53.",
+  "category": "knowledge-base",
+  "roles": ["developer", "architect", "qa"],
+  "branch": 1,
+  "phase": 1,
+  "format": "docx",
+  "file": "content/standards/B01-security-standards.docx",
+  "html_file": "content/standards/B01-security-standards.html",
+  "status": "published",
+  "tags": ["security", "authentication", "authorization", "owasp", "encryption", "secrets", "compliance"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B01-api-standards", "B04-security-testing", "B05-ci-enforcement-gates"],
+  "source": "engineering-platform"
+}

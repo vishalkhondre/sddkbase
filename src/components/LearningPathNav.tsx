@@ -18,10 +18,10 @@ export function LearningPathNav({
   nextSlug,
 }: LearningPathNavProps) {
   return (
-    <div className="bg-blue-50 rounded-lg p-4 my-6">
+    <div className="bg-primary/10 rounded-lg p-4 my-6 border border-border">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm text-secondary">
+          <p className="text-sm text-muted-foreground">
             Part of:{' '}
             <Link
               href={`/learning-paths/${pathName}`}
@@ -30,7 +30,7 @@ export function LearningPathNav({
               {pathLabel}
             </Link>
           </p>
-          <p className="text-xs text-muted mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             Step {currentIndex + 1} of {totalItems}
           </p>
         </div>
@@ -38,24 +38,24 @@ export function LearningPathNav({
           {prevSlug ? (
             <Link
               href={`/content/${prevSlug}`}
-              className="px-3 py-1.5 text-sm border border-slate-200 rounded bg-white hover:bg-slate-50 transition-colors"
+              className="px-3 py-1.5 text-sm border border-border rounded-md bg-card hover:bg-muted/80 transition-colors text-foreground"
             >
               ← Previous
             </Link>
           ) : (
-            <span className="px-3 py-1.5 text-sm border border-slate-100 rounded text-slate-300">
+            <span className="px-3 py-1.5 text-sm border border-border rounded-md text-muted-foreground/50">
               ← Previous
             </span>
           )}
           {nextSlug ? (
             <Link
               href={`/content/${nextSlug}`}
-              className="px-3 py-1.5 text-sm border border-primary rounded bg-primary text-white hover:bg-blue-800 transition-colors"
+              className="px-3 py-1.5 text-sm border border-primary rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
             >
               Next →
             </Link>
           ) : (
-            <span className="px-3 py-1.5 text-sm border border-slate-100 rounded text-slate-300">
+            <span className="px-3 py-1.5 text-sm border border-border rounded-md text-muted-foreground/50">
               Next →
             </span>
           )}

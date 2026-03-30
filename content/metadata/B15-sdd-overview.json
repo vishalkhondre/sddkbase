@@ -1,0 +1,25 @@
+{
+  "title": "Spec-Driven Development — Overview Guide",
+  "slug": "B15-sdd-overview",
+  "description": "The definitive reference for what Spec-Driven Development (SDD) is, how the GitHub SpecKit framework works, and why structured AI integration is the foundation of the engineering platform strategy.",
+  "category": "knowledge-base",
+  "roles": ["all-roles"],
+  "branch": 15,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/sdd/B15-sdd-overview.docx",
+  "html_file": "content/sdd/B15-sdd-overview.html",
+  "status": "published",
+  "tags": ["sdd", "speckit", "overview", "getting-started", "methodology"],
+  "featured": true,
+  "date_published": "2026-03-22",
+  "date_updated": "2026-03-22",
+  "related": [
+    "B15-speckit-workflow",
+    "B15-spec-anatomy",
+    "B15-speckit-commands",
+    "B15-sdd-blog-why"
+  ],
+  "source": "engineering-platform",
+  "author": "Platform Engineering"
+}

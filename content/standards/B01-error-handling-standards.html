@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Error Handling Standards — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.85rem; }
+  pre { background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; font-size: 0.85rem; line-height: 1.5; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  .principle { margin-bottom: 0.5rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B01-ERR-STD &middot; Module 01: Organization-Level Standards
+    </div>
+    <h1>Error Handling Standards</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base &middot; Phase 1 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Developer, QA
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Overview</h2>
+    <p>This document defines the organization-level standards for error handling across all applications and services. It establishes consistent patterns for error categorization, error codes, retry logic, circuit breakers, fallback strategies, user-facing messages, developer diagnostics, error boundaries, global handlers, error reporting, and AI-generated code error review. All teams must follow these standards to build resilient, debuggable, and user-friendly systems.</p>
+
+    <h2>2. Traditional SDLC vs. AI-Accelerated SDD</h2>
+    <table>
+      <tr><th>Aspect</th><th>Traditional Approach</th><th>SDD Approach</th></tr>
+      <tr><td>Error taxonomy</td><td>Each team invents its own error codes and categories</td><td>Centralized error taxonomy codified in constitution; AI references it during /specify</td></tr>
+      <tr><td>Retry logic</td><td>Copy-pasted retry loops with hardcoded delays</td><td>Retry patterns defined in spec templates; AI generates compliant retry config from spec</td></tr>
+      <tr><td>Circuit breakers</td><td>Adopted ad-hoc, often missing in critical paths</td><td>Circuit breaker requirements checked by CI gates; spec must declare failure modes</td></tr>
+      <tr><td>Error messages</td><td>Developer-facing messages leaked to users</td><td>User vs developer separation enforced in code review SOP</td></tr>
+      <tr><td>Error monitoring</td><td>Logs scattered across services; manual triage</td><td>Structured error envelopes with correlation IDs; AI-assisted root cause analysis</td></tr>
+      <tr><td>AI code review</td><td>Not applicable</td><td>PR review 4-Lens framework checks error handling completeness automatically</td></tr>
+    </table>
+
+    <h2>3. Principles</h2>
+    <p class="principle"><strong>P1 — Fail Fast:</strong> Detect errors at the earliest possible point and surface them immediately. Validate inputs at system boundaries before processing begins.</p>
+    <p class="principle"><strong>P2 — User-Friendly Messages:</strong> Error messages shown to end users must be clear, actionable, and free of technical jargon. Never expose stack traces or internal codes.</p>
+    <p class="principle"><strong>P3 — Error Categorization:</strong> Every error must belong to a defined category (client, server, infrastructure, external) and carry a machine-readable error code.</p>
+    <p class="principle"><strong>P4 — Graceful Degradation:</strong> When a dependency fails, the system must degrade gracefully rather than crash entirely. Provide fallback responses or reduced functionality.</p>
+    <p class="principle"><strong>P5 — Observable Failures:</strong> Every error must be logged with sufficient context for diagnosis: correlation ID, timestamp, error code, affected operation, and relevant parameters (scrubbed of PII).</p>
+
+    <h2>4. Standards</h2>
+
+    <h3>4.1 Error Categorization Taxonomy</h3>
+    <p>All errors must be classified into one of four top-level categories:</p>
+    <table>
+      <tr><th>Category</th><th>Code Prefix</th><th>Description</th><th>Retry?</th></tr>
+      <tr><td>Client Error</td><td><code>CLIENT_*</code></td><td>Invalid input, auth failure, or forbidden access</td><td>No</td></tr>
+      <tr><td>Server Error</td><td><code>SERVER_*</code></td><td>Internal logic failure (null ref, assertion, data corruption)</td><td>No</td></tr>
+      <tr><td>Infrastructure Error</td><td><code>INFRA_*</code></td><td>DB timeout, queue unavailability, disk full, DNS failure</td><td>Yes</td></tr>
+      <tr><td>External Error</td><td><code>EXT_*</code></td><td>Third-party API failure, payment gateway timeout</td><td>Yes</td></tr>
+    </table>
+
+    <h3>4.2 Error Codes Registry</h3>
+    <div class="callout">
+      <div class="callout-title">Error Code Format</div>
+      <code>{CATEGORY}_{DOMAIN}_{SPECIFIC}</code><br><br>
+      Examples:<br>
+      <code>CLIENT_AUTH_TOKEN_EXPIRED</code><br>
+      <code>SERVER_ORDER_CALCULATION_OVERFLOW</code><br>
+      <code>INFRA_DB_CONNECTION_TIMEOUT</code><br>
+      <code>EXT_PAYMENT_GATEWAY_UNAVAILABLE</code>
+    </div>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Format</td><td>UPPER_SNAKE_CASE with category prefix</td><td>Machine-parseable; enables automated routing</td></tr>
+      <tr><td>Registry</td><td>Maintain an error-codes.ts/json per service</td><td>Single source of truth</td></tr>
+      <tr><td>Uniqueness</td><td>Codes must be globally unique within a service</td><td>Eliminates ambiguity during triage</td></tr>
+      <tr><td>Documentation</td><td>Each code must include description and resolution</td><td>Speeds up debugging</td></tr>
+      <tr><td>Deprecation</td><td>Retired codes must never be reused</td><td>Historical logs remain interpretable</td></tr>
+    </table>
+
+    <h3>4.3 Retry Patterns with Exponential Backoff</h3>
+    <p>Transient errors (INFRA_* and EXT_*) must be retried using exponential backoff with jitter:</p>
+    <table>
+      <tr><th>Parameter</th><th>Default</th><th>Range</th><th>Description</th></tr>
+      <tr><td>Initial delay</td><td>200ms</td><td>100ms - 1s</td><td>Wait before first retry</td></tr>
+      <tr><td>Multiplier</td><td>2x</td><td>1.5x - 3x</td><td>Delay increase factor per retry</td></tr>
+      <tr><td>Max delay</td><td>30s</td><td>10s - 60s</td><td>Upper bound on delay</td></tr>
+      <tr><td>Max retries</td><td>3</td><td>1 - 5</td><td>Maximum retry attempts</td></tr>
+      <tr><td>Jitter</td><td>Full jitter</td><td>Full or decorrelated</td><td>Prevents thundering herd</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Backoff Formula</div>
+      <code>delay = min(maxDelay, initialDelay * multiplier^attempt) * random(0.5, 1.0)</code><br><br>
+      Example sequence: 200ms, 400ms, 800ms (then fail)<br><br>
+      Never retry client errors (4xx). Never retry without a max count. Never retry non-idempotent operations without idempotency keys.
+    </div>
+
+    <h3>4.4 Circuit Breaker Pattern</h3>
+    <p>Services calling external dependencies must implement circuit breakers with three states:</p>
+    <table>
+      <tr><th>State</th><th>Behavior</th><th>Transition Trigger</th></tr>
+      <tr><td>Closed</td><td>Requests pass through; failures counted</td><td>Failure count exceeds threshold</td></tr>
+      <tr><td>Open</td><td>Requests immediately rejected with fallback</td><td>Reset timer expires; go Half-Open</td></tr>
+      <tr><td>Half-Open</td><td>Limited probe requests test recovery</td><td>Probe success: Closed. Probe fail: Open</td></tr>
+    </table>
+    <table>
+      <tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
+      <tr><td>Failure threshold</td><td>5 failures in 60s</td><td>Trips the breaker</td></tr>
+      <tr><td>Reset timeout</td><td>30s</td><td>Duration in Open before Half-Open</td></tr>
+      <tr><td>Probe count</td><td>1</td><td>Requests allowed in Half-Open</td></tr>
+      <tr><td>Monitored exceptions</td><td>Timeouts, 5xx, connection refused</td><td>Error types that count</td></tr>
+    </table>
+
+    <h3>4.5 Fallback Strategies</h3>
+    <table>
+      <tr><th>Strategy</th><th>When to Use</th><th>Example</th></tr>
+      <tr><td>Cached response</td><td>Data that changes infrequently</td><td>Product catalog returns cached version</td></tr>
+      <tr><td>Default value</td><td>Feature flags, configuration</td><td>Flag service down: return default (disabled)</td></tr>
+      <tr><td>Degraded mode</td><td>Non-essential features</td><td>Recommendations down: show "Popular items"</td></tr>
+      <tr><td>Queue for retry</td><td>Deferrable write operations</td><td>Email sending: queue and process on recovery</td></tr>
+      <tr><td>Honest error</td><td>Core functionality, no substitute</td><td>Payment processing: tell user to try later</td></tr>
+    </table>
+
+    <h3>4.6 User-Facing Error Messages</h3>
+    <table>
+      <tr><th>Rule</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>No jargon</td><td>Plain language. No HTTP codes or stack traces.</td><td>Users cannot act on technical details</td></tr>
+      <tr><td>Actionable</td><td>Tell user what to do next</td><td>Reduces support tickets</td></tr>
+      <tr><td>Specific</td><td>Name the field or action that failed</td><td>Vague messages create frustration</td></tr>
+      <tr><td>Consistent tone</td><td>Use product voice guide; never blame user</td><td>Maintains brand trust</td></tr>
+      <tr><td>Correlation ID</td><td>Include a support reference code</td><td>Enables support tracing</td></tr>
+    </table>
+
+    <h3>4.7 Developer-Facing Error Details</h3>
+    <div class="callout">
+      <div class="callout-title">Developer Error Envelope</div>
+    </div>
+    <pre>{
+  "error": {
+    "code": "INFRA_DB_CONNECTION_TIMEOUT",
+    "message": "Database connection timed out after 5000ms",
+    "category": "infrastructure",
+    "correlationId": "req-abc123-def456",
+    "timestamp": "2026-03-27T10:30:00Z",
+    "service": "order-service",
+    "operation": "createOrder",
+    "context": {
+      "database": "orders-primary",
+      "timeoutMs": 5000,
+      "retryAttempt": 3
+    },
+    "stack": "TimeoutError: Connection timed out..."
+  }
+}</pre>
+
+    <h3>4.8 Error Boundary Patterns for UI</h3>
+    <p>Frontend applications must implement error boundaries at multiple levels:</p>
+    <table>
+      <tr><th>Level</th><th>Boundary Scope</th><th>Fallback Behavior</th></tr>
+      <tr><td>Application</td><td>Wraps entire app</td><td>Full-page error screen with retry + support link</td></tr>
+      <tr><td>Route/Page</td><td>Wraps each route</td><td>Page-level error; navigation still works</td></tr>
+      <tr><td>Feature</td><td>Wraps individual features</td><td>Hide failed feature or show placeholder</td></tr>
+      <tr><td>Component</td><td>Wraps data-fetching components</td><td>Inline error with retry; siblings unaffected</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">UI Error Boundary Rule</div>
+      Every data-fetching boundary must implement loading, error, and empty states. Never leave a component in an undefined state after a fetch failure.
+    </div>
+
+    <h3>4.9 Global Error Handler Requirements</h3>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th><th>Rationale</th></tr>
+      <tr><td>Catch unhandled exceptions</td><td><code>process.on("uncaughtException")</code> / <code>window.onerror</code></td><td>Prevents silent state corruption</td></tr>
+      <tr><td>Catch unhandled rejections</td><td><code>process.on("unhandledRejection")</code> / <code>window.onunhandledrejection</code></td><td>Async errors must not vanish</td></tr>
+      <tr><td>Log with context</td><td>Code, message, stack, correlationId, timestamp</td><td>Structured logs enable triage</td></tr>
+      <tr><td>Alert on threshold</td><td>Alert when unhandled errors exceed 5/min</td><td>Spikes signal deployment issues</td></tr>
+      <tr><td>Graceful shutdown</td><td>Log, flush metrics, close connections, exit non-zero</td><td>Clean shutdown prevents corruption</td></tr>
+    </table>
+
+    <h3>4.10 Error Reporting and Aggregation</h3>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th><th>Details</th></tr>
+      <tr><td>Structured format</td><td>JSON with code, category, service, operation, correlationId</td><td>Automated grouping and trend analysis</td></tr>
+      <tr><td>Deduplication</td><td>Group by code + service + stack fingerprint</td><td>Prevents alert fatigue</td></tr>
+      <tr><td>Severity mapping</td><td>Map categories to P1-P4</td><td>CLIENT=P4, SERVER=P2, INFRA=P1, EXT=P3</td></tr>
+      <tr><td>Alerting rules</td><td>P1/P2 page immediately; P3/P4 daily digest</td><td>Critical issues get immediate attention</td></tr>
+      <tr><td>Retention</td><td>Raw events 30 days; aggregates 1 year</td><td>Incident analysis and trends</td></tr>
+      <tr><td>PII scrubbing</td><td>Remove passwords, tokens, SSNs, emails</td><td>Data protection compliance</td></tr>
+    </table>
+
+    <h3>4.11 AI-Generated Code Error Handling Review</h3>
+    <p>AI-generated code requires additional error handling scrutiny during PR review:</p>
+    <table>
+      <tr><th>Check</th><th>What to Look For</th><th>Common AI Failure Mode</th></tr>
+      <tr><td>Empty catch blocks</td><td>Catch blocks that swallow errors silently</td><td>AI generates <code>catch {}</code> with no logging</td></tr>
+      <tr><td>Generic catches</td><td>Catching Exception/Error instead of specific types</td><td>AI defaults to broad catches</td></tr>
+      <tr><td>Missing retries</td><td>Network calls without retry logic</td><td>AI generates single-attempt HTTP calls</td></tr>
+      <tr><td>No circuit breakers</td><td>Dependency calls without circuit breaker</td><td>AI skips resilience patterns</td></tr>
+      <tr><td>User-facing leaks</td><td>Stack traces in API responses</td><td>AI returns raw <code>error.message</code></td></tr>
+      <tr><td>Missing validation</td><td>Input processing without boundary checks</td><td>AI trusts input shapes; skips null checks</td></tr>
+      <tr><td>No timeout</td><td>HTTP/DB calls without timeout config</td><td>AI uses library defaults (may be infinite)</td></tr>
+      <tr><td>Inconsistent codes</td><td>Codes not matching the registry</td><td>AI invents unregistered codes</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">AI Code Review Rule</div>
+      Every PR containing AI-generated code must pass the error handling checklist above as part of the 4-Lens review (B08-sop-pr-review-ai, Lens 3: Reliability).
+    </div>
+
+    <h2>5. Good and Bad Examples</h2>
+    <table>
+      <tr><th>Pattern</th><th style="color:#065f46;background:#d1fae5">Good</th><th style="color:#991b1b;background:#fee2e2">Bad</th><th>Why</th></tr>
+      <tr><td>Error codes</td><td><code>CLIENT_AUTH_TOKEN_EXPIRED</code></td><td><code>Error 401</code> or <code>ERR_001</code></td><td>Descriptive codes are self-documenting</td></tr>
+      <tr><td>User message</td><td>"Your session has expired. Please sign in again."</td><td>"Error: JWT token validation failed"</td><td>Users need actionable guidance</td></tr>
+      <tr><td>Retry logic</td><td>Exponential backoff: 200ms, 400ms, 800ms with jitter</td><td>Retry every 1s, 10 times</td><td>Fixed intervals cause thundering herd</td></tr>
+      <tr><td>Circuit breaker</td><td>Open after 5 failures/60s; half-open after 30s</td><td>No breaker; retry indefinitely</td><td>Unbounded retries cascade failures</td></tr>
+      <tr><td>Error boundary</td><td>Feature-level: broken widget hidden; page works</td><td>Single app-level catch; entire page crashes</td><td>Granular boundaries isolate failures</td></tr>
+      <tr><td>Catch block</td><td><code>catch(TimeoutError) { log; fallback(); }</code></td><td><code>catch(e) { /* ignore */ }</code></td><td>Silent catches hide bugs</td></tr>
+    </table>
+
+    <h2>6. Quick Reference</h2>
+    <table>
+      <tr><th>Area</th><th>Standard</th><th>Key Rule</th></tr>
+      <tr><td>Error taxonomy</td><td>4 categories: Client, Server, Infra, External</td><td>Category drives retry + alert severity</td></tr>
+      <tr><td>Error codes</td><td>CATEGORY_DOMAIN_SPECIFIC</td><td>Typed registry per service; unique codes</td></tr>
+      <tr><td>Retry pattern</td><td>Exponential backoff with jitter; max 3</td><td>Never retry client errors or without max</td></tr>
+      <tr><td>Circuit breaker</td><td>Closed / Open / Half-Open</td><td>Trip at 5 failures/60s; probe after 30s</td></tr>
+      <tr><td>Fallbacks</td><td>Cache, default, degrade, queue, honest error</td><td>Always provide fallback when circuit open</td></tr>
+      <tr><td>User messages</td><td>Plain, actionable, with support reference</td><td>No stack traces or internal codes</td></tr>
+      <tr><td>Developer logs</td><td>Code, category, correlationId, context</td><td>Scrub PII; structured JSON</td></tr>
+      <tr><td>UI boundaries</td><td>App > Route > Feature > Component</td><td>Handle loading, error, empty states</td></tr>
+      <tr><td>Global handler</td><td>Catch uncaught + unhandled rejections</td><td>Alert on threshold; graceful shutdown</td></tr>
+      <tr><td>AI code review</td><td>8-point error handling checklist</td><td>Empty catches, missing retries, leaks</td></tr>
+      <tr><td>Monitoring</td><td>Centralized tracking with dedup</td><td>P1/P2 page; P3/P4 daily digest</td></tr>
+    </table>
+
+    <h2>7. Enforcement</h2>
+    <table>
+      <tr><th>Mechanism</th><th>What It Checks</th><th>When</th></tr>
+      <tr><td>Static Analysis</td><td>Empty catches, generic catches, missing boundaries</td><td>Pre-commit + CI</td></tr>
+      <tr><td>PR Review SOP</td><td>Error handling completeness, retry/circuit breaker presence</td><td>Every PR (Lens 3: Reliability)</td></tr>
+      <tr><td>Error Code Linting</td><td>Codes match registry; no unregistered codes</td><td>CI on every PR</td></tr>
+      <tr><td>CI Gates</td><td>Global handler, timeout config, PII scrubbing</td><td>Merge gate</td></tr>
+      <tr><td>Spec Validation</td><td>Specs declare failure modes and fallbacks</td><td>During /specify</td></tr>
+      <tr><td>Runtime Monitoring</td><td>Unhandled error rate, circuit breaker trips, retry exhaustion</td><td>Continuous alerts</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-title">Enforcement Note</div>
+      Non-compliance blocks merge via CI enforcement gates. Deviations require a formal deviation request (B02-deviation-workflow).
+    </div>
+
+  </div>
+  <footer>B01-ERR-STD &middot; Error Handling Standards &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

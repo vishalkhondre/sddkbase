@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Functional Testing Standards — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin: 0.5rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-amber { border-left: 4px solid #d97706; background: #fffbeb;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout strong { color: #0d9488; }
+  .callout-amber strong { color: #d97706; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-size: 0.85rem; font-family: Consolas, monospace; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B04-FUNC-TEST · Module 04: Test Automation Layer
+    </div>
+    <h1>Functional Testing Standards</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base · Phase 2 · v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Developer, QA
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Overview</h2>
+    <p>This document defines the standards for functional testing across all product teams. Functional tests verify that software behaves correctly according to specifications. They encompass unit tests, integration tests, and behavior-driven scenarios. These standards establish consistent patterns for test naming, structure, data management, mocking, and validation of AI-generated tests.</p>
+    <p>Every developer and QA engineer must follow these standards when writing, reviewing, or maintaining functional tests. Consistent test code is as important as consistent production code.</p>
+
+    <h2>2. Traditional SDLC vs. SDD Testing</h2>
+    <table>
+      <tr><th>Aspect</th><th>Traditional Approach</th><th>SDD Approach</th></tr>
+      <tr><td>Test authoring</td><td>Developer writes tests manually from requirements</td><td>AI generates test scaffolding from spec.md; developer validates and refines</td></tr>
+      <tr><td>Test naming</td><td>Inconsistent across teams; no enforced convention</td><td>Standardized naming pattern enforced by linting rules</td></tr>
+      <tr><td>Test data</td><td>Shared fixtures, manual setup, brittle</td><td>Isolated factories per test; AI generates edge case data</td></tr>
+      <tr><td>Mocking strategy</td><td>Over-mocking or under-mocking; no guidelines</td><td>Mock boundaries defined in spec; AI generates mock implementations</td></tr>
+      <tr><td>BDD scenarios</td><td>Written after code; often abandoned</td><td>Scenarios defined in spec before code; AI generates step definitions</td></tr>
+      <tr><td>Test review</td><td>Tests skimmed during PR review</td><td>AI-assisted review validates test quality (4-Lens framework)</td></tr>
+    </table>
+
+    <h2>3. Principles</h2>
+    <p><strong>P1 — Tests Are Documentation:</strong> A well-named test tells the reader what the system does without reading production code. Test names must describe the expected behavior, not the implementation.</p>
+    <p><strong>P2 — Isolation Is Non-Negotiable:</strong> Tests must not depend on other tests, shared state, or execution order. Every test sets up its own preconditions and cleans up after itself.</p>
+    <p><strong>P3 — Deterministic Always:</strong> A test must produce the same result every time it runs. No random data, no time-dependent logic, no network calls to live services.</p>
+    <p><strong>P4 — Fast Feedback:</strong> Unit tests must run in milliseconds. Slow tests get skipped, and skipped tests provide zero value. Optimize for speed at every level.</p>
+    <p><strong>P5 — Test the Behavior, Not the Implementation:</strong> Tests that break when you refactor (without changing behavior) are testing implementation details. Test what the code does, not how it does it.</p>
+
+    <h2>4. Test Naming Standards</h2>
+    <table>
+      <tr><th>Pattern</th><th>Format</th><th>Example</th></tr>
+      <tr><td>describe block</td><td><code>describe("ClassName" or "moduleName")</code></td><td><code>describe("UserService")</code></td></tr>
+      <tr><td>it block</td><td><code>it("should [behavior] when [condition]")</code></td><td><code>it("should return 404 when user does not exist")</code></td></tr>
+      <tr><td>Test file</td><td><code>{source-file}.test.{ext}</code> or <code>{source-file}.spec.{ext}</code></td><td><code>user-service.test.ts</code></td></tr>
+      <tr><td>Test directory</td><td><code>__tests__/</code> adjacent to source, or <code>tests/</code> at project root</td><td><code>src/services/__tests__/</code></td></tr>
+      <tr><td>Grouping</td><td>Nested describe blocks for method or scenario grouping</td><td><code>describe("create") > describe("with valid input")</code></td></tr>
+    </table>
+    <div class="callout"><strong>Naming Rule:</strong> Test names must read as sentences. "should return 404 when user does not exist" is clear. "test404" is not. Linting rules enforce the "should...when" pattern.</div>
+
+    <h2>5. Arrange-Act-Assert (AAA) Pattern</h2>
+    <p>Every test must follow the AAA pattern. This pattern makes tests readable, maintainable, and debuggable by clearly separating setup, execution, and verification.</p>
+    <table>
+      <tr><th>Phase</th><th>Purpose</th><th>Guidelines</th></tr>
+      <tr><td>Arrange</td><td>Set up preconditions, test data, and mocks</td><td>Keep setup minimal; use factories for complex objects; no shared state</td></tr>
+      <tr><td>Act</td><td>Execute the single action under test</td><td>One action per test; if you need multiple acts, split into multiple tests</td></tr>
+      <tr><td>Assert</td><td>Verify the expected outcome</td><td>One logical assertion per test; multiple assertions are OK if they verify the same behavior</td></tr>
+    </table>
+    <div class="callout"><strong>AAA Example:</strong><br>
+      <code>// Arrange</code><br>
+      <code>const user = UserFactory.create({ role: "admin" });</code><br>
+      <code>const service = new UserService(mockRepo);</code><br><br>
+      <code>// Act</code><br>
+      <code>const result = await service.findById(user.id);</code><br><br>
+      <code>// Assert</code><br>
+      <code>expect(result).toEqual(user);</code>
+    </div>
+
+    <h2>6. Assertion Patterns</h2>
+    <table>
+      <tr><th>Pattern</th><th>When to Use</th><th>Example</th></tr>
+      <tr><td>Equality</td><td>Exact value match</td><td><code>expect(result).toEqual(expected)</code></td></tr>
+      <tr><td>Truthiness</td><td>Boolean conditions</td><td><code>expect(isValid).toBe(true)</code></td></tr>
+      <tr><td>Exception</td><td>Error throwing</td><td><code>expect(() => fn()).toThrow(ErrorType)</code></td></tr>
+      <tr><td>Collection</td><td>Array contents</td><td><code>expect(items).toContainEqual(expected)</code></td></tr>
+      <tr><td>Shape</td><td>Object structure</td><td><code>expect(result).toMatchObject({ id: expect.any(String) })</code></td></tr>
+      <tr><td>Snapshot</td><td>UI component output (use sparingly)</td><td><code>expect(component).toMatchSnapshot()</code></td></tr>
+      <tr><td>Async</td><td>Promise resolution/rejection</td><td><code>await expect(fn()).resolves.toEqual(value)</code></td></tr>
+    </table>
+    <div class="callout-amber"><strong>Snapshot Warning:</strong> Avoid snapshot tests for business logic. Snapshots are appropriate only for UI component rendering where visual regression matters. For business logic, use explicit assertions that describe the expected behavior.</div>
+
+    <h2>7. Test Data Management</h2>
+    <table>
+      <tr><th>Strategy</th><th>Standard</th><th>Anti-Pattern</th></tr>
+      <tr><td>Factories</td><td>Use factory functions to create test data with sensible defaults</td><td>Hardcoded JSON objects copied between tests</td></tr>
+      <tr><td>Isolation</td><td>Each test creates its own data; no shared database state</td><td>Shared seed data that multiple tests depend on</td></tr>
+      <tr><td>Cleanup</td><td>Use beforeEach/afterEach for setup/teardown; database transactions for rollback</td><td>Manual cleanup that fails silently</td></tr>
+      <tr><td>Randomization</td><td>Use deterministic random seeds (faker with fixed seed) for generated data</td><td>Math.random() producing non-reproducible failures</td></tr>
+      <tr><td>External data</td><td>Record HTTP fixtures (VCR pattern) for external API calls</td><td>Live API calls in tests that fail when service is down</td></tr>
+      <tr><td>Time</td><td>Mock Date/time functions; never depend on current time</td><td>Tests that fail at midnight or on weekends</td></tr>
+    </table>
+
+    <h2>8. Mocking Strategy</h2>
+    <p>Mocking is essential for test isolation, but over-mocking creates tests that pass even when the system is broken.</p>
+    <table>
+      <tr><th>Boundary</th><th>Mock Strategy</th><th>Rationale</th></tr>
+      <tr><td>Database</td><td>Use test containers or in-memory DB for integration tests; mock repository interface for unit tests</td><td>Unit tests must be fast; integration tests must verify real queries</td></tr>
+      <tr><td>External APIs</td><td>Record and replay (VCR) for integration tests; mock HTTP client for unit tests</td><td>Eliminates network dependency while verifying contract compliance</td></tr>
+      <tr><td>File system</td><td>Use in-memory file system (memfs) or temporary directories</td><td>Tests must not modify the real file system</td></tr>
+      <tr><td>Time/Date</td><td>Use jest.useFakeTimers() or sinon.useFakeTimers()</td><td>Eliminates time-dependent failures</td></tr>
+      <tr><td>Environment</td><td>Set environment variables in test setup; reset in teardown</td><td>Tests must not depend on developer machine configuration</td></tr>
+      <tr><td>Internal modules</td><td>Prefer dependency injection over module mocking</td><td>Module mocking is fragile; DI makes dependencies explicit</td></tr>
+    </table>
+    <div class="callout"><strong>Mock Boundary Rule:</strong> Mock at the system boundary (database, network, file system), not at internal class boundaries. If you are mocking three internal classes to test one function, your code has a design problem, not a testing problem.</div>
+
+    <h2>9. BDD Scenarios</h2>
+    <p>Behavior-Driven Development (BDD) scenarios bridge the gap between business requirements and test code.</p>
+    <table>
+      <tr><th>Element</th><th>Standard</th><th>Example</th></tr>
+      <tr><td>Feature file</td><td>One feature file per user story or capability</td><td><code>features/user-registration.feature</code></td></tr>
+      <tr><td>Scenario naming</td><td>Describe the business outcome, not the technical action</td><td>Scenario: New user receives welcome email after registration</td></tr>
+      <tr><td>Given steps</td><td>Describe preconditions using domain language</td><td>Given a new user with a valid email address</td></tr>
+      <tr><td>When steps</td><td>Describe the single action being tested</td><td>When the user submits the registration form</td></tr>
+      <tr><td>Then steps</td><td>Describe the expected outcome in business terms</td><td>Then a welcome email is sent to the user</td></tr>
+      <tr><td>Step definitions</td><td>Reusable step implementations; no logic duplication</td><td>Step definitions call service layer, not UI layer</td></tr>
+    </table>
+
+    <h2>10. AI-Generated Test Validation</h2>
+    <p>AI tools can generate test code rapidly, but AI-generated tests carry specific risks. They may test the implementation rather than the behavior, use incorrect assertions, or miss critical edge cases.</p>
+    <div class="callout-amber"><strong>AI Test Review Required:</strong> Every AI-generated test must pass human review before merge. The reviewer must verify: (1) the test name describes real behavior, (2) the AAA pattern is followed, (3) assertions are meaningful, and (4) edge cases are covered.</div>
+    <table>
+      <tr><th>AI Test Risk</th><th>Detection Method</th><th>Remediation</th></tr>
+      <tr><td>Tests that always pass</td><td>Mutation testing: if mutating code does not fail the test, the test is weak</td><td>Add meaningful assertions that verify specific values</td></tr>
+      <tr><td>Implementation coupling</td><td>Refactor production code without changing behavior; if tests break, they are coupled</td><td>Rewrite tests to assert on outputs, not on internal calls</td></tr>
+      <tr><td>Missing edge cases</td><td>Review boundary conditions: null, empty, max, negative, unicode</td><td>Add explicit edge case tests for each boundary</td></tr>
+      <tr><td>Incorrect assertions</td><td>Manual review: does the assertion actually verify the requirement?</td><td>Replace generic toBeDefined() with specific value assertions</td></tr>
+      <tr><td>Copy-paste duplication</td><td>Review for repeated setup code that should be a factory</td><td>Extract to shared factories and helper functions</td></tr>
+      <tr><td>Hallucinated APIs</td><td>Test fails to compile or throws "not a function"</td><td>Verify all mocked APIs exist in the actual codebase</td></tr>
+    </table>
+
+    <h2>11. Quick Reference</h2>
+    <table>
+      <tr><th>Area</th><th>Standard</th><th>Key Rule</th></tr>
+      <tr><td>Naming</td><td>describe("Class") > it("should X when Y")</td><td>Names must read as sentences</td></tr>
+      <tr><td>Structure</td><td>Arrange-Act-Assert in every test</td><td>One action per test</td></tr>
+      <tr><td>Assertions</td><td>Specific value checks; avoid toBeDefined()</td><td>One logical assertion per test</td></tr>
+      <tr><td>Data</td><td>Factory functions; no shared state</td><td>Each test creates its own data</td></tr>
+      <tr><td>Mocking</td><td>Mock at system boundaries only</td><td>Prefer DI over module mocking</td></tr>
+      <tr><td>BDD</td><td>Feature files for user stories</td><td>Business language, not tech jargon</td></tr>
+      <tr><td>AI tests</td><td>Human review required; mutation testing</td><td>Never trust AI tests without validation</td></tr>
+    </table>
+
+    <h2>12. Enforcement</h2>
+    <p>Functional testing standards are enforced through multiple mechanisms:</p>
+    <table>
+      <tr><th>Mechanism</th><th>What It Checks</th><th>When</th></tr>
+      <tr><td>ESLint Plugin</td><td>Test naming conventions, AAA pattern, assertion best practices</td><td>Pre-commit hook and CI pipeline</td></tr>
+      <tr><td>Coverage Gate</td><td>Line and branch coverage thresholds</td><td>Every PR merge gate</td></tr>
+      <tr><td>PR Review SOP</td><td>Test quality, edge case coverage, mock appropriateness</td><td>Every PR touching test files</td></tr>
+      <tr><td>Mutation Testing</td><td>Test effectiveness (kill rate above 60%)</td><td>Weekly CI job</td></tr>
+      <tr><td>Spec Validation</td><td>Test plan section in spec.md references these standards</td><td>During /specify</td></tr>
+    </table>
+    <div class="callout"><strong>Enforcement Note:</strong> Non-compliance with functional testing standards blocks merge via CI enforcement gates. Deviations require a formal deviation request through the governance workflow (B02-deviation-workflow).</div>
+
+  </div>
+  <footer>B04-FUNC-TEST · Functional Testing Standards · Engineering Excellence Portal · v1.0 · 2026-03-27</footer>
+</body>
+</html>

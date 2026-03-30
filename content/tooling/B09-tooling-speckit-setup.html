@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpecKit CLI Setup Guide — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.65; color: #1e293b; background: #f8fafc; }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b; padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa; padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout strong { color: #0d9488; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8; font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  p { margin-bottom: 0.75rem; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">B09-TOOL-SPECKIT · Module 09: Tooling & Infrastructure</div>
+    <h1>SpecKit CLI Setup Guide</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Tool Guide · Phase 3 · v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b"><strong style="color:#0d9488">Roles:</strong> Developer, Architect, Scrum Master</span>
+    <span style="font-size:.8rem;color:#64748b"><strong style="color:#0d9488">Published:</strong> 2026-03-27</span>
+  </div>
+  <div class="content">
+    <h2>1. Overview</h2>
+    <p>SpecKit is the CLI tool that powers the SDD workflow. It creates, validates, and manages specifications. This guide covers installation, project initialization, command reference, and CI integration.</p>
+
+    <h2>2. Installation</h2>
+    <table>
+      <tr><th>Step</th><th>Command</th><th>Notes</th></tr>
+      <tr><td>1</td><td><code>npm install -g @speckit/cli</code></td><td>Global install</td></tr>
+      <tr><td>2</td><td><code>speckit --version</code></td><td>Verify install</td></tr>
+      <tr><td>3</td><td><code>speckit init</code></td><td>In project root</td></tr>
+      <tr><td>4</td><td><code>speckit config set constitution ./constitution.md</code></td><td>Link L3 constitution</td></tr>
+      <tr><td>5</td><td><code>speckit doctor</code></td><td>Health check</td></tr>
+    </table>
+
+    <h3>Project Structure After Init</h3>
+    <table>
+      <tr><th>Path</th><th>Purpose</th></tr>
+      <tr><td><code>.speckit/</code></td><td>Configuration directory</td></tr>
+      <tr><td><code>.speckit/config.json</code></td><td>Project settings</td></tr>
+      <tr><td><code>.speckit/templates/</code></td><td>Spec templates</td></tr>
+      <tr><td><code>specs/</code></td><td>Specification files</td></tr>
+    </table>
+
+    <h2>3. Core Commands</h2>
+    <table>
+      <tr><th>Command</th><th>Purpose</th><th>Example</th></tr>
+      <tr><td><code>speckit new</code></td><td>Create spec from template</td><td><code>speckit new feature user-reset</code></td></tr>
+      <tr><td><code>speckit validate</code></td><td>Validate against DoR</td><td><code>speckit validate specs/user-reset/spec.md</code></td></tr>
+      <tr><td><code>speckit status</code></td><td>Show spec status</td><td><code>speckit status --sprint current</code></td></tr>
+      <tr><td><code>speckit lint</code></td><td>Check formatting</td><td><code>speckit lint specs/</code></td></tr>
+      <tr><td><code>speckit diff</code></td><td>Show version changes</td><td><code>speckit diff specs/user-reset/spec.md</code></td></tr>
+      <tr><td><code>speckit doctor</code></td><td>Health check</td><td><code>speckit doctor</code></td></tr>
+    </table>
+
+    <h2>4. Validation Rules</h2>
+    <table>
+      <tr><th>Rule</th><th>Checks</th><th>Severity</th></tr>
+      <tr><td>problem-statement</td><td>Has Problem Statement</td><td>Error (blocks)</td></tr>
+      <tr><td>acceptance-criteria</td><td>Has testable criteria</td><td>Error (blocks)</td></tr>
+      <tr><td>constitution-ref</td><td>References constitution</td><td>Error (blocks)</td></tr>
+      <tr><td>components</td><td>Lists affected components</td><td>Error (blocks)</td></tr>
+      <tr><td>out-of-scope</td><td>Has exclusions section</td><td>Warning</td></tr>
+      <tr><td>estimation</td><td>Has complexity estimate</td><td>Error (blocks)</td></tr>
+    </table>
+    <div class="callout"><strong>Workflow Tip:</strong> Run <code>speckit validate</code> before every Spec Review. Fix all errors before presenting. Warnings should be addressed but do not block.</div>
+
+    <h2>5. CI Integration</h2>
+    <table>
+      <tr><th>Stage</th><th>Command</th><th>Behavior</th></tr>
+      <tr><td>Pre-commit</td><td><code>speckit lint --staged</code></td><td>Check modified specs</td></tr>
+      <tr><td>PR validation</td><td><code>speckit validate --changed</code></td><td>Validate PR specs</td></tr>
+      <tr><td>Sprint readiness</td><td><code>speckit status --check-dor</code></td><td>Verify DoR for sprint</td></tr>
+    </table>
+
+    <h2>6. Troubleshooting</h2>
+    <table>
+      <tr><th>Issue</th><th>Cause</th><th>Fix</th></tr>
+      <tr><td>speckit not found</td><td>Not installed</td><td><code>npm install -g @speckit/cli</code></td></tr>
+      <tr><td>Init fails</td><td>Not in Git repo</td><td><code>git init</code> first</td></tr>
+      <tr><td>Constitution not found</td><td>Wrong path</td><td>Update config path</td></tr>
+    </table>
+
+    <h2>7. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Slug</th><th>Relevance</th></tr>
+      <tr><td>Cursor Setup</td><td>B09-tooling-cursor-setup</td><td>IDE alongside SpecKit</td></tr>
+      <tr><td>SpecKit Commands</td><td>B15-speckit-commands</td><td>Full command reference</td></tr>
+      <tr><td>L3 Constitution</td><td>B02-constitution-template-l3</td><td>Constitution file SpecKit reads</td></tr>
+    </table>
+    <div class="callout"><strong>Adoption Tip:</strong> Integrate SpecKit into CI so spec quality is checked automatically. Run validate early and often.</div>
+  </div>
+  <footer>B09-TOOL-SPECKIT · SpecKit CLI Setup Guide · Engineering Excellence Portal · v1.0 · 2026-03-27</footer>
+</body>
+</html>

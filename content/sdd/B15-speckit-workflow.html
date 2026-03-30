@@ -1,0 +1,156 @@
+<article style="max-width: 820px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1f2937; line-height: 1.7; font-size: 15px;">
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">1. How to use this guide</h2>
+  <p style="margin-bottom: 14px;">This guide walks you through the complete SpecKit workflow — from the moment a feature idea exists to the moment production code is merged. Each section covers one step: who runs it, what goes in, what comes out, and the practical tips that make the difference.</p>
+  <p style="margin-bottom: 14px;">Read it end-to-end the first time you use SpecKit. After that, jump to the step you're about to run.</p>
+  <div style="border-left: 4px solid #0d9488; background: #f0fdfa; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 24px 0;">
+    <p style="font-weight: 600; color: #0d9488; font-size: 14px; margin: 0 0 4px 0;">Prerequisites</p>
+    <p style="color: #334155; font-size: 14px; margin: 0; line-height: 1.6;">Before starting: (1) GitHub repo with a /specs directory, (2) Cursor AI installed with repo access, (3) Design Brief and UX mockups approved, (4) roles assigned — BA, Architect, Dev/Lead, Developer, QA.</p>
+  </div>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">2. The workflow at a glance</h2>
+  <p style="margin-bottom: 14px;">8 steps across 3 phases. Each step produces an artifact that feeds the next. Typical duration: 1–2 sprints per feature.</p>
+  <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin: 20px 0; border: 1px solid #e2e8f0; overflow: hidden;">
+    <thead><tr style="background: #0f172a;"><th style="text-align: left; padding: 12px 16px; color: #fff; font-weight: 600;">Phase</th><th style="text-align: left; padding: 12px 16px; color: #fff; font-weight: 600;">Steps</th><th style="text-align: left; padding: 12px 16px; color: #fff; font-weight: 600;">Owner</th><th style="text-align: left; padding: 12px 16px; color: #fff; font-weight: 600;">Output</th></tr></thead>
+    <tbody>
+      <tr style="background: #fff; border-bottom: 1px solid #e2e8f0;"><td style="padding: 10px 16px; font-weight: 500;">Define (What & Why)</td><td style="padding: 10px 16px; color: #475569;">1. /specify  2. /clarify  3. /checklist</td><td style="padding: 10px 16px; color: #475569;">Business Analyst</td><td style="padding: 10px 16px; color: #475569;">Validated spec.md</td></tr>
+      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;"><td style="padding: 10px 16px; font-weight: 500;">Plan (How)</td><td style="padding: 10px 16px; color: #475569;">4. /constitution  5. /plan  6. /tasks  7. /analyze</td><td style="padding: 10px 16px; color: #475569;">Architect + Dev/Lead</td><td style="padding: 10px 16px; color: #475569;">constitution.md, plan.md, tasks.md</td></tr>
+      <tr style="background: #fff;"><td style="padding: 10px 16px; font-weight: 500;">Execute (Build)</td><td style="padding: 10px 16px; color: #475569;">8. /implement</td><td style="padding: 10px 16px; color: #475569;">Developer</td><td style="padding: 10px 16px; color: #475569;">Feature code + tests</td></tr>
+    </tbody>
+  </table>
+  <div style="border-left: 4px solid #0d9488; background: #f0fdfa; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 24px 0;">
+    <p style="font-weight: 600; color: #0d9488; font-size: 14px; margin: 0 0 4px 0;">Timing model</p>
+    <p style="color: #334155; font-size: 14px; margin: 0;">In the pilot, all steps compress into a single sprint. In steady-state, specs are written one sprint ahead (spec-ahead model): /specify → /checklist in Sprint N, /constitution → /implement in Sprint N+1.</p>
+  </div>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">3. Step 1: <code style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0d9488;">/specify</code> — Create the specification</h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 16px 0; border: none;"><tr><td style="padding: 3px 0; width: 90px; font-weight: 600; color: #0f172a;">Owner:</td><td style="padding: 3px 0; color: #475569;">Business Analyst</td></tr><tr><td style="padding: 3px 0; font-weight: 600; color: #0f172a;">Inputs:</td><td style="padding: 3px 0; color: #475569;">Design Brief, UX mockups, stakeholder input</td></tr><tr><td style="padding: 3px 0; font-weight: 600; color: #0f172a;">Output:</td><td style="padding: 3px 0; color: #475569;">spec.md — the requirements contract</td></tr></table>
+  <p style="font-weight: 600; margin-bottom: 8px;">What you do:</p>
+  <ol style="margin: 0 0 16px 24px; padding: 0; font-size: 14px; color: #475569;">
+    <li style="margin-bottom: 6px;">Gather context: Design Brief, UX mockups, any existing specs. Place in the repo's /specs or /context directory.</li>
+    <li style="margin-bottom: 6px;">Open Cursor AI in the project repository.</li>
+    <li style="margin-bottom: 6px;">Run <code style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0d9488;">/speckit.specify</code> with the Design Brief and UX mockups as context.</li>
+    <li style="margin-bottom: 6px;">Review the AI output critically. The AI generates structure; you provide domain judgment.</li>
+    <li style="margin-bottom: 6px;">Refine: add missing edge cases, correct assumptions, sharpen acceptance criteria.</li>
+    <li style="margin-bottom: 6px;">Commit spec.md to the feature branch and open a PR. Tag PM/PO and UX Designer for review.</li>
+  </ol>
+  <p style="font-weight: 600; margin-bottom: 8px;">What good looks like:</p>
+  <ul style="margin: 0 0 16px 24px; padding: 0; font-size: 14px; color: #475569;">
+    <li style="margin-bottom: 6px;">Every user story has Given/When/Then acceptance criteria that are testable</li>
+    <li style="margin-bottom: 6px;">Edge cases are explicit: "What happens when the cart is empty?" not "handle errors gracefully"</li>
+    <li style="margin-bottom: 6px;">Data validation rules have exact constraints (min/max, format, required/optional)</li>
+    <li style="margin-bottom: 6px;">Out-of-scope items are explicitly listed</li>
+  </ul>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">4. Step 2: <code style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0d9488;">/clarify</code> — Find the gaps</h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 16px 0; border: none;"><tr><td style="padding: 3px 0; width: 90px; font-weight: 600; color: #0f172a;">Owner:</td><td style="padding: 3px 0; color: #475569;">Business Analyst</td></tr><tr><td style="padding: 3px 0; font-weight: 600; color: #0f172a;">Input:</td><td style="padding: 3px 0; color: #475569;">spec.md (from Step 1)</td></tr><tr><td style="padding: 3px 0; font-weight: 600; color: #0f172a;">Output:</td><td style="padding: 3px 0; color: #475569;">Updated spec.md with ambiguities resolved</td></tr></table>
+  <ol style="margin: 0 0 16px 24px; padding: 0; font-size: 14px; color: #475569;">
+    <li style="margin-bottom: 6px;">Run <code style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0d9488;">/speckit.clarify</code> with spec.md as context.</li>
+    <li style="margin-bottom: 6px;">AI scans for ambiguities, missing edge cases, conflicting requirements, unstated assumptions.</li>
+    <li style="margin-bottom: 6px;">For each finding: fix the spec, confirm it's intentional, or escalate to PM/PO.</li>
+    <li style="margin-bottom: 6px;">Update spec.md with every resolution. Don't just acknowledge — actually fix the document.</li>
+    <li style="margin-bottom: 6px;">Re-run /clarify until clean (no new findings).</li>
+  </ol>
+  <div style="border-left: 4px solid #0d9488; background: #f0fdfa; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 24px 0;">
+    <p style="font-weight: 600; color: #0d9488; font-size: 14px; margin: 0 0 4px 0;">Why this step matters</p>
+    <p style="color: #334155; font-size: 14px; margin: 0;">Every ambiguity that survives past this point multiplies in cost by ~10x per phase. Found here: minutes to fix. During coding: hours. In production: days.</p>
+  </div>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">5. Step 3: <code style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0d9488;">/checklist</code> — Quality gate</h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 16px 0; border: none;"><tr><td style="padding: 3px 0; width: 90px; font-weight: 600; color: #0f172a;">Owner:</td><td style="padding: 3px 0; color: #475569;">Business Analyst</td></tr><tr><td style="padding: 3px 0; font-weight: 600; color: #0f172a;">Input:</td><td style="padding: 3px 0; color: #475569;">spec.md (post-clarify)</td></tr><tr><td style="padding: 3px 0; font-weight: 600; color: #0f172a;">Output:</td><td style="padding: 3px 0; color: #475569;">Quality report — pass/fail on clarity, completeness, consistency</td></tr><tr><td style="padding: 3px 0; font-weight: 600; color: #0f172a;">Gate:</td><td style="padding: 3px 0; color: #475569;">Spec is frozen for design after this step passes</td></tr></table>
+  <ol style="margin: 0 0 16px 24px; padding: 0; font-size: 14px; color: #475569;">
+    <li style="margin-bottom: 6px;">Run <code style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0d9488;">/speckit.checklist</code> against the clarified spec.md.</li>
+    <li style="margin-bottom: 6px;">AI validates: Clarity (unambiguous?), Completeness (all scenarios?), Consistency (no contradictions?).</li>
+    <li style="margin-bottom: 6px;">If any criterion fails → go back to /clarify, fix, re-run /checklist.</li>
+    <li style="margin-bottom: 6px;">Once all pass → obtain PM/PO sign-off. Merge the spec.md PR.</li>
+  </ol>
+  <div style="border-left: 4px solid #dc2626; background: #fef2f2; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 24px 0;">
+    <p style="font-weight: 600; color: #dc2626; font-size: 14px; margin: 0 0 4px 0;">Hard stop</p>
+    <p style="color: #334155; font-size: 14px; margin: 0;">A checklist failure is a hard stop. Do not proceed to /constitution or /plan with known spec quality issues. This is the cheapest point to fix problems.</p>
+  </div>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">6. Step 4: <code style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0d9488;">/constitution</code> — Set the rules</h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 16px 0; border: none;"><tr><td style="padding: 3px 0; width: 90px; font-weight: 600; color: #0f172a;">Owner:</td><td style="padding: 3px 0; color: #475569;">Architect</td></tr><tr><td style="padding: 3px 0; font-weight: 600; color: #0f172a;">Inputs:</td><td style="padding: 3px 0; color: #475569;">spec.md, HLD, existing architecture docs, org standards, legacy interview notes</td></tr><tr><td style="padding: 3px 0; font-weight: 600; color: #0f172a;">Output:</td><td style="padding: 3px 0; color: #475569;">constitution.md — the AI's rulebook</td></tr></table>
+  <ol style="margin: 0 0 16px 24px; padding: 0; font-size: 14px; color: #475569;">
+    <li style="margin-bottom: 6px;">Gather all existing standards: coding conventions, style guides, ADRs, architecture diagrams.</li>
+    <li style="margin-bottom: 6px;">For brownfield: interview senior devs about undocumented conventions and frozen modules.</li>
+    <li style="margin-bottom: 6px;">Run <code style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0d9488;">/speckit.constitution</code> with spec.md + HLD + context files.</li>
+    <li style="margin-bottom: 6px;">Review every rule for specificity. "Follow clean code" is useless. "PascalCase classes, camelCase methods" is actionable.</li>
+    <li style="margin-bottom: 6px;">Add "Never do" rules for legacy landmines and deprecated patterns.</li>
+    <li style="margin-bottom: 6px;">Validate with Dev Lead: "If an AI reads only this document, will it produce code that fits our codebase?"</li>
+  </ol>
+  <div style="border-left: 4px solid #0d9488; background: #f0fdfa; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 24px 0;">
+    <p style="font-weight: 600; color: #0d9488; font-size: 14px; margin: 0 0 4px 0;">The specificity test</p>
+    <p style="color: #334155; font-size: 14px; margin: 0;">For every rule, ask: "Would an AI produce the right output from this rule alone?" If the answer is "maybe," add examples, file paths, class names, and version numbers.</p>
+  </div>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">7. Step 5: <code style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0d9488;">/plan</code> — Design the implementation</h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 16px 0; border: none;"><tr><td style="padding: 3px 0; width: 90px; font-weight: 600; color: #0f172a;">Owner:</td><td style="padding: 3px 0; color: #475569;">Dev/Lead + Architect</td></tr><tr><td style="padding: 3px 0; font-weight: 600; color: #0f172a;">Inputs:</td><td style="padding: 3px 0; color: #475569;">spec.md, constitution.md, LLD document</td></tr><tr><td style="padding: 3px 0; font-weight: 600; color: #0f172a;">Output:</td><td style="padding: 3px 0; color: #475569;">plan.md + sub-artifacts (research.md, data-model.md, contracts/, tests/)</td></tr></table>
+  <ol style="margin: 0 0 16px 24px; padding: 0; font-size: 14px; color: #475569;">
+    <li style="margin-bottom: 6px;">Run <code style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0d9488;">/speckit.plan</code> with spec.md + constitution.md + LLD as context.</li>
+    <li style="margin-bottom: 6px;">Review data models against spec entities — every entity should appear.</li>
+    <li style="margin-bottom: 6px;">Verify API contracts match functional requirements.</li>
+    <li style="margin-bottom: 6px;">Check that NFRs (performance, security, scalability) are addressed.</li>
+    <li style="margin-bottom: 6px;">Get Architect approval. Commit plan.md and sub-artifacts.</li>
+  </ol>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">8. Step 6: <code style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0d9488;">/tasks</code> — Break it down</h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 16px 0; border: none;"><tr><td style="padding: 3px 0; width: 90px; font-weight: 600; color: #0f172a;">Owner:</td><td style="padding: 3px 0; color: #475569;">Dev/Lead</td></tr><tr><td style="padding: 3px 0; font-weight: 600; color: #0f172a;">Inputs:</td><td style="padding: 3px 0; color: #475569;">plan.md, constitution.md, spec.md</td></tr><tr><td style="padding: 3px 0; font-weight: 600; color: #0f172a;">Output:</td><td style="padding: 3px 0; color: #475569;">tasks.md — ordered list of implementation tasks</td></tr></table>
+  <ol style="margin: 0 0 16px 24px; padding: 0; font-size: 14px; color: #475569;">
+    <li style="margin-bottom: 6px;">Run <code style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0d9488;">/speckit.tasks</code> with plan.md as primary context.</li>
+    <li style="margin-bottom: 6px;">Verify each task is small enough for a single coding session (1–4 hours).</li>
+    <li style="margin-bottom: 6px;">Check every plan.md item is covered by at least one task.</li>
+    <li style="margin-bottom: 6px;">Confirm dependency ordering: schema → API → UI.</li>
+    <li style="margin-bottom: 6px;">Don't forget test tasks — ensure test-writing is explicit, not assumed.</li>
+  </ol>
+  <div style="border-left: 4px solid #0d9488; background: #f0fdfa; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 24px 0;">
+    <p style="font-weight: 600; color: #0d9488; font-size: 14px; margin: 0 0 4px 0;">Task size rule</p>
+    <p style="color: #334155; font-size: 14px; margin: 0;">If a task needs more than 2–3 sentences to describe, it's too big. Break it down. Each task should pass the Actionability Test: can a developer start coding without asking questions?</p>
+  </div>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">9. Step 7: <code style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0d9488;">/analyze</code> — Consistency check</h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 16px 0; border: none;"><tr><td style="padding: 3px 0; width: 90px; font-weight: 600; color: #0f172a;">Owner:</td><td style="padding: 3px 0; color: #475569;">Dev/Lead</td></tr><tr><td style="padding: 3px 0; font-weight: 600; color: #0f172a;">Inputs:</td><td style="padding: 3px 0; color: #475569;">All 4 artifacts: spec.md, constitution.md, plan.md, tasks.md</td></tr><tr><td style="padding: 3px 0; font-weight: 600; color: #0f172a;">Output:</td><td style="padding: 3px 0; color: #475569;">Analysis report — inconsistencies, gaps, orphaned tasks</td></tr><tr><td style="padding: 3px 0; font-weight: 600; color: #0f172a;">Gate:</td><td style="padding: 3px 0; color: #475569;">Final design quality gate before coding begins</td></tr></table>
+  <ol style="margin: 0 0 16px 24px; padding: 0; font-size: 14px; color: #475569;">
+    <li style="margin-bottom: 6px;">Run <code style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0d9488;">/speckit.analyze</code> with all four artifacts as context.</li>
+    <li style="margin-bottom: 6px;">AI checks: every spec requirement maps to a task, no tasks contradict the constitution, data models are consistent, test coverage is complete.</li>
+    <li style="margin-bottom: 6px;">Resolve every finding. Update affected artifacts.</li>
+    <li style="margin-bottom: 6px;">Get Architect + BA sign-off. This is the green light for coding.</li>
+  </ol>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">10. Step 8: <code style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0d9488;">/implement</code> — Write the code</h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 16px 0; border: none;"><tr><td style="padding: 3px 0; width: 90px; font-weight: 600; color: #0f172a;">Owner:</td><td style="padding: 3px 0; color: #475569;">Developer</td></tr><tr><td style="padding: 3px 0; font-weight: 600; color: #0f172a;">Inputs:</td><td style="padding: 3px 0; color: #475569;">tasks.md (one task), constitution.md, plan.md, spec.md</td></tr><tr><td style="padding: 3px 0; font-weight: 600; color: #0f172a;">Output:</td><td style="padding: 3px 0; color: #475569;">Feature code, unit tests, PRs with review trail</td></tr><tr><td style="padding: 3px 0; font-weight: 600; color: #0f172a;">Frequency:</td><td style="padding: 3px 0; color: #475569;">Repeated for each task in tasks.md</td></tr></table>
+  <ol style="margin: 0 0 16px 24px; padding: 0; font-size: 14px; color: #475569;">
+    <li style="margin-bottom: 6px;">Pick the next task from tasks.md (follow dependency order).</li>
+    <li style="margin-bottom: 6px;">Run <code style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0d9488;">/speckit.implement</code> with the task + constitution.md + relevant spec sections.</li>
+    <li style="margin-bottom: 6px;">Review the diff: check against constitution rules, verify acceptance criteria, look for hallucinated imports.</li>
+    <li style="margin-bottom: 6px;">Run unit tests locally. Open a PR. Tag Lead/Architect for review.</li>
+    <li style="margin-bottom: 6px;">Once merged, mark task complete in tasks.md. Repeat for next task.</li>
+  </ol>
+  <div style="border-left: 4px solid #dc2626; background: #fef2f2; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 24px 0;">
+    <p style="font-weight: 600; color: #dc2626; font-size: 14px; margin: 0 0 4px 0;">One task at a time</p>
+    <p style="color: #334155; font-size: 14px; margin: 0;">Never batch multiple tasks into one /implement run. Small, reviewable increments catch AI mistakes early, keep PRs manageable, and maintain a clean commit history. There is no "generate everything" mode.</p>
+  </div>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">11. Handling mid-sprint changes</h2>
+  <p style="margin-bottom: 10px;">If requirements change after spec.md is frozen:</p>
+  <ol style="margin: 0 0 16px 24px; padding: 0; font-size: 14px; color: #475569;">
+    <li style="margin-bottom: 6px;">Assess impact — does it affect more than 30% of sprint capacity? If yes, escalate first.</li>
+    <li style="margin-bottom: 6px;">Re-run /specify from the changed requirements. No informal spec patches.</li>
+    <li style="margin-bottom: 6px;">Re-run /clarify and /checklist on the updated spec.</li>
+    <li style="margin-bottom: 6px;">Cascade: update constitution.md, plan.md, tasks.md if affected.</li>
+    <li style="margin-bottom: 6px;">Re-run /analyze to confirm all artifacts are consistent.</li>
+  </ol>
+
+  <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-top: 40px; margin-bottom: 16px; border-bottom: 2px solid #0d9488; padding-bottom: 8px;">12. The four quality tests</h2>
+  <p style="margin-bottom: 14px;">Apply these at every step to gauge readiness:</p>
+  <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin: 20px 0; border: 1px solid #e2e8f0; overflow: hidden;">
+    <thead><tr style="background: #0f172a;"><th style="text-align: left; padding: 12px 16px; color: #fff; font-weight: 600;">Test</th><th style="text-align: left; padding: 12px 16px; color: #fff; font-weight: 600;">Question</th><th style="text-align: left; padding: 12px 16px; color: #fff; font-weight: 600;">Applied to</th></tr></thead>
+    <tbody>
+      <tr style="background: #fff; border-bottom: 1px solid #e2e8f0;"><td style="padding: 10px 16px; font-weight: 500; color: #0f172a;">Specificity</td><td style="padding: 10px 16px; color: #475569;">Would an AI produce the right output from this rule alone?</td><td style="padding: 10px 16px; color: #475569;">constitution.md</td></tr>
+      <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0;"><td style="padding: 10px 16px; font-weight: 500; color: #0f172a;">Actionability</td><td style="padding: 10px 16px; color: #475569;">Can a developer start coding without asking questions?</td><td style="padding: 10px 16px; color: #475569;">tasks.md</td></tr>
+      <tr style="background: #fff; border-bottom: 1px solid #e2e8f0;"><td style="padding: 10px 16px; font-weight: 500; color: #0f172a;">Testability</td><td style="padding: 10px 16px; color: #475569;">Can I write the test? Know when it passes? Does it catch real bugs?</td><td style="padding: 10px 16px; color: #475569;">spec.md acceptance criteria</td></tr>
+      <tr style="background: #f8fafc;"><td style="padding: 10px 16px; font-weight: 500; color: #0f172a;">Handoff</td><td style="padding: 10px 16px; color: #475569;">Can the next role proceed without coming back to ask?</td><td style="padding: 10px 16px; color: #475569;">All artifacts at transitions</td></tr>
+    </tbody>
+  </table>
+
+</article>

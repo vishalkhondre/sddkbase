@@ -1,0 +1,19 @@
+{
+  "title": "Phase 2: Design — Interactive Process Map",
+  "slug": "B06-phase2-design-slides",
+  "description": "Step-by-step visual process map of the Design phase: HLD, constitution.md with /constitution, Design Review, LLD, plan.md with /plan, tasks.md with /tasks, /analyze consistency check, and Exit Gate 2.",
+  "category": "interactive-slides",
+  "roles": ["architect", "developer", "business-analyst", "all-roles"],
+  "branch": 6,
+  "phase": 3,
+  "format": "html",
+  "file": "content/slides/phase2-design.html",
+  "thumbnail": "content/slides/phase2-design.png",
+  "status": "published",
+  "tags": ["sdlc", "phase-2", "design", "process-map", "constitution", "plan", "tasks", "analyze", "interactive"],
+  "date_published": "2026-03-22",
+  "date_updated": "2026-03-22",
+  "author": "Platform Engineering",
+  "related": ["B06-phase1-requirements-slides", "B06-phase3-code-slides", "B15-speckit-workflow"],
+  "source": "ai-sdlc-project"
+}

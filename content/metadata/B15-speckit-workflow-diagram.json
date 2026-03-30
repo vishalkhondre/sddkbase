@@ -1,0 +1,18 @@
+{
+  "title": "SpecKit Workflow Diagram",
+  "slug": "B15-speckit-workflow-diagram",
+  "description": "Visual diagram of the 8-step SpecKit workflow — from /constitution through /implement — showing the linear command flow with review gates at each step.",
+  "category": "diagram",
+  "roles": ["all-roles"],
+  "branch": 15,
+  "phase": 2,
+  "format": "html",
+  "file": "content/diagrams/speckit-workflow-english.html",
+  "status": "published",
+  "tags": ["speckit", "workflow", "diagram", "commands", "visual"],
+  "date_published": "2026-03-22",
+  "date_updated": "2026-03-22",
+  "related": ["B15-sdd-overview", "B15-speckit-commands", "B15-sdd-workflow-slides"],
+  "source": "ai-sdlc-project",
+  "author": "Platform Engineering"
+}

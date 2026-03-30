@@ -100,36 +100,31 @@ docker compose up
 
 ## Updating Controlled Vocabularies
 
-Edit the JSON files in `metadata/`:
+> **Current repo:** Taxonomy lives under `config/` (for example `categories.json`, `roles.json`, `phases.json`, `domains.json`). Early sample vocabulary files are archived under `docs/archive/legacy-metadata/metadata/` for reference only.
 
-- `metadata/tags.json` — available tags
-- `metadata/roles.json` — available roles
-- `metadata/tools.json` — available tools
-
-Each file is a JSON array of objects with `id` and `label` fields.
-After editing, rebuild to pick up changes.
+Edit the JSON files in `config/` as appropriate for the shipping portal. After editing, rebuild to pick up changes.
 
 ## Defining Learning Paths
 
-Edit `metadata/learning-paths.json`:
+Edit `config/learning-paths.json`. Paths use **`role`** (identifier), **`title`**, **`description`**, and **`stages`** with **`items`** that reference content slugs (see the live file for the full shape).
 
 ```json
 [
   {
-    "name": "getting-started-with-sdd",
-    "description": "A guided introduction to Spec-Driven Development",
-    "slugs": [
-      "what-is-sdd",
-      "your-first-constitution",
-      "writing-specs-with-speckit",
-      "planning-and-tasks"
+    "role": "sdd-quick-start",
+    "title": "SDD Quick Start",
+    "description": "…",
+    "stages": [
+      {
+        "name": "Why SDD?",
+        "items": [{ "slug": "B15-sdd-blog-why", "note": "…" }]
+      }
     ]
   }
 ]
 ```
 
-Each slug must match the filename (without `.md`) of a published
-content item.
+Each `slug` must match a published item registered in `content/metadata/*.json`.
 
 ## Project Structure
 

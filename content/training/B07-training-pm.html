@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDD Training Module — Product Owner — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.65; color: #1e293b; background: #f8fafc; }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b; padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa; padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout strong { color: #0d9488; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8; font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  p { margin-bottom: 0.75rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">B07-TRAIN-PM · Module 07: Training & Enablement</div>
+    <h1>SDD Training Module — Product Owner</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Training Material · Phase 3 · v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b"><strong style="color:#0d9488">Roles:</strong> Product Owner</span>
+    <span style="font-size:.8rem;color:#64748b"><strong style="color:#0d9488">Published:</strong> 2026-03-27</span>
+  </div>
+  <div class="content">
+    <h2>1. Training Overview</h2>
+    <p>This module prepares Product Owners to lead teams using SDD. POs shift from managing story delivery to managing spec delivery, using AI-acceleration data for roadmap planning. Estimated time: 3 hours self-paced.</p>
+
+    <h2>2. How the PO Role Changes</h2>
+    <table>
+      <tr><th>Dimension</th><th>Traditional PO</th><th>SDD PO</th></tr>
+      <tr><td>Backlog unit</td><td>User story</td><td>User story + linked spec.md</td></tr>
+      <tr><td>Prioritization</td><td>Business value vs. effort</td><td>Business value vs. spec complexity vs. AI-assist factor</td></tr>
+      <tr><td>Velocity reading</td><td>Story points per sprint</td><td>Spec points + AI accuracy + cycle time</td></tr>
+      <tr><td>Acceptance</td><td>Demo looks correct</td><td>Demo matches spec criteria exactly</td></tr>
+      <tr><td>Roadmap</td><td>Velocity-based forecasting</td><td>AI-adjusted forecasting (2-3x on suitable work)</td></tr>
+    </table>
+    <div class="callout"><strong>PO Focus in Spec Review:</strong> Validate that the spec captures stakeholder intent. "Does this spec, if implemented perfectly, solve the business problem?" If no, send it back.</div>
+
+    <h2>3. Prioritization in SDD</h2>
+    <table>
+      <tr><th>Factor</th><th>Weight</th><th>High Value</th><th>Low Value</th></tr>
+      <tr><td>Business value</td><td>40%</td><td>Revenue impact, user demand</td><td>Nice-to-have, internal tooling</td></tr>
+      <tr><td>Spec complexity</td><td>30%</td><td>Simple, clear patterns</td><td>Complex, new architecture</td></tr>
+      <tr><td>AI-assist factor</td><td>20%</td><td>80%+ AI generation</td><td>&lt;50% AI generation</td></tr>
+      <tr><td>Risk</td><td>10%</td><td>Low risk, understood domain</td><td>High risk, unknown dependencies</td></tr>
+    </table>
+
+    <h3>Roadmap Impact</h3>
+    <table>
+      <tr><th>Work Type</th><th>Traditional Velocity</th><th>SDD Velocity</th><th>Planning Impact</th></tr>
+      <tr><td>CRUD / standard</td><td>5 stories/sprint</td><td>12-15 specs/sprint</td><td>Schedule first; highest AI ROI</td></tr>
+      <tr><td>Integration</td><td>3 stories/sprint</td><td>4-5 specs/sprint</td><td>Moderate AI assist</td></tr>
+      <tr><td>Novel / complex</td><td>2 stories/sprint</td><td>2-3 specs/sprint</td><td>Plan conservatively</td></tr>
+    </table>
+
+    <h2>4. SDD Metrics for Product Owners</h2>
+    <table>
+      <tr><th>Metric</th><th>What It Tells You</th><th>Healthy Range</th><th>Action if Outside</th></tr>
+      <tr><td>Spec velocity</td><td>Throughput in spec points</td><td>Stable within 15%</td><td>Investigate spec quality</td></tr>
+      <tr><td>AI accuracy rate</td><td>AI output passing review</td><td>70-85%</td><td>Below 70%: specs too vague</td></tr>
+      <tr><td>Spec-to-code time</td><td>Spec approval to PR</td><td>4-16 hours</td><td>Above 16h: specs too complex</td></tr>
+      <tr><td>Spec revision rate</td><td>Changes after sprint start</td><td>&lt;2 per spec</td><td>Weak DoR enforcement</td></tr>
+    </table>
+
+    <h2>5. Accepting Deliverables</h2>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Decision</th></tr>
+      <tr><td>1</td><td>Review spec acceptance criteria</td><td>Understand each criterion</td></tr>
+      <tr><td>2</td><td>Watch demo or test feature</td><td>Map demo to criteria</td></tr>
+      <tr><td>3</td><td>Check every criterion: met or not</td><td>All met = Accept; any not = Reject</td></tr>
+      <tr><td>4</td><td>Verify out-of-scope not implemented</td><td>Extra scope = discuss</td></tr>
+    </table>
+
+    <h2>6. Hands-On Exercises</h2>
+    <table>
+      <tr><th>Exercise</th><th>Duration</th><th>What You Do</th></tr>
+      <tr><td>Prioritize backlog</td><td>30 min</td><td>Rank 5 items using SDD matrix</td></tr>
+      <tr><td>Read SDD dashboard</td><td>30 min</td><td>Interpret 3 sprint dashboards</td></tr>
+      <tr><td>Accept/reject deliverables</td><td>45 min</td><td>Review 3 deliverables against specs</td></tr>
+      <tr><td>Reforecast roadmap</td><td>45 min</td><td>Adjust plan using SDD velocity</td></tr>
+    </table>
+
+    <h2>7. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Slug</th><th>Relevance</th></tr>
+      <tr><td>BA Training</td><td>B07-training-ba</td><td>How BAs write spec-ready requirements</td></tr>
+      <tr><td>Sprint Model for SDD</td><td>B06-sprint-model-sdd</td><td>Sprint structure and velocity</td></tr>
+      <tr><td>SpecKit Workflow</td><td>B15-speckit-workflow</td><td>Spec pipeline flow</td></tr>
+    </table>
+    <div class="callout"><strong>PO Strategy:</strong> Maximize business value per sprint. SDD gives you a new lever: AI-acceleration. Sequence high-AI-assist work first to demonstrate velocity early.</div>
+  </div>
+  <footer>B07-TRAIN-PM · SDD Training Module — Product Owner · Engineering Excellence Portal · v1.0 · 2026-03-27</footer>
+</body>
+</html>

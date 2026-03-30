@@ -1,0 +1,19 @@
+{
+  "title": "Governance Anti-Patterns Guide",
+  "slug": "B02-governance-anti-patterns",
+  "description": "Identifies five common governance anti-patterns (Over-Governance, Under-Governance, Cargo-Cult Compliance, Shadow Processes, Governance Theater) with detection signals and remediation steps using the SDD framework.",
+  "category": "governance",
+  "roles": ["engineering-manager", "scrum-master", "architect"],
+  "branch": 2,
+  "phase": 1,
+  "format": "docx",
+  "file": "content/governance/B02-governance-anti-patterns.docx",
+  "html_file": "content/governance/B02-governance-anti-patterns.html",
+  "status": "published",
+  "tags": ["governance", "anti-patterns", "compliance", "process", "culture"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B02-constitution-template-l1", "B02-deviation-workflow", "B06-process-ceremony-changes"],
+  "source": "engineering-platform"
+}

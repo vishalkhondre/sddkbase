@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 4: Test — SDD Component Diagram</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f5f5f5;
+    font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  .diagram {
+    width: 1280px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 28px 32px 24px;
+  }
+  .header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 4px;
+  }
+  .phase-badge {
+    background: #19647E;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 6px;
+    letter-spacing: .5px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 18px;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 215px 1fr 215px;
+    gap: 18px;
+    min-height: 0;
+  }
+  .side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .side-panel-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #19647E;
+    margin-bottom: 2px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #19647E;
+  }
+  .input-card, .output-card {
+    background: #fff;
+    border: 1.5px solid #ccc;
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .input-card { border-left: 4px solid #19647E; }
+  .output-card { border-right: 4px solid #19647E; }
+  .card-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 2px;
+  }
+  .card-desc {
+    font-size: 10.5px;
+    color: #666;
+    line-height: 1.35;
+  }
+  .workflow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .step-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+  .step-num {
+    width: 36px;
+    min-width: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .step-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #19647E;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 10px;
+  }
+  .step-line {
+    flex: 1;
+    width: 2px;
+    background: #19647E;
+    margin: 0 auto;
+  }
+  .step-box {
+    flex: 1;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 6px;
+    background: #fff;
+  }
+  .step-box.role-meeting {
+    background: #19647E;
+    border-color: #19647E;
+    border-radius: 20px;
+    color: #fff;
+  }
+  .step-box.role-meeting .step-title { color: #fff; }
+  .step-box.role-meeting .step-detail { color: rgba(255,255,255,.8); }
+  .step-box.role-meeting .role-tag { background: rgba(255,255,255,.2); color: #fff; border-color: rgba(255,255,255,.3); }
+  .step-box.artifact-box {
+    background: #f0f7fa;
+    border: 1.5px dashed #19647E;
+  }
+  .step-box.gate-box {
+    background: #fef9f0;
+    border: 2px solid #e8a838;
+  }
+  .step-box.defect-box {
+    background: #fef0f0;
+    border: 1.5px solid #d94f4f;
+  }
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .step-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .role-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    border: 1px solid #19647E;
+    color: #19647E;
+    background: #e8f4f8;
+  }
+  .tool-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #f0f0f0;
+    color: #555;
+    border: 1px solid #ddd;
+  }
+  .cmd-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #fff3eb;
+    color: #d94f1e;
+    border: 1px solid #f0c8a8;
+    font-family: 'Courier New', monospace;
+  }
+  .gate-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #e8a838;
+    color: #fff;
+  }
+  .step-detail {
+    font-size: 11px;
+    color: #555;
+    line-height: 1.4;
+    margin-top: 2px;
+  }
+  .iteration-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #19647E;
+    background: #e0f0f5;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-top: 4px;
+  }
+  .defect-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #d94f4f;
+    background: #fde8e8;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-top: 4px;
+  }
+  .gate-checks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 12px;
+    margin-top: 6px;
+  }
+  .gate-check {
+    font-size: 10.5px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .gate-check::before {
+    content: "\2611";
+    color: #19647E;
+    font-size: 12px;
+  }
+  .arrow-down {
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    margin: -2px 0 -2px 36px;
+    color: #19647E;
+    font-size: 16px;
+    line-height: 1;
+  }
+  .ref-panel {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #eee;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .ref-group-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #999;
+    margin-bottom: 6px;
+  }
+  .ref-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .ref-item {
+    font-size: 10.5px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+  .ref-item.role { background: #e8f4f8; color: #19647E; border: 1px solid #b8dce8; }
+  .ref-item.tool { background: #f0f0f0; color: #555; border: 1px solid #ddd; }
+  .ref-item.cmd { background: #fff3eb; color: #d94f1e; border: 1px solid #f0c8a8; font-family: 'Courier New', monospace; font-weight: 700; }
+  .ref-item.event { background: #fef9f0; color: #b8860b; border: 1px solid #e8d5a0; }
+  .criteria-bar {
+    display: flex;
+    gap: 16px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
+  }
+  .criteria-box {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #444;
+  }
+  .criteria-box.entry {
+    background: #f0f7fa;
+    border: 1px solid #b8dce8;
+  }
+  .criteria-box.exit {
+    background: #f0faf0;
+    border: 1px solid #a8d8a8;
+  }
+  .criteria-box strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    margin-bottom: 4px;
+  }
+  .criteria-box.entry strong { color: #19647E; }
+  .criteria-box.exit strong { color: #2e7d32; }
+</style>
+</head>
+<body>
+<div class="diagram">
+
+  <div class="header">
+    <span class="phase-badge">PHASE 4</span>
+    <h1>Test</h1>
+  </div>
+  <div class="header-sub">Functional &rarr; Regression &rarr; Performance &rarr; Field &rarr; Automated &mdash; Comprehensive validation against spec.md acceptance criteria before release</div>
+
+  <div class="columns">
+
+    <!-- LEFT: INPUTS -->
+    <div class="side-panel">
+      <div class="side-panel-title">Inputs</div>
+      <div class="input-card" style="border-color:#19647E; border-width:2px; border-style:dashed; background:#f0f7fa;">
+        <div class="card-label" style="color:#19647E;">spec.md</div>
+        <div class="card-desc">Acceptance criteria, user stories, edge cases &mdash; primary source for test case derivation</div>
+      </div>
+      <div class="input-card">
+        <div class="card-label">Feature Build</div>
+        <div class="card-desc">Integration branch build deployed to test environment from Phase 3</div>
+      </div>
+      <div class="input-card" style="border-color:#19647E; border-width:2px; border-style:dashed; background:#f0f7fa;">
+        <div class="card-label" style="color:#19647E;">plan.md</div>
+        <div class="card-desc">Technical plan with data models, API contracts for test validation</div>
+      </div>
+      <div class="input-card">
+        <div class="card-label">Regression Suite</div>
+        <div class="card-desc">Existing regression test cases from prior releases</div>
+      </div>
+      <div class="input-card">
+        <div class="card-label">Performance Criteria</div>
+        <div class="card-desc">NFR benchmarks from HLD: response times, throughput, load limits</div>
+      </div>
+      <div class="input-card">
+        <div class="card-label">Field Test Plan</div>
+        <div class="card-desc">Real-world scenario scripts, environment configs, user profiles</div>
+      </div>
+    </div>
+
+    <!-- CENTER: WORKFLOW -->
+    <div class="workflow">
+
+      <!-- Step 1: Test Planning -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-header">
+            <span class="step-title">Test Planning &amp; Test Case Generation</span>
+            <span class="role-tag">QA</span>
+            <span class="tool-tag">Copilot</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            QA reviews spec.md to derive functional test cases from acceptance criteria and edge cases. Uses Copilot to generate comprehensive test scenarios, boundary conditions, and negative test cases. QA reviews and refines AI-generated test cases, adds domain-specific scenarios, and organises them by priority and test type.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 2: Functional Testing -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-header">
+            <span class="step-title">Functional Testing</span>
+            <span class="role-tag">QA</span>
+            <span class="tool-tag">Manual</span>
+            <span class="tool-tag">Copilot</span>
+          </div>
+          <div class="step-detail">
+            QA executes functional test cases against the deployed build. Validates each spec.md acceptance criterion is met. Copilot assists with analysing test results and identifying patterns in failures. All defects logged with severity, steps to reproduce, expected vs. actual behaviour, and traceability to spec.md requirement.
+          </div>
+          <div class="defect-badge">&#9888; Defects &rarr; logged, triaged, assigned back to Dev for fix in Phase 3 loop</div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 3: Regression Testing -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-header">
+            <span class="step-title">Regression Testing</span>
+            <span class="role-tag">QA</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            QA executes the existing regression suite to ensure the new feature hasn't broken existing functionality. Validates all previously passing tests still pass. Any regressions are logged as critical defects and prioritised for immediate fix. Produces a regression report with pass/fail summary.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 4: Performance Testing -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">4</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-header">
+            <span class="step-title">Performance Testing</span>
+            <span class="role-tag">QA</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            QA validates the feature against performance benchmarks defined in the HLD: response times, throughput, concurrent user load, memory usage, and latency. Identifies performance bottlenecks and documents findings. Any NFR violations are logged as defects with measured vs. expected metrics.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 5: Field Testing -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">5</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-header">
+            <span class="step-title">Field Testing</span>
+            <span class="role-tag">QA</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            QA executes real-world scenario tests simulating actual user behaviour and environments. Validates end-to-end workflows across integrated systems. Tests with realistic data volumes, network conditions, and user profiles defined in the field test plan. Documents findings in a field test report.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 6: Automated Testing -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">6</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box artifact-box">
+          <div class="step-header">
+            <span class="step-title">Automated Test Suite Creation</span>
+            <span class="role-tag">QA</span>
+            <span class="tool-tag">Cursor AI</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            QA converts validated manual test cases into automated tests using Cursor AI. AI generates test scripts from spec.md acceptance criteria and the approved test cases. QA reviews, refines, and integrates into the CI pipeline. Automated suite covers functional, regression, and key integration scenarios for ongoing validation.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 7: Defect Resolution & Retest -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">7</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box defect-box">
+          <div class="step-header">
+            <span class="step-title">Defect Resolution &amp; Retest</span>
+            <span class="role-tag">Developer</span>
+            <span class="role-tag">QA</span>
+            <span class="tool-tag">Cursor AI</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            Developers fix all critical and high-severity defects using Cursor AI, referencing constitution.md and spec.md. Fixes go through the same PR &rarr; Code Review &rarr; Merge cycle from Phase 3. QA retests each fix, runs targeted regression, and closes resolved defects. Cycle repeats until all critical/high defects are resolved.
+          </div>
+          <div class="iteration-badge">&#8635; Fix &rarr; Retest &rarr; Verify loop until all critical/high defects resolved</div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 8: QA Sign-off -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">8</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box role-meeting">
+          <div class="step-header">
+            <span class="step-title">QA Sign-off &amp; Test Summary</span>
+            <span class="role-tag">QA</span>
+            <span class="role-tag">BA</span>
+            <span class="role-tag">PM / PO</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            QA presents test summary: total tests executed, pass/fail rates, defect metrics, coverage against spec.md, and any known issues / deferred defects. BA validates all acceptance criteria are verified. PM / PO reviews overall quality posture. Team provides formal QA sign-off for release readiness.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Exit Gate -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle" style="background:#e8a838;">G</div>
+        </div>
+        <div class="step-box gate-box">
+          <div class="step-header">
+            <span class="step-title">Exit Gate 4: Test Complete</span>
+            <span class="gate-tag">QUALITY GATE</span>
+          </div>
+          <div class="step-detail">All checkpoints must pass before transitioning to Phase 5: Release &amp; Support</div>
+          <div class="gate-checks">
+            <div class="gate-check">All critical &amp; high-severity defects resolved</div>
+            <div class="gate-check">Functional tests pass against spec.md criteria</div>
+            <div class="gate-check">Regression suite passing &mdash; no regressions</div>
+            <div class="gate-check">Performance benchmarks met</div>
+            <div class="gate-check">Field testing complete &amp; report approved</div>
+            <div class="gate-check">Automated test suite integrated in CI</div>
+            <div class="gate-check">QA sign-off obtained</div>
+            <div class="gate-check">All manual reviews completed</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: OUTPUTS -->
+    <div class="side-panel">
+      <div class="side-panel-title">Outputs</div>
+      <div class="output-card">
+        <div class="card-label">Test Cases</div>
+        <div class="card-desc">Full test case suite derived from spec.md, reviewed and prioritised</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">Functional Test Results</div>
+        <div class="card-desc">Pass/fail results per acceptance criterion with defect log</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">Regression Report</div>
+        <div class="card-desc">Regression suite results confirming no existing functionality broken</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">Performance Report</div>
+        <div class="card-desc">NFR validation results: response times, throughput, load metrics</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">Field Test Report</div>
+        <div class="card-desc">Real-world scenario results, environment findings, user feedback</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">Automated Test Suite</div>
+        <div class="card-desc">CI-integrated automated tests for ongoing regression protection</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">QA Sign-off</div>
+        <div class="card-desc">Formal approval that quality criteria are met and feature is release-ready</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Entry / Exit Criteria -->
+  <div class="criteria-bar">
+    <div class="criteria-box entry">
+      <strong>&#9654; Entry Criteria (from Phase 3 Exit)</strong>
+      All tasks complete &bull; All PRs reviewed &amp; merged &bull; Unit tests passing with target coverage &bull; Integration build passing &bull; Lead / Architect sign-off &bull; Build deployed to test environment
+    </div>
+    <div class="criteria-box exit">
+      <strong>&#9632; Exit Criteria &rarr; Phase 5: Release &amp; Support</strong>
+      All critical/high defects resolved &bull; Regression suite passing &bull; Performance benchmarks met &bull; Field testing complete &bull; Automated suite in CI &bull; QA sign-off obtained
+    </div>
+  </div>
+
+  <!-- Reference Panel -->
+  <div class="ref-panel">
+    <div>
+      <div class="ref-group-title">Roles</div>
+      <div class="ref-items">
+        <span class="ref-item role">QA</span>
+        <span class="ref-item role">Developer</span>
+        <span class="ref-item role">BA</span>
+        <span class="ref-item role">PM / PO</span>
+      </div>
+    </div>
+    <div>
+      <div class="ref-group-title">Tools</div>
+      <div class="ref-items">
+        <span class="ref-item tool">Copilot</span>
+        <span class="ref-item tool">Cursor AI</span>
+        <span class="ref-item tool">Manual</span>
+      </div>
+    </div>
+    <div>
+      <div class="ref-group-title">Test Types</div>
+      <div class="ref-items">
+        <span class="ref-item event">Functional</span>
+        <span class="ref-item event">Regression</span>
+        <span class="ref-item event">Performance</span>
+        <span class="ref-item event">Field</span>
+        <span class="ref-item event">Automated</span>
+      </div>
+    </div>
+    <div>
+      <div class="ref-group-title">Key Events</div>
+      <div class="ref-items">
+        <span class="ref-item event">Defect Resolution</span>
+        <span class="ref-item event">QA Sign-off</span>
+        <span class="ref-item event">Exit Gate 4</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

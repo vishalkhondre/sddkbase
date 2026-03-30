@@ -1,0 +1,23 @@
+{
+  "title": "UI/UX Standards",
+  "slug": "B01-ui-ux-standards",
+  "description": "Organization-level UI/UX design standards covering design tokens, typography, spacing, color palette governance, component library requirements, accessibility (WCAG 2.1 AA), responsive breakpoints, icon system, and motion design.",
+  "category": "knowledge-base",
+  "roles": ["developer", "ux-designer", "architect"],
+  "branch": 1,
+  "phase": 1,
+  "format": "docx",
+  "file": "content/standards/B01-ui-ux-standards.docx",
+  "html_file": "content/standards/B01-ui-ux-standards.html",
+  "status": "published",
+  "tags": ["ui", "ux", "design-system", "accessibility", "responsive", "components", "wcag"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": [
+    "B01-api-standards",
+    "B03-tpl-ui-spec",
+    "B-UX-03-ai-ui-design-guide"
+  ],
+  "source": "engineering-platform"
+}

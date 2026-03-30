@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feature Spec Template &mdash; Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  .callout-warn { border-left: 4px solid #d97706; background: #fef3c7;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-warn .callout-title { color: #d97706; }
+  code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.85rem; }
+  pre { background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; font-size: 0.85rem; line-height: 1.5; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+  .placeholder { color: #64748b; font-style: italic; }
+  ul, ol { margin: 0.5rem 0 0.75rem 1.5rem; }
+  li { margin-bottom: 0.3rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B03-TPL-FEAT &middot; Module 03: Spec Templates
+    </div>
+    <h1>Feature Spec Template</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Template &middot; Phase 2 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Developer, Architect, Business Analyst, Product Owner
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <div class="callout">
+      <div class="callout-title">How to Use This Template</div>
+      Download the DOCX file and replace all <span class="placeholder">[PLACEHOLDER]</span> markers with your project-specific content. Remove grey instructional notes before finalizing.
+    </div>
+
+    <h2>1. Feature Overview</h2>
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>Feature Name</td><td class="placeholder">[Feature name]</td></tr>
+      <tr><td>Spec Author</td><td class="placeholder">[Author name]</td></tr>
+      <tr><td>Date Created</td><td class="placeholder">[YYYY-MM-DD]</td></tr>
+      <tr><td>Target Release</td><td class="placeholder">[Release version or sprint]</td></tr>
+      <tr><td>Priority</td><td class="placeholder">[P0 / P1 / P2 / P3]</td></tr>
+      <tr><td>Status</td><td class="placeholder">[Draft / In Review / Approved]</td></tr>
+    </table>
+
+    <h2>2. Problem Statement</h2>
+    <p class="placeholder">[Describe the user problem or business need this feature addresses. Include quantitative data if available &mdash; e.g., "40% of users abandon checkout due to missing guest checkout option."]</p>
+
+    <h2>3. User Stories</h2>
+    <table>
+      <tr><th>ID</th><th>As a...</th><th>I want to...</th><th>So that...</th><th>Priority</th></tr>
+      <tr><td class="placeholder">[US-001]</td><td class="placeholder">[role]</td><td class="placeholder">[action]</td><td class="placeholder">[benefit]</td><td class="placeholder">[P0-P3]</td></tr>
+      <tr><td class="placeholder">[US-002]</td><td class="placeholder">[role]</td><td class="placeholder">[action]</td><td class="placeholder">[benefit]</td><td class="placeholder">[P0-P3]</td></tr>
+    </table>
+
+    <h2>4. Acceptance Criteria</h2>
+    <table>
+      <tr><th>ID</th><th>Criterion</th><th>Verification Method</th></tr>
+      <tr><td class="placeholder">[AC-001]</td><td class="placeholder">[Given... When... Then...]</td><td class="placeholder">[Unit test / Integration test / Manual]</td></tr>
+      <tr><td class="placeholder">[AC-002]</td><td class="placeholder">[Given... When... Then...]</td><td class="placeholder">[Unit test / Integration test / Manual]</td></tr>
+    </table>
+
+    <h2>5. Functional Requirements</h2>
+    <h3>5.1 Business Rules</h3>
+    <table>
+      <tr><th>Rule ID</th><th>Rule</th><th>Rationale</th></tr>
+      <tr><td class="placeholder">[BR-001]</td><td class="placeholder">[Rule description]</td><td class="placeholder">[Why this rule exists]</td></tr>
+    </table>
+
+    <h3>5.2 Data Model Changes</h3>
+    <table>
+      <tr><th>Entity</th><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+      <tr><td class="placeholder">[Entity]</td><td class="placeholder">[field_name]</td><td class="placeholder">[string/int/etc.]</td><td class="placeholder">[Y/N]</td><td class="placeholder">[Constraints, defaults]</td></tr>
+    </table>
+
+    <h3>5.3 API Changes</h3>
+    <table>
+      <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Required</th></tr>
+      <tr><td class="placeholder">[GET/POST/PUT/DELETE]</td><td class="placeholder">[/api/v1/resource]</td><td class="placeholder">[What it does]</td><td class="placeholder">[Y/N]</td></tr>
+    </table>
+
+    <h2>6. Non-Functional Requirements</h2>
+    <table>
+      <tr><th>Category</th><th>Requirement</th><th>Target</th></tr>
+      <tr><td>Performance</td><td class="placeholder">[Response time, throughput]</td><td class="placeholder">[e.g., &lt;200ms p95]</td></tr>
+      <tr><td>Security</td><td class="placeholder">[Auth, data protection]</td><td class="placeholder">[e.g., RBAC enforced]</td></tr>
+      <tr><td>Accessibility</td><td class="placeholder">[WCAG level]</td><td class="placeholder">[e.g., WCAG 2.1 AA]</td></tr>
+      <tr><td>Scalability</td><td class="placeholder">[Load expectations]</td><td class="placeholder">[e.g., 10K concurrent]</td></tr>
+    </table>
+
+    <h2>7. UI/UX Specifications</h2>
+    <p class="placeholder">[Link to Figma/wireframes or describe the UI changes. Include screenshots or mockup references.]</p>
+    <table>
+      <tr><th>Screen</th><th>Component</th><th>Behavior</th><th>Wireframe Link</th></tr>
+      <tr><td class="placeholder">[Screen name]</td><td class="placeholder">[Component]</td><td class="placeholder">[Interaction description]</td><td class="placeholder">[URL]</td></tr>
+    </table>
+
+    <h2>8. Dependencies &amp; Risks</h2>
+    <h3>8.1 Dependencies</h3>
+    <table>
+      <tr><th>Dependency</th><th>Type</th><th>Owner</th><th>Status</th></tr>
+      <tr><td class="placeholder">[External API / service / team]</td><td class="placeholder">[Hard / Soft]</td><td class="placeholder">[Team/person]</td><td class="placeholder">[Ready / Pending]</td></tr>
+    </table>
+
+    <h3>8.2 Risks</h3>
+    <table>
+      <tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr>
+      <tr><td class="placeholder">[Risk description]</td><td class="placeholder">[H/M/L]</td><td class="placeholder">[H/M/L]</td><td class="placeholder">[Mitigation plan]</td></tr>
+    </table>
+
+    <h2>9. Test Strategy</h2>
+    <table>
+      <tr><th>Test Type</th><th>Scope</th><th>Owner</th><th>Tool</th></tr>
+      <tr><td>Unit Tests</td><td class="placeholder">[What's covered]</td><td class="placeholder">[Developer]</td><td class="placeholder">[Jest/xUnit/etc.]</td></tr>
+      <tr><td>Integration Tests</td><td class="placeholder">[What's covered]</td><td class="placeholder">[Developer/QA]</td><td class="placeholder">[Tool]</td></tr>
+      <tr><td>E2E Tests</td><td class="placeholder">[Critical paths]</td><td class="placeholder">[QA]</td><td class="placeholder">[Playwright/Cypress]</td></tr>
+    </table>
+
+    <h2>10. AI-Assist Notes</h2>
+    <div class="callout">
+      <div class="callout-title">Using AI with This Template</div>
+      <ul>
+        <li>Use <code>/specify</code> to generate a first draft from user stories</li>
+        <li>AI drafts acceptance criteria &mdash; always verify edge cases manually</li>
+        <li>Data model suggestions from AI must be validated against existing schema</li>
+        <li>Let AI generate test stubs but review coverage gaps</li>
+      </ul>
+    </div>
+
+    <div class="callout-warn">
+      <div class="callout-title">AI Pitfalls</div>
+      <ul>
+        <li>AI may over-engineer data models &mdash; keep schemas minimal</li>
+        <li>Generated acceptance criteria often miss negative/edge cases</li>
+        <li>AI tends to underestimate dependency complexity</li>
+      </ul>
+    </div>
+
+    <h2>11. Completion Checklist</h2>
+    <table>
+      <tr><th>Check</th><th>Status</th></tr>
+      <tr><td>All user stories have acceptance criteria</td><td>&#9744;</td></tr>
+      <tr><td>Data model changes reviewed with architect</td><td>&#9744;</td></tr>
+      <tr><td>API changes follow B01-api-standards</td><td>&#9744;</td></tr>
+      <tr><td>Non-functional requirements have measurable targets</td><td>&#9744;</td></tr>
+      <tr><td>Dependencies identified and owners confirmed</td><td>&#9744;</td></tr>
+      <tr><td>UI/UX wireframes linked or described</td><td>&#9744;</td></tr>
+      <tr><td>Test strategy covers all acceptance criteria</td><td>&#9744;</td></tr>
+      <tr><td>Risks assessed with mitigations</td><td>&#9744;</td></tr>
+      <tr><td>Spec reviewed and approved by product owner</td><td>&#9744;</td></tr>
+    </table>
+
+    <h2>12. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Slug</th><th>Relationship</th></tr>
+      <tr><td>Bug Fix Spec Template</td><td>B03-tpl-bugfix-spec</td><td>Alternative template for bug fixes</td></tr>
+      <tr><td>API Endpoint Spec Template</td><td>B03-tpl-api-spec</td><td>Detailed API spec companion</td></tr>
+      <tr><td>Spec Anatomy Guide</td><td>B15-spec-anatomy</td><td>How to structure specs effectively</td></tr>
+      <tr><td>API Standards</td><td>B01-api-standards</td><td>Standards for API section of spec</td></tr>
+    </table>
+
+  </div>
+  <footer>B03-TPL-FEAT &middot; Feature Spec Template &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

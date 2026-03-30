@@ -1,0 +1,18 @@
+{
+  "title": "SDLC coverage map",
+  "slug": "B15-sdlc-coverage-map",
+  "description": "Interactive map of portal modules across pre-delivery, foundation, execution, enablement, and scale — with tracker status (completed, not started, gap). Click a card to open its catalog entry when published.",
+  "category": "diagram",
+  "roles": ["all-roles"],
+  "branch": 15,
+  "phase": 2,
+  "format": "html",
+  "file": "content/diagrams/sdlc-coverage-map.html",
+  "status": "published",
+  "tags": ["sdlc", "diagram", "visualization", "roadmap", "coverage"],
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B15-setup-vs-operate", "B15-speckit-workflow-diagram", "B15-sdd-overview"],
+  "source": "ai-sdlc-project",
+  "author": "Platform Engineering"
+}

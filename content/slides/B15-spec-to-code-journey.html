@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spec-to-Code Journey — SpecKit Workflow</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #fff; font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #1f2937; display: flex; flex-direction: column; align-items: center; padding: 24px 16px; min-height: 100vh; }
+.container { max-width: 960px; width: 100%; }
+.header { text-align: center; margin-bottom: 32px; }
+.header h1 { font-size: 28px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+.header h1 span { color: #0d9488; }
+.header p { font-size: 14px; color: #6b7280; }
+.progress-bar { display: flex; align-items: center; gap: 0; margin-bottom: 32px; position: relative; padding: 0 20px; }
+.step-dot { width: 36px; height: 36px; border-radius: 50%; border: 2px solid #d1d5db; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: #9ca3af; cursor: pointer; transition: all 0.3s; position: relative; z-index: 2; flex-shrink: 0; }
+.step-dot:hover { border-color: #0d9488; color: #0d9488; }
+.step-dot.active { border-color: #0d9488; background: #0d9488; color: #fff; }
+.step-dot.completed { border-color: #0d9488; background: #f0fdfa; color: #0d9488; }
+.step-line { flex: 1; height: 2px; background: #e5e7eb; position: relative; z-index: 1; }
+.step-line.filled { background: #0d9488; }
+.stage { display: none; animation: fadeIn 0.3s ease; }
+.stage.visible { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.stage-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.stage-num { width: 40px; height: 40px; border-radius: 50%; background: #0d9488; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; flex-shrink: 0; }
+.stage-info h2 { font-size: 22px; font-weight: 700; color: #0f172a; }
+.stage-info h2 code { background: #f0fdfa; color: #0d9488; padding: 2px 8px; border-radius: 6px; font-size: 18px; font-weight: 700; }
+.stage-info .meta { font-size: 13px; color: #6b7280; margin-top: 2px; }
+.stage-info .meta span { display: inline-block; background: #f1f5f9; padding: 2px 8px; border-radius: 4px; margin-right: 6px; }
+.stage-body { display: grid; grid-template-columns: 1fr 80px 1fr; gap: 16px; align-items: start; margin-bottom: 20px; }
+.io-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
+.io-card h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; margin-bottom: 10px; }
+.io-item { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 13px; color: #334155; }
+.io-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.io-dot.in { background: #6366f1; }
+.io-dot.out { background: #0d9488; }
+.arrow-col { display: flex; align-items: center; justify-content: center; padding-top: 32px; }
+.arrow-col svg { width: 40px; height: 40px; }
+.desc-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+.desc-box p { font-size: 14px; color: #475569; line-height: 1.6; }
+.callout { border-left: 4px solid #0d9488; background: #f0fdfa; border-radius: 0 8px 8px 0; padding: 12px 16px; margin-bottom: 20px; }
+.callout .label { font-size: 12px; font-weight: 600; color: #0d9488; margin-bottom: 4px; }
+.callout p { font-size: 13px; color: #334155; line-height: 1.5; }
+.nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.nav-btn { padding: 8px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; border: 1px solid #d1d5db; background: #fff; color: #374151; transition: all 0.2s; }
+.nav-btn:hover { border-color: #0d9488; color: #0d9488; }
+.nav-btn.primary { background: #0d9488; color: #fff; border-color: #0d9488; }
+.nav-btn.primary:hover { background: #0f766e; }
+.nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.step-label { font-size: 10px; color: #9ca3af; text-align: center; margin-top: 4px; position: absolute; top: 40px; white-space: nowrap; }
+.journey-line { text-align: center; margin-bottom: 24px; }
+.journey-line span { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+.journey-line .define { background: #ede9fe; color: #5b21b6; }
+.journey-line .plan { background: #dbeafe; color: #1e40af; }
+.journey-line .execute { background: #d1fae5; color: #065f46; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1><span>Intent → Code</span> journey</h1>
+    <p>Click through the 8 stages of the SpecKit workflow</p>
+  </div>
+
+  <div class="progress-bar" id="progressBar"></div>
+
+  <div id="stageContainer"></div>
+
+  <div class="nav-row">
+    <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>← Previous</button>
+    <span id="stepCounter" style="font-size:13px;color:#6b7280;">1 of 8</span>
+    <button class="nav-btn primary" id="nextBtn" onclick="navigate(1)">Next →</button>
+  </div>
+</div>
+
+<script>
+const stages = [
+  {
+    num: 1, cmd: "/specify", title: "Create the specification",
+    role: "Business Analyst", phase: "Define", phaseClass: "define",
+    inputs: ["Design Brief (from PM)", "UX mockups (from Figma)", "Stakeholder input", "Domain glossary"],
+    outputs: ["spec.md — requirements contract", "User stories + acceptance criteria", "Personas + edge cases", "Key entities + scope boundaries"],
+    desc: "The BA transforms unstructured business intent into a structured, testable specification. Cursor AI generates the initial draft from the Design Brief and UX mockups; the BA layers in domain expertise, sharpens acceptance criteria, and adds edge cases the AI missed.",
+    tip: "Every requirement must trace back to the Design Brief. If the AI invented it, delete it."
+  },
+  {
+    num: 2, cmd: "/clarify", title: "Find the gaps",
+    role: "Business Analyst", phase: "Define", phaseClass: "define",
+    inputs: ["spec.md (from /specify)"],
+    outputs: ["Updated spec.md — gaps resolved", "Clarification log"],
+    desc: "AI systematically scans the spec for ambiguities, missing edge cases, conflicting requirements, and unstated assumptions. The BA resolves each finding by updating spec.md — not just acknowledging it, but actually fixing the document. Re-run until clean.",
+    tip: "Every ambiguity that survives past this point multiplies in cost by ~10× per phase."
+  },
+  {
+    num: 3, cmd: "/checklist", title: "Quality gate",
+    role: "Business Analyst", phase: "Define", phaseClass: "define",
+    inputs: ["spec.md (post-clarify)"],
+    outputs: ["Quality report (pass/fail)", "Frozen spec.md + PM/PO sign-off"],
+    desc: "The formal quality gate. AI validates spec.md against three criteria: Clarity (unambiguous?), Completeness (all scenarios?), and Consistency (no contradictions?). A failure here is a hard stop — do not proceed to design with known spec issues.",
+    tip: "Think of this as 'unit tests, but for English.' After this gate, the spec is frozen for design."
+  },
+  {
+    num: 4, cmd: "/constitution", title: "Set the rules",
+    role: "Architect", phase: "Plan", phaseClass: "plan",
+    inputs: ["spec.md (frozen)", "High-Level Design", "Existing architecture docs", "Legacy interview notes"],
+    outputs: ["constitution.md — AI's rulebook", "Coding standards + constraints", "Forbidden patterns + frozen zones"],
+    desc: "The Architect creates the project's AI rulebook: coding standards, architectural constraints, naming conventions, testing rules, and explicit 'never do this' rules. In brownfield projects, this captures the tribal knowledge about legacy landmines that only senior developers carry.",
+    tip: "The Specificity Test: 'Would an AI produce the right output from this rule alone?' If maybe — add examples, file paths, version numbers."
+  },
+  {
+    num: 5, cmd: "/plan", title: "Design the implementation",
+    role: "Dev/Lead + Architect", phase: "Plan", phaseClass: "plan",
+    inputs: ["spec.md", "constitution.md", "Low-Level Design"],
+    outputs: ["plan.md — technical blueprint", "research.md, data-model.md", "contracts/, tests/, quickstart.md"],
+    desc: "The Dev Lead creates the technical implementation plan. AI generates the approach, data models, API contracts, integration points, and test strategy — all constrained by constitution.md. The Architect reviews for architectural soundness.",
+    tip: "Every spec.md entity should appear in the data model. Every functional requirement should have a technical approach."
+  },
+  {
+    num: 6, cmd: "/tasks", title: "Break it down",
+    role: "Dev/Lead", phase: "Plan", phaseClass: "plan",
+    inputs: ["plan.md", "constitution.md", "spec.md"],
+    outputs: ["tasks.md — ordered task list", "Acceptance criteria per task", "Dependency sequence"],
+    desc: "The plan is decomposed into atomic, actionable tasks. Each task is small enough for a single coding session (1–4 hours), has clear acceptance criteria, and is sequenced by dependencies. Test-writing tasks are explicit, not assumed.",
+    tip: "The Actionability Test: Can a developer start coding without asking questions? If not, the task is too vague."
+  },
+  {
+    num: 7, cmd: "/analyze", title: "Consistency check",
+    role: "Dev/Lead", phase: "Plan", phaseClass: "plan",
+    inputs: ["spec.md + constitution.md", "plan.md + tasks.md"],
+    outputs: ["Consistency report", "Updated artifacts (if gaps found)"],
+    desc: "The final design quality gate. AI cross-references all four artifacts: does every spec requirement map to a task? Do any tasks contradict the constitution? Are data models consistent? Are test scenarios complete? Resolve every finding before coding begins.",
+    tip: "This is the green light for implementation. After /analyze passes, /implement can start."
+  },
+  {
+    num: 8, cmd: "/implement", title: "Write the code",
+    role: "Developer", phase: "Execute", phaseClass: "execute",
+    inputs: ["tasks.md (one task at a time)", "constitution.md", "plan.md", "spec.md"],
+    outputs: ["Feature code + unit tests", "PRs with review trail", "Updated tasks.md (completed)"],
+    desc: "One task at a time. The developer runs /implement with a single task plus the full context chain. AI generates code that follows constitution.md rules and meets the task's acceptance criteria. Human reviews the diff, runs tests, opens a PR. Repeat for each task.",
+    tip: "Never batch multiple tasks. Small, reviewable increments catch AI mistakes early and keep PRs manageable."
+  }
+];
+
+let current = 0;
+
+function buildProgressBar() {
+  const bar = document.getElementById('progressBar');
+  stages.forEach((s, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'step-dot' + (i === 0 ? ' active' : '');
+    dot.textContent = s.num;
+    dot.onclick = () => goTo(i);
+    dot.id = 'dot-' + i;
+    bar.appendChild(dot);
+    if (i < stages.length - 1) {
+      const line = document.createElement('div');
+      line.className = 'step-line';
+      line.id = 'line-' + i;
+      bar.appendChild(line);
+    }
+  });
+}
+
+function renderStage(idx) {
+  const s = stages[idx];
+  const container = document.getElementById('stageContainer');
+  container.innerHTML = `
+    <div class="journey-line"><span class="${s.phaseClass}">${s.phase}</span></div>
+    <div class="stage visible">
+      <div class="stage-header">
+        <div class="stage-num">${s.num}</div>
+        <div class="stage-info">
+          <h2><code>${s.cmd}</code> — ${s.title}</h2>
+          <div class="meta"><span>${s.role}</span></div>
+        </div>
+      </div>
+      <div class="stage-body">
+        <div class="io-card">
+          <h3>Inputs</h3>
+          ${s.inputs.map(i => `<div class="io-item"><div class="io-dot in"></div>${i}</div>`).join('')}
+        </div>
+        <div class="arrow-col">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M8 20H32M32 20L24 12M32 20L24 28" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="io-card">
+          <h3>Outputs</h3>
+          ${s.outputs.map(o => `<div class="io-item"><div class="io-dot out"></div>${o}</div>`).join('')}
+        </div>
+      </div>
+      <div class="desc-box"><p>${s.desc}</p></div>
+      <div class="callout"><div class="label">Tip</div><p>${s.tip}</p></div>
+    </div>
+  `;
+}
+
+function updateProgress() {
+  stages.forEach((_, i) => {
+    const dot = document.getElementById('dot-' + i);
+    dot.className = 'step-dot';
+    if (i < current) dot.className += ' completed';
+    if (i === current) dot.className += ' active';
+    if (i < stages.length - 1) {
+      const line = document.getElementById('line-' + i);
+      line.className = 'step-line' + (i < current ? ' filled' : '');
+    }
+  });
+  document.getElementById('stepCounter').textContent = (current + 1) + ' of ' + stages.length;
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').textContent = current === stages.length - 1 ? 'Done ✓' : 'Next →';
+}
+
+function goTo(idx) {
+  current = idx;
+  renderStage(current);
+  updateProgress();
+}
+
+function navigate(dir) {
+  if (dir === 1 && current === stages.length - 1) return;
+  current = Math.max(0, Math.min(stages.length - 1, current + dir));
+  renderStage(current);
+  updateProgress();
+}
+
+buildProgressBar();
+renderStage(0);
+updateProgress();
+</script>
+</body>
+</html>

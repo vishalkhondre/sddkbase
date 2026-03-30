@@ -1,0 +1,18 @@
+{
+  "title": "SDD Workflow — Interactive Slides",
+  "slug": "B15-sdd-workflow-slides",
+  "description": "Interactive HTML diagram showing the full Intent → Code journey through SpecKit — spec.md, constitution.md, plan.md, tasks.md, and all sub-artifacts with role ownership and optional quality gates.",
+  "category": "interactive-slides",
+  "roles": ["all-roles"],
+  "branch": 15,
+  "phase": 2,
+  "format": "html",
+  "file": "content/slides/speckit-flow-diagram.html",
+  "status": "published",
+  "tags": ["speckit", "sdd", "workflow", "interactive", "intent-to-code"],
+  "date_published": "2026-03-22",
+  "date_updated": "2026-03-22",
+  "related": ["B15-sdd-overview", "B15-speckit-workflow-diagram", "B15-speckit-commands"],
+  "source": "ai-sdlc-project",
+  "author": "Platform Engineering"
+}

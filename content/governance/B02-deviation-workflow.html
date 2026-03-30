@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deviation Request Workflow — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.3rem; font-size: 0.9rem; }
+  .callout-warn { border-left: 4px solid #d97706; background: #fefce8;
+                  padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-warn .callout-title { color: #d97706; }
+  .placeholder { color: #64748b; font-style: italic; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  strong { color: #0f172a; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B02-DEV-WF &middot; Module 02: Governance Layer
+    </div>
+    <h1>Deviation Request Workflow</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">SOP &middot; Phase 1 &middot; v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> All Roles
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Purpose</h2>
+    <p>This SOP defines the process for requesting a deviation (exception) from any rule in the L1, L2, or L3 constitution. Deviations are not failures - they are a controlled mechanism for handling legitimate exceptions while maintaining audit trails and ensuring temporary exceptions do not become permanent drift.</p>
+
+    <h2>2. Scope</h2>
+    <p>This workflow applies to any team or individual who needs to deviate from a published engineering standard, constitution rule, or CI enforcement gate. It covers deviations from L1 (organization), L2 (platform), and L3 (project) constitution rules.</p>
+    <p>This workflow does <strong>not</strong> cover: changes to the constitution itself (use the amendment procedure), adding new standards (use the standard proposal process), or emergency production hotfixes (use the incident response SOP).</p>
+
+    <h2>3. Roles</h2>
+    <table>
+      <tr><th>Role</th><th>Actor</th><th>Responsibility</th></tr>
+      <tr><td>Requester</td><td>Any engineering team member</td><td>Submits deviation request with rationale and impact analysis</td></tr>
+      <tr><td>Technical Reviewer</td><td>Senior engineer or architect from another team</td><td>Reviews technical impact, assesses risk, recommends conditions</td></tr>
+      <tr><td>Approver</td><td>Constitution owner for the relevant level</td><td>Makes approve/reject decision, sets conditions and expiration</td></tr>
+      <tr><td>Governance Auditor</td><td>Platform engineering or governance team</td><td>Monitors active deviations, triggers expiration reviews</td></tr>
+      <tr><td>Implementing Team</td><td>The team requesting the deviation</td><td>Implements within approved scope, tracks remediation plan</td></tr>
+    </table>
+
+    <h2>4. Process Steps</h2>
+    <table>
+      <tr><th>Step</th><th>Action</th><th>Who</th><th>Output</th><th>SLA</th></tr>
+      <tr><td>1</td><td>Identify the specific constitution rule needing deviation</td><td>Requester</td><td>Rule reference</td><td>N/A</td></tr>
+      <tr><td>2</td><td>Complete the Deviation Request Form (Section 6)</td><td>Requester</td><td>Completed request</td><td>1 business day</td></tr>
+      <tr><td>3</td><td>Submit request via PR to governance/deviations/</td><td>Requester</td><td>PR created</td><td>Same day</td></tr>
+      <tr><td>4</td><td>Technical review of impact and risk</td><td>Technical Reviewer</td><td>Review comments with risk assessment</td><td>3 business days</td></tr>
+      <tr><td>5</td><td>Approve, reject, or request changes</td><td>Approver</td><td>PR approved/rejected</td><td>2 business days</td></tr>
+      <tr><td>6</td><td>If approved: merge PR, configure CI exception</td><td>Implementing Team</td><td>Deviation active</td><td>1 business day</td></tr>
+      <tr><td>7</td><td>Implement change within deviation scope</td><td>Implementing Team</td><td>Code changes merged</td><td>Per sprint timeline</td></tr>
+      <tr><td>8</td><td>Expiration review at defined date</td><td>Governance Auditor</td><td>Renewed, remediated, or escalated</td><td>On expiration date</td></tr>
+      <tr><td>9</td><td>Close deviation: remove CI exception, verify compliance</td><td>Team + Auditor</td><td>Deviation closed</td><td>1 sprint after expiration</td></tr>
+    </table>
+
+    <div class="callout">
+      <div class="callout-title">Expiration Rule</div>
+      Every approved deviation must have an expiration date. The maximum duration is 90 days. Extensions require a new review cycle starting at Step 4.
+    </div>
+
+    <h2>5. Deviation Categories</h2>
+    <table>
+      <tr><th>Category</th><th>Description</th><th>Approval Level</th><th>Max Duration</th></tr>
+      <tr><td>Technical Constraint</td><td>Third-party system or library prevents compliance</td><td>L2 Constitution Owner</td><td>90 days</td></tr>
+      <tr><td>Timeline Pressure</td><td>Business deadline requires temporary shortcut</td><td>L2 Owner + Engineering Manager</td><td>30 days</td></tr>
+      <tr><td>Experimental</td><td>Team wants to trial an alternative approach</td><td>L1 Constitution Owner</td><td>60 days</td></tr>
+      <tr><td>Legacy Migration</td><td>Existing system being migrated cannot yet comply</td><td>L2 Constitution Owner</td><td>90 days (renewable once)</td></tr>
+      <tr><td>Vendor Limitation</td><td>SaaS or vendor tool does not support required pattern</td><td>L2 Constitution Owner</td><td>180 days (with vendor escalation)</td></tr>
+    </table>
+
+    <div class="callout-warn">
+      <div class="callout-title">Warning</div>
+      Timeline Pressure deviations are the most dangerous category. They often become permanent. These require an engineering manager co-signature and a concrete remediation plan with sprint-level milestones.
+    </div>
+
+    <h2>6. Deviation Request Form Template</h2>
+    <p>Use this template when submitting a deviation request. Fill in all [PLACEHOLDER] fields.</p>
+
+    <h3>6.1 Request Information</h3>
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>Request ID</td><td class="placeholder">[Auto-generated, e.g., DEV-2026-042]</td></tr>
+      <tr><td>Requester Name</td><td class="placeholder">[Your name]</td></tr>
+      <tr><td>Requester Team</td><td class="placeholder">[Team name]</td></tr>
+      <tr><td>Request Date</td><td class="placeholder">[YYYY-MM-DD]</td></tr>
+      <tr><td>Deviation Category</td><td class="placeholder">[Technical Constraint / Timeline Pressure / Experimental / Legacy Migration / Vendor Limitation]</td></tr>
+      <tr><td>Priority</td><td class="placeholder">[Standard / Urgent]</td></tr>
+    </table>
+
+    <h3>6.2 Rule Reference</h3>
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>Constitution Level</td><td class="placeholder">[L1 / L2 / L3]</td></tr>
+      <tr><td>Constitution Document</td><td class="placeholder">[Document name and version]</td></tr>
+      <tr><td>Rule ID</td><td class="placeholder">[Specific rule reference]</td></tr>
+      <tr><td>Rule Description</td><td class="placeholder">[Copy the exact rule text]</td></tr>
+      <tr><td>CI Gate Affected</td><td class="placeholder">[Which CI check enforces this]</td></tr>
+    </table>
+
+    <h3>6.3 Deviation Details</h3>
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>What you want to do differently</td><td class="placeholder">[Describe the specific deviation]</td></tr>
+      <tr><td>Why compliance is not possible</td><td class="placeholder">[Explain the constraint]</td></tr>
+      <tr><td>Scope of deviation</td><td class="placeholder">[Which services, repos, components]</td></tr>
+      <tr><td>Risk assessment</td><td class="placeholder">[What could go wrong]</td></tr>
+      <tr><td>Mitigation measures</td><td class="placeholder">[Safeguards in place]</td></tr>
+      <tr><td>Requested duration</td><td class="placeholder">[Number of days, max 90]</td></tr>
+      <tr><td>Requested expiration date</td><td class="placeholder">[YYYY-MM-DD]</td></tr>
+    </table>
+
+    <h3>6.4 Remediation Plan</h3>
+    <table>
+      <tr><th>Milestone</th><th>Target Date</th><th>Description</th><th>Owner</th></tr>
+      <tr><td class="placeholder">[Milestone 1]</td><td class="placeholder">[YYYY-MM-DD]</td><td class="placeholder">[What will be done]</td><td class="placeholder">[Who]</td></tr>
+      <tr><td class="placeholder">[Milestone 2]</td><td class="placeholder">[YYYY-MM-DD]</td><td class="placeholder">[What will be done]</td><td class="placeholder">[Who]</td></tr>
+      <tr><td class="placeholder">[Full compliance]</td><td class="placeholder">[YYYY-MM-DD]</td><td class="placeholder">[Deviation removed, compliance restored]</td><td class="placeholder">[Who]</td></tr>
+    </table>
+
+    <h2>7. Completion Checklist</h2>
+    <table>
+      <tr><th>Check</th><th>Status</th><th>Notes</th></tr>
+      <tr><td>Deviation request form completed</td><td>[ ]</td><td>All fields filled in</td></tr>
+      <tr><td>Specific constitution rule identified</td><td>[ ]</td><td>Rule ID and exact text</td></tr>
+      <tr><td>Risk assessment completed</td><td>[ ]</td><td>Impact documented</td></tr>
+      <tr><td>Mitigation measures defined</td><td>[ ]</td><td>Concrete and actionable</td></tr>
+      <tr><td>Remediation plan with milestones</td><td>[ ]</td><td>Sprint-level milestones</td></tr>
+      <tr><td>Expiration date set (max 90 days)</td><td>[ ]</td><td>Explicit end date</td></tr>
+      <tr><td>PR created in governance/deviations/</td><td>[ ]</td><td>Version-controlled audit trail</td></tr>
+      <tr><td>Technical reviewer assigned</td><td>[ ]</td><td>From a different team</td></tr>
+      <tr><td>Correct approver identified</td><td>[ ]</td><td>L1/L2/L3 owner matched to rule</td></tr>
+    </table>
+
+    <h2>8. Escalation Path</h2>
+    <p>If a deviation request is rejected and the requester disagrees:</p>
+    <table>
+      <tr><th>Escalation Level</th><th>Who</th><th>When</th></tr>
+      <tr><td>Level 1</td><td>Re-submit with additional context to the same approver</td><td>Within 2 business days of rejection</td></tr>
+      <tr><td>Level 2</td><td>Escalate to next-level constitution owner</td><td>If Level 1 rejected again</td></tr>
+      <tr><td>Level 3</td><td>Architecture board review</td><td>If Level 2 rejected and business impact is significant</td></tr>
+      <tr><td>Level 4</td><td>VP Engineering / CTO decision</td><td>Only for organization-critical constraints</td></tr>
+    </table>
+
+    <h2>9. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>ID</th><th>Relationship</th></tr>
+      <tr><td>L1 Organization Constitution</td><td>B02-constitution-template-l1</td><td>Contains the rules this workflow provides exceptions for</td></tr>
+      <tr><td>L2 Platform Constitution</td><td>B02-constitution-template-l2</td><td>Platform-level rules subject to deviations</td></tr>
+      <tr><td>Governance Anti-Patterns</td><td>B02-governance-anti-patterns</td><td>Shadow Processes anti-pattern - this workflow prevents it</td></tr>
+      <tr><td>CI Enforcement Gates</td><td>B05-ci-enforcement-gates</td><td>Technical mechanism for CI exceptions</td></tr>
+    </table>
+
+  </div>
+  <footer>B02-DEV-WF &middot; Deviation Request Workflow &middot; Engineering Excellence Portal &middot; v1.0 &middot; 2026-03-27</footer>
+</body>
+</html>

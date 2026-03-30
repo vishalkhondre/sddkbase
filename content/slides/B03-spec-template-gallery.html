@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spec Template Gallery &mdash; Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    background: #0B1120;
+    color: #e2e8f0;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Slide container */
+  .deck { position: relative; width: 100%; height: 100vh; overflow: hidden; }
+  .slide {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 3rem 4rem;
+    opacity: 0; transform: translateX(60px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+  }
+  .slide.active {
+    opacity: 1; transform: translateX(0);
+    pointer-events: auto;
+  }
+  .slide.exit-left {
+    opacity: 0; transform: translateX(-60px);
+  }
+
+  /* Title slide */
+  .title-slide { text-align: center; }
+  .title-slide h1 {
+    font-size: 2.8rem; font-weight: 800;
+    background: linear-gradient(135deg, #14B8A6, #0D9488, #99F6E4);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; margin-bottom: 1rem;
+  }
+  .title-slide .subtitle {
+    font-size: 1.3rem; color: #94a3b8; max-width: 600px; line-height: 1.6;
+  }
+  .title-slide .badge {
+    display: inline-block; margin-top: 1.5rem;
+    background: rgba(13,148,136,0.15); border: 1px solid rgba(13,148,136,0.3);
+    color: #14B8A6; padding: 0.4rem 1.2rem; border-radius: 20px;
+    font-size: 0.85rem; font-weight: 600;
+  }
+
+  /* Template slides */
+  .template-slide { max-width: 900px; width: 100%; }
+  .template-slide .slide-header {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;
+  }
+  .template-slide .slide-icon {
+    width: 56px; height: 56px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0;
+  }
+  .template-slide h2 {
+    font-size: 1.8rem; font-weight: 700; color: #f1f5f9;
+  }
+  .template-slide .slide-desc {
+    font-size: 1rem; color: #94a3b8; margin-bottom: 1.5rem; line-height: 1.6;
+  }
+
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .col-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; padding: 1.2rem 1.4rem;
+  }
+  .col-card h3 {
+    font-size: 0.85rem; font-weight: 700; color: #14B8A6;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    margin-bottom: 0.6rem;
+  }
+  .col-card ul { list-style: none; padding: 0; }
+  .col-card li {
+    font-size: 0.88rem; color: #cbd5e1; padding: 0.25rem 0;
+    padding-left: 1.1rem; position: relative;
+  }
+  .col-card li::before {
+    content: ''; position: absolute; left: 0; top: 0.55rem;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #0D9488;
+  }
+  .ai-tip {
+    margin-top: 1rem;
+    background: rgba(13,148,136,0.1);
+    border: 1px solid rgba(13,148,136,0.2);
+    border-radius: 8px; padding: 0.8rem 1rem;
+    font-size: 0.85rem; color: #99F6E4;
+  }
+  .ai-tip strong { color: #14B8A6; }
+
+  /* Navigation */
+  .nav-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(11,17,32,0.95);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.75rem 2rem; z-index: 100;
+  }
+  .nav-dots { display: flex; gap: 0.5rem; }
+  .nav-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(255,255,255,0.15); border: none; cursor: pointer;
+    transition: background 0.3s;
+  }
+  .nav-dot.active { background: #0D9488; }
+  .nav-btn {
+    background: rgba(13,148,136,0.15); border: 1px solid rgba(13,148,136,0.3);
+    color: #14B8A6; padding: 0.45rem 1.2rem; border-radius: 6px;
+    font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .nav-btn:hover { background: rgba(13,148,136,0.3); }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+  .nav-controls { display: flex; gap: 0.5rem; align-items: center; }
+  .slide-counter { font-size: 0.8rem; color: #64748b; margin: 0 0.75rem; }
+
+  /* Top bar */
+  .top-bar {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(11,17,32,0.9);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.6rem 2rem; z-index: 100;
+  }
+  .top-bar .brand {
+    font-size: 0.8rem; color: #64748b; font-weight: 600;
+  }
+  .top-bar .brand span { color: #0D9488; }
+  .fullscreen-link {
+    font-size: 0.78rem; color: #14B8A6; text-decoration: none;
+    border: 1px solid rgba(13,148,136,0.3); padding: 0.3rem 0.8rem;
+    border-radius: 4px; transition: background 0.2s;
+  }
+  .fullscreen-link:hover { background: rgba(13,148,136,0.15); }
+
+  /* Colors for template icons */
+  .icon-feature { background: linear-gradient(135deg, #0D9488, #14B8A6); }
+  .icon-bugfix { background: linear-gradient(135deg, #DC2626, #EF4444); }
+  .icon-refactor { background: linear-gradient(135deg, #7C3AED, #8B5CF6); }
+  .icon-api { background: linear-gradient(135deg, #2563EB, #3B82F6); }
+  .icon-ui { background: linear-gradient(135deg, #D97706, #F59E0B); }
+  .icon-migration { background: linear-gradient(135deg, #059669, #10B981); }
+
+  @media (max-width: 768px) {
+    .slide { padding: 2rem 1.5rem; }
+    .title-slide h1 { font-size: 1.8rem; }
+    .columns { grid-template-columns: 1fr; }
+    .template-slide h2 { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="brand"><span>B03</span> &middot; Spec Template Gallery &middot; Module 03</div>
+    <a class="fullscreen-link" href="B03-spec-template-gallery.html" target="_blank">View Full Screen</a>
+  </div>
+
+  <div class="deck">
+    <!-- Slide 1: Title -->
+    <div class="slide title-slide active" data-index="0">
+      <h1>Spec Template Gallery</h1>
+      <p class="subtitle">Six purpose-built templates for specifying features, bugs, refactors, APIs, UI screens, and data migrations. Pick the right template, fill in the placeholders, and let AI accelerate your spec writing.</p>
+      <div class="badge">Module 03 &middot; Phase 2 &middot; 6 Templates</div>
+    </div>
+
+    <!-- Slide 2: Feature Spec -->
+    <div class="slide template-slide" data-index="1">
+      <div class="slide-header">
+        <div class="slide-icon icon-feature">&#9733;</div>
+        <div>
+          <h2>Feature Spec Template</h2>
+          <p style="font-size:0.82rem;color:#64748b;margin-top:0.2rem">B03-tpl-feature-spec</p>
+        </div>
+      </div>
+      <p class="slide-desc">The most comprehensive template. Use it for any new feature that adds user-facing functionality. Covers the full journey from problem statement to test strategy.</p>
+      <div class="columns">
+        <div class="col-card">
+          <h3>When to Use</h3>
+          <ul>
+            <li>New user-facing feature development</li>
+            <li>Significant enhancements to existing features</li>
+            <li>Features requiring cross-team coordination</li>
+            <li>Any work that changes user stories or acceptance criteria</li>
+          </ul>
+        </div>
+        <div class="col-card">
+          <h3>Key Sections</h3>
+          <ul>
+            <li>Problem statement with quantitative data</li>
+            <li>User stories and acceptance criteria</li>
+            <li>Data model and API changes</li>
+            <li>Non-functional requirements with targets</li>
+            <li>UI/UX specifications and wireframe links</li>
+            <li>Dependencies, risks, and test strategy</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ai-tip">
+        <strong>AI Tip:</strong> Use <code>/specify</code> to generate a first draft from user stories. AI drafts acceptance criteria well but often misses negative and edge cases &mdash; always review manually.
+      </div>
+    </div>
+
+    <!-- Slide 3: Bug Fix Spec -->
+    <div class="slide template-slide" data-index="2">
+      <div class="slide-header">
+        <div class="slide-icon icon-bugfix">&#9888;</div>
+        <div>
+          <h2>Bug Fix Spec Template</h2>
+          <p style="font-size:0.82rem;color:#64748b;margin-top:0.2rem">B03-tpl-bugfix-spec</p>
+        </div>
+      </div>
+      <p class="slide-desc">Focused on root-cause analysis and regression prevention. Ensures every bug fix addresses the underlying cause, not just symptoms, and includes regression tests.</p>
+      <div class="columns">
+        <div class="col-card">
+          <h3>When to Use</h3>
+          <ul>
+            <li>Production bugs requiring structured investigation</li>
+            <li>Recurring defects that need root-cause analysis</li>
+            <li>Bugs with potential impact on other features</li>
+            <li>Any fix that modifies shared utilities or core logic</li>
+          </ul>
+        </div>
+        <div class="col-card">
+          <h3>Key Sections</h3>
+          <ul>
+            <li>Steps to reproduce with expected vs. actual</li>
+            <li>Environment details (browser, OS, API version)</li>
+            <li>Root cause analysis with Five Whys</li>
+            <li>Proposed fix with code change mapping</li>
+            <li>Impact assessment across features</li>
+            <li>Regression test plan with coverage</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ai-tip">
+        <strong>AI Tip:</strong> Feed AI your stack traces and logs to draft root-cause analysis. AI can identify related code paths with the same vulnerability, but may suggest surface-level fixes &mdash; push for root cause.
+      </div>
+    </div>
+
+    <!-- Slide 4: Refactor Spec -->
+    <div class="slide template-slide" data-index="3">
+      <div class="slide-header">
+        <div class="slide-icon icon-refactor">&#9881;</div>
+        <div>
+          <h2>Refactor Spec Template</h2>
+          <p style="font-size:0.82rem;color:#64748b;margin-top:0.2rem">B03-tpl-refactor-spec</p>
+        </div>
+      </div>
+      <p class="slide-desc">For structural code changes that improve internal quality without altering external behavior. Enforces incremental delivery with characterization tests and rollback plans.</p>
+      <div class="columns">
+        <div class="col-card">
+          <h3>When to Use</h3>
+          <ul>
+            <li>Extracting services or modules from monoliths</li>
+            <li>Reducing technical debt with measurable targets</li>
+            <li>Improving testability or reducing coupling</li>
+            <li>Architectural changes (no user-facing impact)</li>
+          </ul>
+        </div>
+        <div class="col-card">
+          <h3>Key Sections</h3>
+          <ul>
+            <li>Current state vs. target state with metrics</li>
+            <li>Business justification (build time, coverage, coupling)</li>
+            <li>Phased migration strategy (incremental PRs)</li>
+            <li>Rollback plan for each migration phase</li>
+            <li>Characterization tests (mandatory before refactor)</li>
+            <li>Performance benchmarks before and after</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ai-tip">
+        <strong>AI Tip:</strong> AI generates characterization tests well from existing code. It can suggest extraction boundaries, but tends to over-abstract &mdash; keep it pragmatic. Always insist on incremental delivery, not big-bang rewrites.
+      </div>
+    </div>
+
+    <!-- Slide 5: API Spec -->
+    <div class="slide template-slide" data-index="4">
+      <div class="slide-header">
+        <div class="slide-icon icon-api">&#9889;</div>
+        <div>
+          <h2>API Endpoint Spec Template</h2>
+          <p style="font-size:0.82rem;color:#64748b;margin-top:0.2rem">B03-tpl-api-spec</p>
+        </div>
+      </div>
+      <p class="slide-desc">Detailed contract definition for individual API endpoints or endpoint groups. Covers request/response schemas, auth, rate limiting, versioning, and contract tests. Must comply with B01-api-standards.</p>
+      <div class="columns">
+        <div class="col-card">
+          <h3>When to Use</h3>
+          <ul>
+            <li>Designing new API endpoints</li>
+            <li>Documenting existing undocumented APIs</li>
+            <li>API version upgrades with contract changes</li>
+            <li>Companion to feature specs (detailed API section)</li>
+          </ul>
+        </div>
+        <div class="col-card">
+          <h3>Key Sections</h3>
+          <ul>
+            <li>Endpoint definitions (method, path, description)</li>
+            <li>Request body schemas with validation rules</li>
+            <li>Success and error response examples</li>
+            <li>Data models with type and nullable info</li>
+            <li>Security (auth, scopes, rate limits)</li>
+            <li>Contract testing requirements</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ai-tip">
+        <strong>AI Tip:</strong> Use AI to generate OpenAPI 3.x YAML from your spec. AI drafts contract test stubs well, but often omits rate-limiting headers and deprecation metadata &mdash; verify completeness.
+      </div>
+    </div>
+
+    <!-- Slide 6: UI Spec -->
+    <div class="slide template-slide" data-index="5">
+      <div class="slide-header">
+        <div class="slide-icon icon-ui">&#9998;</div>
+        <div>
+          <h2>UI Screen Spec Template</h2>
+          <p style="font-size:0.82rem;color:#64748b;margin-top:0.2rem">B03-tpl-ui-spec</p>
+        </div>
+      </div>
+      <p class="slide-desc">Captures everything developers need to build a UI screen: layout, components, interactions, screen states, responsive behavior, and accessibility. Links to wireframes and API dependencies.</p>
+      <div class="columns">
+        <div class="col-card">
+          <h3>When to Use</h3>
+          <ul>
+            <li>New screens or significant UI redesigns</li>
+            <li>Complex interactive components</li>
+            <li>Screens requiring accessibility compliance</li>
+            <li>Multi-breakpoint responsive layouts</li>
+          </ul>
+        </div>
+        <div class="col-card">
+          <h3>Key Sections</h3>
+          <ul>
+            <li>Wireframe links for all breakpoints</li>
+            <li>Component inventory with props and library</li>
+            <li>Screen states (loading, empty, error, success)</li>
+            <li>Interaction triggers and animations</li>
+            <li>Form validation rules and error messages</li>
+            <li>Accessibility (WCAG 2.1 AA) requirements</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ai-tip">
+        <strong>AI Tip:</strong> AI generates component inventories from wireframes effectively. It tends to skip empty and error states &mdash; always verify full state coverage. Watch for keyboard trap issues in generated accessibility specs.
+      </div>
+    </div>
+
+    <!-- Slide 7: Migration Spec -->
+    <div class="slide template-slide" data-index="6">
+      <div class="slide-header">
+        <div class="slide-icon icon-migration">&#8693;</div>
+        <div>
+          <h2>Data Migration Spec Template</h2>
+          <p style="font-size:0.82rem;color:#64748b;margin-top:0.2rem">B03-tpl-migration-spec</p>
+        </div>
+      </div>
+      <p class="slide-desc">For any data migration: schema changes, table restructuring, or system-to-system data moves. Every step must be reversible with a tested rollback plan. Phased execution across environments is mandatory.</p>
+      <div class="columns">
+        <div class="col-card">
+          <h3>When to Use</h3>
+          <ul>
+            <li>Database schema changes (add/modify/drop columns)</li>
+            <li>Data transformations across tables or services</li>
+            <li>System-to-system data migration</li>
+            <li>Any change affecting production data</li>
+          </ul>
+        </div>
+        <div class="col-card">
+          <h3>Key Sections</h3>
+          <ul>
+            <li>Before/after schema definitions</li>
+            <li>Field mapping with transformation rules</li>
+            <li>Step-by-step migration with rollback per step</li>
+            <li>Data validation queries and checks</li>
+            <li>Execution plan (dev &rarr; staging &rarr; production)</li>
+            <li>Affected services and deployment order</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ai-tip">
+        <strong>AI Tip:</strong> AI generates migration SQL from before/after schemas well. It struggles with NULL handling and cascading FK constraints in rollback scripts. Always test rollback in staging before production, and use transactions for safety.
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation bar -->
+  <div class="nav-bar">
+    <div class="nav-dots" id="navDots"></div>
+    <div class="nav-controls">
+      <button class="nav-btn" id="prevBtn" disabled>&larr; Prev</button>
+      <span class="slide-counter" id="slideCounter">1 / 7</span>
+      <button class="nav-btn" id="nextBtn">Next &rarr;</button>
+    </div>
+  </div>
+
+<script>
+(function() {
+  const slides = document.querySelectorAll('.slide');
+  const totalSlides = slides.length;
+  let current = 0;
+
+  // Build nav dots
+  const dotsContainer = document.getElementById('navDots');
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+    dot.addEventListener('click', function() { goTo(i); });
+    dotsContainer.appendChild(dot);
+  }
+
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const counter = document.getElementById('slideCounter');
+
+  function goTo(index) {
+    if (index < 0 || index >= totalSlides || index === current) return;
+
+    // Remove active from current
+    slides[current].classList.remove('active');
+    slides[current].classList.add(index > current ? 'exit-left' : '');
+
+    // Clear exit class after transition
+    const oldIndex = current;
+    setTimeout(function() {
+      slides[oldIndex].classList.remove('exit-left');
+    }, 500);
+
+    current = index;
+
+    // Activate new slide
+    slides[current].classList.add('active');
+
+    // Update dots
+    document.querySelectorAll('.nav-dot').forEach(function(d, i) {
+      d.classList.toggle('active', i === current);
+    });
+
+    // Update buttons
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === totalSlides - 1;
+    counter.textContent = (current + 1) + ' / ' + totalSlides;
+  }
+
+  prevBtn.addEventListener('click', function() { goTo(current - 1); });
+  nextBtn.addEventListener('click', function() { goTo(current + 1); });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      goTo(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      goTo(current - 1);
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security Testing Standards — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  p { margin: 0.5rem 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-amber { border-left: 4px solid #d97706; background: #fffbeb;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-red { border-left: 4px solid #dc2626; background: #fef2f2;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout strong { color: #0d9488; }
+  .callout-amber strong { color: #d97706; }
+  .callout-red strong { color: #dc2626; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B04-SEC-TEST · Module 04: Test Automation Layer
+    </div>
+    <h1>Security Testing Standards</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base · Phase 2 · v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;
+              display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Developer, QA, Architect
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+  <div class="content">
+
+    <h2>1. Overview</h2>
+    <p>This document defines the security testing standards for all product teams. Security testing is not a phase that happens at the end of development; it is a continuous activity integrated into every stage of the software delivery lifecycle. These standards establish the baseline for vulnerability detection, compliance verification, and secure coding validation.</p>
+    <p>AI-generated code introduces amplified security risk because AI models can reproduce vulnerable patterns from training data without awareness of the security implications. All AI-generated code must undergo the same security scrutiny as human-written code, with additional automated checks for common AI-introduced vulnerabilities.</p>
+
+    <h2>2. Principles</h2>
+    <p><strong>P1 — Shift Left:</strong> Security testing starts at the specification phase. Threat models and security requirements must be defined before code is written.</p>
+    <p><strong>P2 — Defense in Depth:</strong> No single security test catches everything. Layer SAST, DAST, dependency scanning, and manual review for comprehensive coverage.</p>
+    <p><strong>P3 — Zero Trust for AI Code:</strong> AI-generated code is untrusted code. It must pass the same security gates as third-party library code.</p>
+    <p><strong>P4 — Automate First:</strong> Every security check that can be automated must be automated. Manual penetration testing supplements automation but does not replace it.</p>
+    <p><strong>P5 — Fix Fast:</strong> Critical and high-severity vulnerabilities must be remediated within 48 hours. Medium-severity vulnerabilities must be fixed within 2 weeks.</p>
+
+    <h2>3. OWASP Top 10 Coverage</h2>
+    <p>Every application must be tested against all OWASP Top 10 vulnerability categories.</p>
+    <table>
+      <tr><th>OWASP Category</th><th>Test Approach</th><th>Automated Tool</th></tr>
+      <tr><td>A01: Broken Access Control</td><td>Role-based test matrix; test every endpoint with unauthorized roles</td><td>Custom integration tests + DAST</td></tr>
+      <tr><td>A02: Cryptographic Failures</td><td>Verify TLS configuration, encryption at rest, key management</td><td>SSL Labs scan + SAST rules</td></tr>
+      <tr><td>A03: Injection</td><td>SQL injection, NoSQL injection, OS command injection, XSS</td><td>SAST + DAST + parameterized query enforcement</td></tr>
+      <tr><td>A04: Insecure Design</td><td>Threat modeling review; abuse case testing</td><td>Manual review + architecture analysis</td></tr>
+      <tr><td>A05: Security Misconfiguration</td><td>Default credentials, open ports, verbose errors, CORS policy</td><td>Configuration scanner + DAST</td></tr>
+      <tr><td>A06: Vulnerable Components</td><td>Dependency vulnerability scanning on every build</td><td>Snyk / Dependabot / npm audit</td></tr>
+      <tr><td>A07: Authentication Failures</td><td>Brute force, credential stuffing, session management</td><td>DAST + custom auth test suite</td></tr>
+      <tr><td>A08: Data Integrity Failures</td><td>Deserialization testing, CI/CD pipeline integrity</td><td>SAST + pipeline audit</td></tr>
+      <tr><td>A09: Logging Failures</td><td>Verify security events are logged; no sensitive data in logs</td><td>Log analysis + SAST rules</td></tr>
+      <tr><td>A10: SSRF</td><td>Server-side request forgery testing on all URL-accepting endpoints</td><td>DAST + custom SSRF test cases</td></tr>
+    </table>
+
+    <h2>4. Static Application Security Testing (SAST)</h2>
+    <p>SAST analyzes source code for security vulnerabilities without executing the application.</p>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th></tr>
+      <tr><td>Tool</td><td>SonarQube (primary) + Semgrep (supplemental) or equivalent</td></tr>
+      <tr><td>Trigger</td><td>Every pull request; results visible in PR comments</td></tr>
+      <tr><td>Blocking threshold</td><td>Zero critical or high severity findings; medium findings tracked as tech debt</td></tr>
+      <tr><td>Custom rules</td><td>Organization-specific SAST rules for internal frameworks and patterns</td></tr>
+      <tr><td>AI code rules</td><td>Additional rule set for common AI-generated anti-patterns</td></tr>
+      <tr><td>False positive management</td><td>Documented suppression with justification; reviewed quarterly</td></tr>
+    </table>
+
+    <h2>5. Dynamic Application Security Testing (DAST)</h2>
+    <p>DAST tests running applications by sending malicious requests and analyzing responses.</p>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th></tr>
+      <tr><td>Tool</td><td>OWASP ZAP (open source) or Burp Suite (commercial)</td></tr>
+      <tr><td>Trigger</td><td>Nightly against staging environment; before every release</td></tr>
+      <tr><td>Scope</td><td>All user-facing endpoints, API endpoints, and authentication flows</td></tr>
+      <tr><td>Authenticated scanning</td><td>DAST must test with authenticated sessions for all user roles</td></tr>
+      <tr><td>Blocking threshold</td><td>Critical findings block release; high findings require risk acceptance sign-off</td></tr>
+      <tr><td>Report format</td><td>SARIF format for CI integration; HTML report for stakeholder review</td></tr>
+    </table>
+
+    <h2>6. Dependency Vulnerability Scanning</h2>
+    <p>Third-party dependencies are a major attack vector. Every project must scan dependencies for known vulnerabilities on every build.</p>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th></tr>
+      <tr><td>Tool</td><td>Snyk, Dependabot, or npm audit (at minimum)</td></tr>
+      <tr><td>Trigger</td><td>Every PR build + daily scheduled scan</td></tr>
+      <tr><td>Blocking threshold</td><td>Critical CVEs block merge; no exceptions</td></tr>
+      <tr><td>Remediation SLA</td><td>Critical: 48 hours; High: 1 week; Medium: 2 weeks; Low: next sprint</td></tr>
+      <tr><td>License compliance</td><td>Scan for license compatibility; block copyleft licenses in proprietary code</td></tr>
+      <tr><td>Transitive dependencies</td><td>Deep scan including all transitive dependencies, not just direct</td></tr>
+    </table>
+    <div class="callout-red"><strong>Hard Gate — Critical CVEs:</strong> Dependencies with known critical CVEs must never ship to production. The CI pipeline must block any build that introduces a dependency with an unpatched critical vulnerability.</div>
+
+    <h2>7. Secrets Detection</h2>
+    <p>Secrets (API keys, passwords, tokens, certificates) must never appear in source code, configuration files, or commit history.</p>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th></tr>
+      <tr><td>Pre-commit hook</td><td>GitLeaks or TruffleHog runs on every commit; blocks commits containing secrets</td></tr>
+      <tr><td>CI scan</td><td>Full repository scan on every PR; alerts on any pattern match</td></tr>
+      <tr><td>Historical scan</td><td>Quarterly scan of full git history for leaked secrets</td></tr>
+      <tr><td>Rotation policy</td><td>Any detected secret must be rotated within 4 hours, even if the commit was reverted</td></tr>
+      <tr><td>Secret management</td><td>Use vault (HashiCorp Vault, AWS Secrets Manager, Azure Key Vault) for all secrets</td></tr>
+      <tr><td>AI risk</td><td>AI models may generate placeholder secrets that look real; scan AI-generated code specifically for hardcoded credentials</td></tr>
+    </table>
+
+    <h2>8. Penetration Testing</h2>
+    <p>Penetration testing by skilled security professionals finds novel vulnerabilities, business logic flaws, and chained attack paths that automated tools miss.</p>
+    <table>
+      <tr><th>Requirement</th><th>Standard</th></tr>
+      <tr><td>Frequency</td><td>Annual for all production applications; quarterly for high-risk applications</td></tr>
+      <tr><td>Scope</td><td>Full application stack: web, API, mobile, infrastructure</td></tr>
+      <tr><td>Provider</td><td>External third-party pen test firm; rotate providers every 2 years</td></tr>
+      <tr><td>Methodology</td><td>OWASP Testing Guide v4 + PTES (Penetration Testing Execution Standard)</td></tr>
+      <tr><td>Remediation tracking</td><td>All findings tracked in vulnerability management system with SLA</td></tr>
+      <tr><td>Re-test</td><td>Critical and high findings must be re-tested after remediation</td></tr>
+    </table>
+
+    <h2>9. AI-Generated Code Security Review</h2>
+    <p>AI-generated code presents unique security challenges. AI models reproduce patterns from training data, including insecure patterns, deprecated APIs, and vulnerable coding practices.</p>
+    <div class="callout-amber"><strong>AI Security Principle:</strong> AI-generated code must be treated as untrusted input. Apply the same security scrutiny you would give to code from an unknown open-source contributor.</div>
+    <table>
+      <tr><th>AI Security Risk</th><th>Example</th><th>Mitigation</th></tr>
+      <tr><td>Hardcoded credentials</td><td>AI generates example API keys or passwords in code</td><td>Secrets detection pre-commit hook + SAST rule</td></tr>
+      <tr><td>SQL injection</td><td>AI uses string concatenation instead of parameterized queries</td><td>SAST injection rules + integration test with malicious input</td></tr>
+      <tr><td>Insecure deserialization</td><td>AI uses eval() or JSON.parse on untrusted input without validation</td><td>SAST rule + code review checklist item</td></tr>
+      <tr><td>Missing input validation</td><td>AI skips validation assuming input is always valid</td><td>Schema validation middleware + fuzz testing</td></tr>
+      <tr><td>Deprecated APIs</td><td>AI uses old, vulnerable library APIs from training data</td><td>Dependency scanning + deprecation linting rules</td></tr>
+      <tr><td>Overly permissive CORS</td><td>AI generates CORS: * configuration</td><td>DAST + configuration review + SAST rule</td></tr>
+      <tr><td>Missing rate limiting</td><td>AI does not add rate limiting to public endpoints</td><td>Architecture review checklist + DAST rate limit testing</td></tr>
+      <tr><td>Logging sensitive data</td><td>AI logs full request bodies including PII or tokens</td><td>SAST log analysis rules + manual review</td></tr>
+    </table>
+
+    <h2>10. Quick Reference</h2>
+    <table>
+      <tr><th>Area</th><th>Standard</th><th>Key Rule</th></tr>
+      <tr><td>OWASP</td><td>Test all Top 10 categories</td><td>No application ships without OWASP coverage</td></tr>
+      <tr><td>SAST</td><td>Every PR; zero critical/high findings</td><td>SonarQube + Semgrep</td></tr>
+      <tr><td>DAST</td><td>Nightly + pre-release</td><td>Authenticated scanning required</td></tr>
+      <tr><td>Dependencies</td><td>Every build; critical CVEs block merge</td><td>Snyk or equivalent</td></tr>
+      <tr><td>Secrets</td><td>Pre-commit hook + CI scan</td><td>Rotate within 4 hours if detected</td></tr>
+      <tr><td>Pen testing</td><td>Annual minimum; quarterly for high-risk</td><td>External provider; rotate every 2 years</td></tr>
+      <tr><td>AI code</td><td>Treat as untrusted; extra SAST rules</td><td>Same scrutiny as unknown open-source code</td></tr>
+      <tr><td>Remediation SLA</td><td>Critical: 48h; High: 1wk; Medium: 2wk</td><td>Tracked in vulnerability management system</td></tr>
+    </table>
+
+    <h2>11. Enforcement</h2>
+    <p>Security testing standards are enforced through multiple mechanisms:</p>
+    <table>
+      <tr><th>Mechanism</th><th>What It Checks</th><th>When</th></tr>
+      <tr><td>SAST Gate</td><td>Critical/high vulnerability findings in source code</td><td>Every PR merge gate</td></tr>
+      <tr><td>Dependency Gate</td><td>Known CVEs in direct and transitive dependencies</td><td>Every PR merge gate</td></tr>
+      <tr><td>Secrets Gate</td><td>Credentials, tokens, keys in code or config</td><td>Pre-commit hook + CI pipeline</td></tr>
+      <tr><td>DAST Report</td><td>Runtime vulnerabilities in staging environment</td><td>Nightly + pre-release</td></tr>
+      <tr><td>Pen Test Results</td><td>Novel vulnerabilities and business logic flaws</td><td>Annual / quarterly</td></tr>
+      <tr><td>PR Review SOP</td><td>Security review checklist completed</td><td>Every PR touching auth, data, or API code</td></tr>
+    </table>
+    <div class="callout"><strong>Enforcement Note:</strong> Security test failures block deployment to production. There are no exceptions for critical vulnerabilities. Deviations for high-severity findings require CISO sign-off and a formal deviation request (B02-deviation-workflow).</div>
+
+  </div>
+  <footer>B04-SEC-TEST · Security Testing Standards · Engineering Excellence Portal · v1.0 · 2026-03-27</footer>
+</body>
+</html>

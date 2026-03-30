@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 5: Release & Support — SDD Component Diagram</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f5f5f5;
+    font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  .diagram {
+    width: 1280px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 28px 32px 24px;
+  }
+  .header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 4px;
+  }
+  .phase-badge {
+    background: #19647E;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 6px;
+    letter-spacing: .5px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 18px;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 215px 1fr 215px;
+    gap: 18px;
+    min-height: 0;
+  }
+  .side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .side-panel-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #19647E;
+    margin-bottom: 2px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #19647E;
+  }
+  .input-card, .output-card {
+    background: #fff;
+    border: 1.5px solid #ccc;
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .input-card { border-left: 4px solid #19647E; }
+  .output-card { border-right: 4px solid #19647E; }
+  .card-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 2px;
+  }
+  .card-desc {
+    font-size: 10.5px;
+    color: #666;
+    line-height: 1.35;
+  }
+  .workflow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .step-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+  .step-num {
+    width: 36px;
+    min-width: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .step-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #19647E;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 10px;
+  }
+  .step-line {
+    flex: 1;
+    width: 2px;
+    background: #19647E;
+    margin: 0 auto;
+  }
+  .step-box {
+    flex: 1;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 6px;
+    background: #fff;
+  }
+  .step-box.role-meeting {
+    background: #19647E;
+    border-color: #19647E;
+    border-radius: 20px;
+    color: #fff;
+  }
+  .step-box.role-meeting .step-title { color: #fff; }
+  .step-box.role-meeting .step-detail { color: rgba(255,255,255,.8); }
+  .step-box.role-meeting .role-tag { background: rgba(255,255,255,.2); color: #fff; border-color: rgba(255,255,255,.3); }
+  .step-box.artifact-box {
+    background: #f0f7fa;
+    border: 1.5px dashed #19647E;
+  }
+  .step-box.gate-box {
+    background: #fef9f0;
+    border: 2px solid #e8a838;
+  }
+  .step-box.defect-box {
+    background: #fef0f0;
+    border: 1.5px solid #d94f4f;
+  }
+  .step-box.success-box {
+    background: #f0faf0;
+    border: 2px solid #2e7d32;
+  }
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .step-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .role-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    border: 1px solid #19647E;
+    color: #19647E;
+    background: #e8f4f8;
+  }
+  .tool-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #f0f0f0;
+    color: #555;
+    border: 1px solid #ddd;
+  }
+  .cmd-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #fff3eb;
+    color: #d94f1e;
+    border: 1px solid #f0c8a8;
+    font-family: 'Courier New', monospace;
+  }
+  .gate-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #e8a838;
+    color: #fff;
+  }
+  .success-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #2e7d32;
+    color: #fff;
+  }
+  .step-detail {
+    font-size: 11px;
+    color: #555;
+    line-height: 1.4;
+    margin-top: 2px;
+  }
+  .iteration-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #19647E;
+    background: #e0f0f5;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-top: 4px;
+  }
+  .defect-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #d94f4f;
+    background: #fde8e8;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-top: 4px;
+  }
+  .gate-checks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 12px;
+    margin-top: 6px;
+  }
+  .gate-check {
+    font-size: 10.5px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .gate-check::before {
+    content: "\2611";
+    color: #19647E;
+    font-size: 12px;
+  }
+  .arrow-down {
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    margin: -2px 0 -2px 36px;
+    color: #19647E;
+    font-size: 16px;
+    line-height: 1;
+  }
+  .ref-panel {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #eee;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .ref-group-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #999;
+    margin-bottom: 6px;
+  }
+  .ref-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .ref-item {
+    font-size: 10.5px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+  .ref-item.role { background: #e8f4f8; color: #19647E; border: 1px solid #b8dce8; }
+  .ref-item.tool { background: #f0f0f0; color: #555; border: 1px solid #ddd; }
+  .ref-item.cmd { background: #fff3eb; color: #d94f1e; border: 1px solid #f0c8a8; font-family: 'Courier New', monospace; font-weight: 700; }
+  .ref-item.event { background: #fef9f0; color: #b8860b; border: 1px solid #e8d5a0; }
+  .criteria-bar {
+    display: flex;
+    gap: 16px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
+  }
+  .criteria-box {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #444;
+  }
+  .criteria-box.entry {
+    background: #f0f7fa;
+    border: 1px solid #b8dce8;
+  }
+  .criteria-box.exit {
+    background: #f0faf0;
+    border: 1px solid #a8d8a8;
+  }
+  .criteria-box strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    margin-bottom: 4px;
+  }
+  .criteria-box.entry strong { color: #19647E; }
+  .criteria-box.exit strong { color: #2e7d32; }
+</style>
+</head>
+<body>
+<div class="diagram">
+
+  <div class="header">
+    <span class="phase-badge">PHASE 5</span>
+    <h1>Release &amp; Support</h1>
+  </div>
+  <div class="header-sub">Go/No-Go &rarr; Deploy &rarr; UAT &rarr; Validate &rarr; Monitor &rarr; Hotfix &mdash; From tested build to production with ongoing support and rapid incident response</div>
+
+  <div class="columns">
+
+    <!-- LEFT: INPUTS -->
+    <div class="side-panel">
+      <div class="side-panel-title">Inputs</div>
+      <div class="input-card">
+        <div class="card-label">Test Reports</div>
+        <div class="card-desc">Functional, regression, performance, field test results &amp; QA sign-off from Phase 4</div>
+      </div>
+      <div class="input-card">
+        <div class="card-label">QA Sign-off</div>
+        <div class="card-desc">Formal approval that quality criteria are met from Phase 4 exit gate</div>
+      </div>
+      <div class="input-card" style="border-color:#19647E; border-width:2px; border-style:dashed; background:#f0f7fa;">
+        <div class="card-label" style="color:#19647E;">spec.md</div>
+        <div class="card-desc">Acceptance criteria for UAT validation &amp; production feature verification</div>
+      </div>
+      <div class="input-card">
+        <div class="card-label">Release Checklist</div>
+        <div class="card-desc">Deployment steps, rollback plan, monitoring config, communication plan</div>
+      </div>
+      <div class="input-card" style="border-color:#19647E; border-width:2px; border-style:dashed; background:#f0f7fa;">
+        <div class="card-label" style="color:#19647E;">constitution.md</div>
+        <div class="card-desc">Project rules &amp; standards for hotfix code quality guardrails</div>
+      </div>
+      <div class="input-card">
+        <div class="card-label">Production Environment</div>
+        <div class="card-desc">Infra readiness, monitoring dashboards, alerting configured</div>
+      </div>
+    </div>
+
+    <!-- CENTER: WORKFLOW -->
+    <div class="workflow">
+
+      <!-- Step 1: Go/No-Go -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box role-meeting">
+          <div class="step-header">
+            <span class="step-title">Go / No-Go Decision Meeting</span>
+            <span class="role-tag">PM / PO</span>
+            <span class="role-tag">Architect</span>
+            <span class="role-tag">Dev / Lead</span>
+            <span class="role-tag">QA</span>
+            <span class="role-tag">BA</span>
+          </div>
+          <div class="step-detail">
+            All stakeholders convene for the release decision. Review: test reports, defect status, QA sign-off, release checklist completeness, rollback plan readiness, and any outstanding risks. Architect confirms architecture stability. PM/PO makes the final Go / No-Go call.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 2: Release Approval -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box gate-box">
+          <div class="step-header">
+            <span class="step-title">Release Approval &amp; Sign-off</span>
+            <span class="role-tag">PM / PO</span>
+            <span class="role-tag">Architect</span>
+            <span class="gate-tag">GO / NO-GO</span>
+          </div>
+          <div class="step-detail">
+            PM/PO provides formal release approval. Architect provides architecture review sign-off. All sign-offs are documented. If No-Go, team returns to the relevant phase to address blockers. Release proceeds only with unanimous approval from all required sign-offs.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 3: Production Deployment -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-header">
+            <span class="step-title">Production Deployment</span>
+            <span class="role-tag">Dev / Lead</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            Dev Lead executes the deployment following the release checklist step by step. Deploys to production using the approved deployment strategy (blue-green, canary, rolling). Verifies deployment health checks pass. Confirms rollback plan is ready and tested. Notifies the team once deployment is complete.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 4: Smoke Test -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">4</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-header">
+            <span class="step-title">Production Smoke Test</span>
+            <span class="role-tag">QA</span>
+            <span class="role-tag">Dev / Lead</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            QA and Dev Lead execute critical path smoke tests in production immediately after deployment. Validates core functionality is working: login, key workflows, API endpoints, data integrity. Any smoke test failure triggers immediate rollback per the rollback plan.
+          </div>
+          <div class="defect-badge">&#9888; Smoke failure &rarr; immediate rollback &rarr; post-mortem</div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 5: UAT -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">5</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-header">
+            <span class="step-title">UAT Against Acceptance Criteria</span>
+            <span class="role-tag">BA</span>
+            <span class="role-tag">PM / PO</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            BA executes User Acceptance Testing against spec.md acceptance criteria in the production environment. Validates that the delivered feature matches the original requirements, user stories, and business intent. PM/PO validates from a business outcomes perspective. BA documents UAT results and provides formal UAT sign-off.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 6: Feature Validation -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">6</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-header">
+            <span class="step-title">Feature Validation in Production</span>
+            <span class="role-tag">PM / PO</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            PM/PO performs end-to-end validation of the feature from a product perspective. Confirms the user experience matches the approved UX designs and the feature delivers the expected business value. Produces a validation report documenting any discrepancies or observations for future iterations.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 7: Post-Release Monitoring -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">7</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-header">
+            <span class="step-title">Post-Release Monitoring</span>
+            <span class="role-tag">Dev / Lead</span>
+            <span class="role-tag">QA</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            Team monitors production for a defined stabilisation period (e.g., 24&ndash;72 hours). Tracks: error rates, performance metrics, user-reported issues, log anomalies, and system health dashboards. Any anomalies are triaged immediately. Documentation updated with production observations.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 8: Hotfix Workflow -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">8</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box defect-box">
+          <div class="step-header">
+            <span class="step-title">Hotfix &amp; Patch Workflow (as needed)</span>
+            <span class="role-tag">Dev / Lead</span>
+            <span class="role-tag">QA</span>
+            <span class="tool-tag">Cursor AI</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            For production defects discovered post-release: Developer creates hotfix using Cursor AI, referencing constitution.md for coding standards and spec.md for expected behaviour. Hotfix follows an expedited PR &rarr; Code Review &rarr; Merge cycle. QA runs targeted regression on the hotfix build. Hotfix is deployed following a streamlined release process with rollback plan.
+          </div>
+          <div class="iteration-badge">&#8635; Hotfix &rarr; Code Review &rarr; QA Regression &rarr; Deploy &rarr; Verify</div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 9: Documentation & Retro -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">9</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box role-meeting">
+          <div class="step-header">
+            <span class="step-title">Documentation Update &amp; Retrospective</span>
+            <span class="role-tag">PM / PO</span>
+            <span class="role-tag">Dev / Lead</span>
+            <span class="role-tag">QA</span>
+            <span class="role-tag">BA</span>
+          </div>
+          <div class="step-detail">
+            Team updates all documentation: release notes, user guides, runbooks, and spec artifacts. Conducts a retrospective on the full SDLC cycle: what went well, what to improve, SpecKit workflow effectiveness, AI tool usage learnings. Findings feed into process improvements for the next feature cycle.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Final Gate -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle" style="background:#2e7d32;">&#10003;</div>
+        </div>
+        <div class="step-box success-box">
+          <div class="step-header">
+            <span class="step-title">Release Complete: Feature Live</span>
+            <span class="success-tag">COMPLETE</span>
+          </div>
+          <div class="step-detail">All criteria met &mdash; feature is live, validated, monitored, and documented</div>
+          <div class="gate-checks">
+            <div class="gate-check">Feature live in production</div>
+            <div class="gate-check">UAT passed &amp; BA sign-off obtained</div>
+            <div class="gate-check">PM/PO validation passed</div>
+            <div class="gate-check">Post-release monitoring stable</div>
+            <div class="gate-check">All hotfixes (if any) deployed &amp; verified</div>
+            <div class="gate-check">Documentation updated</div>
+            <div class="gate-check">Retrospective completed</div>
+            <div class="gate-check">Release notes published</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: OUTPUTS -->
+    <div class="side-panel">
+      <div class="side-panel-title">Outputs</div>
+      <div class="output-card">
+        <div class="card-label">Release Approval</div>
+        <div class="card-desc">Documented Go decision with all stakeholder sign-offs</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">Production Deployment</div>
+        <div class="card-desc">Feature deployed and operational in production environment</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">UAT Sign-off</div>
+        <div class="card-desc">BA confirmation that feature meets all spec.md acceptance criteria</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">Validation Report</div>
+        <div class="card-desc">PM/PO confirmation of business value delivery and UX fidelity</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">Monitoring Baseline</div>
+        <div class="card-desc">Established production metrics baseline and alerting thresholds</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">Hotfix Code (if any)</div>
+        <div class="card-desc">Production patches with code review trail and regression results</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">Updated Documentation</div>
+        <div class="card-desc">Release notes, user guides, runbooks, updated spec artifacts</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">Retrospective Findings</div>
+        <div class="card-desc">Process improvement actions for the next feature cycle</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Entry / Exit Criteria -->
+  <div class="criteria-bar">
+    <div class="criteria-box entry">
+      <strong>&#9654; Entry Criteria (from Phase 4 Exit)</strong>
+      All critical/high defects resolved &bull; Regression suite passing &bull; Performance benchmarks met &bull; Field testing complete &bull; Automated suite in CI &bull; QA sign-off obtained &bull; Release checklist completed
+    </div>
+    <div class="criteria-box exit">
+      <strong style="color:#2e7d32;">&#10003; Release Complete</strong>
+      Feature live in production &bull; UAT &amp; PM/PO validation passed &bull; Post-release monitoring stable &bull; Documentation updated &bull; Retrospective completed &bull; Release notes published
+    </div>
+  </div>
+
+  <!-- Reference Panel -->
+  <div class="ref-panel">
+    <div>
+      <div class="ref-group-title">Roles</div>
+      <div class="ref-items">
+        <span class="ref-item role">PM / PO</span>
+        <span class="ref-item role">Architect</span>
+        <span class="ref-item role">Dev / Lead</span>
+        <span class="ref-item role">QA</span>
+        <span class="ref-item role">BA</span>
+      </div>
+    </div>
+    <div>
+      <div class="ref-group-title">Tools</div>
+      <div class="ref-items">
+        <span class="ref-item tool">Cursor AI</span>
+        <span class="ref-item tool">Manual</span>
+      </div>
+    </div>
+    <div>
+      <div class="ref-group-title">Activities</div>
+      <div class="ref-items">
+        <span class="ref-item event">Go/No-Go</span>
+        <span class="ref-item event">Deployment</span>
+        <span class="ref-item event">UAT</span>
+        <span class="ref-item event">Monitoring</span>
+        <span class="ref-item event">Hotfix</span>
+      </div>
+    </div>
+    <div>
+      <div class="ref-group-title">Key Events</div>
+      <div class="ref-items">
+        <span class="ref-item event">Release Approval</span>
+        <span class="ref-item event">Smoke Test</span>
+        <span class="ref-item event">Retrospective</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

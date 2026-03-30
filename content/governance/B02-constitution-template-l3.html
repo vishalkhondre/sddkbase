@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L3 Project Constitution Template - Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #1e293b;
+    background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.9rem; font-weight: 700; }
+  .content { max-width: 920px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1e293b;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid #0d9488;
+    margin: 2rem 0 0.75rem;
+  }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.25rem 0 0.5rem; }
+  p, li { margin-bottom: 0.75rem; }
+  ul, ol { margin: 0.75rem 0 0.75rem 1.25rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  th { background: #0d9488; color: #fff; padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  td { padding: 0.55rem 0.75rem; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    background: #e2e8f0;
+    border-radius: 4px;
+    padding: 0.05rem 0.35rem;
+    font-size: 0.88em;
+    color: #0f172a;
+  }
+  .callout {
+    border-left: 4px solid #0d9488;
+    background: #f0fdfa;
+    padding: 0.9rem 1.1rem;
+    border-radius: 0 6px 6px 0;
+    margin: 1.25rem 0;
+  }
+  .callout-title { font-weight: 700; color: #0d9488; margin-bottom: 0.35rem; font-size: 0.92rem; }
+  .placeholder { color: #64748b; font-style: italic; }
+  .section-kicker {
+    display: inline-block;
+    margin-bottom: 0.45rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #0d9488;
+  }
+  .diagram {
+    margin: 1.2rem 0;
+    border: 1px solid #dbe4ea;
+    border-radius: 12px;
+    background: #fff;
+    padding: 1rem;
+  }
+  .diagram svg { width: 100%; height: auto; display: block; }
+  .rule { color: #0f172a; font-weight: 600; }
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: #94a3b8;
+    font-size: 0.78rem;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 2rem;
+  }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B02-CONST-L3 &middot; Module 02: Governance Layer
+    </div>
+    <h1>L3 Project Constitution Template</h1>
+    <div style="font-size:.92rem;color:#ccfbf1">Template &middot; Phase 1 &middot; v2.0</div>
+  </div>
+
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Roles:</strong> Engineering Manager, Architect, Scrum Master, Developer
+    </span>
+    <span style="font-size:.8rem;color:#64748b">
+      <strong style="color:#0d9488">Published:</strong> 2026-03-27
+    </span>
+  </div>
+
+  <div class="content">
+    <div class="callout">
+      <div class="callout-title">What This Template Is</div>
+      The L3 constitution is the project-specific rulebook Cursor AI reads before generating code for a specific repository. L1 sets organization-wide boundaries. L2 extends those boundaries for a platform or domain. L3 tells the AI exactly what to do inside this project so generated code fits the existing codebase without guesswork.
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Primary Test</div>
+      Every rule in this document must pass the specificity test:
+      <div style="margin-top:.45rem;font-weight:600;color:#0f172a">Would Cursor AI produce the correct code from this rule alone?</div>
+      If the answer is "maybe", "it depends", or "generally", the rule is too vague and must be rewritten as a concrete requirement.
+    </div>
+
+    <h2>0. How L3 Differs from L1 and L2</h2>
+    <table>
+      <tr><th>Level</th><th>Scope</th><th>Typical Content</th><th>Owner</th><th>How AI Uses It</th></tr>
+      <tr><td>L1 - Organization</td><td>All projects</td><td>Security baseline, enterprise standards, compliance rules, approved design principles</td><td>Architecture board / engineering leadership</td><td>Background constraint</td></tr>
+      <tr><td>L2 - Platform</td><td>All projects in a platform or domain</td><td>Shared stack choices, domain layouts, integration patterns, service templates</td><td>Platform team / domain architect</td><td>Platform constraint</td></tr>
+      <tr><td>L3 - Project</td><td>This repository only</td><td>Exact file paths, pinned versions, naming rules, frozen modules, test conventions, known debt boundaries</td><td>Project architect / dev lead</td><td>Primary rulebook before implementation</td></tr>
+    </table>
+
+    <div class="diagram">
+      <svg viewBox="0 0 860 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="L1 to L3 inheritance">
+        <defs>
+          <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#0d9488"/>
+          </marker>
+        </defs>
+        <rect x="20" y="30" width="240" height="95" rx="14" fill="#ecfeff" stroke="#0d9488" stroke-width="2"/>
+        <rect x="310" y="30" width="240" height="95" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <rect x="600" y="30" width="240" height="95" rx="14" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+        <text x="40" y="58" font-size="16" font-weight="700" fill="#134e4a">L1 Organization</text>
+        <text x="40" y="82" font-size="13" fill="#334155">Enterprise-wide rules</text>
+        <text x="40" y="101" font-size="13" fill="#334155">Security baseline</text>
+        <text x="40" y="120" font-size="13" fill="#334155">Non-negotiable standards</text>
+        <text x="330" y="58" font-size="16" font-weight="700" fill="#1d4ed8">L2 Platform</text>
+        <text x="330" y="82" font-size="13" fill="#334155">Shared stack and patterns</text>
+        <text x="330" y="101" font-size="13" fill="#334155">Domain-specific extensions</text>
+        <text x="330" y="120" font-size="13" fill="#334155">Platform contracts</text>
+        <text x="620" y="58" font-size="16" font-weight="700" fill="#115e59">L3 Project</text>
+        <text x="620" y="82" font-size="13" fill="#334155">Repo-specific implementation rules</text>
+        <text x="620" y="101" font-size="13" fill="#334155">Exact paths, names, and frozen zones</text>
+        <text x="620" y="120" font-size="13" fill="#334155">AI execution guidance</text>
+        <line x1="260" y1="78" x2="310" y2="78" stroke="#0d9488" stroke-width="3" marker-end="url(#arrow)"/>
+        <line x1="550" y1="78" x2="600" y2="78" stroke="#0d9488" stroke-width="3" marker-end="url(#arrow)"/>
+      </svg>
+    </div>
+
+    <h2>1. Template Instructions</h2>
+    <ul>
+      <li>Replace every <span class="placeholder">[PLACEHOLDER]</span> entry before using this document in a live repository.</li>
+      <li>Keep the section order exactly as written. Rules stated early are more likely to be respected consistently by AI-assisted implementation workflows.</li>
+      <li>Write concrete requirements, not principles. Prefer exact versions, exact file paths, exact naming examples, and explicit forbidden actions.</li>
+      <li>L3 may add stricter rules than L1 or L2, but it must never weaken parent constitutions. Use the deviation workflow for any exception.</li>
+      <li>Update this document whenever the project changes in a way that would alter how new code should be generated.</li>
+    </ul>
+
+    <h2>2. Greenfield vs Brownfield Usage</h2>
+    <table>
+      <tr><th>Project Type</th><th>How to Build the L3 Constitution</th><th>Primary Goal</th></tr>
+      <tr>
+        <td>Greenfield</td>
+        <td>Define the target stack, architecture, folder layout, contracts, naming, testing, and deployment patterns before substantial implementation begins.</td>
+        <td>Prevent drift before it starts.</td>
+      </tr>
+      <tr>
+        <td>Brownfield</td>
+        <td>Read the live repository first. Codify the patterns worth preserving, name the frozen modules, isolate known technical debt, and explicitly document which legacy behaviors must not spread.</td>
+        <td>Make AI respect the current codebase reality instead of inventing a cleaner but incompatible one.</td>
+      </tr>
+    </table>
+
+    <div class="callout">
+      <div class="callout-title">Brownfield Rule</div>
+      In brownfield projects, do not write aspirational rules that contradict the existing repository. First document what the repo actually does, then document where new work is allowed to improve the design without breaking compatibility.
+    </div>
+
+    <h2>3. Document Control</h2>
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>Document Title</td><td class="placeholder">[PROJECT NAME] Project Constitution</td></tr>
+      <tr><td>Constitution Level</td><td>L3 - Project</td></tr>
+      <tr><td>Repository URL</td><td class="placeholder">[PLACEHOLDER: Primary Git repository URL]</td></tr>
+      <tr><td>Parent L2 Constitution</td><td class="placeholder">[PLACEHOLDER: Reference to L2 platform constitution]</td></tr>
+      <tr><td>Parent L1 Constitution</td><td class="placeholder">[PLACEHOLDER: Reference to L1 organization constitution]</td></tr>
+      <tr><td>Project Architect / Owner</td><td class="placeholder">[PLACEHOLDER: Name and role]</td></tr>
+      <tr><td>Effective Date</td><td class="placeholder">[PLACEHOLDER: YYYY-MM-DD]</td></tr>
+      <tr><td>Review Cadence</td><td class="placeholder">[PLACEHOLDER: Every sprint / every release / monthly]</td></tr>
+      <tr><td>Current Version</td><td class="placeholder">[PLACEHOLDER: e.g. 1.0]</td></tr>
+    </table>
+
+    <h2>4. Mandatory Section 1 - Technology Stack</h2>
+    <span class="section-kicker">Front-load exact versions</span>
+    <p>List every primary implementation technology with pinned versions. Avoid generic wording such as "use Spring Boot" or "use React". State exact versions and required supporting tools.</p>
+    <table>
+      <tr><th>Area</th><th>Required Entry</th><th>Example</th></tr>
+      <tr><td>Language runtime</td><td class="placeholder">[Exact version]</td><td><code>Java 17</code> or <code>Node.js 20.x</code></td></tr>
+      <tr><td>Framework</td><td class="placeholder">[Exact version]</td><td><code>Spring Boot 3.1.x</code> or <code>Next.js 14.x</code></td></tr>
+      <tr><td>Database</td><td class="placeholder">[Exact version]</td><td><code>PostgreSQL 15</code></td></tr>
+      <tr><td>Build tool</td><td class="placeholder">[Exact version]</td><td><code>Gradle 8.x</code> or <code>npm 10.x</code></td></tr>
+      <tr><td>Key libraries</td><td class="placeholder">[List required libraries with versions]</td><td><code>JUnit 5.10</code>, <code>Flyway 9.x</code></td></tr>
+    </table>
+    <p class="placeholder">[PLACEHOLDER: Add a complete project stack table with exact versions only.]</p>
+
+    <h2>5. Mandatory Section 2 - Architecture Constraints</h2>
+    <span class="section-kicker">State allowed and forbidden patterns</span>
+    <table>
+      <tr><th>Rule Type</th><th>Requirement</th></tr>
+      <tr><td>Allowed patterns</td><td class="placeholder">[e.g. MVC + repository pattern + event-driven notifications]</td></tr>
+      <tr><td>Forbidden patterns</td><td class="placeholder">[e.g. no business logic in controllers, no direct DB access from UI layer]</td></tr>
+      <tr><td>Layering rules</td><td class="placeholder">[e.g. controller -> service -> repository only; controllers never call repositories directly]</td></tr>
+      <tr><td>Boundary rules</td><td class="placeholder">[e.g. billing module may publish events to notifications but may not import notification internals]</td></tr>
+      <tr><td>Extension rules</td><td class="placeholder">[e.g. new payment providers must extend AbstractPaymentProvider]</td></tr>
+    </table>
+
+    <h2>6. Mandatory Section 3 - File and Directory Structure</h2>
+    <span class="section-kicker">Use exact repository paths</span>
+    <p>Do not describe folder structure in prose only. Name the actual paths AI must use when creating or modifying files.</p>
+    <table>
+      <tr><th>Artifact</th><th>Required Path</th><th>Rule</th></tr>
+      <tr><td>API controllers</td><td class="placeholder">[e.g. <code>/src/controllers/</code>]</td><td class="placeholder">[PLACEHOLDER]</td></tr>
+      <tr><td>Business services</td><td class="placeholder">[e.g. <code>/src/services/</code>]</td><td class="placeholder">[PLACEHOLDER]</td></tr>
+      <tr><td>Repositories</td><td class="placeholder">[e.g. <code>/src/repositories/</code>]</td><td class="placeholder">[PLACEHOLDER]</td></tr>
+      <tr><td>Domain models</td><td class="placeholder">[PLACEHOLDER]</td><td class="placeholder">[PLACEHOLDER]</td></tr>
+      <tr><td>Tests</td><td class="placeholder">[PLACEHOLDER]</td><td class="placeholder">[PLACEHOLDER]</td></tr>
+      <tr><td>Infra / deployment</td><td class="placeholder">[PLACEHOLDER]</td><td class="placeholder">[PLACEHOLDER]</td></tr>
+    </table>
+
+    <h2>7. Mandatory Section 4 - Naming Conventions</h2>
+    <span class="section-kicker">Use examples, not principles</span>
+    <table>
+      <tr><th>Area</th><th>Convention</th><th>Correct Example</th><th>Wrong Example</th></tr>
+      <tr><td>Classes / components</td><td class="placeholder">[PascalCase / other]</td><td class="placeholder">[UserAccountService.ts]</td><td class="placeholder">[user_account_service.ts]</td></tr>
+      <tr><td>Methods / functions</td><td class="placeholder">[camelCase / other]</td><td class="placeholder">[calculateInvoiceTotal]</td><td class="placeholder">[CalculateInvoiceTotal]</td></tr>
+      <tr><td>Routes / endpoints</td><td class="placeholder">[kebab-case / versioned path]</td><td class="placeholder">[/api/v1/user-accounts]</td><td class="placeholder">[/api/v1/UserAccounts]</td></tr>
+      <tr><td>Database columns</td><td class="placeholder">[snake_case / other]</td><td class="placeholder">[created_at]</td><td class="placeholder">[createdAt]</td></tr>
+      <tr><td>Test files</td><td class="placeholder">[Suffix / prefix rule]</td><td class="placeholder">[order-service.spec.ts]</td><td class="placeholder">[test1.ts]</td></tr>
+    </table>
+
+    <h2>8. Mandatory Section 5 - Database Rules</h2>
+    <table>
+      <tr><th>Area</th><th>Requirement</th></tr>
+      <tr><td>Migration tool</td><td class="placeholder">[Flyway / Liquibase / other + version format]</td></tr>
+      <tr><td>Migration naming</td><td class="placeholder">[e.g. V046__add_customer_status.sql]</td></tr>
+      <tr><td>Schema change process</td><td class="placeholder">[Who approves schema changes, how backwards compatibility is handled]</td></tr>
+      <tr><td>Read-only tables</td><td class="placeholder">[Name tables or schemas that must never be altered]</td></tr>
+      <tr><td>Data retention / seed data</td><td class="placeholder">[Project-specific rule]</td></tr>
+    </table>
+
+    <h2>9. Mandatory Section 6 - API and Integration Contracts</h2>
+    <p>Provide concrete examples for request shapes, response shapes, versioning, authentication, and external integrations.</p>
+    <table>
+      <tr><th>Contract Area</th><th>Requirement</th></tr>
+      <tr><td>API style</td><td class="placeholder">[REST / GraphQL / gRPC / event-driven]</td></tr>
+      <tr><td>Versioning strategy</td><td class="placeholder">[e.g. URI versioning under /api/v1]</td></tr>
+      <tr><td>Authentication pattern</td><td class="placeholder">[e.g. Bearer token, API key, mTLS]</td></tr>
+      <tr><td>Error contract</td><td class="placeholder">[Name the exact error object shape]</td></tr>
+      <tr><td>Rate limit / retry</td><td class="placeholder">[How clients should behave]</td></tr>
+      <tr><td>External integrations</td><td class="placeholder">[Named adapters, SDKs, and approved entry points]</td></tr>
+    </table>
+    <p class="placeholder">[PLACEHOLDER: Add at least one real request example and one real response example.]</p>
+
+    <h2>10. Mandatory Section 7 - Error Handling</h2>
+    <table>
+      <tr><th>Area</th><th>Concrete Rule</th></tr>
+      <tr><td>Error object shape</td><td class="placeholder">[e.g. ErrorResponse(code, message, details, traceId)]</td></tr>
+      <tr><td>Logging format</td><td class="placeholder">[e.g. structured JSON with correlationId, userId, module, severity]</td></tr>
+      <tr><td>Exception hierarchy</td><td class="placeholder">[List the base exception types and where they may be thrown]</td></tr>
+      <tr><td>API behavior</td><td class="placeholder">[e.g. never throw raw exceptions past the controller boundary]</td></tr>
+      <tr><td>Retry strategy</td><td class="placeholder">[What may be retried, how often, and with what backoff]</td></tr>
+    </table>
+
+    <h2>11. Mandatory Section 8 - Testing Requirements</h2>
+    <table>
+      <tr><th>Area</th><th>Requirement</th></tr>
+      <tr><td>Frameworks</td><td class="placeholder">[e.g. JUnit 5 + Testcontainers + Playwright]</td></tr>
+      <tr><td>Coverage target</td><td class="placeholder">[e.g. minimum 80% line coverage]</td></tr>
+      <tr><td>Test naming convention</td><td class="placeholder">[e.g. should_[expected]_when_[condition]]</td></tr>
+      <tr><td>Mocking strategy</td><td class="placeholder">[What may be mocked and what may not]</td></tr>
+      <tr><td>Integration setup</td><td class="placeholder">[DB containers, stub services, seeded fixtures]</td></tr>
+      <tr><td>Forbidden test behavior</td><td class="placeholder">[e.g. no live calls to Stripe or production APIs during tests]</td></tr>
+    </table>
+
+    <h2>12. Mandatory Section 9 - Security and Compliance</h2>
+    <table>
+      <tr><th>Area</th><th>Requirement</th></tr>
+      <tr><td>Secrets management</td><td class="placeholder">[e.g. no hardcoded credentials; use env vars + vault]</td></tr>
+      <tr><td>Input validation</td><td class="placeholder">[Specific validation rules and libraries]</td></tr>
+      <tr><td>Authentication / authorization</td><td class="placeholder">[Role or permission checks required at each entry point]</td></tr>
+      <tr><td>PII handling</td><td class="placeholder">[Masking, storage, and logging rules]</td></tr>
+      <tr><td>Security baseline</td><td class="placeholder">[Named OWASP checks or org-required controls that apply here]</td></tr>
+    </table>
+
+    <h2>13. Mandatory Section 10 - Do's and Don'ts</h2>
+    <p>List explicit actions. Do not use principle-only wording.</p>
+    <table>
+      <tr><th>Type</th><th>Rule</th><th>Reason</th></tr>
+      <tr><td>DO</td><td class="placeholder">[e.g. use the existing StripeAdapter for all payment operations]</td><td class="placeholder">[PLACEHOLDER]</td></tr>
+      <tr><td>DO</td><td class="placeholder">[e.g. place new command handlers under /src/application/commands]</td><td class="placeholder">[PLACEHOLDER]</td></tr>
+      <tr><td>DO NOT</td><td class="placeholder">[e.g. add Lombok]</td><td class="placeholder">[PLACEHOLDER]</td></tr>
+      <tr><td>DO NOT</td><td class="placeholder">[e.g. create new Stripe API calls directly from controllers]</td><td class="placeholder">[PLACEHOLDER]</td></tr>
+      <tr><td>DO NOT</td><td class="placeholder">[e.g. add logic to OrderService.java]</td><td class="placeholder">[PLACEHOLDER]</td></tr>
+    </table>
+
+    <h2>14. Mandatory Section 11 - Frozen and Read-Only Zones</h2>
+    <p>Name protected files, folders, migrations, and modules explicitly. Give the approved extension path for each one.</p>
+    <table>
+      <tr><th>Frozen Zone</th><th>Status</th><th>Why It Is Frozen</th><th>Approved Alternative</th></tr>
+      <tr><td class="placeholder">[e.g. PaymentGateway.java]</td><td>READ-ONLY</td><td class="placeholder">[PLACEHOLDER]</td><td class="placeholder">[e.g. extend AbstractPaymentProvider instead]</td></tr>
+      <tr><td class="placeholder">[e.g. CartManager.java]</td><td>READ-ONLY</td><td class="placeholder">[PLACEHOLDER]</td><td class="placeholder">[PLACEHOLDER]</td></tr>
+      <tr><td class="placeholder">[e.g. Migrations V001-V045]</td><td>NEVER MODIFY</td><td class="placeholder">[PLACEHOLDER]</td><td class="placeholder">[Create new migration only]</td></tr>
+    </table>
+
+    <h2>15. Mandatory Section 12 - Known Technical Debt</h2>
+    <p>This section exists so AI does not copy existing bad patterns into new work.</p>
+    <table>
+      <tr><th>Debt Item</th><th>Current Reality</th><th>Do Not Propagate Rule</th><th>Preferred Direction</th></tr>
+      <tr><td class="placeholder">[e.g. OrderService is a God class]</td><td class="placeholder">[PLACEHOLDER]</td><td class="placeholder">[New features must not add logic here]</td><td class="placeholder">[Use repository + domain service pattern instead]</td></tr>
+      <tr><td class="placeholder">[PLACEHOLDER]</td><td class="placeholder">[PLACEHOLDER]</td><td class="placeholder">[PLACEHOLDER]</td><td class="placeholder">[PLACEHOLDER]</td></tr>
+    </table>
+
+    <h2>16. Review Checklist Before Finalizing</h2>
+    <table>
+      <tr><th>Check</th><th>Pass Criteria</th></tr>
+      <tr><td>Specificity test</td><td>Every rule is concrete enough that Cursor AI can act on it without guessing.</td></tr>
+      <tr><td>No hedge language</td><td>Remove phrases such as "generally", "where possible", "consider using", and "as appropriate".</td></tr>
+      <tr><td>Repo reality check</td><td>For brownfield projects, every rule matches the current codebase or names the approved migration path explicitly.</td></tr>
+      <tr><td>Inheritance check</td><td>No L3 rule weakens L1 or L2.</td></tr>
+      <tr><td>Named frozen zones</td><td>Protected files and legacy danger areas are explicitly listed.</td></tr>
+      <tr><td>Examples included</td><td>Request/response shapes, naming examples, paths, and versions are all concrete.</td></tr>
+    </table>
+
+    <h2>17. Approval and Signatures</h2>
+    <table>
+      <tr><th>Role</th><th>Name</th><th>Date</th><th>Signature / Approval Record</th></tr>
+      <tr><td>Project Architect / Tech Lead</td><td class="placeholder">[PLACEHOLDER]</td><td class="placeholder">[YYYY-MM-DD]</td><td class="placeholder">[PLACEHOLDER]</td></tr>
+      <tr><td>Engineering Manager</td><td class="placeholder">[PLACEHOLDER]</td><td class="placeholder">[YYYY-MM-DD]</td><td class="placeholder">[PLACEHOLDER]</td></tr>
+      <tr><td>Scrum Master / Delivery Lead</td><td class="placeholder">[PLACEHOLDER]</td><td class="placeholder">[YYYY-MM-DD]</td><td class="placeholder">[PLACEHOLDER]</td></tr>
+      <tr><td>Platform Architect</td><td class="placeholder">[PLACEHOLDER]</td><td class="placeholder">[YYYY-MM-DD]</td><td class="placeholder">[PLACEHOLDER]</td></tr>
+    </table>
+
+    <h2>18. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>ID</th><th>Relationship</th></tr>
+      <tr><td>L1 Organization Constitution</td><td>B02-constitution-template-l1</td><td>Top-level organizational rules</td></tr>
+      <tr><td>L2 Platform Constitution</td><td>B02-constitution-template-l2</td><td>Platform/domain-level parent constitution</td></tr>
+      <tr><td>Governance Anti-Patterns</td><td>B02-governance-anti-patterns</td><td>Use to identify weak or performative governance rules</td></tr>
+      <tr><td>Deviation Workflow</td><td>B02-deviation-workflow</td><td>Required process for exceptions to L1/L2/L3 rules</td></tr>
+      <tr><td>Project Bootstrap SOP</td><td>B08-sop-project-bootstrap</td><td>Operational process for creating the first live L3 constitution</td></tr>
+    </table>
+  </div>
+
+  <footer>B02-CONST-L3 &middot; L3 Project Constitution Template &middot; Engineering Excellence Portal &middot; v2.0 &middot; 2026-03-27</footer>
+</body>
+</html>

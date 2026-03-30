@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sprint Model for SDD — Engineering Excellence Portal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px; line-height: 1.65;
+    color: #1e293b; background: #f8fafc;
+  }
+  .doc-header { background: #0d9488; color: #fff; padding: 2rem 2.5rem; }
+  .doc-header h1 { font-size: 1.75rem; font-weight: 700; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2rem 2.5rem; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b;
+       padding-bottom: 0.4rem; border-bottom: 2px solid #0d9488; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 700; color: #0d9488; margin: 1.5rem 0 0.5rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: #0d9488; color: #fff; padding: 0.55rem 0.75rem; text-align: left; }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .callout { border-left: 4px solid #0d9488; background: #f0fdfa;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout strong { color: #0d9488; }
+  .callout-warn { border-left: 4px solid #d97706; background: #fef3c7;
+             padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.25rem 0; }
+  .callout-warn strong { color: #d97706; }
+  footer { text-align: center; padding: 1.5rem; color: #94a3b8;
+           font-size: 0.78rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  p { margin-bottom: 0.75rem; }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div style="font-size:.78rem;font-weight:600;color:#99f6e4;margin-bottom:.4rem">
+      B06-SPRINT-MODEL · Module 06: Process & Methodology Impact
+    </div>
+    <h1>Sprint Model for SDD</h1>
+    <div style="font-size:.9rem;color:#ccfbf1">Knowledge Base · Phase 3 · v1.0</div>
+  </div>
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:.75rem 2.5rem;display:flex;gap:2rem;flex-wrap:wrap">
+    <span style="font-size:.8rem;color:#64748b"><strong style="color:#0d9488">Roles:</strong> Scrum Master, Product Owner, Engineering Manager</span>
+    <span style="font-size:.8rem;color:#64748b"><strong style="color:#0d9488">Published:</strong> 2026-03-27</span>
+  </div>
+  <div class="content">
+    <h2>1. Overview</h2>
+    <p>This document defines how sprint structure, estimation, and velocity tracking change under Specification-Driven Development (SDD). Traditional Agile sprints optimize for story throughput. SDD sprints optimize for spec-to-working-code throughput, with AI assistance factored into capacity planning.</p>
+
+    <h2>2. Traditional vs. SDD Sprint Comparison</h2>
+    <table>
+      <tr><th>Dimension</th><th>Traditional Sprint</th><th>SDD Sprint</th></tr>
+      <tr><td>Primary artifact</td><td>User story</td><td>Specification (spec.md)</td></tr>
+      <tr><td>Estimation unit</td><td>Story points (relative effort)</td><td>Spec points (complexity + AI-assist factor)</td></tr>
+      <tr><td>Planning input</td><td>Backlog with groomed stories</td><td>Backlog with reviewed specs (passed DoR)</td></tr>
+      <tr><td>Work phases</td><td>Dev > Test > Review > Done</td><td>Specify > Generate > Review > Test > Done</td></tr>
+      <tr><td>Velocity measure</td><td>Story points completed per sprint</td><td>Spec points completed + AI accuracy rate</td></tr>
+      <tr><td>Capacity model</td><td>Developer hours available</td><td>Developer hours + AI throughput multiplier</td></tr>
+      <tr><td>Quality gate</td><td>Code review + QA sign-off</td><td>Spec review + 4-Lens PR review + automated gates</td></tr>
+      <tr><td>Mid-sprint risk</td><td>Scope creep from unclear stories</td><td>Spec revision from incomplete specifications</td></tr>
+    </table>
+
+    <h2>3. The 2-Week SDD Sprint</h2>
+    <h3>3.1 Sprint Timeline</h3>
+    <table>
+      <tr><th>Day</th><th>Activity</th><th>Owner</th><th>Output</th></tr>
+      <tr><td>Day 1 (Mon)</td><td>Sprint Planning: review approved specs, commit to sprint backlog</td><td>Scrum Master + Team</td><td>Sprint backlog with linked specs</td></tr>
+      <tr><td>Day 1-2</td><td>Spec finalization: close any remaining spec gaps</td><td>Developer + BA</td><td>Final spec.md files</td></tr>
+      <tr><td>Day 2-7</td><td>Implementation: AI-assisted code generation from specs</td><td>Developer</td><td>Working code + unit tests</td></tr>
+      <tr><td>Day 3-8</td><td>Testing: validate against spec acceptance criteria</td><td>QA</td><td>Test results mapped to spec sections</td></tr>
+      <tr><td>Day 8-9</td><td>PR Review: 4-Lens review</td><td>Reviewer + AI</td><td>Approved PRs</td></tr>
+      <tr><td>Day 9</td><td>Integration: merge approved code, run integration tests</td><td>Developer + CI</td><td>Green pipeline</td></tr>
+      <tr><td>Day 10 (Fri)</td><td>Sprint Review + Retrospective</td><td>Scrum Master + PO</td><td>Demo + retro actions</td></tr>
+    </table>
+
+    <h3>3.2 Key Differences from Traditional</h3>
+    <p><strong>Front-loaded specification:</strong> Days 1-2 focus on spec finalization rather than "just starting to code." This upfront investment reduces mid-sprint surprises by 60-80%.</p>
+    <p><strong>Parallel AI generation:</strong> Once a spec is finalized, AI can generate implementation code in parallel with other specs being finalized.</p>
+    <p><strong>Earlier testing:</strong> QA can begin writing test cases from the spec before code is generated. Testing starts on Day 3, not Day 7.</p>
+    <p><strong>Structured PR review:</strong> The 4-Lens review framework replaces ad-hoc code review. Each lens takes 10-15 minutes.</p>
+
+    <h2>4. The 1-Week SDD Sprint</h2>
+    <p>For teams with mature SDD practices, a 1-week sprint is viable because specs eliminate the upfront ambiguity that makes short sprints risky.</p>
+    <table>
+      <tr><th>Day</th><th>Activity</th><th>Owner</th></tr>
+      <tr><td>Monday AM</td><td>Sprint Planning (30 min): commit to 2-3 approved specs</td><td>Scrum Master + Team</td></tr>
+      <tr><td>Monday PM</td><td>Spec finalization + AI code generation begins</td><td>Developer</td></tr>
+      <tr><td>Tuesday-Wednesday</td><td>Implementation + testing in parallel</td><td>Developer + QA</td></tr>
+      <tr><td>Thursday AM</td><td>PR Review (4-Lens)</td><td>Reviewer</td></tr>
+      <tr><td>Thursday PM</td><td>Integration + merge</td><td>Developer + CI</td></tr>
+      <tr><td>Friday AM</td><td>Sprint Review (20 min) + Retrospective (20 min)</td><td>Team</td></tr>
+    </table>
+    <div class="callout-warn"><strong>Prerequisite:</strong> 1-week sprints require: (a) all specs pass DoR before sprint starts, (b) team has at least 3 sprints of SDD experience, (c) CI pipeline runs in under 15 minutes.</div>
+
+    <h2>5. Estimation in SDD</h2>
+    <h3>5.1 Spec Points</h3>
+    <p>SDD replaces traditional story points with spec points. Spec points measure three dimensions:</p>
+    <table>
+      <tr><th>Dimension</th><th>Weight</th><th>Low (1)</th><th>Medium (2)</th><th>High (3)</th></tr>
+      <tr><td>Spec complexity</td><td>40%</td><td>Single component, clear patterns</td><td>Multiple components, some new patterns</td><td>Cross-cutting, new architecture decisions</td></tr>
+      <tr><td>AI assist factor</td><td>30%</td><td>AI can generate 80%+ of code</td><td>AI generates 50-80%</td><td>AI generates &lt;50%, mostly manual</td></tr>
+      <tr><td>Integration risk</td><td>30%</td><td>No external dependencies</td><td>1-2 external integrations</td><td>Multiple integrations, migration, or auth</td></tr>
+    </table>
+    <h3>5.2 Calculating Spec Points</h3>
+    <p>Total spec points = (Complexity x 0.4) + (AI factor x 0.3) + (Integration risk x 0.3), rounded to nearest integer. Typical 2-week capacity: 15-25 spec points for a team of 4-5 developers.</p>
+    <div class="callout-warn"><strong>Warning:</strong> Do not compare spec points to traditional story points. They measure different things. Recalibrate velocity baselines when adopting SDD.</div>
+
+    <h2>6. Velocity Tracking</h2>
+    <table>
+      <tr><th>Metric</th><th>What It Measures</th><th>Target Range</th><th>Review Cadence</th></tr>
+      <tr><td>Spec velocity</td><td>Spec points completed per sprint</td><td>Stable within 15% variance</td><td>Every sprint</td></tr>
+      <tr><td>Spec-to-code time</td><td>Hours from spec approval to PR submitted</td><td>4-16 hours per spec</td><td>Every sprint</td></tr>
+      <tr><td>AI accuracy rate</td><td>% of AI-generated code passing review without changes</td><td>70-85%</td><td>Every sprint</td></tr>
+      <tr><td>Spec revision rate</td><td>Spec changes after sprint commitment</td><td>&lt;2 revisions per spec</td><td>Every sprint</td></tr>
+      <tr><td>Gate pass rate</td><td>% of PRs passing all gates on first submission</td><td>&gt;80%</td><td>Monthly</td></tr>
+      <tr><td>Cycle time</td><td>Days from spec creation to production</td><td>&lt;5 days for 2-week sprint</td><td>Monthly</td></tr>
+    </table>
+
+    <h2>7. Capacity Planning</h2>
+    <table>
+      <tr><th>Activity</th><th>Traditional % of Sprint</th><th>SDD % of Sprint</th><th>Notes</th></tr>
+      <tr><td>Spec writing/review</td><td>0%</td><td>20%</td><td>New activity; replaces some design discussion</td></tr>
+      <tr><td>Implementation</td><td>50%</td><td>25%</td><td>AI reduces manual coding time significantly</td></tr>
+      <tr><td>Code review</td><td>15%</td><td>15%</td><td>4-Lens review is structured but similar in total time</td></tr>
+      <tr><td>Testing</td><td>20%</td><td>20%</td><td>Earlier start, same total effort</td></tr>
+      <tr><td>Ceremonies</td><td>10%</td><td>15%</td><td>Spec Review adds 30 min; other ceremonies shorter</td></tr>
+      <tr><td>Buffer/slack</td><td>5%</td><td>5%</td><td>Always maintain buffer for unexpected issues</td></tr>
+    </table>
+
+    <h2>8. Anti-Patterns</h2>
+    <table>
+      <tr><th>Anti-Pattern</th><th>Symptom</th><th>Fix</th></tr>
+      <tr><td>Spec churning</td><td>Specs revised 3+ times during sprint</td><td>Enforce DoR gate; do not admit unready specs</td></tr>
+      <tr><td>AI over-reliance</td><td>Developers skip spec review, trust AI blindly</td><td>Mandatory 4-Lens review; AI audit lens catches blind trust</td></tr>
+      <tr><td>Velocity inflation</td><td>Team counts incomplete specs</td><td>Only count specs that pass DoD; no partial credit</td></tr>
+      <tr><td>Planning theater</td><td>Sprint planning becomes a formality</td><td>PO and Architect must sign off on each spec</td></tr>
+      <tr><td>Testing debt</td><td>QA starts late because specs are not ready</td><td>Spec Review must happen before planning</td></tr>
+    </table>
+
+    <h2>9. Related Documents</h2>
+    <table>
+      <tr><th>Document</th><th>Slug</th><th>Relevance</th></tr>
+      <tr><td>Process & Ceremony Changes</td><td>B06-process-ceremony-changes</td><td>How each ceremony transforms under SDD</td></tr>
+      <tr><td>DoR/DoD for SDD</td><td>B06-dor-dod-sdd</td><td>Quality gates that control sprint entry and exit</td></tr>
+      <tr><td>Retrospective Template</td><td>B08-tpl-retro</td><td>Data-driven retro template for SDD teams</td></tr>
+      <tr><td>Spec Quality Gates</td><td>B15-spec-quality-gates</td><td>Automated gates that validate spec completeness</td></tr>
+    </table>
+    <div class="callout"><strong>Calibration Note:</strong> This sprint model is a starting point. Teams should calibrate velocity baselines over 3-4 sprints and adjust capacity percentages based on actual data.</div>
+  </div>
+  <footer>B06-SPRINT-MODEL · Sprint Model for SDD · Engineering Excellence Portal · v1.0 · 2026-03-27</footer>
+</body>
+</html>

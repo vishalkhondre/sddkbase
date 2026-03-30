@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 3: Code — SDD Component Diagram</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f5f5f5;
+    font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  .diagram {
+    width: 1280px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 28px 32px 24px;
+  }
+  .header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 4px;
+  }
+  .phase-badge {
+    background: #19647E;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 6px;
+    letter-spacing: .5px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 18px;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 215px 1fr 215px;
+    gap: 18px;
+    min-height: 0;
+  }
+  .side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .side-panel-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #19647E;
+    margin-bottom: 2px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #19647E;
+  }
+  .input-card, .output-card {
+    background: #fff;
+    border: 1.5px solid #ccc;
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .input-card { border-left: 4px solid #19647E; }
+  .output-card { border-right: 4px solid #19647E; }
+  .card-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 2px;
+  }
+  .card-desc {
+    font-size: 10.5px;
+    color: #666;
+    line-height: 1.35;
+  }
+  .workflow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .step-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+  .step-num {
+    width: 36px;
+    min-width: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .step-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #19647E;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 10px;
+  }
+  .step-line {
+    flex: 1;
+    width: 2px;
+    background: #19647E;
+    margin: 0 auto;
+  }
+  .step-box {
+    flex: 1;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 6px;
+    background: #fff;
+  }
+  .step-box.role-meeting {
+    background: #19647E;
+    border-color: #19647E;
+    border-radius: 20px;
+    color: #fff;
+  }
+  .step-box.role-meeting .step-title { color: #fff; }
+  .step-box.role-meeting .step-detail { color: rgba(255,255,255,.8); }
+  .step-box.role-meeting .role-tag { background: rgba(255,255,255,.2); color: #fff; border-color: rgba(255,255,255,.3); }
+  .step-box.artifact-box {
+    background: #f0f7fa;
+    border: 1.5px dashed #19647E;
+  }
+  .step-box.gate-box {
+    background: #fef9f0;
+    border: 2px solid #e8a838;
+  }
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .step-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .role-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    border: 1px solid #19647E;
+    color: #19647E;
+    background: #e8f4f8;
+  }
+  .tool-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #f0f0f0;
+    color: #555;
+    border: 1px solid #ddd;
+  }
+  .cmd-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #fff3eb;
+    color: #d94f1e;
+    border: 1px solid #f0c8a8;
+    font-family: 'Courier New', monospace;
+  }
+  .gate-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #e8a838;
+    color: #fff;
+  }
+  .step-detail {
+    font-size: 11px;
+    color: #555;
+    line-height: 1.4;
+    margin-top: 2px;
+  }
+  .iteration-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #19647E;
+    background: #e0f0f5;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-top: 4px;
+  }
+  .gate-checks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 12px;
+    margin-top: 6px;
+  }
+  .gate-check {
+    font-size: 10.5px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .gate-check::before {
+    content: "\2611";
+    color: #19647E;
+    font-size: 12px;
+  }
+  .arrow-down {
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    margin: -2px 0 -2px 36px;
+    color: #19647E;
+    font-size: 16px;
+    line-height: 1;
+  }
+  .ref-panel {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #eee;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .ref-group-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #999;
+    margin-bottom: 6px;
+  }
+  .ref-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .ref-item {
+    font-size: 10.5px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+  .ref-item.role { background: #e8f4f8; color: #19647E; border: 1px solid #b8dce8; }
+  .ref-item.tool { background: #f0f0f0; color: #555; border: 1px solid #ddd; }
+  .ref-item.cmd { background: #fff3eb; color: #d94f1e; border: 1px solid #f0c8a8; font-family: 'Courier New', monospace; font-weight: 700; }
+  .ref-item.event { background: #fef9f0; color: #b8860b; border: 1px solid #e8d5a0; }
+  .criteria-bar {
+    display: flex;
+    gap: 16px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
+  }
+  .criteria-box {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #444;
+  }
+  .criteria-box.entry {
+    background: #f0f7fa;
+    border: 1px solid #b8dce8;
+  }
+  .criteria-box.exit {
+    background: #f0faf0;
+    border: 1px solid #a8d8a8;
+  }
+  .criteria-box strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    margin-bottom: 4px;
+  }
+  .criteria-box.entry strong { color: #19647E; }
+  .criteria-box.exit strong { color: #2e7d32; }
+</style>
+</head>
+<body>
+<div class="diagram">
+
+  <div class="header">
+    <span class="phase-badge">PHASE 3</span>
+    <h1>Code</h1>
+  </div>
+  <div class="header-sub">Implement &rarr; Unit Test &rarr; Code Review &mdash; Task-by-task AI-assisted implementation with human review at every step, guided by spec artifacts</div>
+
+  <div class="columns">
+
+    <!-- LEFT: INPUTS -->
+    <div class="side-panel">
+      <div class="side-panel-title">Inputs</div>
+      <div class="input-card" style="border-color:#19647E; border-width:2px; border-style:dashed; background:#f0f7fa;">
+        <div class="card-label" style="color:#19647E;">tasks.md</div>
+        <div class="card-desc">Bite-sized implementation steps with acceptance criteria &amp; sequence &mdash; from Phase 2</div>
+      </div>
+      <div class="input-card" style="border-color:#19647E; border-width:2px; border-style:dashed; background:#f0f7fa;">
+        <div class="card-label" style="color:#19647E;">constitution.md</div>
+        <div class="card-desc">Project rules, coding standards, architecture constraints &mdash; AI guardrails</div>
+      </div>
+      <div class="input-card" style="border-color:#19647E; border-width:2px; border-style:dashed; background:#f0f7fa;">
+        <div class="card-label" style="color:#19647E;">plan.md</div>
+        <div class="card-desc">Technical plan, data models, API contracts, integration points</div>
+      </div>
+      <div class="input-card" style="border-color:#19647E; border-width:2px; border-style:dashed; background:#f0f7fa;">
+        <div class="card-label" style="color:#19647E;">spec.md</div>
+        <div class="card-desc">Requirements &amp; acceptance criteria for test case derivation</div>
+      </div>
+      <div class="input-card">
+        <div class="card-label">Dev Environment</div>
+        <div class="card-desc">Configured IDE, repo access, branch strategy, CI pipeline ready</div>
+      </div>
+    </div>
+
+    <!-- CENTER: WORKFLOW -->
+    <div class="workflow">
+
+      <!-- Step 1: Pick Task -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-header">
+            <span class="step-title">Pick Next Task from tasks.md</span>
+            <span class="role-tag">Developer</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            Developer selects the next task in sequence from tasks.md. Reviews the task description, acceptance criteria, and dependencies. Confirms all prerequisite tasks are complete. Creates a feature branch following the naming convention defined in constitution.md.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 2: Implement -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box artifact-box">
+          <div class="step-header">
+            <span class="step-title">AI-Assisted Implementation</span>
+            <span class="role-tag">Developer</span>
+            <span class="tool-tag">Cursor AI</span>
+            <span class="cmd-tag">/speckit.implement</span>
+          </div>
+          <div class="step-detail">
+            Developer runs <code>/speckit.implement</code> in Cursor AI for the current task. AI generates code referencing constitution.md (rules), plan.md (architecture), and spec.md (requirements) to stay on track. Developer reviews each code change as it's generated &mdash; small, focused diffs rather than massive code dumps. Developer refines, corrects, and validates AI output against the task's acceptance criteria.
+          </div>
+          <div class="iteration-badge">&#8635; One task at a time &mdash; human reviews each diff before proceeding</div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 3: Unit Tests -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-header">
+            <span class="step-title">Write Unit Tests</span>
+            <span class="role-tag">Developer</span>
+            <span class="tool-tag">Cursor AI</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            Developer writes unit tests for the implemented feature code. Cursor AI assists with generating test cases from spec.md acceptance criteria and edge cases. Developer verifies test coverage meets the target defined in constitution.md. Tests serve as both validation and documentation of intended behaviour.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 4: Developer Self-Review -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">4</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-header">
+            <span class="step-title">Developer Self-Review &amp; Local Validation</span>
+            <span class="role-tag">Developer</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            Developer reviews own code against constitution.md rules and coding standards. Runs all unit tests locally. Verifies the task's acceptance criteria are met. Checks for common AI pitfalls: hallucinated imports, unused variables, incorrect error handling, hardcoded values. Cleans up code before submitting PR.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 5: Create PR -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">5</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-header">
+            <span class="step-title">Create Pull Request</span>
+            <span class="role-tag">Developer</span>
+            <span class="tool-tag">GitHub</span>
+          </div>
+          <div class="step-detail">
+            Developer creates a PR linked to the task from tasks.md. PR description references the task ID, acceptance criteria, and any design decisions made during implementation. Includes test results and coverage metrics. Assigns Lead / Architect as reviewers per the RACI matrix.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 6: Code Review -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">6</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box role-meeting">
+          <div class="step-header">
+            <span class="step-title">Code Review</span>
+            <span class="role-tag">Lead / Architect</span>
+            <span class="role-tag">Developer</span>
+            <span class="tool-tag">GitHub</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            Lead / Architect reviews PR against constitution.md standards, plan.md architecture, and spec.md requirements. Checks for: correctness, adherence to design patterns, test coverage, security concerns, performance implications, and AI-generated code quality. Provides feedback or approves.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 7: Address Feedback & Merge -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">7</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box">
+          <div class="step-header">
+            <span class="step-title">Address Feedback &amp; Merge</span>
+            <span class="role-tag">Developer</span>
+            <span class="role-tag">Lead / Architect</span>
+            <span class="tool-tag">GitHub</span>
+          </div>
+          <div class="step-detail">
+            Developer addresses all review comments. Lead / Architect re-reviews and approves. PR is merged to the integration branch. Task is marked complete in tasks.md. If more tasks remain, loop back to Step 1 for the next task.
+          </div>
+          <div class="iteration-badge">&#8635; Repeat Steps 1&ndash;7 for each task in tasks.md until all tasks are complete</div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Step 8: Integration Validation -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle">8</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-box role-meeting">
+          <div class="step-header">
+            <span class="step-title">Integration Validation &amp; Sign-off</span>
+            <span class="role-tag">Lead / Architect</span>
+            <span class="role-tag">Developer</span>
+            <span class="tool-tag">Manual</span>
+          </div>
+          <div class="step-detail">
+            Once all tasks are merged, Lead / Architect validates that the integration branch builds successfully, all unit tests pass with target coverage, and the implemented feature aligns with the original spec.md and plan.md. Confirms readiness for Phase 4: Test.
+          </div>
+        </div>
+      </div>
+      <div class="arrow-down">&#9660;</div>
+
+      <!-- Exit Gate -->
+      <div class="step-row">
+        <div class="step-num">
+          <div class="step-circle" style="background:#e8a838;">G</div>
+        </div>
+        <div class="step-box gate-box">
+          <div class="step-header">
+            <span class="step-title">Exit Gate 3: Code Complete</span>
+            <span class="gate-tag">QUALITY GATE</span>
+          </div>
+          <div class="step-detail">All checkpoints must pass before transitioning to Phase 4: Test</div>
+          <div class="gate-checks">
+            <div class="gate-check">All tasks in tasks.md completed</div>
+            <div class="gate-check">All PRs reviewed and merged</div>
+            <div class="gate-check">Unit tests passing with target coverage</div>
+            <div class="gate-check">Integration branch builds successfully</div>
+            <div class="gate-check">Code follows constitution.md standards</div>
+            <div class="gate-check">No open review comments unresolved</div>
+            <div class="gate-check">Lead / Architect sign-off obtained</div>
+            <div class="gate-check">All manual reviews completed</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: OUTPUTS -->
+    <div class="side-panel">
+      <div class="side-panel-title">Outputs</div>
+      <div class="output-card">
+        <div class="card-label">Feature Code</div>
+        <div class="card-desc">Implemented feature code across all tasks, merged to integration branch</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">Unit Tests</div>
+        <div class="card-desc">Comprehensive unit test suite with target coverage met</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">PR History</div>
+        <div class="card-desc">Reviewed &amp; approved pull requests with full review trail per task</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">Updated tasks.md</div>
+        <div class="card-desc">All tasks marked complete with PR links and completion status</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">Integration Build</div>
+        <div class="card-desc">Passing build on integration branch ready for QA testing</div>
+      </div>
+      <div class="output-card">
+        <div class="card-label">Lead / Architect Sign-off</div>
+        <div class="card-desc">Formal approval that code is complete, reviewed, and ready for testing</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Entry / Exit Criteria -->
+  <div class="criteria-bar">
+    <div class="criteria-box entry">
+      <strong>&#9654; Entry Criteria (from Phase 2 Exit)</strong>
+      constitution.md, plan.md, tasks.md committed to GitHub &bull; /speckit.analyze passed &bull; HLD &amp; LLD reviewed &bull; Dev Lead confirms tasks actionable &bull; Architect sign-off &bull; Dev environment set up
+    </div>
+    <div class="criteria-box exit">
+      <strong>&#9632; Exit Criteria &rarr; Phase 4: Test</strong>
+      All tasks complete &bull; All PRs reviewed &amp; merged &bull; Unit tests passing with target coverage &bull; Integration build passing &bull; Lead / Architect sign-off obtained
+    </div>
+  </div>
+
+  <!-- Reference Panel -->
+  <div class="ref-panel">
+    <div>
+      <div class="ref-group-title">Roles</div>
+      <div class="ref-items">
+        <span class="ref-item role">Developer</span>
+        <span class="ref-item role">Lead / Architect</span>
+      </div>
+    </div>
+    <div>
+      <div class="ref-group-title">Tools</div>
+      <div class="ref-items">
+        <span class="ref-item tool">Cursor AI</span>
+        <span class="ref-item tool">GitHub</span>
+        <span class="ref-item tool">Manual</span>
+      </div>
+    </div>
+    <div>
+      <div class="ref-group-title">SpecKit Commands</div>
+      <div class="ref-items">
+        <span class="ref-item cmd">/speckit.implement</span>
+      </div>
+    </div>
+    <div>
+      <div class="ref-group-title">Key Events</div>
+      <div class="ref-items">
+        <span class="ref-item event">Code Review</span>
+        <span class="ref-item event">Integration Validation</span>
+        <span class="ref-item event">Exit Gate 3</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

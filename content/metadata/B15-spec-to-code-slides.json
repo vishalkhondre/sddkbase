@@ -1,0 +1,23 @@
+{
+  "title": "Spec-to-Code Journey — Interactive Walkthrough",
+  "slug": "B15-spec-to-code-slides",
+  "description": "Interactive HTML walkthrough of the full SpecKit journey from business intent to production code. Click through 8 stages showing inputs, commands, outputs, roles, and practical tips at each step.",
+  "category": "interactive-slides",
+  "roles": ["developer", "business-analyst", "architect"],
+  "branch": 15,
+  "phase": 2,
+  "format": "html",
+  "file": "content/slides/B15-spec-to-code-journey.html",
+  "status": "published",
+  "tags": ["speckit", "interactive", "journey", "workflow", "intent-to-code", "slides"],
+  "date_published": "2026-03-22",
+  "date_updated": "2026-03-22",
+  "author": "Platform Engineering",
+  "related": [
+    "B15-sdd-overview",
+    "B15-speckit-workflow",
+    "B15-sdd-workflow-slides",
+    "B15-speckit-commands"
+  ],
+  "source": "engineering-platform"
+}

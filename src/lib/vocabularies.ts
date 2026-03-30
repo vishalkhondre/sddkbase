@@ -2,33 +2,43 @@ import fs from 'fs';
 import path from 'path';
 import type { VocabularyEntry, Vocabularies } from '@/types/vocabularies';
 
-const METADATA_DIR = path.join(process.cwd(), 'metadata');
+const CONFIG_DIR = path.join(process.cwd(), 'config');
 
-function loadVocabulary(filename: string): VocabularyEntry[] {
-  const filePath = path.join(METADATA_DIR, filename);
-  if (!fs.existsSync(filePath)) return [];
-  const raw = fs.readFileSync(filePath, 'utf-8');
-  return JSON.parse(raw) as VocabularyEntry[];
+function readJsonFile<T>(filename: string): T | null {
+  const fp = path.join(CONFIG_DIR, filename);
+  if (!fs.existsSync(fp)) return null;
+  return JSON.parse(fs.readFileSync(fp, 'utf-8')) as T;
 }
 
 export function getVocabularies(): Vocabularies {
+  const roleRows =
+    readJsonFile<Array<{ slug: string; name: string; hidden?: boolean }>>('roles.json') ?? [];
+  const roles: VocabularyEntry[] = roleRows
+    .filter((r) => !r.hidden)
+    .map((r) => ({ id: r.slug, label: r.name }));
+
+  const tagRows = readJsonFile<Array<{ id: string; label?: string }>>('tags.json') ?? [];
+  const tags: VocabularyEntry[] = tagRows.map((t) => ({
+    id: t.id,
+    label: t.label ?? t.id,
+  }));
+
+  const tools = readJsonFile<VocabularyEntry[]>('tools.json') ?? [];
+
+  const categoryRows =
+    readJsonFile<Array<{ slug: string; name: string; order: number }>>('categories.json') ?? [];
+  const sortedCats = [...categoryRows].sort((a, b) => a.order - b.order);
+  const contentTypes: VocabularyEntry[] = sortedCats.map((c) => ({
+    id: c.slug,
+    label: c.name,
+  }));
+  contentTypes.push({ id: 'diagram-asset', label: 'Diagram / Asset' });
+
   return {
-    tags: loadVocabulary('tags.json'),
-    roles: loadVocabulary('roles.json'),
-    tools: loadVocabulary('tools.json'),
-    contentTypes: [
-      { id: 'training-material', label: 'Training Material' },
-      { id: 'knowledge-base', label: 'Knowledge Base' },
-      { id: 'sop', label: 'SOP' },
-      { id: 'cheat-sheet', label: 'Cheat Sheet' },
-      { id: 'constitution', label: 'Constitution' },
-      { id: 'template', label: 'Template' },
-      { id: 'tool-guide', label: 'Tool Guide' },
-      { id: 'playbook', label: 'Playbook' },
-      { id: 'blog', label: 'Blog' },
-      { id: 'slides', label: 'Slides' },
-      { id: 'diagram-asset', label: 'Diagram / Asset' },
-    ],
+    tags,
+    roles,
+    tools,
+    contentTypes,
     journeyStages: [
       { id: 'getting-started', label: 'Getting Started' },
       { id: 'standards', label: 'Standards' },
@@ -43,10 +53,7 @@ export function getVocabularies(): Vocabularies {
   };
 }
 
-export function getVocabularyLabel(
-  entries: VocabularyEntry[],
-  id: string
-): string {
+export function getVocabularyLabel(entries: VocabularyEntry[], id: string): string {
   const entry = entries.find((e) => e.id === id);
   return entry?.label || id;
 }

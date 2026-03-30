@@ -1,0 +1,19 @@
+{
+  "title": "Environment Configuration Guide",
+  "slug": "B03-env-config",
+  "description": "Comprehensive guide to environment configuration covering environment tiers, config hierarchies, secrets management, feature flags, Docker local development, and startup validation.",
+  "category": "knowledge-base",
+  "roles": ["developer", "architect", "release-manager"],
+  "branch": 3,
+  "phase": 2,
+  "format": "docx",
+  "file": "content/patterns/B03-env-config.docx",
+  "html_file": "content/patterns/B03-env-config.html",
+  "status": "published",
+  "tags": ["environment", "config", "secrets", "feature-flags", "docker", "deployment"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B01-devops-standards", "B03-domain-patterns", "B05-ci-enforcement-gates"],
+  "source": "engineering-platform"
+}

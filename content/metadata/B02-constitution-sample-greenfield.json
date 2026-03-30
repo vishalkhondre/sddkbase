@@ -1,0 +1,20 @@
+{
+  "title": "Sample Project Constitution (Greenfield Reference)",
+  "slug": "B02-constitution-sample-greenfield",
+  "description": "Curated reference example of a strong greenfield constitution.md for SpecKit and Cursor AI projects. Shows the expected level of specificity for architecture, folder structure, security, testing, and workflow rules.",
+  "category": "knowledge-base",
+  "roles": ["engineering-manager", "architect", "scrum-master", "developer"],
+  "branch": 2,
+  "phase": 1,
+  "format": "html",
+  "file": "content/governance/B02-constitution-sample-greenfield.html",
+  "html_file": "content/governance/B02-constitution-sample-greenfield.html",
+  "status": "published",
+  "tags": ["constitution", "governance", "speckit", "reference"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B02-constitution-template-l3", "B02-constitution-template-l2", "B02-constitution-template-l1", "B08-sop-project-bootstrap"],
+  "source": "engineering-platform",
+  "author": "Platform Engineering"
+}

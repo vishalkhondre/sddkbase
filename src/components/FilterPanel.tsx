@@ -31,7 +31,7 @@ export function FilterPanel({
       {hasActive && (
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-slate-700">
+            <span className="text-sm font-medium text-foreground">
               Active Filters
             </span>
             <button
@@ -105,20 +105,20 @@ function FilterGroup({
 }) {
   return (
     <div>
-      <h3 className="text-sm font-medium text-slate-700 mb-2">{title}</h3>
+      <h3 className="text-sm font-medium text-foreground mb-2">{title}</h3>
       <div className="space-y-1">
         {items.map((item) => (
           <label
             key={item.id}
-            className="flex items-center gap-2 text-sm cursor-pointer hover:bg-slate-50 rounded px-1 py-0.5"
+            className="flex items-center gap-2 text-sm cursor-pointer hover:bg-muted/80 rounded px-1 py-0.5"
           >
             <input
               type="checkbox"
               checked={selected.includes(item.id)}
               onChange={() => onToggle(item.id)}
-              className="rounded border-slate-300 text-primary focus:ring-primary"
+              className="rounded border-input text-primary focus:ring-ring"
             />
-            <span className="text-secondary">{item.label}</span>
+            <span className="text-muted-foreground">{item.label}</span>
           </label>
         ))}
       </div>

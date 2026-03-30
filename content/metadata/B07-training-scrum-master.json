@@ -1,0 +1,19 @@
+{
+  "title": "SDD Training Module — Scrum Master",
+  "slug": "B07-training-scrum-master",
+  "description": "Training module for Scrum Masters facilitating SDD teams. Covers Spec Review facilitation, DoR/DoD gate enforcement, SDD metrics coaching, adoption planning, and handling resistance.",
+  "category": "training-material",
+  "roles": ["scrum-master"],
+  "branch": 7,
+  "phase": 3,
+  "format": "docx",
+  "file": "content/training/B07-training-scrum-master.docx",
+  "html_file": "content/training/B07-training-scrum-master.html",
+  "status": "published",
+  "tags": ["training", "scrum-master", "ceremonies", "facilitation"],
+  "featured": false,
+  "date_published": "2026-03-27",
+  "date_updated": "2026-03-27",
+  "related": ["B06-process-ceremony-changes", "B06-sprint-model-sdd", "B07-training-developer"],
+  "source": "engineering-platform"
+}
